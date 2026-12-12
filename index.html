@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="styles/tea.css">
 <link rel="stylesheet" href="styles/crafts.css">
 <link rel="stylesheet" href="styles/portraits.css">
+<link rel="stylesheet" href="styles/guide.css">
 <body>
 
 <canvas id="gl" tabindex="0"></canvas>
@@ -244,13 +245,15 @@
 <div id="dim"></div>
 <section id="panel" hidden>
 <div class="win" id="book" hidden>
-<header class="heading"><div><small id="total">十二景</small><h2>三园舆图</h2></div><button class="back resume">返回游园　M</button></header>
+<header class="heading"><div><small id="total">十二景</small><h2>三园舆图</h2></div><div class="bookActions">
+<button id="mapGuide" aria-haspopup="dialog" aria-controls="guide"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#guideBook"/></svg>游园活动</button>
+<button class="back resume">返回<span>游园　M</span></button></div></header>
 <div class="mapGrid"><div><canvas id="atlas"></canvas></div><div id="mapSide"><div id="spots"></div>
 <div><h3 id="siteTitle"></h3><p id="siteInfo"></p></div>
 <div class="mapRow"><button id="trackSite" class="back">设为目标</button><button id="warp" class="primary">前往此景</button></div>
-<div id="townTrips"><button id="teaMap">四时茶约</button><button id="moonMap">蓬岛寻月</button><button id="lifeMap">御苑人生</button><button id="sailMap">福海夜航</button><button id="wildMap">御苑生灵</button><button id="studioMap8">丹青鸢坊</button><button id="kiteMap">纸鸢春信</button><button id="poetMap">四时入画</button><button id="westMap">水法寻踪</button><button id="marketMap">买卖街</button><button id="lakeMap">曲院听荷</button></div><button id="challenge">福海竞渡　·　进入计时挑战</button></div></div></div>
+</div></div></div>
 <div class="win" id="help" hidden><header class="heading"><div><small>圆明游记</small><h2>游园手记</h2></div><button class="back resume">返回　Esc</button></header>
-<p>你是一名游园画师，在三园寻访十二处景致。靠近金印按 E 拓印。正大光明与敷春堂可从正门步行入殿。靠近画案或花案按 E，修复山水并寻齐四时花信可获月白衣装。舆图可前往曲院听荷，喂鱼、观鹭、放灯。买卖街可入店备茶，选购灯绢，拼好灯画后和小满看灯会。按 E 或点下方按钮即可。四时茶约里可沿石阶进茶舍，按 E 入席，按住空格添火或斟茶，N 换季。茶舍与茶方均为游园创作。蓬岛寻月中用方向键移动，拖动环顾，E 寻物，H 看游记。望月阁与机关为游园创作。御苑人生可用方向键走访福海南岸，按 E 交谈、N 换时辰、H 看手札。故事与人物为游园创作。福海夜航用方向键掌舵，E 循灯航行或靠岸，C 进舱，V 换视角。画舫、月洞桥和灯埠为游园创作。御苑生灵中按 E 互动，空格拍照，N 换季。可从舆图前往福海观察点。在丹青鸢坊推门进屋，给纸鸢上色后可到福海放飞。从舆图进入纸鸢春信，随阿棠选纸、扎鸢、迎风放飞。舆图可进入四时入画，调好季节和天气后拍照。水法寻踪可直达西洋楼，按 E 或点金色按钮游玩。西洋楼、殿内水钟与谜题、买卖街、听荷亭等均为游园创作。</p>
+<p>从首页或舆图右上角打开「游园活动」，按分类选一幅画即可开始。按 Esc 或 M 可合上活动册。你是一名游园画师，在三园寻访十二处景致。靠近金印按 E 拓印。正大光明与敷春堂可从正门步行入殿。靠近画案或花案按 E，修复山水并寻齐四时花信可获月白衣装。舆图可前往曲院听荷，喂鱼、观鹭、放灯。买卖街可入店备茶，选购灯绢，拼好灯画后和小满看灯会。按 E 或点下方按钮即可。四时茶约里可沿石阶进茶舍，按 E 入席，按住空格添火或斟茶，N 换季。茶舍与茶方均为游园创作。蓬岛寻月中用方向键移动，拖动环顾，E 寻物，H 看游记。望月阁与机关为游园创作。御苑人生可用方向键走访福海南岸，按 E 交谈、N 换时辰、H 看手札。故事与人物为游园创作。福海夜航用方向键掌舵，E 循灯航行或靠岸，C 进舱，V 换视角。画舫、月洞桥和灯埠为游园创作。御苑生灵中按 E 互动，空格拍照，N 换季。可从舆图前往福海观察点。在丹青鸢坊推门进屋，给纸鸢上色后可到福海放飞。从舆图进入纸鸢春信，随阿棠选纸、扎鸢、迎风放飞。舆图可进入四时入画，调好季节和天气后拍照。水法寻踪可直达西洋楼，按 E 或点金色按钮游玩。西洋楼、殿内水钟与谜题、买卖街、听荷亭等均为游园创作。</p>
 <div class="helpGrid">
 <div><kbd>W A S D</kbd>移动 ／ 航行</div><div><kbd>鼠标</kbd>拖动看向四周，滚轮调远近</div>
 <div><kbd>Shift</kbd>奔跑 ／ 快速划船</div><div><kbd>空格</kbd>跳跃 ／ 飞行升高</div>
@@ -267,11 +270,55 @@
 <section id="splash"><img id="cover" src="assets/images/cover.jpg">
 <div class="intro"><div class="brand">三 园 寻 印</div><h1>圆明游记<i class="seal">听<br>雪</i></h1>
 <p class="sub">一窗湖色，四季来客，围炉等茶开。</p>
-<div id="arrivals14"><button id="teaGo" hidden>四时茶约　↗</button><button id="castGo14" hidden><i data-print14="0"></i>福海人物笺</button></div><div id="yuanLead"><button class="primary" id="moonGo" hidden>蓬岛寻月</button><button class="primary" id="lifeGo" hidden>御苑人生</button><button class="primary" id="sailGo" hidden>福海夜航</button></div><div id="yuanTours"><button class="primary" id="wildGo" hidden>御苑生灵</button><button class="primary" id="studioGo8" hidden>丹青鸢坊</button><button class="primary" id="kiteGo" hidden>纸鸢春信</button><button class="primary" id="poetGo" hidden>四时入画</button><button class="primary" id="westGo" hidden>水法寻踪</button><button class="primary" id="marketGo" hidden>灯市奇缘</button><button class="primary" id="lakeGo" hidden>曲院听荷<span>泛舟放灯</span></button><div id="track"><div id="bar"></div></div>
-<button id="explore" class="primary" hidden>入殿寻画<span>一卷四时</span></button><button id="visit" class="primary" hidden>四时别院<span>入堂听曲</span></button></div><div id="yuanExtra"><button disabled class="primary" id="start">正在铺展舆图</button><button class="alt" id="quick" hidden>福海竞渡　↗</button><button id="post" class="alt" hidden style="margin-left:24px">宫门传画　↗</button></div><p id="error" hidden></p></div>
-<footer><span>圆明园　·　长春园　·　绮春园</span><span>四时茶约　 /　第十三辑</span></footer></section>
+<div id="homeMenu">
+<button disabled class="primary" id="start">正在铺展舆图</button>
+<div id="track"><div id="bar"></div></div>
+<button id="openGuide" aria-haspopup="dialog" aria-controls="guide" disabled>游园活动<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#guideBook"/></svg></button>
+<div id="homeFeatured"><button id="teaGo" hidden><i aria-hidden="true"></i>四时茶约</button><button id="castGo14" hidden><i data-print14="0"></i>福海人物笺</button></div>
+</div><p id="error" hidden></p></div>
+<footer><span>圆明园　·　长春园　·　绮春园</span><span>三园舆图　 /　游园活动</span></footer></section>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+<symbol id="guideBook" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
+<path d="M12 6Q7 3 2 4v14q5-1 10 2 5-3 10-2V4Q17 3 12 6v14M5 8l4 1m-4 3 4 1m6-4 4-1m-4 5 4-1"/>
+</symbol></defs></svg>
+<dialog id="guide" aria-labelledby="guideTitle">
+<header><h2 id="guideTitle">游园活动</h2><button id="guideClose"><span></span>　×</button></header>
+<div id="guideTabs" role="tablist" aria-label="活动分类"></div>
+<div id="guideList" role="tabpanel"></div>
+<div id="guidePaging" hidden><button id="guidePrev">‹ 上一页</button><span aria-live="polite"></span><button id="guideNext">下一页 ›</button></div>
+</dialog>
+<!-- Reuse the original scene handlers without displaying a second navigation menu. -->
+<div id="guideActions" hidden aria-hidden="true">
+<button id="moonGo" hidden>蓬岛寻月</button>
+<button id="lifeGo" hidden>御苑人生</button>
+<button id="sailGo" hidden>福海夜航</button>
+<button id="wildGo" hidden>御苑生灵</button>
+<button id="studioGo8" hidden>丹青鸢坊</button>
+<button id="kiteGo" hidden>纸鸢春信</button>
+<button id="poetGo" hidden>四时入画</button>
+<button id="westGo" hidden>水法寻踪</button>
+<button id="marketGo" hidden>灯市奇缘</button>
+<button id="lakeGo" hidden>曲院听荷</button>
+<button id="explore" hidden>入殿寻画</button>
+<button id="visit" hidden>四时别院</button>
+<button id="quick" hidden>福海竞渡</button>
+<button id="post" hidden>宫门传画</button>
+<button id="teaMap">四时茶约</button>
+<button id="moonMap">蓬岛寻月</button>
+<button id="lifeMap">御苑人生</button>
+<button id="sailMap">福海夜航</button>
+<button id="wildMap">御苑生灵</button>
+<button id="studioMap8">丹青鸢坊</button>
+<button id="kiteMap">纸鸢春信</button>
+<button id="poetMap">四时入画</button>
+<button id="westMap">水法寻踪</button>
+<button id="marketMap">买卖街</button>
+<button id="lakeMap">曲院听荷</button>
+<button id="challenge">福海竞渡　·　进入计时挑战</button>
+</div>
 <script id="world" type="application/octet-stream" data-src="assets/world/park.bin"></script>
 <script defer src="src/vendor/three.js"></script>
+<script defer src="src/core/guide.js"></script>
 <script defer src="src/core/park.js"></script>
 <script defer src="src/palaces/architecture.js"></script>
 <script defer src="src/palaces/paintings.js"></script>

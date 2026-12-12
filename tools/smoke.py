@@ -95,7 +95,15 @@ def smoke(profile, browser, url):
         assert js("['grass','paper','cover'].every(id => document.getElementById(id).naturalWidth > 0)")
         errors = js("performance.getEntriesByType('resource').filter(x => x.responseStatus >= 400).map(x => x.name.slice(0,135))")
         assert not errors, errors
-        click('#castGo14')
+        click('#openGuide')
+        assert js("document.querySelector('#guide').open")
+        assert js("document.querySelectorAll('#guideTabs button').length === 4")
+        for section in range(1, 5):
+            click(f'#guideTabs button:nth-child({section})')
+            assert js("[1,2,3,4].includes(document.querySelectorAll('#guideList [data-launch]').length)")
+        click('#guideTabs button:first-child')
+        click('#guideList [data-launch=castGo14]')
+        assert js("!document.querySelector('#guide').open")
         click('#switch15')
         wait(lambda: js("!document.querySelector('#stage15').hidden && document.querySelector('#model15').width > 200"), 'model')
         resize(390, 844, True)
@@ -119,7 +127,28 @@ def smoke(profile, browser, url):
         click('#teaIn')
         click('#teaIn')
         assert js("document.querySelector('#teaSeq').innerText.includes('添火')")
-        print('OK: startup, artwork, 3D viewer, portrait and landscape layouts, tea, saved progress')
+        call('Page.reload')
+        time.sleep(1.6)
+        wait(ready, 'returning to the cover')
+        click('#start')
+        for event in ('keyDown', 'keyUp'):
+            call('Input.dispatchKeyEvent', type=event, code='KeyM', key='m')
+        click('#spots button:nth-child(5)')
+        assert js("!document.querySelector('#panel').hidden && !document.querySelector('#book').hidden")
+        for width, height in [(1160, 720), (390, 844), (844, 390), (320, 568), (568, 320)]:
+            resize(width, height, width < 900)
+            click('#mapGuide')
+            assert js("document.querySelector('#guide').open")
+            assert js("""['#guide','#book','#mapSide','#book .heading'].every(q => {
+                const el = document.querySelector(q);
+                return el.scrollWidth <= el.clientWidth + 1 && el.scrollHeight <= el.clientHeight + 1;
+            })"""), (width, height)
+            click('#guideClose')
+            assert js("document.querySelector('#spots button:nth-child(5)').classList.contains('sel')")
+        click('#mapGuide')
+        click('#guideList [data-launch=teaGo]')
+        assert js("document.body.classList.contains('inTea13') && !document.querySelector('#guide').open")
+        print('OK: startup, artwork, activity book, map, phone layouts, 3D viewer, tea, saved progress')
     finally:
         if ws:
             ws.close()

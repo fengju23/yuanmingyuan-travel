@@ -20,18 +20,34 @@
 
 三维人物已调整脸型、眼神、发髻、衣料、肩线和手指。首页选「福海人物笺」，点击「看三维」，可切换人物、拖动旋转、看全身或面容、招手。绘画和游戏中的角色共用服饰、发饰和职业特征。
 
+### 游园活动与三园舆图
+
+[查看舆图](gallery/游园活动/map.jpg)　·　[电脑活动册](gallery/游园活动/guide.jpg)　·　[手机竖屏](gallery/游园活动/mobile.jpg)
+
+首页点「游园活动」可直接选玩法。入园后用 **M** 或屏幕上的舆图按钮打开地图，右上角也有「游园活动」。点一幅画即可开始。看完想继续找路时，点「返回舆图」、点窗口外或按 **Esc**、**M**，原来选中的景点和路线会保留。再按一次 **M** 返回园中。
+
+| 分类 | 收录内容 |
+| --- | --- |
+| 园中故事 | 四时茶约、御苑人生、纸鸢春信、福海人物笺 |
+| 湖山游赏 | 福海夜航、曲院听荷、御苑生灵、四时入画 |
+| 风雅手作 | 灯市奇缘、丹青鸢坊、四时别院、入殿寻画 |
+| 解谜挑战 | 蓬岛寻月、水法寻踪、福海竞渡、宫门传画 |
+
+舆图保留十二景、景点说明、设为目标与前往此景。首页保留入园、活动册及茶约和人物笺两个快捷入口。活动册在手机竖屏每行两幅，横屏及电脑通常每行四幅。选过的分类在本次打开游戏期间保留。
+
 ### 迁移记录
 
 迁移前，每次要从旧网页出发，逐辑运行脚本，再上传一整份内嵌全部资源的 HTML。现在页面、样式、场景逻辑和原始素材可分别提交。游戏以静态文件发布，网站更新无需先制作离线版。保留了原网址、游戏存档键和原有 Git 提交历史。
 
 | 位置 | 内容和用途 |
 | --- | --- |
-| [index.html](index.html) | 首页、游戏界面和脚本加载顺序。新入口在这里登记 |
+| [index.html](index.html) | 首页、游戏界面和脚本加载顺序 |
+| [guide.js](src/core/guide.js) 与 [guide.css](styles/guide.css) | 游园活动分类、分页、插画和舆图布局 |
 | [src/](src/) 与 [styles/](styles/) | 分场景的 JavaScript、程序化模型和样式。Three.js 在 [src/vendor/](src/vendor/) |
 | [assets/world/park.bin](assets/world/park.bin) | 旧版内嵌的园林数据，保留 gzip 压缩。解压后与原始世界数据一致 |
 | [assets/images/](assets/images/) 与 [assets/fonts/](assets/fonts/) | 地表、纸张、封面、人物、店铺、茶材、锦缎和 20 个书法字体分片 |
-| [originals/](originals/) | 四张高分辨率原画图集与独立 Blender 工程。游戏启动时不下载这些文件 |
-| [gallery/](gallery/) | 按篇章保存的 237 张项目实景和纪念图。个人游园留影不在仓库内 |
+| [originals/](originals/) | 人物、锦缎、活动插画等原画图集与独立 Blender 工程。游戏启动时不下载这些文件 |
+| [gallery/](gallery/) | 按篇章保存的项目实景、界面预览与纪念图。个人游园留影不在仓库内 |
 | [archive/](archive/) | 初版与 13 辑旧版的提交编号和校验值、迁移前的源码及构建脚本归档。日常开发使用当前目录结构 |
 | [tools/](tools/) | 离线打包和浏览器冒烟测试。字体与 Three.js 许可见 [第三方声明](THIRD-PARTY-NOTICES.txt) |
 
@@ -52,8 +68,15 @@ git status -sb
 
 ### 2. 找到要改的内容
 
+**新增玩法统一放进活动册。** 首页和舆图的可见按钮数量保持不变。每个分类每页至多四项，第五项起自动显示翻页按钮。接入新玩法时按以下顺序检查。
+
+1. 在 [index.html](index.html) 的隐藏区域 `#guideActions` 放启动按钮，由对应场景的初始化函数绑定。首页进入时要解锁声音，舆图进入时要能退出原场景。两者共用逻辑时可以只用一个按钮。
+2. 在 [guide.js](src/core/guide.js) 的 `sections` 中选择分类，依次填入名称、玩法短句、插画编号或样式类名、首页启动按钮 ID、可选的舆图启动按钮 ID。保留原有 ID，避免破坏其他场景跳转。
+3. [首批十六幅插画](assets/images/activities.jpg) 从左到右、从上到下编号 0 至 15。新图可在 [guide.css](styles/guide.css) 用 `#guideList i.类名::before` 指定单幅背景图及居中裁切方式。保存网页图到 `assets/images/`，[原画](originals/paintings/游园活动.png) 等源文件归入 `originals/paintings/`。
+4. 从首页、舆图分别进入新玩法并退出。在手机横竖屏上检查翻页、触控、返回后所选景点和旧存档。
+
 - **人物**　阿棠面部在 [tang-face.js](src/people/tang-face.js)，阿蘅和祝伯面部在 [family-faces.js](src/people/family-faces.js)。手型在 [hands.js](src/people/hands.js)，人物查看器在 [viewer.js](src/people/viewer.js)，人物笺在 [album.js](src/people/album.js)。修改后同时看近景、侧面、背面、走动、挥手和握物。
-- **小游戏**　例如改煮茶手感，先看 [tea/story.js](src/tea/story.js) 中的分季目标、按住和松手逻辑。改茶壶造型则看 [tea/teapot.js](src/tea/teapot.js)。改入口文字和按钮布局时检查 [首页](index.html) 与 [茶舍样式](styles/tea.css)。
+- **小游戏**　例如改煮茶手感，先看 [tea/story.js](src/tea/story.js) 中的分季目标、按住和松手逻辑。改茶壶造型则看 [tea/teapot.js](src/tea/teapot.js)。入口文字和按钮布局见 [活动册](src/core/guide.js) 与 [界面样式](styles/guide.css)。
 - **新美术**　适合细看的角色、店铺、花灯、书信和任务插画可用生图模型创作。延续中式工笔设色，保留原画和网页使用的小图。纹样要跟随玩家的选择，风筝上仍能手绘，场景和可操作物件仍用三维模型。图片路径在 [core/art.js](src/core/art.js) 等相应引用处修改。
 - **建模**　压缩包内有 `圆明三园.blend`、建模底稿、说明和渲染图。它是独立的 Blender 工程。改动后要另行导出并对接网页中的几何或贴图，压缩包不会自动重建 `park.bin`。
 - **新场景**　在 `src/` 下按主题建立目录。按依赖顺序把普通脚本以 `<script defer src="src/目录/文件.js"></script>` 加入首页，放在 [boot.js](src/core/boot.js) 前面。现有脚本共享作用域，函数和变量名应避免冲突。进入场景、退出、镜头、触屏和存档都要接通，新增存档字段给旧进度提供默认值。
