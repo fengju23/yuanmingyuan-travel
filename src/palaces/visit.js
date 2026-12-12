@@ -1,0 +1,308 @@
+function createPalaces(T){
+  const $=id=>document.getElementById(id);
+  const halls=[
+    {x:-662.7,z:259.44,base:1.34001,scale:1,spot:0,title:'正大光明'},
+    {x:696.54,z:419.97,base:1.2941,scale:.9603,spot:11,title:'敷春堂'}
+  ];
+  const blossoms=['海棠','荷风','丹桂','寒梅'];
+  const verses=['春风拂槛，海棠初绽','夏风过水，荷香满袖','秋月照庭，金桂飘香','冬雪压枝，梅蕊先开'];
+  const flowersX=[-12.65,-6.98,6.98,12.65];
+  const radii=[149,294,421];
+  const scroll=$('scrollGame');
+  const angles=[2,5,6];
+  const key='YuanMing.paint.1';
+  let light,paintings,flowers,inside=null,selected=null,preview=false,acquired=0,lastPrompt='',priorInside=null;
+  let mobileAction=null,look=null,stickId=null,navSprint=false,route=false;
+  const stick={x:0,z:0};
+  const isTouch=()=>navigator.maxTouchPoints>0||matchMedia('(pointer:coarse)').matches;
+  const solved=()=>angles.every(n=>n===0);
+  const complete=()=>solved()&&acquired===15;
+  const save=()=>({rings:angles.slice(),flowers:acquired});
+  function persist(){try{localStorage.setItem(key,JSON.stringify(save()))}catch{}}
+  function restore(data){
+    if(!Array.isArray(data?.rings)||data.rings.length!==3||!data.rings.every(i=>Number.isInteger(i)&&i>=0&&i<8))return;
+    angles.splice(0,3,...data.rings);
+    acquired=Number.isInteger(data.flowers)&&data.flowers>=0&&data.flowers<=15?data.flowers:0;
+    lastPrompt='';persist();
+  }
+  function local(h,x,z){return [(x-h.x)/h.scale,(z-h.z)/h.scale]}
+  function nearest(x,z){
+    const h=x<0?halls[0]:halls[1];
+    return Math.abs(x-h.x)<18&&Math.abs(z-h.z)<10?h:null;
+  }
+  function height(x,z){
+    const h=nearest(x,z);if(!h)return null;
+    const [a,c]=local(h,x,z);
+    const w=Math.abs(a),d=Math.abs(c);
+    if(w<1.65&&c>5.48&&c<6.88)return h.base+.036;
+    if(w>=15.96||d>=6.1)return null;
+    if(w>14.38||d>5.55)return h.base+5;
+    if((Math.abs(w-4.61)<.39||Math.abs(w-10.92)<.39)&&Math.abs(d-3.62)<.39)return h.base+5;
+    if(h.spot===0){
+      if(w<3.52&&c< -1.65&&c> -4.96)return h.base+3;
+      if(Math.abs(w-7)<2.03&&Math.abs(c-.22)<.66)return h.base+1.65;
+    }else{
+      if(w<3.61&&c< -3.18&&c> -4.37)return h.base+4.4;
+      if(w<2.77&&Math.abs(c+2.69)<.69)return h.base+1.85;
+      if((Math.abs(w-6.98)<1.41||Math.abs(w-12.65)<1.41)&&Math.abs(c-.22)<.68)return h.base+1.65;
+    }
+    return h.base+.036;
+  }
+  function inDoor(x,z){
+    const h=nearest(x,z);if(!h)return false;
+    const [a,c]=local(h,x,z);
+    return (Math.abs(a)<1.95&&c>=5.4&&c<7.45)||(Math.abs(a)<15.96&&Math.abs(c)<6.05);
+  }
+  function camera(){
+    if(_t||At||Nt||!inDoor(we.x,we.z))return false;
+    Kn.position.set(we.x,we.y+1.63,we.z);
+    Kn.lookAt(we.x+Math.sin(xt)*Math.cos(wn),we.y+1.63-Math.sin(wn),we.z-Math.cos(xt)*Math.cos(wn));
+    pt.root.visible=false;return true;
+  }
+  function models(h){
+    if(!paintings){
+      paintings=[paintScroll(0),null,paintScroll(2)];
+      flowers=Array.from({length:4},(_,i)=>paintFlower(i));
+    }
+    const root=new T.Group();root.name=h.title+' · 内檐陈设';
+    root.position.set(h.x,h.base,h.z);root.scale.setScalar(h.scale);
+    buildInterior(T,root,h.spot===11,paintings,flowers);
+    h.markers=(h.spot?flowersX:[-7,7]).map((pos,i)=>{
+      const marker=new T.Group();marker.position.set(pos,h.spot?3.15:1.65,.22);
+      const mat=new T.MeshBasicMaterial({color:0xffce68});
+      marker.add(new T.Mesh(new T.OctahedronGeometry(.092),mat));
+      const frame=new T.Mesh(new T.TorusGeometry(.181,.011,6,4),mat);
+      marker.add(frame);root.add(marker);return marker;
+    });
+    an.add(root);h.root=root;
+  }
+  function drawScroll(){
+    const g=$('landscape').getContext('2d');
+    g.save();g.translate(512,512);g.drawImage(paintings[2],-512,-512);
+    if(!preview&&!solved()){
+      for(let i=2;i>=0;i--){
+        g.save();g.beginPath();g.arc(0,0,radii[i],0,Math.PI*2);g.clip();
+        g.rotate(Math.PI/4*angles[i]);g.drawImage(paintings[2],-512,-512);g.restore();
+        g.strokeStyle=angles[i]?'#57391dcc':'#fff3af';g.lineWidth=5;
+        g.beginPath();g.arc(0,0,radii[i],0,Math.PI*2);g.stroke();
+      }
+    }
+    g.restore();
+    const done=solved();
+    $('paintTitle').textContent=done?'山水归卷':'重拼山水';
+    $('paintLocation').textContent='正大光明　/　'+(selected===0?'西案':'东案');
+    $('paintHint').textContent=done?(acquired===15?'四时花信已齐。你已获得月白新衣，收卷后可保存四时花笺。':'画边题着「四时花信」。去敷春堂，在四座花案前，调到与花相应的季节。'):(isTouch()?'轻点画环旋转。':'轻点画环或按 1、2、3 旋转。')+'把红日移到右上，接好石桥与两岸。';
+    $('spinTools').hidden=done;$('studyScroll').hidden=done;$('nextHall').hidden=!done||acquired===15;
+    $('studyScroll').textContent=preview?'继续拼画':'查看原画';
+  }
+  function turn(i){
+    if(solved())return;
+    preview=false;angles[i]=(angles[i]+1)%8;
+    Xt.play(solved()?'finish':angles[i]===0?'gate':'tap');
+    persist();drawScroll();
+    if(complete())gf(4);
+  }
+  function openScroll(){
+    Wo.clear();resetTouch();dc=false;document.exitPointerLock?.();cancelAnimationFrame(rf);
+    Xn='scroll';preview=false;$('hud').hidden=true;hide();garden.hide();
+    drawScroll();scroll.showModal();
+  }
+  function closeScroll(){
+    if(!scroll.open)return;
+    scroll.close();$i();
+  }
+  function cleanShot(){
+    const markers=halls.flatMap(h=>h.markers||[]).filter(m=>m.visible);
+    markers.forEach(m=>m.visible=false);
+    return ()=>markers.forEach(m=>m.visible=true);
+  }
+  function openAlbum(){
+    Wo.clear();resetTouch();dc=false;document.exitPointerLock?.();cancelAnimationFrame(rf);
+    Xn='album';$('hud').hidden=true;hide();garden.hide();
+    renderFlowerCard($('albumArt'),flowers,acquired);$('album').showModal();
+  }
+  function closeAlbum(){
+    if(!$('album').open)return;
+    $('album').close();$i();
+  }
+  function visit(i){
+    const h=halls[i];
+    if(scroll.open)scroll.close();
+    if(document.pointerLockElement)document.exitPointerLock();
+    resetTouch();xc(h.spot,true);df(h.x,h.z+17*h.scale,0);
+    wn=.035;route=true;mi();$i();Xt.play('warp');
+  }
+  function closestStation(h,a,c){
+    const marks=h.spot?flowersX:[-7,7];
+    return marks.findIndex(v=>Math.hypot(v-a,c-.22)<2.57);
+  }
+  function interact(){
+    if(!inside)return false;
+    if(selected===-1){yt(inside.spot?'走近花案，按 N 换到花开的季节':'到殿内两侧的画案旁查看画卷');return true}
+    if(!inside.spot){openScroll();return true}
+    const flag=1<<selected;
+    if(acquired&flag){yt('已录「'+blossoms[selected]+'」');return true}
+    if(garden.season.value!==selected){yt(verses[selected]+'。请先切换季节。');return true}
+    acquired|=flag;persist();Xt.play('stamp');
+    if(complete()){
+      gf(4);hide();pf('花信','一卷四时','山水归卷，四季花信已齐。你已换上月白新衣。回到殿内，点「四时花笺」可保存四幅花鸟画。');
+    }else yt('花信入卷　·　'+blossoms[selected]+'　'+count()+' / 4');
+    return true;
+  }
+  function count(){return acquired.toString(2).split('1').length-1}
+  function hide(){
+    $('hallUI').hidden=true;$('travelPad').hidden=true;
+    document.body.classList.remove('inHall');resetTouch();lastPrompt='';
+  }
+  function resetTouch(){
+    stick.x=stick.z=0;stickId=null;look=null;
+    $('walkPad').firstElementChild.style.transform='none';
+  }
+  function outside(){
+    const h=inside;if(!h)return;
+    if(Pt>=0)return;
+    const back=Cr;df(h.x,h.z+10.75*h.scale,Math.PI);Cr=back;route=false;
+    resetTouch();mi();
+  }
+  function refreshHall(a,c){
+    const h=inside;
+    const first=!h.spot;
+    const k=garden.season.value;
+    const atDoor=c>2.79&&Math.abs(a)<4.8;
+    const key=[h.spot,selected,acquired,solved(),k,atDoor].join('/');
+    if(key===lastPrompt)return;
+    lastPrompt=key;
+    $('task').textContent='一卷四时　·　'+h.title;
+    $('mission').textContent=complete()?'花信已齐':first?(solved()?'山水归卷':'重拼山水'):'四时花信　'+count()+' / 4';
+    $('tip').textContent=first?(solved()?'前往敷春堂，寻四季花信。':selected>=0?'打开画卷，旋转画环。':'靠近任一侧的画案。'):'走近两侧花案，按花期换季。';
+    if(atDoor&&(!first||!solved()))$('tip').textContent='直走越过红柱，再往两侧找'+(first?'画案。':'花案。');
+    if(!first&&selected>=0)$('tip').textContent=verses[selected];
+    if(complete())$('tip').textContent='点「四时花笺」保存花鸟画。';
+    if(!first&&acquired===15&&!solved())$('tip').textContent='花信已齐，前往正大光明修画。';
+    $('hallUse').hidden=selected<0||(!first&&!!(acquired&(1<<selected)));
+    $('showAlbum').hidden=!acquired||(first&&!complete());
+    const press=isTouch()?'':'E　';
+    if(selected>=0)$('hallUse').textContent=first?press+(solved()?'展卷':'修复画卷'):(k===selected?press+'收取 · ':'换季 · ')+blossoms[selected];
+    $('hallRoute').hidden=complete()||(first?!solved():acquired!==15);
+    $('hallRoute').textContent=first?'前往敷春堂':'前往正大光明';
+  }
+  function frame(dt){
+    const h=nearest(we.x,we.z);
+    for(const hall of halls){
+      const distance=Math.hypot(we.x-hall.x,we.z-hall.z);
+      if(distance<61&&!hall.root)models(hall);
+      if(!hall.root)continue;
+      hall.root.visible=distance<66;
+      if(!hall.root.visible)continue;
+      hall.markers.forEach((marker,i)=>{
+        marker.visible=!Ji&&distance<22&&Math.hypot(we.x-hall.x-marker.position.x*hall.scale,we.z-hall.z-.22*hall.scale)>2.55*hall.scale&&(hall.spot?!(acquired&(1<<i)):!solved());
+        marker.rotation.y=Kt*1.7;
+        marker.position.y=(hall.spot?3.15:1.65)+.085*Math.sin(Kt*2+i);
+      });
+    }
+    const [a,c]=h?local(h,we.x,we.z):[Infinity,Infinity];
+    const within=h&&Math.abs(a)<15.85&&Math.abs(c)<6.05&&!_t&&!Nt&&!At;
+    inside=within&&Pt<0?h:null;
+    if(inside!==priorInside){
+      if(!inside)mi();
+      else route=false;
+      priorInside=inside;lastPrompt='';
+    }
+    const hidden=Ji||!!Xn||Vo!=='play'||garden.active;
+    const show=inside&&!hidden;
+    document.body.classList.toggle('inHall',!!show);
+    $('hallUI').hidden=!show;
+    $('travelPad').hidden=hidden||!isTouch();
+    if(show){
+      selected=closestStation(inside,a,c);refreshHall(a,c);Nn.visible=false;
+    }else if(!hidden&&h&&c>6&&Math.abs(a)<4.6&&!_t&&Pt<0){
+      $('prompt').hidden=false;
+      $('prompt').textContent=Nt?'按 R 下马，再步行入殿':'穿过两盏宫灯下的正门入殿';
+    }
+    if(route&&!hidden&&!inside&&Pt<0){
+      const target=halls.find(t=>t.spot===Cr);
+      if(target&&Math.hypot(we.x-target.x,we.z-target.z)<29){
+        Nn.visible=false;$('goal').hidden=true;$('prompt').hidden=true;
+        $('task').textContent='一卷四时　·　入殿寻画';$('mission').textContent=target.title;
+        $('tip').textContent=isTouch()?'推动左侧摇杆，穿过两盏宫灯下的正门。':'按住 W 直行，穿过两盏宫灯下的正门。';
+      }else {route=false;mi()}
+    }
+    if(!hidden&&isTouch()){
+      const seal=!At&&Pt<0&&sf()>=0;
+      mobileAction=At?q8:seal?Y8:ef?h_:ln?q8:()=>{Rs=!Rs};
+      $('doTap').hidden=!!inside;
+      $('doTap').textContent=At?(ft?'退出':'下船'):seal?'拓印':ef?'交谈':ln?'登船':'视角';
+      $('prompt').hidden=true;
+      $('dashTap').textContent=At?'加速':'跑';
+    }
+    light.intensity=within?13:0;
+    if(h)light.position.set(h.x+Math.max(-12,Math.min(12,a))*.84,h.base+4.28,h.z+1.6);
+  }
+  function install(unlock){
+    light=new T.PointLight(0xffdda6,0,12,1.5);an.add(light);
+    try{restore(JSON.parse(localStorage.getItem(key)))}catch{}
+    $('explore').hidden=false;
+    $('explore').onclick=()=>{unlock();visit(solved()&&acquired!==15?1:0)};
+    $('showAlbum').onclick=openAlbum;
+    $('closeAlbum').onclick=closeAlbum;
+    $('album').addEventListener('cancel',e=>{e.preventDefault();closeAlbum()});
+    $('keepAlbum').onclick=()=>{
+      const a=document.createElement('a');
+      a.download='圆明游记·四时花笺.png';a.href=$('albumArt').toDataURL('image/png');a.click();
+    };
+    $('hallUse').onclick=()=>{
+      if(inside?.spot&&selected>=0&&garden.season.value!==selected&&!(acquired&(1<<selected))){
+        garden.advance();return;
+      }
+      interact();
+    };
+    $('hallExit').onclick=outside;
+    $('hallRoute').onclick=()=>visit(inside?.spot?0:1);
+    $('nextHall').onclick=()=>visit(1);
+    $('studyScroll').onclick=()=>{preview=!preview;drawScroll()};
+    $('closeScroll').onclick=closeScroll;
+    scroll.addEventListener('cancel',e=>{e.preventDefault();closeScroll()});
+    $('landscape').onclick=e=>{
+      const bounds=e.currentTarget.getBoundingClientRect();
+      const r=1024*Math.hypot((e.clientX-bounds.left)/bounds.width-.5,(e.clientY-bounds.top)/bounds.height-.5);
+      const i=radii.findIndex(radius=>r<=radius);if(i>=0)turn(i);
+    };
+    [...$('spinTools').children].forEach((b,i)=>b.onclick=()=>turn(i));
+    addEventListener('keydown',e=>{
+      if($('album').open){
+        e.stopImmediatePropagation();if(e.code==='Escape'){e.preventDefault();closeAlbum()}
+        return;
+      }
+      if(!scroll.open)return;
+      e.stopImmediatePropagation();
+      if(e.repeat)return;
+      if(e.code==='Escape'){e.preventDefault();closeScroll()}
+      if(/^Digit[1-3]$/.test(e.code))turn(Number(e.code.slice(-1))-1);
+    },true);
+    const canvas=$('gl'),pad=$('walkPad');
+    const steer=e=>{
+      const box=pad.getBoundingClientRect(),dx=e.clientX-box.left-box.width/2,dz=e.clientY-box.top-box.height/2;
+      const distance=Math.max(36,Math.hypot(dx,dz));
+      stick.x=dx/distance;stick.z=dz/distance;
+      pad.firstElementChild.style.transform='translate('+stick.x*32+'px,'+stick.z*32+'px)';
+    };
+    pad.onpointerdown=e=>{stickId=e.pointerId;pad.setPointerCapture(e.pointerId);steer(e)};
+    pad.onpointermove=e=>{if(stickId===e.pointerId)steer(e)};
+    pad.onlostpointercapture=()=>{stickId=null;stick.x=stick.z=0;pad.firstElementChild.style.transform='none'};
+    canvas.addEventListener('pointerdown',e=>{
+      if(e.pointerType!=='touch'||garden.active||Xn||Vo!=='play')return;
+      e.stopImmediatePropagation();canvas.setPointerCapture(e.pointerId);
+      look={id:e.pointerId,x:e.clientX,y:e.clientY};
+    },true);
+    canvas.addEventListener('pointermove',e=>{
+      if(look?.id!==e.pointerId||garden.active||Xn)return;
+      xt+=(e.clientX-look.x)*.005;wn=Li(wn+(e.clientY-look.y)*.005,-1.1,1.15);
+      look.x=e.clientX;look.y=e.clientY;
+    });
+    canvas.addEventListener('lostpointercapture',e=>{if(look?.id===e.pointerId)look=null});
+    $('dashTap').onclick=()=>{navSprint=!navSprint;$('dashTap').setAttribute('aria-pressed',String(navSprint))};
+    $('bookTap').onclick=()=>Fh('help');$('mapTap').onclick=()=>Fh('book');
+    $('doTap').onclick=()=>mobileAction?.();
+  }
+  return {install,hide,save,restore,height,frame,camera,interact,inDoor,stick,complete,cleanShot,get sprint(){return navSprint&&!!(stick.x||stick.z)}};
+}

@@ -1,0 +1,117 @@
+[data-print14="1"],[data-print14="3"]{--px14:100%}
+[data-print14="2"],[data-print14="3"]{--py14:100%}
+#splash #arrivals14{display:grid;grid-template-columns:1fr 1.05fr;gap:7px;width:min(342px,90vw);margin-bottom:8px}
+#splash #arrivals14 button{width:100%;font-size:17px;letter-spacing:.11em;display:flex;justify-content:center;align-items:center;padding:8px 3px;gap:8px;border-radius:4px;margin:0}
+#splash #arrivals14 button[hidden]{display:none}
+#splash #castGo14{color:#ffe4a9;background:#172e29f7;border:1px solid #ffdd9ab8}
+#splash #castGo14:hover{background:#823b2d;color:#fff}
+#castGo14 i{display:block;width:34px;height:34px;box-shadow:0 0 0 1px #d2ae6d;border-radius:100%}
+#splash #castGo14 i,html body #portraits14 [data-print14],#teaUI #teaPlay #teaArt14,#lifeUI #lifeChat #lifeArt14,#kiteUI #kBox #kiteArt14{
+ background:#f2d59e var(--paper14) var(--px14,0%) var(--py14,0%)/200.65% 200.65% no-repeat}
+#teaUI #teaPlay #teaArt14,#lifeUI #lifeChat #lifeArt14,#kiteUI #kBox #kiteArt14{
+ display:block;float:left;padding:0;position:relative;width:62px;height:62px;min-width:0;margin:0 14px 5px 0;border:1px solid #ffe9b6;box-shadow:0 0 0 1px #ab8556;border-radius:5px;cursor:zoom-in}
+#kiteUI #kBox #kiteArt14[hidden]{display:none}
+#teaUI #teaNote,#lifeText,#kLine{clear:both}
+#lifeUI #lifeWho{gap:7px;flex-wrap:wrap}
+#lifeUI #lifeAffinity{letter-spacing:0}
+#lifeUI #lifeChat #lifeArt14{width:74px;height:74px}
+#kiteUI #kBox #kiteArt14{width:81px;height:81px;margin-bottom:13px}
+@media(min-aspect-ratio:1/1) and (min-height:645px){
+ #lifeUI #lifeChat #lifeArt14,#kiteUI #kBox #kiteArt14,#teaUI #teaPlay[data-visit14="yes"] #teaArt14{float:none;margin:0 auto 17px;width:min(25vh,216px);height:min(25vh,216px);outline:1px solid #c8955c7d;outline-offset:4px}
+}
+@media(max-width:960px),(max-height:625px){
+ #teaUI #teaPlay #teaArt14{width:47px;height:47px;margin-right:10px}
+ #lifeUI #lifeChat #lifeArt14,#kiteUI #kBox #kiteArt14{width:55px;height:55px;margin:0 10px 4px 0}
+ #lifeUI #lifeWho{row-gap:4px}
+}
+@media(max-height:610px){
+ #splash #arrivals14{width:min(340px,74vw);margin-bottom:5px}
+ #splash #arrivals14 button{padding:4px 0;font-size:14px}
+ #splash #castGo14 i{width:24px;height:24px}
+}
+@media(max-width:365px),(max-height:450px){
+ #teaUI #teaPlay #teaArt14{width:39px;height:39px;margin-right:8px}
+ #teaUI #teaPlay .teaHead{letter-spacing:0}
+ #splash #arrivals14 button{letter-spacing:.08em;font-size:15px}
+}
+html body #portraits14[open]{
+ display:grid!important;position:fixed!important;inset:0;margin:auto;box-sizing:border-box;padding:clamp(18px,2.8vw,34px);
+ --size14:min(51vw,67dvh,578px);--red14:#8c3b2e;--line14:#a56b3e66;
+ width:fit-content;max-width:96vw;max-height:94dvh;overflow:auto;grid-template-columns:var(--size14) min(31vw,334px);
+ gap:clamp(23px,3.1vw,48px);color:#263d35;border:1px solid #bd8c58;border-radius:4px;text-align:left;text-shadow:none;
+ pointer-events:auto;background:linear-gradient(120deg,#fff8e8,#f5e7c9 56%,#fff5de);box-shadow:inset 0 0 0 6px #fff8ea,inset 0 0 0 7px #b28c54a8,0 18px 80px #0815196b;
+ font:16px/1.72 "Microsoft YaHei",sans-serif;overscroll-behavior:contain}
+#portraits14::backdrop{background:#081613bd;backdrop-filter:blur(7px)}
+#portraits14 *{box-sizing:border-box}
+#plate14{width:100%;aspect-ratio:1;align-self:center;outline:1px solid #b08656;outline-offset:4px;touch-action:pan-y}
+#portraits14 section{display:flex;flex-direction:column;justify-content:space-between;gap:18px;align-self:stretch}
+#portraits14 header,#portraits14 footer,#roster14,#portraits14 .who14{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#portraits14 header{font:15px/1.5 KaiTi,STKaiti,serif;color:#754122;letter-spacing:.17em;padding-bottom:12px;border-bottom:1px solid var(--line14)}
+#portraits14 button{border:1px solid var(--line14);border-radius:3px;background:#fff8e7;color:#4f3726;padding:11px 9px;font:15px/1.3 "Microsoft YaHei",sans-serif;white-space:nowrap;text-shadow:none;box-shadow:none;cursor:pointer;touch-action:manipulation}
+#portraits14 button:hover{color:var(--red14);border-color:var(--red14)}
+#portraits14 #fold14{padding:8px 2px 8px 12px;background:none;border:none;font-size:14px}
+#portraits14 .who14{justify-content:flex-start;gap:15px}
+#portraits14 h2{font:clamp(38px,4.5vw,59px)/1.23 KaiTi,STKaiti,serif;letter-spacing:.06em;margin:0;color:#1e3932}
+#calling14{font:16px/1.1 KaiTi,STKaiti,serif;letter-spacing:.08em;padding:5px 7px;border-radius:3px;color:#fff0d0;background:var(--red14)}
+#portraits14 #note14{color:#4f4132;margin:14px 0 0;font:19px/1.85 KaiTi,STKaiti,serif;min-height:7.4em}
+#roster14{gap:11px;justify-content:flex-start}
+#portraits14 #roster14 button{flex:1 1 0;aspect-ratio:1;padding:0;min-width:0;max-width:72px;border:0}
+#roster14 button[aria-pressed=true]{outline:2px solid var(--red14);outline-offset:3px}
+#portraits14 footer button{flex:1}
+#portraits14 #visit14{background:#24463e;color:#fff4d5;flex:1.38}
+#portraits14 #visit14:hover{background:var(--red14)}
+@media(max-aspect-ratio:1/1){
+ html body #portraits14[open]{grid-template-columns:min(81vw,48dvh,518px);padding:24px;gap:21px}
+ #portraits14 section{gap:14px}
+ #portraits14 header{padding-bottom:6px}
+ #portraits14 h2{font-size:36px}
+ #portraits14 #note14{font-size:17px;line-height:1.55;margin:6px 0;min-height:4.65em}
+ #portraits14 #roster14 button{max-width:57px}
+ #portraits14 button{padding:9px 6px;font-size:14px}
+}
+@media(max-aspect-ratio:1/1) and (max-height:720px){
+ html body #portraits14[open]{grid-template-columns:min(84vw,46dvh);padding:17px;gap:12px}
+ #portraits14 section{gap:9px}
+ #portraits14 header{padding-bottom:1px}#portraits14 #fold14{padding:4px}
+ #portraits14 #note14{font-size:15px;line-height:1.5;margin:3px 0 4px;min-height:4.5em}
+ #portraits14 #roster14 button{max-width:38px}
+ #portraits14 h2{font-size:27px}
+}
+@media(min-aspect-ratio:1/1) and (max-height:645px){
+ html body #portraits14[open]{--size14:min(42vw,80dvh);grid-template-columns:var(--size14) min(42vw,346px);gap:22px;padding:20px}
+ #portraits14 section{gap:9px}
+ #portraits14 #note14{font-size:16px;line-height:1.65;margin:8px 0 0;min-height:4.95em}
+ #portraits14 header{padding:0 0 3px}
+ #portraits14 #roster14 button{max-width:min(12dvh,60px)}
+ #portraits14 button{padding:8px 5px;font-size:14px}
+ #portraits14 h2{font-size:30px}
+}
+@media(min-aspect-ratio:1/1) and (min-height:645px){
+ #lifeUI #lifeChat{max-height:78dvh;padding-block:20px}
+ #lifeUI #lifeChat #lifeArt14{height:min(22dvh,212px);width:min(22dvh,212px)}
+}
+@media(min-aspect-ratio:1/1) and (max-width:958px) and (min-height:645px){
+ #lifeUI #lifeChat #lifeArt14{float:left;margin:0 9px 8px 0;width:58px;height:58px}
+}
+#lifeUI #lifeChat,#kiteUI #kBox,#teaUI #teaPlay{scrollbar-width:thin;scrollbar-color:#bc956777 transparent}
+#lifeUI #lifeChat #lifeArt14:hover,#teaUI #teaPlay #teaArt14:hover,#kiteUI #kBox #kiteArt14:hover{outline:2px solid #deac69;outline-offset:2px}
+#portraits14 [hidden]{display:none!important}
+#portraits14 header{gap:5px;letter-spacing:.09em}
+#portraits14 #switch15{margin-left:auto;padding:6px 10px;color:#f9e5c6;background:#843d2b;font-size:14px}
+#portraits14 #switch15:hover{background:#542416}
+#portraits14 #stage15{position:relative;width:100%;align-self:center;aspect-ratio:1;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#fffbea,#ece0c4 70%,#d9c4a1);outline:1px solid #b08656;outline-offset:4px}
+#stage15 canvas{display:block;width:100%;height:100%;position:absolute;inset:0;cursor:grab;touch-action:none}
+#stage15 canvas:active{cursor:grabbing}
+#stage15 span{position:absolute;pointer-events:none;top:12px;left:13px;color:#755036;font:14px KaiTi,STKaiti,serif;writing-mode:vertical-rl;letter-spacing:.18em}
+#stage15 #shelf15{position:absolute;bottom:9px;left:0;right:0;display:flex;gap:6px;justify-content:center;pointer-events:none}
+#stage15 #range15{display:flex;gap:1px}
+#portraits14 #stage15 button{pointer-events:auto;background:#fff6e3e8;color:#543820;font-size:14px;padding:7px clamp(6px,.9vw,15px);backdrop-filter:blur(6px)}
+#portraits14 #stage15 button[aria-pressed=true]{background:#24463e;color:#fff4d5}
+#portraits14 #stage15 #hello15{background:#8d422e;color:#fff4d5}
+@media(max-width:800px),(max-height:570px){
+ #portraits14 #stage15 button{font-size:13px;padding:5px 7px}
+ #stage15 span{font-size:12px;top:7px;left:7px}
+ #stage15 #shelf15{bottom:5px}
+ #portraits14 header{letter-spacing:0;font-size:13px}
+ #portraits14 #fold14{padding-left:3px}
+}

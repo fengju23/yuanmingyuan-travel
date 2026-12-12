@@ -1,0 +1,107 @@
+#splash #teaGo{display:flex;gap:10px;align-items:center;justify-content:space-between;width:min(342px,90vw);letter-spacing:.16em;background:linear-gradient(115deg,#efbe78,#fff1c5);color:#231f1c;border:1px solid #f9d891;font-size:19px;padding:11px 19px;margin:0}
+#splash #teaGo span{font:16px KaiTi,STKaiti,serif;letter-spacing:.06em}
+#splash #yuanLead :is(#lifeGo,#moonGo,#sailGo),#splash #yuanTours button,#splash #yuanTours #wildGo{color:#fff1d6;background:#142925e8;border-color:#e7ce97a6;font-size:15px;padding:9px 0}
+#splash #teaGo:hover,#splash #yuanTours button:hover{background:#834129;color:#fff6da}
+#townTrips #teaMap{background:#f5d99f;color:#213527}
+body.inTea13> :not(#gl,#teaUI),body:not(.inTea13) #teaUI>:not(#teaNear),#teaUI[hidden],#teaUI [hidden],#splash #teaGo[hidden]{display:none!important}
+#teaUI{--ed:max(21px,3vw,env(safe-area-inset-left));--up:max(22px,3.6vh,env(safe-area-inset-top));--low:max(22px,3.6vh,env(safe-area-inset-bottom));--k:KaiTi,STKaiti,serif;--line:1px solid #ebd4a370;--green:#16312c;--gold:#f7d897;--cream:#ffefd1;--bg:linear-gradient(132deg,#102b28f5,#172924ef);--paper:linear-gradient(115deg,#fff8e9,#f7e6c7);position:fixed;inset:0;pointer-events:none;z-index:43;font:15px/1.6 "Microsoft YaHei",sans-serif;color:#fff2d2;text-shadow:none;user-select:none}
+#teaUI *{box-sizing:border-box}#teaUI>*{position:absolute}
+#teaUI button,#teaUI a{min-width:0;font:15px/1.45 "Microsoft YaHei",sans-serif;color:var(--cream);letter-spacing:.07em;pointer-events:auto;cursor:pointer;touch-action:manipulation;text-shadow:none;border-radius:6px;margin:0;background:var(--bg);padding:10px 16px;border:var(--line);text-decoration:none;white-space:nowrap}
+#teaUI :is(button:hover,a:hover){border-color:#f9da9a}
+#teaUI :is(.gold13,#teaNear,button:active,.held,[aria-pressed=true]){background:linear-gradient(109deg,#f7c780,#ffedb4);color:#29200f;border-color:#ffe1a2}
+#teaUI button:disabled{opacity:.57;cursor:default}
+#teaUI #teaNear{bottom:26%;left:50%;transform:translateX(-50%)}
+#teaLook{pointer-events:auto;inset:0;cursor:grab;touch-action:none}
+#teaLook:active{cursor:grabbing}
+#teaUI header,#teaUI nav,.teaHead{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#teaUI nav{justify-content:center}
+#teaUI>header{top:var(--up);left:var(--ed);right:var(--ed);align-items:flex-start}
+#teaUI #teaBook{text-align:left;border-radius:1px 7px 7px 1px;border-left:3px solid var(--gold);padding:10px 17px}
+#teaUI small,.teaHead{font:13px/1.5 "Microsoft YaHei",sans-serif;letter-spacing:.09em;color:var(--gold)}
+#teaUI strong{font:25px/1.3 var(--k);display:block;letter-spacing:.09em}
+#teaUI #teaMonths{left:50%;transform:translateX(-50%);top:var(--up);border:var(--line);gap:4px;border-radius:35px;background:var(--bg);padding:4px}
+#teaUI #teaMonths button{width:36px;height:36px;border-radius:50%;padding:0;letter-spacing:0;border:0;font:20px var(--k)}
+#teaUI #teaMonths button:not([aria-pressed=true]){background:transparent}
+#teaUI #teaMonths button.finished{box-shadow:inset 0 -3px #ca684a}
+#teaKeys{bottom:var(--low);left:var(--ed);display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+#teaUI #teaKeys button{width:50px;height:48px;font-size:22px;padding:0;touch-action:none}
+#teaKeys button:first-child{grid-column:2}
+#teaKeys button:nth-child(2){grid-column:1}
+#teaTrip{left:50%;bottom:var(--low);transform:translateX(-50%);text-align:center}
+#teaWalk{background:#0c201fe3;display:inline-block;border-radius:22px;padding:6px 17px;margin:0 0 11px;white-space:nowrap}
+#teaUI #teaIn{font:19px var(--k);letter-spacing:.11em;padding:12px 22px}
+#teaPlay,#teaSheet article{width:min(350px,35vw);border:var(--line);padding:23px 24px;border-radius:8px;pointer-events:auto;background:var(--bg);overflow:auto;box-shadow:inset 0 0 0 5px #0c231b,inset 0 0 0 6px #dab87950,0 9px 47px #0e140f40}
+#teaPlay{right:5vw;top:53%;transform:translateY(-50%);max-height:74dvh}
+#teaUI h2{font:28px/1.35 var(--k);letter-spacing:.105em;margin:9px 0 6px;color:#fff6dd}
+#teaNote{min-height:3.2em;margin:5px 0 14px;line-height:1.72}
+#teaUI #teaPicks{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+#teaUI #teaPicks button{padding:10px 3px;background:#fff1bf12}
+#teaUI #teaPicks button:hover{background:#74472d}
+#teaUI #teaPicks button.picked{background:#56271e}
+#teaUI #teaControls button{flex:1}
+#teaUI #teaControls .gold13{flex:2;font:18px/1.23 var(--k);letter-spacing:.1em}
+#teaUI #teaHold{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#teaUI #teaHold.held{background:#a54426;color:#fff3da}
+#teaMeter{margin:24px 0 14px}
+#teaScale{height:11px;position:relative;background:#f8eed330;border-radius:3px;margin-bottom:12px}
+#teaScale>*{position:absolute;display:block;border-radius:3px}
+#teaFill{inset:0 auto 0 0;background:#eaa45c}
+#teaZone{top:-3px;height:17px;background:#9cdfb295;outline:1px solid #aff7d9}
+#teaMark{width:4px;height:23px;top:-6px;transform:translateX(-2px);background:white;box-shadow:0 0 6px #f4d386}
+#teaUI #teaNow{font-size:19px}
+#teaSheet{inset:0;background:#09151180;display:grid;place-items:center;pointer-events:auto}
+#teaSheet article{width:min(510px,93vw);max-height:92dvh;overscroll-behavior:contain;color:#2c3026;background:var(--paper);box-shadow:inset 0 0 0 5px #fff6e3,inset 0 0 0 6px #9162336e;padding:22px 26px}
+#teaUI #teaSheet small,#teaUI #teaSheet h2{color:#714328}
+#teaUI #teaClose{color:#73482d;background:none;padding:6px 11px;border-color:#8b542680}
+#teaPages p{margin:6px 0 11px}
+#teaPages img{display:block;max-width:100%;max-height:54dvh;margin:auto}
+#teaUI #teaPages button{display:block;font-size:14px;width:100%;color:#244037;background:#a0753924;border-color:#b88a5654;text-align:left;margin:6px 0;white-space:normal}
+#teaUI #teaFoot{flex-wrap:wrap;margin-top:15px}
+#teaUI #teaFoot .gold13{color:var(--cream);background:#883c26}
+@media(max-width:835px),(max-height:575px){
+ #teaUI{--ed:max(12px,env(safe-area-inset-left));--up:max(12px,env(safe-area-inset-top));--low:max(13px,env(safe-area-inset-bottom));font-size:14px}
+ #teaUI #teaBook{padding:7px 10px}
+ #teaUI button,#teaUI a{font-size:14px;padding:9px 11px;letter-spacing:.035em}
+ #teaUI nav{gap:5px}#teaUI strong{font-size:20px}#teaUI small,.teaHead{font-size:12px;letter-spacing:.045em}
+ #teaUI #teaMonths button{width:32px;height:32px;font-size:17px}
+ #teaUI #teaKeys button{width:41px;height:41px;font-size:19px}
+ #teaUI #teaIn{padding:11px 13px;font-size:16px}
+ #teaTrip{left:auto;right:var(--ed);transform:none;text-align:right}#teaTrip nav{justify-content:flex-end}
+ #teaWalk{padding:5px 11px;white-space:normal;max-width:60vw}
+ #teaPlay{right:var(--ed);width:39vw;padding:16px}
+ #teaUI h2{font-size:22px;margin:5px 0}#teaNote{margin:5px 0 9px}#teaMeter{margin:16px 0 8px}#teaScale{margin-bottom:6px}
+ #teaSheet article{padding:17px 19px}
+ #teaUI #teaFoot{margin-top:10px}
+}
+@media(max-aspect-ratio:1/1){
+ #teaUI #teaMonths{top:calc(var(--up) + 70px)}
+ #teaUI #teaMonths button{width:36px;height:34px}
+ #teaPlay{width:min(94vw,458px);left:50%;right:auto;top:auto;bottom:var(--low);transform:translateX(-50%);padding:16px 18px;max-height:43dvh}
+ #teaWalk{position:absolute;bottom:88px;right:0;width:max-content;max-width:88vw;font-size:13px}
+ #teaUI #teaPicks button{padding:8px 1px}
+ #teaUI #teaExit,#teaUI #teaShot,#teaUI #teaHour{font-size:13px;padding:9px 8px}
+ #teaUI #teaNote{min-height:0}
+}
+@media(max-height:590px){
+ #splash #teaGo{padding:6px 12px;font-size:15px;width:min(340px,74vw)}
+ #splash #yuanLead :is(#lifeGo,#moonGo,#sailGo),#splash #yuanTours button,#splash #yuanTours #wildGo{padding:4px 0;font-size:14px}
+ #teaPlay{top:56%;max-height:76dvh;padding:14px 16px}
+ #teaUI #teaPicks button{padding:6px 1px}
+ #teaUI #teaMonths{gap:2px}#teaNote{line-height:1.4;min-height:0}
+ #teaUI #teaSheet article{width:min(92vw,658px);max-height:95dvh;padding:13px 20px}
+ #teaUI #teaSheet article h2{margin:-29px 0 9px;text-align:center;pointer-events:none}
+ #teaUI #teaPages:has(button){display:grid;grid-template-columns:repeat(2,1fr);gap:4px}
+ #teaUI #teaPages button{padding:6px 7px;margin:2px 0;font-size:13px}
+ #teaUI #teaPages p,#teaUI #teaPages small{grid-column:1/-1;font-size:12px;margin:4px 0}
+ #teaUI #teaSheet article:has(img) h2{display:none}
+}
+@media(max-width:680px) and (orientation:landscape){
+ #teaUI #teaBook{padding:5px 7px}#teaUI #teaMonths{left:43%}#teaUI #teaMonths button{width:28px;height:28px}
+ #teaUI #teaHour,#teaUI #teaShot,#teaUI #teaExit{font-size:12px;padding:7px 7px}
+ #teaUI #teaPlay{width:41vw;font-size:12px}#teaUI #teaPlay button{font-size:13px}
+}
+@media(max-width:364px){
+ #teaUI #teaKeys button{width:34px;height:38px}
+ #teaUI #teaHour,#teaUI #teaShot,#teaUI #teaExit{font-size:12px;padding:9px 6px}
+ #teaUI #teaIn{padding:10px 9px}#teaUI #teaTour{padding:8px}
+}

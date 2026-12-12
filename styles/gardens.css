@@ -1,0 +1,636 @@
+#visit{margin-top:12px;background:linear-gradient(105deg,#193e3eee,#204440cc);border:1px solid #ebd5a985;color:#ffe6af}
+#visit span{font:14px KaiTi,serif;letter-spacing:2px}
+#almanac,#studio{position:fixed;pointer-events:none;z-index:3;color:#fff4d7}
+#studio{inset:0}
+#almanac{top:4.2vh;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:10px;white-space:nowrap;z-index:4}
+#almanac button,#studio button,#music,#stick{pointer-events:auto;touch-action:none}
+#months,#returnGarden,#walkHelp,#use,#quest,#music{background:#102d2ee8;border:1px solid #f3dfb354;box-shadow:0 5px 24px #111e1b26}
+#months{display:flex;padding:3px;border-radius:30px}
+#months button{border-radius:50%;width:35px;height:35px;font:19px KaiTi,serif;color:#faebd0}
+#months button[aria-pressed=true]{background:#f4d69d;color:#24392f}
+#returnGarden,#walkHelp,#use{border-radius:24px;padding:8px 18px;font-size:14px}
+#quest{position:absolute;left:3vw;top:4vh;padding:12px 20px 16px;border-left:3px solid #e6bf7b;background:linear-gradient(110deg,#0b2728eb,#112e31ba);text-shadow:0 1px 3px #071914}
+#quest h2,#music h2{font:30px/1.55 brush,KaiTi,serif}
+#studio small{color:#f3cd8c;letter-spacing:3px}
+#directions,#walkHelp{font-size:13px}
+#walkHelp,#use,#music{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);white-space:nowrap}
+#use{bottom:15%;color:#ffdc9a;font-size:17px}
+#music{bottom:12%;padding:24px 32px;text-align:center;max-width:96vw;border-radius:5px;box-shadow:0 10px 80px #05171b80;background:#0e2b2bf7}
+#strings,#score{display:flex;justify-content:center;gap:9px;margin:17px 0}
+#score span{font:21px KaiTi,serif;width:28px;border-bottom:1px solid #ddc89c;padding-bottom:5px}
+#score .hit{color:#ffe19f;border-color:#ffc16d}
+#strings button{background:linear-gradient(#f6e3bf,#d6b780);color:#3d281c;border-radius:24px 24px 4px 4px;padding:15px;width:54px;font:22px KaiTi,serif}
+#strings button.lit{background:#fff1ca;box-shadow:0 0 24px #efab54;transform:translateY(-4px)}
+#strings small{display:block;color:#754934;font:12px Georgia;margin-top:10px}
+#replay,#leaveTune{padding:6px 14px;color:#ffe0a2}
+#stick{display:none;position:absolute;left:5vw;bottom:6vh;width:102px;height:102px;background:#11292377;border:1px solid #fcedcaaa;border-radius:50%}
+#stick i{position:absolute;inset:32px;border-radius:50%;background:#ffebbbdb}
+body.walking #gl{touch-action:none}
+@media(pointer:coarse){#stick{display:block}#walkHelp{display:none}#use{left:auto;right:5%;transform:none;bottom:7%}}
+@media(max-width:1040px){#almanac{top:auto;bottom:18%;left:auto;right:2%;transform:none;flex-direction:column}body.walking #almanac{top:3%;bottom:auto;align-items:end}#months button{width:30px;height:30px}#quest{top:3%;left:2%;padding:7px 10px;max-width:52vw}#quest h2{font-size:22px}#directions{font-size:12px}#returnGarden{font-size:12px;padding:6px 10px}#music{padding:16px 12px;bottom:3%;white-space:normal}#musicHint{font-size:13px}#strings button{padding:12px;width:45px}#splash .intro{margin-left:6vw}#splash h1{font-size:clamp(45px,9vw,80px)}.sub{font-size:15px;padding-bottom:4vh}}
+@media(max-height:540px){#splash footer,.brand{display:none}#splash h1{margin:0;font-size:48px}.sub{padding-bottom:8px}.alt{margin-top:4px}#music{padding:12px}#score,#strings{margin:7px}#almanac{top:3vh;bottom:auto}}
+
+#explore{margin-top:11px;background:#f4d39e;color:#2c2314}
+#explore span{font:15px KaiTi,serif}
+#hallUI,#travelPad{position:fixed;inset:0;z-index:4;pointer-events:none}
+#hallControls{position:absolute;bottom:7%;left:50%;transform:translateX(-50%);display:flex;gap:8px;white-space:nowrap}
+#hallControls button,#mobileKeys button{pointer-events:auto;color:#f8e6c4;padding:10px 17px;background:#0b272bea;border:1px solid #ddc09099;border-radius:22px;font-size:14px}
+#hallControls #hallUse{background:#efd096;color:#332510}
+#hallControls button:hover,#spinTools button:hover,#mobileKeys button[aria-pressed=true]{background:#ffdda4;color:#2d2319}
+body.inHall #almanac{right:3.3vw;left:auto;transform:none}
+body.inHall #actions,body.inHall #place,body.inHall #minibox,body.inHall #prompt,body.inHall #goal{display:none}
+body.inHall #objective{pointer-events:none}
+#scrollGame{width:min(890px,93vw);padding:0;background:#112c2c;color:#fff3da;overflow:auto;max-height:94dvh;border:1px solid #d8ae72;box-shadow:0 18px 80px #07101088}
+#scrollGame::backdrop{background:#091813be;backdrop-filter:blur(7px)}
+.paintGrid{display:grid;align-items:center;grid-template-columns:minmax(0,1.4fr) minmax(248px,1fr);padding:clamp(18px,4vw,45px);gap:clamp(20px,4vw,54px)}
+#frameScroll{border-radius:50%;padding:6px;background:#182521;border:2px solid #c79e5b;box-shadow:inset 0 0 0 3px #5e4026,0 4px 36px #071e1e}
+#landscape{display:block;aspect-ratio:1;width:100%;border-radius:50%;touch-action:manipulation;cursor:pointer}
+#paintText small{color:#e5c58e;letter-spacing:.26em}
+#paintTitle{font:clamp(27px,3.5vw,42px)/1.65 brush,KaiTi,serif}
+#paintHint{font:16px/1.88 KaiTi,serif;color:#f1e5d2;min-height:5.6em}
+#spinTools{display:flex;gap:8px;margin:12px 0}
+#paintText button{border:1px solid #f2d39464;padding:9px 10px;color:#f4d292;font-size:14px}
+#spinTools button{flex:1}#paintText #closeScroll{border-color:transparent}#paintText #nextHall{background:#efd39e;color:#23362e}
+#paintText button:focus-visible{outline:2px solid #eacc93}
+#walkPad{pointer-events:auto;position:absolute;left:5vw;bottom:5vh;background:#0f2c3080;width:108px;height:108px;border:1px solid #ffe09e9e;border-radius:50%;touch-action:none}
+#walkPad i{position:absolute;inset:33px;background:#ffe6aeeb;border-radius:50%}
+#mobileKeys{position:absolute;right:3vw;bottom:5vh;display:flex;gap:6px}
+#mobileKeys button{padding:11px 14px}
+@media(pointer:coarse){
+ #gl{touch-action:none}
+ #actions,#minibox{display:none}
+ #hallControls{bottom:23%;gap:6px}
+ #hallControls button{font-size:13px;padding:9px 13px}
+ body.inHall #mobileKeys{bottom:4%}
+ #prompt{bottom:22%;font-size:12px;max-width:92vw;white-space:normal}
+ #tip{font-size:12px}
+ #almanac{bottom:15vh}
+ body.inHall #almanac{bottom:auto;top:4vh}
+}
+@media(max-width:740px) and (orientation:portrait){
+ .paintGrid{grid-template-columns:1fr;text-align:center;gap:16px}
+ #frameScroll{width:min(65vw,37vh);margin:auto}
+ #paintHint{min-height:auto;font-size:15px}
+ #paintTitle{font-size:30px}
+ #paintText small{font-size:11px}
+ #objective{padding:9px 13px;min-width:0;max-width:54vw}
+ #mission{font-size:22px}
+ #hallControls{flex-wrap:wrap;justify-content:center;width:98%}
+ #hallControls button{padding:8px 11px}
+ #splash footer{display:none}
+}
+@media(max-height:560px){
+ .paintGrid{padding:14px;grid-template-columns:minmax(0,1fr) minmax(220px,1.15fr)}
+ #frameScroll{max-width:74vh;margin:auto}
+ #paintText button{padding:7px;font-size:13px}
+ #paintHint{min-height:auto;font-size:14px}
+ #hallControls{bottom:7%}
+ #hallControls button{padding:8px 11px}
+ #splash .primary{padding:7px 13px}
+ #splash .intro{padding-bottom:0}
+ #splash .alt{margin-top:1px;padding-top:6px}
+}
+@media(max-height:380px){
+ #splash .sub{display:none}
+ #splash h1{font-size:39px}
+ #hallControls{bottom:21%}
+ #walkPad{width:88px;height:88px}
+ #walkPad i{inset:25px}
+}
+
+
+#album{max-width:93vw;max-height:96dvh;padding:0;border:1px solid #bb975c;background:#143333;color:#f8e5c4}
+#album::backdrop{background:#071419b8;backdrop-filter:blur(7px)}
+#albumArt{display:block;width:min(91vw,68dvh);height:auto}
+#album>div{display:flex;justify-content:center;align-items:center;gap:20px;padding:11px 15px}
+#album button{padding:8px 16px;color:#ebd5a7;border:1px solid #e7ca8255;white-space:nowrap}
+#album #keepAlbum{background:#f3cd8d;color:#2f2417}
+#distance{white-space:nowrap}
+@media(pointer:coarse){
+ #place{display:none}
+ #almanac{flex-direction:column;align-items:flex-end;right:3vw;top:4vh;bottom:auto;left:auto;transform:none}
+ #chat,#toast{max-width:90vw;white-space:normal;text-align:center}
+ #toast{top:33vh}
+ #mobileKeys button{padding:11px 12px}
+ #prompt{display:none}
+}
+@media(max-height:560px) and (pointer:coarse){
+ #objective{padding:7px 12px;max-width:42vw}
+ #mission{font-size:22px}
+ #toast{font-size:13px}
+ #hallControls{bottom:5vh;max-width:65vw;gap:5px}
+ #hallControls button{padding:9px 10px}
+ #mobileKeys{right:2vw}
+ #albumArt{width:min(91vw,62dvh)}
+}
+@media(max-width:380px) and (orientation:portrait){
+ #mobileKeys button{padding:10px}
+ #hallControls button{font-size:12px;padding:9px}
+ #months button{width:26px;height:27px;font-size:16px}
+ #objective{max-width:55vw}
+ #task{letter-spacing:0;font-size:11px}
+}
+#pondUI{position:fixed;inset:0;z-index:5;color:#fff4d7;pointer-events:none}
+#pondStory{position:absolute;left:3.3vw;top:4.2vh;padding:15px 29px 15px 18px;border-left:2px solid #ecd194;background:linear-gradient(102deg,#092928e8,#0e2a2acc 72%,#0c22234a);text-shadow:0 1px 4px #071c20}
+#pondChapter{font-size:12px;color:#edd299;letter-spacing:.16em}
+#pondTitle{font:31px/1.6 brush,KaiTi,serif}
+#pondTip{font-size:13px;line-height:1.64}
+#pondUI button,#lakeMap{pointer-events:auto;white-space:nowrap;color:#ffedc5;background:#0d2d2dec;border:1px solid #ffdda461;border-radius:22px;font-size:14px;padding:11px 20px}
+#pondRow,#pondTools{display:flex;gap:8px;position:absolute}
+#pondTools{right:3vw;top:calc(4.2vh + 54px)}
+#pondTools button{font-size:13px;padding:8px 16px}
+#pondRow{bottom:6vh;left:50%;transform:translateX(-50%)}
+#pondUI #pondAct,#pondUI button:hover,#lakeMap:hover{background:#f8d69a;color:#1a3128}
+#pondAct:disabled{opacity:.58}
+body.byLake #objective,body.byLake #place,body.byLake #prompt,body.byLake #minibox,body.byLake #actions,body.byLake #goal,body.inVoyage #travelPad,body.inVoyage #almanac,body.byLake #doTap{display:none}
+body.byLake #almanac{top:4.2vh;bottom:auto;right:3vw;left:auto;transform:none;flex-direction:row}
+body.inVoyage #pondTools{top:4.2vh}
+#lakeMap{border-radius:0;padding:8px 6px;font-size:13px}
+#splash .sub{padding-bottom:3.5vh}
+#splash .primary{width:254px;min-width:0;font-size:16px;letter-spacing:.14em;padding:11px 21px;border-radius:3px}
+#splash #visit,#splash #explore,#splash #start{color:#f6eacb;background:linear-gradient(105deg,#102e2ef2,#143d3bc7);border:1px solid #f1d4a266;margin-top:10px}
+#splash #start{padding-block:9px}
+#splash .primary:hover{filter:brightness(1.25);border-color:#e9c48a}
+#splash #lakeGo{background:linear-gradient(98deg,#ebc993,#ffe5af)}
+#splash #lakeGo span{font:15px KaiTi,serif}
+#splash .alt{font-size:15px;letter-spacing:.08em}
+@media(max-height:700px){
+ #splash h1{font-size:clamp(49px,8.7vh,70px);margin:4px 0}
+ #splash .sub{font-size:15px;padding-bottom:2.2vh}
+ #splash .primary{padding:9px 16px}
+ #splash .alt{margin-top:4px}
+}
+@media(max-height:560px){
+ #splash .brand,#splash footer{display:none}
+ #splash h1{font-size:45px;margin:0 0 2px}
+ #splash #start,#splash #visit,#splash #explore{margin-top:6px}
+ #splash #start{padding-block:5px}
+ #splash .primary{padding:6px 15px;font-size:15px;width:222px}
+ #splash .sub{padding-bottom:7px}
+ #splash .alt{font-size:14px;padding:5px 0}
+ #splash .intro{padding:4px 0}
+}
+@media(max-height:340px){
+ #splash .sub{display:none}
+ #splash .primary{font-size:14px}
+}
+@media(max-width:900px),(pointer:coarse){
+ #pondStory{padding:8px 14px;max-width:48vw;top:3.5vh}
+ #pondTitle{font-size:24px}
+ #pondChapter{font-size:11px;letter-spacing:.04em}
+ #pondTip{font-size:12px}
+ #pondRow{gap:5px;bottom:7vh}
+ #pondUI button{font-size:13px;padding:9px 12px}
+ #pondTools{gap:4px;top:calc(4vh + 45px)}
+ #pondTools button{font-size:12px;padding:9px 12px}
+ body.byLake #returnGarden{display:none}
+ #months button{height:31px;width:31px}
+}
+@media(max-width:640px) and (orientation:portrait){
+ #pondStory{max-width:53vw}
+ #pondTitle{font-size:21px}
+ #pondRow{bottom:22vh}
+ .inVoyage #pondRow{bottom:8vh}
+ #pondTools button{padding:8px;font-size:12px}
+ #pondTip{max-width:42vw}
+ #pondUI button{font-size:12px;padding:10px 12px}
+ #splash .primary{width:225px}
+}
+@media(max-width:740px) and (orientation:landscape){
+ #pondRow button{font-size:12px;padding:9px}
+ #pondRow{bottom:4vh}
+ #pondTitle{font-size:20px}
+ #pondTip{font-size:11px}
+}
+#pondStory #openTrip{display:block;background:transparent;border:0;padding:4px 0 3px;color:#f4d298;letter-spacing:.05em;margin-top:-4px}
+#pondStory #openTrip:hover span,#pondStory #openTrip:hover{color:white}
+#tripBook{border:1px solid #dbb172;padding:0;max-height:95dvh;max-width:94vw;background:#153635}
+#tripBook::backdrop{background:#041719aa;backdrop-filter:blur(5px)}
+#tripPaper{width:min(90vw,47dvh);height:auto;display:block;margin:auto}
+#tripBook>div{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;padding:12px}
+#tripBook button{border:1px solid #bba37680;color:#ffedc9;padding:9px 15px;white-space:nowrap;font-size:14px}
+#tripBook #saveTrip{background:#f4d098;color:#302810}
+@media(max-height:520px){#tripBook{min-width:260px}#tripPaper{width:42dvh}#tripBook>div{padding:6px}}
+@media(max-width:560px) and (orientation:portrait){
+  #pondTools{max-width:39vw;flex-wrap:wrap;justify-content:end}
+  #pondStory #openTrip{letter-spacing:0;font-size:11px}
+  #splash #cover{object-position:76% center}
+  #splash:before{background:linear-gradient(90deg,#06191dcc,#06191d77 49%,transparent 92%),linear-gradient(0deg,#06191dbb,transparent 48%)}
+}
+@media(max-width:550px) and (orientation:portrait){
+  #book{padding:13px}
+  #atlas{height:32vh;min-height:150px}
+  #spots button{font-size:12px;padding:6px 3px;gap:2px}
+  #spots i{font-size:11px;min-width:15px}
+  #mapSide{gap:7px}
+  #book .heading{margin-bottom:9px}
+  #siteInfo{min-height:0;font-size:13px}
+  #siteTitle{font-size:21px}
+  .mapRow button,#challenge,#lakeMap{font-size:13px;padding:7px}
+  #mobileKeys{gap:4px}
+  #mobileKeys button{padding:10px 9px;font-size:13px}
+}
+@media(max-width:365px){#mobileKeys button{font-size:12px;padding:9px 6px}}
+@media(max-height:600px) and (min-width:550px){
+  #book{padding:9px 15px;width:97vw;max-height:98dvh}
+  #book .heading{margin:0 0 6px}
+  #book .heading>div{display:flex;align-items:center;gap:13px;flex-direction:row-reverse}
+  #book h2{font-size:23px}
+  #book .heading small{font-size:11px}
+  #book .back{font-size:12px;padding:5px 11px}
+  #book .mapGrid{grid-template-columns:1fr minmax(280px,48%);gap:13px}
+  #atlas{min-height:150px;height:100%}
+  #mapSide{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  #mapSide>div{grid-column:1/-1}
+  #spots{grid-template-columns:repeat(3,1fr)}
+  #spots button{font-size:12px;padding:5px 3px;gap:2px}
+  #spots i{font-size:10px;min-width:15px}
+  #siteTitle{font-size:20px}
+  #siteInfo{font-size:12px;min-height:1.5em}
+  #mapSide button:not(#spots button){font-size:12px;padding:6px 3px}
+}
+@media(max-height:350px) and (min-width:550px){
+ #spots button{padding:3px}#mapSide{gap:3px}#book .heading{margin-bottom:3px}
+ #siteInfo{font-size:11px}#siteTitle{font-size:17px}#mapSide button:not(#spots button){padding:4px 3px}
+}
+@media(max-height:560px) and (pointer:coarse){
+ body.byLake:not(.inVoyage) #pondRow{bottom:5vh;left:45%}
+ body.byLake:not(.inVoyage) #pondRow button{padding:8px 11px}
+}
+#marketUI{position:fixed;inset:0;z-index:6;pointer-events:none;color:#fff1d7}
+body.inTown :is(#place,#objective,#prompt,#minibox,#actions,#goal,#doTap,#mapTap),body.onParade :is(#almanac,#travelPad,#townTools){display:none}
+body.inTown #almanac{top:4vh;bottom:auto;right:3vw;left:auto;transform:none;flex-direction:row}
+#marketInfo{position:absolute;top:4vh;left:3vw;background:linear-gradient(106deg,#251519ed,#351b1bdf 74%,#311b1b99);padding:14px 25px 17px 20px;border-left:2px solid #ffc87e;border-radius:0 3px 3px 0;text-shadow:0 2px 6px #1d1411}
+#marketInfo h2{font:32px/1.5 brush,KaiTi,serif;letter-spacing:.06em;margin:2px 0}
+#streetTip{font-size:14px;line-height:1.6}
+#townBar,#townTools{position:absolute;display:flex;gap:10px}
+#townTools{top:calc(4vh + 56px);right:3vw}
+#townBar{bottom:6vh;left:50%;transform:translateX(-50%)}
+#marketUI button,#townTrips button{background:#321f1bed;color:#ffe8bc;border:1px solid #ddba7f96;pointer-events:auto;border-radius:3px;padding:11px 22px;font-size:15px;white-space:nowrap}
+#marketUI #purse{padding:2px 0;border:0;background:transparent;font-size:13px;color:#f3c585;letter-spacing:.09em}
+.onParade #purse{pointer-events:none}
+#marketUI button:hover,#marketUI #mAct,#townTrips button:hover{color:#392116;background:linear-gradient(105deg,#f6c682,#ffe5b5)}
+#marketUI #mAct:hover{filter:brightness(1.09)}
+#marketUI #townTools button{padding:8px 14px;font-size:13px}
+#townTrips{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#townTrips button{padding:8px 4px;font-size:13px}
+#townTrips #lakeMap{background:#0d2d2dec;color:#ffedc5}
+#splash #marketGo{display:flex;width:302px;justify-content:space-between;align-items:center;background:linear-gradient(103deg,#e2ab65,#ffe4a9);color:#311e18;font-size:18px;letter-spacing:.18em;margin:0}
+#splash #marketGo span{font:15px KaiTi,serif;letter-spacing:.06em}
+#splash #yuanTours{display:grid;width:302px;grid-template-columns:1fr 1fr;gap:8px;margin:9px 0}
+#splash #yuanTours button{margin:0;background:#132c29ed;color:#fff1d8;border:1px solid #dfba8999;width:auto;display:flex;min-height:44px;padding:8px 12px;justify-content:center;align-items:center;font-size:16px;letter-spacing:.11em}
+#splash #yuanTours button:disabled{grid-column:1/-1}
+#splash #yuanTours #track{grid-column:1/-1;width:100%}
+#splash #yuanTours button:hover{background:#70412e}
+#splash #yuanTours button span{display:none}
+#workshop{color:#522e23;width:min(410px,92vw);max-height:92dvh;padding:0;background:linear-gradient(136deg,#fff6dc,#f3dfb9);border:1px solid #f6dcab;box-shadow:0 17px 54px #15050670;overscroll-behavior:contain;border-radius:5px;margin:auto 5vw auto auto}
+#workshop::backdrop{background:linear-gradient(90deg,#130d0b14,#170a0a16 48%,#100a0d77)}
+#townBox{margin:7px;border:1px solid #b47f4f9c;padding:20px 22px 22px;line-height:1.65}
+#shopHeader{display:flex;align-items:center;justify-content:space-between}
+#shopTag{font-size:13px;letter-spacing:.075em;color:#855026}
+#workshop #leaveShop{border:0;background:transparent;font:24px/1.2 sans-serif;min-width:36px;color:#7f4934;margin:-4px -9px 0 0;padding:2px}
+#seller{font:33px/1.5 brush,KaiTi,serif;margin:5px 0}
+#lines{font-size:15px;line-height:1.75;margin:0 0 15px}
+#tradeBody:empty,#feedback:empty,#sales:empty{display:none}
+#workshop button{color:#4e2e20;border:1px solid #b98954;background:#fff9eb70;border-radius:3px;padding:9px 12px;font-size:15px}
+#workshop button:hover{background:#fff2cf}
+#workshop .buy,#workshop button.step{background:#8b3425;color:#ffedcf;border:1px solid #762818}
+#sales,.lampPick,.teaOptions,.dyer,.townLog,.teaItems{display:flex;gap:7px;margin-top:12px;flex-wrap:wrap}
+#sales button,.teaOptions button,.dyer button,.lampPick button{flex:1;white-space:nowrap;padding-inline:6px}
+#feedback{color:#994227;margin:12px 0 0;font-size:14px}
+.teaTray{background:#633c2812;border-top:1px solid #ba915c88;border-bottom:1px solid #ba915c88;padding:13px 9px;text-align:center}
+.teaTray p{font:18px/1.55 KaiTi,serif;margin:0 0 10px;color:#6a3022}
+.teaItems span{border:1px dashed #ab8052;flex:1;font-size:14px;color:#946c48;padding:7px 0}
+.teaItems .picked{border:1px solid #65563b;color:#fff4cd;background:#395c52}
+#workshop .dyer button{position:relative;background:repeating-linear-gradient(30deg,transparent 0 9px,#fff1 9px 11px),linear-gradient(95deg,#0002,#fff2 52%,#0002),var(--dye);color:#fff4cf;padding:31px 0 13px;border:1px solid #ffdc8a83;outline-offset:2px;text-shadow:0 1px 4px #0007}
+#workshop .dyer button[aria-pressed=true]{outline:2px solid #612e21}
+.dyer small{display:block;margin-top:6px;font-size:12px}
+.townLog{display:grid;grid-template-columns:1fr 1fr}
+#workshop .lampPick button{font-size:13px}
+.inkLamp{display:grid;width:min(100%,38vh);margin:auto;border:4px solid #784025;gap:2px;background:#744832;box-shadow:0 5px 16px #82361430}
+#workshop .inkLamp button{padding:0;border:0;display:block;line-height:0;overflow:hidden}
+.inkLamp canvas{width:100%;height:auto}
+.inkLamp button:hover{filter:brightness(1.13)}
+@media(max-width:940px),(pointer:coarse){
+ #marketInfo{padding:8px 16px 10px 12px;max-width:49vw}
+ #marketInfo h2{font-size:24px}
+ #marketUI #purse,#streetTip{font-size:12px;letter-spacing:0}
+ #townTools,#townBar{gap:5px}
+ #townTools{top:calc(4vh + 45px)}
+ #marketUI button{font-size:14px;padding:10px 14px}
+ #marketUI #townTools button{padding:8px 11px}
+ body.inTown #returnGarden{display:none}
+}
+@media(max-height:560px){
+ #splash #marketGo,#splash #yuanTours{width:257px}
+ #splash #marketGo{padding:7px 15px;font-size:16px}
+ #splash #yuanTours{gap:5px;margin:6px 0 0}
+ #splash #yuanTours button{font-size:14px;padding:6px;min-height:33px}
+ #marketInfo{top:3vh}
+ #marketInfo h2{font-size:21px}
+ #townBar{bottom:5vh}
+ #marketUI button{font-size:13px;padding:8px 12px}
+ #workshop{margin-right:2vw;max-height:96dvh;width:min(397px,51vw)}
+ #townBox{padding:7px 13px 11px}
+ #seller{font-size:24px;margin:0}
+ #lines{font-size:13px;margin:0 0 5px;line-height:1.45}
+ #workshop button{font-size:13px;padding-block:7px}
+ .teaTray{padding:5px}
+ .teaTray p{font-size:15px;margin:0}
+ .teaItems span{padding:4px 0}
+ .teaItems,#sales,.teaOptions,.lampPick,#feedback{margin-top:6px}
+ #workshop:has(.inkLamp) #townBox{display:grid;grid-template-columns:1fr min(39%,38vh);gap:4px 9px}
+ #workshop:has(.inkLamp) #shopHeader{grid-column:1/-1}
+ #workshop:has(.inkLamp) #tradeBody{grid-area:2/2/5/3}
+ #workshop:has(.inkLamp) #sales{grid-column:1/-1}
+}
+@media(max-width:620px) and (orientation:portrait){
+ #splash #marketGo,#splash #yuanTours{width:min(278px,80vw)}
+ #splash .sub{max-width:82vw;font-size:15px}
+ #marketInfo{max-width:52vw;padding:8px 11px 9px}
+ #marketInfo h2{font-size:21px}
+ #marketUI #purse{font-size:11px}
+ #townTools{flex-wrap:wrap;justify-content:end;max-width:39vw}
+ #marketUI #townTools button{font-size:12px;padding:8px}
+ #marketUI button{font-size:13px;padding:10px 13px}
+ #townBar{bottom:22vh}
+ .onParade #townBar{bottom:8vh}
+ #workshop{margin:auto auto 3vh;width:94vw;max-height:79dvh}
+ #townBox{padding:13px 15px 16px}
+ #seller{font-size:26px}
+ #lines{margin-bottom:10px;font-size:14px}
+ #marketUI #mAct,#marketUI #mNext{max-width:47vw}
+ #townTrips button{padding:6px 4px;font-size:12px}
+ #workshop .inkLamp{width:min(75%,33vh)}
+}
+@media(max-width:364px){#townBox{padding:9px}#workshop button{font-size:13px}}
+@media(max-height:600px) and (min-width:550px){#mapSide #townTrips{grid-column:1;grid-template-columns:1fr;gap:4px}#mapSide #challenge{white-space:normal;line-height:1.6}}
+
+@media (pointer:fine) and (min-width:940px){
+ #mAct::after{content:'E';display:inline-block;font:12px Georgia;color:#61402b;border:1px solid #805c3d91;border-radius:3px;margin-left:12px;line-height:1.3;padding:1px 5px;vertical-align:2px}
+}
+@media(max-width:560px) and (orientation:portrait){
+ #splash #cover{object-position:69% center}
+ #splash:before{background:linear-gradient(90deg,#10151bdd,#15131675 70%,#25100538),linear-gradient(0deg,#25150896,transparent 44%)}
+ #splash .sub{letter-spacing:.025em;line-height:1.5}
+ #marketUI #townTools{max-width:40vw;gap:4px}
+ #marketUI #townTools button{font-size:12px;padding:8px 6px}
+ #marketUI #streetTime{width:100%;max-width:106px}
+}
+@media(min-width:561px){
+  #splash:before{background:linear-gradient(90deg,#0a1f24f0,#0c2229bb 31%,#10191a40 52%,transparent 76%),linear-gradient(0deg,#081c2299,transparent 22%)}
+}
+
+@media(max-width:620px) and (orientation:portrait){body.watchFete #townBar{bottom:auto;top:4vh;right:3vw;left:auto;transform:none;flex-direction:column}body.watchFete #townBar button{padding:9px 16px}}
+#splash #westGo{display:flex;width:302px;justify-content:space-between;align-items:center;background:linear-gradient(100deg,#d8b06a,#ffe5a6);color:#162e35;font-size:18px;letter-spacing:.16em;margin:0}
+#splash #westGo span{font:16px KaiTi,serif;letter-spacing:.09em}
+#splash #yuanTours #start{grid-column:1/-1;grid-row:3}
+#splash #yuanTours #start:disabled{grid-row:auto}
+#splash #yuanTours #marketGo{width:auto;letter-spacing:.11em}
+#splash #yuanTours #start span{display:inline;margin-left:9px}
+#townTrips{grid-template-columns:1fr 1fr 1fr}
+#townTrips #westMap{background:#113743;color:#ffe4ab}
+#westUI{position:fixed;z-index:7;inset:0;color:#fff1c9;pointer-events:none;letter-spacing:.045em}
+body.inWest :is(#place,#objective,#prompt,#minibox,#actions,#goal,#doTap,#mapTap),body.onTrack :is(#almanac,#travelPad,#westTools),body.inPuzzle :is(#almanac,#travelPad,#westTools,#westStory,#westBar){display:none}
+body.inWest #almanac{top:4vh;bottom:auto;right:3vw;left:auto;transform:none;flex-direction:row}
+#westUI button{pointer-events:auto;color:#fff1c9;background:#102f37ee;font-size:14px;letter-spacing:.065em;padding:11px 19px;border:1px solid #edcb8599;border-radius:4px;white-space:nowrap}
+#westUI button:hover{background:#22525a;border-color:#efd39d}
+#westUI button:active{transform:scale(.976)}
+#westUI #westAct,#westUI .gem,#westUI .chosen{background:linear-gradient(105deg,#ebc478,#ffedbc);color:#16313a;border-color:#ecc481}
+#westStory,#westPuzzle,#westChart{position:absolute;background:linear-gradient(128deg,#0b2834f8,#123d43ed);border:1px solid #ffe1a5ab;box-shadow:0 10px 34px #09171a42;border-radius:5px}
+#westStory{left:3.1vw;top:4vh;max-width:345px;padding:15px 22px 16px 18px;border-left:3px solid #f8d489}
+#westStory #westPath{display:block;background:none;border:0;padding:0;color:#edc37f;font-size:13px;letter-spacing:.09em}
+.onTrack #westStory #westPath{pointer-events:none}
+#westUI h2{font:32px/1.52 brush,KaiTi,serif;margin:1px 0;letter-spacing:.045em}
+#westTip,#enginePitch,#waterHint{font-size:14px;line-height:1.72}
+#westTip{color:#eff7ed}
+#westBar,#westTools{position:absolute;display:flex;gap:9px}
+#westBar{bottom:5.8vh;left:50%;transform:translateX(-50%)}
+#westTools{top:calc(4vh + 56px);right:3vw}
+#westUI #westTools button{font-size:13px;padding:8px 13px}
+#westPuzzle,#westChart{pointer-events:auto;right:4vw;top:50%;transform:translateY(-50%);padding:20px 23px;width:min(380px,42vw);max-height:94dvh;overflow:auto;overscroll-behavior:contain;touch-action:pan-y}
+#westPuzzle{background:linear-gradient(144deg,#0a2835fa,#143e46fa);box-shadow:0 0 0 4px #0d292ee8,0 14px 35px #0b273651}
+#westPuzzle.westLog{right:50%;transform:translate(50%,-50%);width:min(388px,92vw)}
+#puzzleBar{display:flex;align-items:center;justify-content:space-between;color:#e9c582;letter-spacing:.14em}
+#puzzleBar #closeWater{font:24px/1 sans-serif;background:none;border:0;padding:3px 9px;margin:-5px -9px -5px 0}
+#enginePitch{color:#ffefd2;margin:5px 0 13px}
+#waterHint{margin:12px 0 0;font-size:13px;color:#a0efdc}
+#waterHint:empty,#waterButtons:empty{display:none}
+#waterButtons,.clockAdjust{display:flex;gap:7px;margin-top:14px}
+#waterButtons button,.clockAdjust button,#westUI .fullValve{flex:1;padding:10px 7px;font-size:14px}
+#westUI .fullValve{width:100%;margin-top:8px}
+#westUI .clockGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+#westUI .clockGrid button{font-size:17px;padding:10px 3px;background-color:#245359}
+#westUI .clockGrid small{display:block;font:12px/1.4 Georgia,serif;opacity:.79;letter-spacing:.06em;margin-top:4px}
+#westUI .clockGrid button:hover{border-color:#ffe298}
+#westUI .clockGrid button.chosen{background:#f3dcad}
+#westUI .pipeGrid{display:grid;grid-template-columns:32px repeat(4,1fr) 32px;gap:3px;align-items:center}
+#westUI .pipeGrid button{display:block;min-width:0;line-height:0;padding:0;border:1px solid #ecd6995c;aspect-ratio:1;background:radial-gradient(#335354,#112831);overflow:hidden}
+#westUI .pipeGrid canvas{width:100%;height:auto}
+#westUI .pipeGrid button.needTurn{outline:3px solid #ffdb76;outline-offset:-3px}
+#westUI .pipeGrid button:hover{border-color:#ffe6a7}
+.inlet{grid-area:2/1;font-size:13px;letter-spacing:0;color:#8ff0ef;text-align:center}
+.spout{font:17px/29px KaiTi,serif;text-align:center;border-radius:50%;border:1px solid #b09057;color:#c9b186}
+.spout.live{color:#142f37;background:#9cead9;border-color:#adeae7}
+.readClock{font:30px/1.9 KaiTi,serif;text-align:center;color:#f7d8a1;border-block:1px solid #deb7746b}
+.westList{display:grid;gap:7px}
+#westUI .westList button{text-align:left;padding:11px 12px}
+.westList small{float:right;color:#afdbce}
+.westNote{font-size:12px;color:#bbd6d0;line-height:1.65;margin:12px 0 0}
+#westChart{width:min(252px,40vh);padding:10px;max-height:85dvh;right:3vw;top:54%;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#mazePaper{display:block;grid-column:1/-1;width:100%;max-height:57dvh;object-fit:contain}
+#westUI #westChart button{font-size:13px;padding:8px 1px}
+@media(pointer:fine) and (min-width:950px){
+ #westBar .useKey:after{content:'E';font:12px Georgia,sans-serif;vertical-align:2px;margin-left:10px;padding:1px 5px;border:1px solid #9b7547;border-radius:3px}
+}
+@media(max-width:920px),(pointer:coarse){
+ body.inWest #returnGarden{display:none}
+ #westStory{padding:9px 13px;max-width:48vw}
+ #westUI h2{font-size:25px}
+ #westBar,#westTools{gap:5px}
+ #westUI #westTools button,#westStory #westPath,#westTip{font-size:12px}
+ #westUI button{padding:10px 13px;font-size:13px}
+ #westTools{top:calc(4vh + 45px)}
+ #westPuzzle{padding:14px 15px;right:3vw}
+ #westPuzzle p,#waterButtons button,.clockAdjust button{font-size:13px}
+}
+@media(max-height:600px){
+ #splash #westGo,#splash #yuanTours{width:257px}
+ #splash #westGo{font-size:16px;padding:6px 12px}
+ #splash #yuanTours button{min-height:31px;font-size:14px;padding:5px 10px}
+ #splash #yuanTours{gap:4px}
+ #splash #westGo span{font-size:14px}
+ #westUI #westStory{padding:6px 11px;max-width:45vw}
+ #westUI h2{font-size:21px}
+ #westPuzzle{width:min(380px,48vw);max-height:94dvh;padding:10px 14px}
+ #westPuzzle #enginePitch,#waterHint{line-height:1.45;margin:5px 0;font-size:12px}
+ #waterButtons,.clockAdjust{margin-top:6px}
+ #westUI #waterButtons button,#westUI .clockAdjust button,#westUI .fullValve{padding:7px 4px;font-size:12px}
+ #westUI .clockGrid button{padding:5px 1px;font-size:14px}
+ #westUI .clockGrid small{font-size:11px;margin-top:1px}
+ #westUI .clockGrid{gap:3px}
+ #westUI .pipeGrid{width:min(100%,64vh);margin:auto}
+ #westUI .westList button{padding:6px 11px;font-size:13px}
+ #westUI .westNote{margin:6px 0 0;font-size:11px}
+ #westUI .westList{gap:4px}
+ #westUI #westChart{width:42vh;top:51%;max-height:90vh;right:19vw;padding:6px}
+ #westUI #westChart button{font-size:11px;letter-spacing:0}
+ #westBar{bottom:4vh}
+ #westUI #westBar button{padding:8px 10px;font-size:12px}
+}
+@media(max-height:600px) and (min-width:550px){#mapSide #townTrips{grid-column:1/-1;grid-template-columns:1fr 1fr 1fr}#mapSide #challenge{grid-column:1/-1;line-height:1.05}}
+@media(max-width:620px) and (orientation:portrait){
+ #splash #westGo,#splash #yuanTours{width:min(278px,80vw)}
+ #westUI #westStory{padding:8px 10px;max-width:51vw}
+ #westStory #westPath{font-size:11px;letter-spacing:0}
+ #westUI h2{font-size:21px}
+ #westTools{max-width:39vw;flex-wrap:wrap;justify-content:end}
+ #westUI #westTools button{padding:8px}
+ #westUI #westSun{width:100%;max-width:114px}
+ #westPuzzle{top:auto;bottom:2.8vh;right:50%;width:min(93vw,392px);transform:translateX(50%);padding:12px 15px;max-height:60dvh}
+ #westPuzzle.westLog{top:50%;bottom:auto;max-height:90dvh}
+ #westUI #enginePitch{margin:3px 0 9px}
+ #westBar{bottom:21.5vh}
+ #westUI #westBar button{padding:10px 10px;letter-spacing:.025em}
+ .onTrack #westBar{bottom:7vh}
+ #westUI .clockGrid button{padding:6px 2px;font-size:15px}
+ #westUI .pipeGrid{width:min(100%,36vh);margin:auto}
+ #westChart{width:min(215px,58vw);top:45%;max-height:48dvh;right:6vw;padding:7px}
+ #mazePaper{max-height:39dvh}
+ #waterHint,#waterButtons{margin-top:7px}
+}
+@media(max-height:465px) and (orientation:landscape){
+ #splash #yuanTours button{min-height:29px;padding:5px 9px}
+ #splash .sub{display:none}
+}
+@media(max-height:330px){#splash #yuanTours button{min-height:25px;padding:3px 7px}#splash h1{font-size:38px}}
+
+@media (orientation:landscape) and (max-height:410px){
+ #westUI #westPuzzle{padding:8px 12px}
+ #westUI #westPuzzle h2{font-size:20px;line-height:1.25}
+ #westUI .clockGrid button{font-size:14px;padding:4px 0}
+ #westUI .clockGrid small{margin-top:0}
+ #westUI #waterButtons button,#westUI .fullValve{padding:6px 4px}
+ #westUI #waterHint{margin:5px 0}
+}
+@media (orientation:portrait) and (max-width:620px){
+ #westUI #westChart{width:min(180px,45vw);max-height:45dvh;right:2vw;top:44%;padding:5px}
+ #westUI #westChart button{font-size:11px;letter-spacing:0;padding:8px 1px}
+ #westUI #westChart #mazePaper{max-height:36dvh}
+}
+#splash #poetGo{display:flex;align-items:center;justify-content:space-between;width:302px;margin:0;letter-spacing:.15em;color:#163c37;background:linear-gradient(110deg,#e8bd7d,#fff0c5);font-size:18px;text-shadow:none}
+#splash #poetGo span{font:16px KaiTi,serif;letter-spacing:.09em}
+#splash #yuanTours :is(#start,#start:disabled){grid-column:auto;grid-row:auto}
+#splash #yuanTours #westGo{width:auto;letter-spacing:.1em}
+#splash #yuanTours #start{background:#e0d3ae;color:#1c3427}
+#splash #yuanTours #start span{display:none}
+#townTrips{grid-template-columns:repeat(2,minmax(0,1fr))}
+#townTrips #poetMap{background:#ebd4a0;color:#1c352d}
+#fieldSky{border-radius:20px;padding:8px 12px;background:#0c2d32e8;color:#ffedbf;border:1px solid #decf9766}
+body:is(.walking,.byLake,.inHall) #fieldSky{display:none}
+body.inPoem> :not(#gl,#poetry){display:none!important}
+#poetry{position:fixed;inset:0;overflow:hidden;z-index:20;pointer-events:none;color:#fff4d5;text-shadow:0 1px 6px #1c242b;user-select:none;--side:clamp(15px,3vw,54px);--top:max(4vh,env(safe-area-inset-top),16px);--fill:linear-gradient(105deg,#edc387,#ffeaba)}
+#poetry:before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,#071e267d,transparent 27%,transparent 72%,#06151e8a);pointer-events:none}
+#framePad{position:absolute;inset:0;cursor:grab;touch-action:none;pointer-events:auto}
+#framePad:active{cursor:grabbing}
+#poetry button{pointer-events:auto;cursor:pointer;white-space:nowrap;touch-action:manipulation;font:16px KaiTi,"Microsoft YaHei",serif;color:inherit;text-shadow:inherit;letter-spacing:.05em;display:flex;justify-content:center;align-items:center;min-height:40px;transition:background .16s,color .16s}
+#poetry button:focus-visible{outline:2px solid #fff8d5;outline-offset:2px}
+#poetry button:active{transform:translateY(1px)}
+#sceneLabel{position:absolute;top:var(--top);left:var(--side);padding-left:16px;border-left:2px solid #ffdf96;text-shadow:0 1px 3px #102a33,0 2px 12px #0a211ef5,0 0 24px #081b1b}
+#sceneLabel small,#printDetails{font-size:13px;letter-spacing:.18em;line-height:1.65}
+#sceneLabel h2,#printSheet h2{font:clamp(30px,3.65vw,54px)/1.35 brush,KaiTi,serif;letter-spacing:.085em}
+#verseBrief{font-size:14px;letter-spacing:.035em}
+#verseBrief.matched:before{content:'✓  ';color:#ffe09e}
+#lensTools{display:flex;align-items:center;gap:10px;position:absolute;top:var(--top);right:var(--side)}
+#poetry .strip,#lensScale,#studioBar button:not(#pressFilm){background:#0b2b2ddb;border:1px solid #f3ddae77;box-shadow:0 3px 15px #082d3121;backdrop-filter:blur(7px);border-radius:32px}
+#poetry .strip{display:flex;padding:3px;gap:2px}
+#poetry .strip button{padding:0 11px;min-width:36px;min-height:36px;border-radius:24px}
+#poetry #lensQuarter button{font-size:18px;padding:0}
+#poetry button[aria-pressed=true],#poetry .gold{color:#173d37;background:var(--fill);text-shadow:none}
+@media(hover:hover){#poetry button:not([aria-pressed=true],.gold,#pressFilm):hover{background:#976641cc;color:#fff4df}}
+#lensScale{position:absolute;right:var(--side);top:50%;transform:translateY(-50%);overflow:hidden}
+#lensScale button{width:46px;font-size:23px;min-height:44px}
+#lensScale #lensReset{font-size:13px;border-top:1px solid #ffeeb23d;border-bottom:1px solid #ffeeb23d}
+#poemNotice{position:absolute;bottom:24vh;text-align:center;left:0;right:0}
+#studioBar{position:absolute;bottom:max(3.6vh,env(safe-area-inset-bottom),15px);left:50%;transform:translateX(-50%);white-space:nowrap;display:flex;align-items:center;flex-flow:column}
+#studioBar .buttonrow{display:flex;align-items:center;gap:14px}
+#studioBar button{width:102px;min-height:50px}
+#studioBar :is(#vistaNext,#vistaBack){width:48px;min-height:48px;font:32px Georgia}
+#studioBar #folioOpen{display:flex;gap:6px}
+#folioOpen small{font:13px Georgia;color:#ffde97}
+#poetry #pressFilm{width:78px;height:78px;padding:5px;border-radius:50%;border:2px solid #fff6d4;background:#12333385;box-shadow:0 2px 14px #0924256b}
+#pressFilm span{border-radius:50%;background:#fff3ce;color:#123933;height:100%;width:100%;display:grid;place-items:center;text-shadow:none;box-shadow:inset 0 0 0 3px #e3c896}
+#pressFilm:hover span{background:#ffdf91}
+#pressFilm:disabled span{background:#b49671}
+#frameCoach{font-size:13px;letter-spacing:.15em;margin-top:10px;text-shadow:0 1px 3px #071f21,0 0 8px #061d1e}
+#poemViewer{position:absolute;inset:0;display:grid;place-items:center;pointer-events:auto;background:#081a1cd9;backdrop-filter:blur(10px)}
+#printSheet{width:min(91vw,95vh,895px);max-height:94dvh;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;background:#102e30;border:1px solid #b29968;outline:1px solid #dec69769;outline-offset:-6px;box-shadow:0 16px 70px #05141a70;padding:clamp(18px,2.7vw,33px);border-radius:7px}
+#printDetails{color:#edce99}
+#printSheet .printTop{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px}
+#printSheet h2{font-size:34px}
+#printSheet button{border:1px solid #ecd19980;border-radius:4px;padding:9px 18px}
+#finePrint{width:100%;height:auto;object-fit:contain;display:block;max-height:54dvh;-webkit-touch-callout:default;user-select:auto}
+#seasonPlates{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#printSheet #seasonPlates button{position:relative;overflow:hidden;padding:0;aspect-ratio:1.72;border:1px solid #d6c59469;background:linear-gradient(165deg,#2c5452,#133f3e);max-height:25dvh}
+#seasonPlates strong{font:42px brush,KaiTi,serif;color:#f0d3a5bf;padding-bottom:20px}
+#seasonPlates button img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#seasonPlates span{position:absolute;bottom:0;left:0;right:0;padding:13px 5px 7px;background:linear-gradient(0deg,#091d20e3,transparent);font-size:15px}
+#printStatus{text-align:center;font-size:14px;line-height:1.55;padding:13px 0;color:#eee1c4}
+#printButtons{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+@media(max-width:930px){
+ #lensTools{flex-wrap:wrap;width:278px;justify-content:flex-end;gap:5px}
+ #poetry #sunTime{order:3}
+ #fieldSky{padding:7px 10px;font-size:13px}
+}
+@media(max-width:600px){
+ #splash #poetGo{width:min(278px,80vw)}
+ #sceneLabel{padding-left:10px}
+ #sceneLabel small{font-size:11px;letter-spacing:.07em}
+ #sceneLabel h2{font-size:27px;line-height:1.6}
+ #verseBrief{font-size:12px;max-width:111px;line-height:1.6}
+ #lensTools{width:177px}
+ #poetry .strip{padding:2px}
+ #poetry .strip button,#poetry #lensQuarter button{font-size:14px;min-height:35px;min-width:34px;padding:0 5px}
+ #poetry #lensQuarter button{font-size:16px}
+ #poetry #lensWeather{order:4}
+ #lensScale button{width:38px;min-height:40px}
+ #frameCoach{font-size:11px;letter-spacing:.04em}
+ #studioBar .buttonrow{gap:6px}
+ #studioBar button{width:21vw;font-size:13px;min-height:42px}
+ #studioBar :is(#vistaNext,#vistaBack){width:10vw;min-height:10vw;font-size:24px}
+ #studioBar #pressFilm{width:18vw;height:18vw}
+ #printSheet{width:96vw}
+ #printSheet button{font-size:14px;padding:8px 10px}
+ #printSheet h2{font-size:27px}
+ #seasonPlates{gap:6px}
+ #printSheet #seasonPlates button{aspect-ratio:1.05}
+ #printStatus,#seasonPlates span{font-size:13px}
+ #printButtons{gap:6px}
+}
+@media(max-height:550px){
+ #splash #poetGo{width:257px;padding:7px 12px;font-size:15px}
+ #splash #poetGo span{font-size:13px}
+ #sceneLabel{padding-left:10px}
+ #sceneLabel h2{font-size:24px}
+ #verseBrief,#sceneLabel small{font-size:12px}
+ #lensTools{flex-wrap:nowrap;width:auto}
+ #poetry .strip{padding:2px}
+ #poetry .strip button,#poetry #lensQuarter button{font-size:13px;min-height:29px;min-width:29px;padding:0 4px}
+ #studioBar button{font-size:14px;width:86px;min-height:36px}
+ #studioBar :is(#vistaNext,#vistaBack){width:38px;min-height:38px}
+ #studioBar #pressFilm{width:56px;height:56px}
+ #frameCoach{display:none}
+ #lensScale button{width:36px;min-height:34px}
+ #poetry #printSheet{width:min(600px,94vw);padding:15px 24px}
+ #printSheet .printTop{margin-bottom:8px}
+ #printSheet h2{font-size:22px}
+ #printSheet button{min-height:30px;padding:6px 12px;font-size:13px}
+ #printStatus{font-size:12px;padding:7px 0}
+ #printDetails{font-size:11px}
+ #finePrint{max-height:43dvh}
+ #seasonPlates{gap:6px}
+ #printSheet #seasonPlates button{max-height:20dvh}
+ #seasonPlates strong{font-size:27px}
+ #seasonPlates span{font-size:11px;padding:5px 3px}
+}
+@media(max-width:700px) and (max-height:550px){#lensTools{width:185px;flex-wrap:wrap}#lensScale{top:55%}}

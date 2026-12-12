@@ -1,0 +1,62 @@
+#splash #teaGo{margin-bottom:8px;border-radius:4px}
+#splash #yuanLead :is(#moonGo,#lifeGo){border:1px solid #e7ce97a6}
+#teaUI #teaPicks button{position:relative;overflow:hidden;line-height:1.45;padding:0 0 4px;background:#ffebc9;border:1px solid #e6ce98;color:#482e20}
+#teaUI #teaPicks button:before{content:'';display:block;width:100%;height:min(9.5vh,76px);margin-bottom:2px;background:var(--art13-1) 0 100%/202% 202%}
+#teaUI #teaPicks button:nth-child(2):before{background-position:0 0}
+#teaUI #teaPicks button:nth-child(3):before{background-position:100% 100%}
+#teaUI #teaPicks button:nth-child(4):before{background-position:100% 0}
+#teaUI #teaPicks button:hover,#teaUI #teaPicks button.picked{background:#903e2d;color:#fff6db}
+#teaUI #teaPicks button.picked:before{opacity:.6}
+#teaUI #teaPlay:has(#teaPicks:not([hidden])){max-height:78dvh}
+#teaPages:has(button):before,#kBox.model13:before,#townBox:before,#aTools:before{
+ content:'';display:block;height:118px;position:relative;border-radius:3px;background:var(--art13-0) 0 0/201% auto;box-shadow:inset 0 0 0 1px #9c622d66;pointer-events:none;margin:0 0 12px}
+#townBox:before{background-position:0 14%}
+#workshop[data-paint13=lamp] #townBox:before{background-position:100% 14%}
+#teaPages:has(button):before,#workshop[data-paint13=tea] #townBox:before{background-position:100% 88%}
+#teaPages:has(button):before{height:min(15vh,133px)}
+#kBox.model13:before,#aTools:before{background-position:0 78%}
+#aTools:before{height:clamp(56px,14vh,127px);margin:0}
+#kBox.model13:before{height:min(14vh,106px)}
+#workshop .dyer button[data-wood13],#atelier8 #aTools #brocades13 button[data-wood13],#workshop .lampPick button[data-wood13]{
+ background:linear-gradient(0deg,#20130fee,#33150378 44%,transparent 90%),var(--art13-2) var(--x13,0) var(--y13,0)/202% 202% no-repeat;color:#fff7e0;
+ text-shadow:0 1px 4px #210404;font-weight:600}
+[data-wood13="1"],[data-wood13="3"]{--x13:100%}
+[data-wood13="2"],[data-wood13="3"]{--y13:100%}
+#aTools #brocades13 button[aria-pressed=true]{outline:2px solid #ffdb8c;outline-offset:0}
+#aTools #brocades13 button{padding:15px 2px 4px}
+#workshop .dyer button[data-wood13]{padding:51px 2px 8px;border-radius:4px}
+#workshop .dyer button[aria-pressed=true]{outline:3px solid #963f28;outline-offset:1px}
+@media(max-height:795px){
+ #aTools:before{display:none}
+ #townBox:before{height:89px}
+ #teaUI #teaPicks button:before{height:60px}
+}
+@media(max-aspect-ratio:1/1){
+ #teaUI #teaPlay:has(#teaPicks:not([hidden])){max-height:40dvh}
+ #teaUI #teaPicks button:before{height:min(7.4vh,72px)}
+ #teaUI #teaPlay:has(#teaPicks:not([hidden])){padding:13px 16px}
+ #aTools:before{display:none}
+ #aMat{width:min(88vw,calc(94vh - 388px));height:min(88vw,calc(94vh - 388px))}
+ #kBox.model13:before{height:75px}
+}
+@media(max-height:610px){
+ #splash #teaGo{margin-bottom:4px;padding:5px 8px}
+ #splash #yuanLead :is(#lifeGo,#moonGo,#sailGo),#splash #yuanTours button,#splash #yuanTours #wildGo{padding:4px 0;font-size:13px}
+ #splash .intro{max-height:96dvh;overflow:auto}
+ #splash #yuanExtra button{padding:5px 0!important}
+ #aTools #brocades13 button{padding:4px 2px}
+ #aTools:before,#kBox.model13:before,#townBox:before,#teaPages:has(button):before{display:none}
+ #teaUI #teaPicks button:before{height:min(10.5vh,51px)}
+ #teaUI #teaPicks button{font-size:13px;padding:0 0 3px}
+ #teaUI #teaPlay:has(#teaPicks:not([hidden])){padding:12px 15px}
+ #teaUI #teaPlay:has(#teaPicks:not([hidden])) h2{font-size:20px;margin:2px 0}
+ #teaUI #teaPlay:has(#teaPicks:not([hidden])) p{font-size:13px;line-height:1.5}
+ #workshop .dyer button[data-wood13]{padding:28px 1px 5px}
+}
+@media (max-height:696px) and (orientation:portrait){
+ #teaUI #teaPicks button{display:flex;align-items:center;justify-content:space-between;padding:0 8px 0 0;font-size:13px}
+ #teaUI #teaPicks button:before{width:39%;height:43px;margin:0}
+ #teaUI #teaPlay:has(#teaPicks:not([hidden])){max-height:42dvh}
+ #aMat{width:min(83vw,calc(93vh - 304px));height:min(83vw,calc(93vh - 304px))}
+}
+@media(max-height:590px) and (orientation:landscape){#aArt #aTools{gap:4px;padding:10px}#aArt #aTools button{padding-block:4px}#aTools #aColors{padding:2px 0}}

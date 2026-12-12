@@ -1,0 +1,166 @@
+"""Smoke-test the website or single-file export in a disposable browser profile.
+
+Requires Python 3.10+, websocket-client and Chromium, Chrome or Edge.
+"""
+import argparse
+import functools
+import json
+import os
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+import shutil
+import subprocess
+import tempfile
+import threading
+import time
+from urllib.request import ProxyHandler, build_opener
+import websocket
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class QuietFiles(SimpleHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+
+def wait(test, label, timeout=90):
+    end = time.monotonic() + timeout
+    while time.monotonic() < end:
+        result = test()
+        if result:
+            return result
+        time.sleep(.15)
+    raise TimeoutError(label)
+
+
+def smoke(profile, browser, url):
+    proc = subprocess.Popen([
+        browser, '--headless=new', '--no-first-run', '--disable-background-networking',
+        '--enable-unsafe-swiftshader', '--remote-debugging-port=0',
+        '--user-data-dir=' + str(profile), url,
+    ])
+    ws = None
+    try:
+        port_file = profile / 'DevToolsActivePort'
+        wait(lambda: port_file.is_file() and port_file.stat().st_size, 'browser startup')
+        port = port_file.read_text().splitlines()[0]
+        opener = build_opener(ProxyHandler({}))
+
+        def locate():
+            with opener.open(f'http://127.0.0.1:{port}/json/list') as reply:
+                return next((x for x in json.load(reply) if x['type'] == 'page' and
+                             x['url'].startswith(('file:', 'http:', 'https:'))), None)
+
+        tab = wait(locate, 'game tab')
+        ws = websocket.create_connection(tab['webSocketDebuggerUrl'], suppress_origin=True, timeout=100)
+        seq = 0
+
+        def call(method, **params):
+            nonlocal seq
+            seq += 1
+            ws.send(json.dumps(dict(id=seq, method=method, params=params)))
+            while True:
+                res = json.loads(ws.recv())
+                if res.get('method') == 'Runtime.exceptionThrown':
+                    details = res['params']['exceptionDetails']
+                    raise RuntimeError(details.get('exception', {}).get('description', str(details))[:550])
+                if res.get('id') == seq:
+                    if 'error' in res:
+                        raise RuntimeError(res['error'])
+                    return res['result']
+
+        def js(expr):
+            r = call('Runtime.evaluate', expression=expr, returnByValue=True, userGesture=True)
+            if 'exceptionDetails' in r:
+                raise RuntimeError(str(r)[:420])
+            return r['result'].get('value')
+
+        def click(selector):
+            js(f'document.querySelector({json.dumps(selector)}).click()')
+
+        def resize(w, h, phone):
+            call('Emulation.setDeviceMetricsOverride', width=w, height=h, mobile=phone, deviceScaleFactor=1)
+            time.sleep(.42)
+
+        def ready():
+            error = js("document.querySelector('#error')?.innerText")
+            if error:
+                raise RuntimeError(error)
+            return js("document.querySelector('#teaGo')?.hidden === false")
+
+        call('Runtime.enable')
+        resize(1160, 720, False)
+        wait(ready, 'game startup')
+        assert js("['grass','paper','cover'].every(id => document.getElementById(id).naturalWidth > 0)")
+        errors = js("performance.getEntriesByType('resource').filter(x => x.responseStatus >= 400).map(x => x.name.slice(0,135))")
+        assert not errors, errors
+        click('#castGo14')
+        click('#switch15')
+        wait(lambda: js("!document.querySelector('#stage15').hidden && document.querySelector('#model15').width > 200"), 'model')
+        resize(390, 844, True)
+        click('#roster14 button:nth-child(2)')
+        click('#range15 button:nth-child(3)')
+        assert js("document.querySelector('#fullName14').innerText === '阿蘅'")
+        resize(844, 390, True)
+        click('#roster14 button:nth-child(3)')
+        assert js("document.querySelector('#fullName14').innerText === '祝伯'")
+        click('#switch15')
+        click('#visit14')
+        wait(lambda: js("!document.querySelector('#teaPlay').hidden"), 'tea house')
+        click('#teaPicks button:nth-child(4)')
+        assert js("document.querySelector('#teaSeq').innerText.includes('添火')")
+        bad = js("performance.getEntriesByType('resource').filter(x => x.responseStatus >= 400).map(x => x.name.slice(0,135))")
+        assert not bad, bad
+        call('Page.reload')
+        time.sleep(1.6)
+        wait(ready, 'reloading')
+        click('#teaGo')
+        click('#teaIn')
+        click('#teaIn')
+        assert js("document.querySelector('#teaSeq').innerText.includes('添火')")
+        print('OK: startup, artwork, 3D viewer, portrait and landscape layouts, tea, saved progress')
+    finally:
+        if ws:
+            ws.close()
+        proc.terminate()
+        try:
+            proc.wait(timeout=8)
+        except subprocess.TimeoutExpired:
+            proc.kill()
+            proc.wait()
+
+
+def main():
+    arg = argparse.ArgumentParser()
+    arg.add_argument('--browser', help='Path to Chromium, Chrome or Edge')
+    arg.add_argument('--offline', action='store_true')
+    args = arg.parse_args()
+    browser = args.browser or next((shutil.which(x) for x in
+                                  ('msedge', 'chromium', 'chromium-browser', 'google-chrome', 'chrome')
+                                  if shutil.which(x)), None)
+    if not browser:
+        for folder in ('ProgramFiles(x86)', 'ProgramFiles', 'LOCALAPPDATA'):
+            for file in ('Microsoft/Edge/Application/msedge.exe', 'Google/Chrome/Application/chrome.exe'):
+                path = Path(os.environ.get(folder, '')) / file
+                if path.is_file():
+                    browser = str(path)
+                    break
+    if not browser:
+        arg.error('Pass --browser with the path to an installed browser')
+    with tempfile.TemporaryDirectory(prefix='ym-qa-', ignore_cleanup_errors=True) as temp:
+        if args.offline:
+            file = ROOT / 'dist' / 'index.html'
+            assert file.is_file(), 'Run tools/offline.py first'
+            smoke(Path(temp), browser, file.as_uri())
+        else:
+            with ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(QuietFiles, directory=str(ROOT))) as server:
+                threading.Thread(target=server.serve_forever, daemon=True).start()
+                try:
+                    smoke(Path(temp), browser, 'http://127.0.0.1:%d/' % server.server_port)
+                finally:
+                    server.shutdown()
+
+
+if __name__ == '__main__':
+    main()
