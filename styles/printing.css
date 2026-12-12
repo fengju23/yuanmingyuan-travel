@@ -1,0 +1,71 @@
+/* The frame and paper are sized together so rubbing follows the drawing on rotated phones. */
+html body #woodprint[open] {
+  --rim:clamp(20px,2.5vw,34px);--air:clamp(12px,1.45vw,19px);--lacquer:#953f31;
+  display:grid!important;gap:var(--air);margin:auto;padding:var(--rim);
+  width:min(94vw,1030px,calc(138dvh + 45px));max-width:97vw;max-height:96dvh;
+  color:#193d39;background:linear-gradient(130deg,#fff6dd,#efe0bf);border:1px solid #dbba7e;
+  outline:1px solid #b18849a6;outline-offset:-8px;border-radius:4px;overscroll-behavior:contain;
+  box-shadow:0 24px 100px #0009,inset 0 0 45px #ae7d331d;
+}
+#woodprint::backdrop {background:#081c1dc2;backdrop-filter:blur(6px)}
+#woodprint header {display:flex;align-items:center;gap:10px}
+#woodTitle {font:normal clamp(32px,3.7vw,46px)/1.1 brush,KaiTi,serif;margin-right:auto}
+#woodprint small {color:#766346;font-size:14px;letter-spacing:.08em}
+#woodprint button {
+  font-size:15px;border:1px solid #ae80496b;border-radius:2px;line-height:1.5;
+  padding:8px 13px;color:#284c43;background:#fffaeb5e;touch-action:manipulation
+}
+#woodprint button:focus-visible {outline:2px solid #9c5531;outline-offset:1px}
+#woodprint button:enabled:hover {border-color:#9e602e;filter:brightness(1.06)}
+#woodprint button:disabled {opacity:.55}
+#woodSeasons {display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid #bb965a79}
+#woodSeasons button {font:normal 21px/1.35 KaiTi,STKaiti,serif;padding:6px 0;border:0;background:#c69e641c}
+#woodSeasons button[aria-pressed="true"],#woodprint #woodMain {
+  background:var(--lacquer);color:#fff3d6;box-shadow:inset 0 0 0 3px var(--lacquer),inset 0 0 0 4px #f2d0968c
+}
+#woodprint .woodDesk {display:grid;grid-template-columns:minmax(0,1fr) minmax(218px,27%);gap:var(--rim);align-items:center}
+#woodprint .woodFrame {
+  padding:clamp(6px,1vw,14px);background:repeating-linear-gradient(7deg,#623422,#7c462d 3px,#613824 8px);
+  box-shadow:0 5px 12px #79532532,inset 0 0 0 2px #8a522e;border:1px solid #64391e
+}
+#woodCanvas {display:block;width:100%;height:auto;background:#f7ecd0;touch-action:none}
+#woodprint[data-mode=print]:not([data-stage="3"]) #woodCanvas {cursor:crosshair}
+#woodprint section {text-align:center;display:grid;gap:var(--air)}
+#woodprint h3 {font:normal clamp(27px,2.65vw,36px)/1.2 brush,KaiTi,serif;color:#563823;letter-spacing:.08em}
+#woodprint p {font-size:15px;line-height:1.75;color:#66583c;text-align:left}
+#woodPlates {display:flex;justify-content:space-between;gap:5px}
+#woodPlates span {flex:1;font-size:15px;padding:6px 0;border:1px solid #96754057;color:#816e53}
+#woodPlates span:first-child {--ink:#333737}
+#woodPlates span:nth-child(2) {--ink:#326c5e}
+#woodPlates span:last-child {--ink:#a64632}
+#woodPlates .inked {color:var(--ink);border-color:var(--ink)}
+#woodPlates .inked::before {content:'✓ '}
+#woodPlates .inking {background:var(--ink);color:#ffefcd}
+#woodAmount {height:5px;background:#c9b18b73}
+#woodAmount i {display:block;height:100%;background:#397064;transition:width .08s}
+#woodprint #woodPNG {background:#235348;color:#fff1cc}
+@media (orientation:portrait) and (max-width:840px),(max-width:540px) {
+  html body #woodprint[open] {--rim:clamp(15px,4vw,24px);--air:clamp(8px,1.5dvh,15px);outline-offset:-6px;width:min(96vw,660px)}
+  #woodprint .woodDesk {grid-template-columns:minmax(0,1fr);gap:var(--air)}
+  #woodprint .woodFrame {width:min(100%,60dvh);justify-self:center}
+  #woodprint header {gap:5px}
+  #woodTitle {font-size:clamp(22px,6.9vw,35px)}
+  #woodprint small {font-size:11px;letter-spacing:0}
+  #woodprint button {font-size:14px;letter-spacing:.02em}
+  #woodprint header button {padding:8px 6px;font-size:13px}
+  #woodSeasons button {font-size:18px;padding:7px 0}
+  #woodprint h3 {font-size:26px}
+  #woodprint p {text-align:center;font-size:14px}
+}
+@media (orientation:landscape) and (max-height:560px) {
+  html body #woodprint[open] {--rim:clamp(12px,3.5dvh,18px);--air:clamp(6px,2dvh,10px);width:min(97vw,calc(138dvh + 72px));outline-offset:-5px;max-height:98dvh}
+  #woodprint header {gap:7px}
+  #woodTitle {font-size:clamp(24px,7.3dvh,34px)}
+  #woodprint button {padding:5px 10px;font-size:14px}
+  #woodSeasons button {padding:4px 0;font-size:17px}
+  #woodprint .woodDesk {grid-template-columns:minmax(0,1fr) minmax(180px,32%)}
+  #woodprint h3 {font-size:24px}
+  #woodprint p {font-size:13px;line-height:1.45}
+  #woodPlates span {font-size:13px;padding:3px 0}
+  #woodprint .woodFrame {padding:6px}
+}

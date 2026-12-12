@@ -101,6 +101,10 @@ def smoke(profile, browser, url):
         for section in range(1, 5):
             click(f'#guideTabs button:nth-child({section})')
             assert js("[1,2,3,4].includes(document.querySelectorAll('#guideList [data-launch]').length)")
+        click('#guideTabs button:nth-child(3)')
+        assert js("document.querySelector('#guideList [data-launch=printGo]') && !document.querySelector('#guidePaging').hidden")
+        click('#guideNext')
+        assert js("document.querySelector('#guideList [data-launch=explore]') !== null")
         click('#guideTabs button:first-child')
         click('#guideList [data-launch=castGo14]')
         assert js("!document.querySelector('#guide').open")
@@ -133,6 +137,17 @@ def smoke(profile, browser, url):
         click('#start')
         for event in ('keyDown', 'keyUp'):
             call('Input.dispatchKeyEvent', type=event, code='KeyM', key='m')
+        click('#spots button:nth-child(2)')
+        click('#nineMapButton')
+        assert js("document.querySelector('#nineAtlas').open && document.querySelectorAll('#nineAtlas [data-site]').length === 10")
+        click('#nineAtlas [data-site="9"]')
+        click('#nineGo')
+        wait(lambda: js("!document.querySelector('#nineWalk').hidden"), 'spring court')
+        click('#nineAction')
+        wait(lambda: js("document.querySelector('#nineAction').textContent === '自由走动'"), 'garden walk')
+        click('#nineAction')
+        for event in ('keyDown', 'keyUp'):
+            call('Input.dispatchKeyEvent', type=event, code='KeyM', key='m')
         click('#spots button:nth-child(5)')
         assert js("!document.querySelector('#panel').hidden && !document.querySelector('#book').hidden")
         for width, height in [(1160, 720), (390, 844), (844, 390), (320, 568), (568, 320)]:
@@ -148,7 +163,7 @@ def smoke(profile, browser, url):
         click('#mapGuide')
         click('#guideList [data-launch=teaGo]')
         assert js("document.body.classList.contains('inTea13') && !document.querySelector('#guide').open")
-        print('OK: startup, artwork, activity book, map, phone layouts, 3D viewer, tea, saved progress')
+        print('OK: startup, artwork, activity book, Nine Isles, garden walk, map, phone layouts, 3D viewer, tea, saved progress')
     finally:
         if ws:
             ws.close()

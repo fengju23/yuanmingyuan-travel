@@ -13,12 +13,15 @@
       ['福海人物笺', '看人物小传与三维造型', 3, 'castGo14']
     ]],
     ['湖山游赏', [
+      ['听泉别院', '穿月洞，绕莲池，入轩', 'springArt', 'springGo'],
       ['福海夜航', '掌舵画舫，循灯入夜', 4, 'sailGo', 'sailMap'],
       ['曲院听荷', '喂锦鲤，放一盏荷灯', 5, 'lakeGo', 'lakeMap'],
       ['御苑生灵', '寻鹿观鹭，拍照集册', 6, 'wildGo', 'wildMap'],
       ['四时入画', '换季调天色，取景留影', 7, 'poetGo', 'poetMap']
     ]],
     ['风雅手作', [
+      ['瑶台画阁', '进画阁，套印四时山水', 'printArt', 'printGo'],
+      ['方壶乐堂', '敲编钟，弹古琴，击鼓', 'chimeArt', 'chimeGo'],
       ['灯市奇缘', '逛买卖街，选绢拼灯', 8, 'marketGo', 'marketMap'],
       ['丹青鸢坊', '为纸鸢上色，再去放飞', 9, 'studioGo8', 'studioMap8'],
       ['四时别院', '踏入别院，听四时曲', 10, 'visit'],
@@ -62,7 +65,7 @@
       }
       const resume = (home === 'post' && Pt >= 0 && !ft) || (home === 'quick' && !!ft);
       if (resume) subtitle.textContent = ft ? '继续本场竞渡' : '继续递送手中的画稿';
-      if (ft && ['post', 'visit', 'explore'].includes(home)) {
+      if (ft && ['post', 'visit', 'explore', 'printGo', 'chimeGo', 'springGo'].includes(home)) {
         button.disabled = true;
         subtitle.textContent = '请先结束竞渡';
       }

@@ -1,0 +1,128 @@
+// Hooks into the same three-garden world as the original twelve seal destinations.
+function createLakeWalk(T){
+  const $=id=>document.getElementById(id);
+  const atlas=createNineAtlas();
+  const X=-851,Z=-197,Y=.52,bar=$('nineWalk');
+  const stops=[
+    [-671.16,98.5,0],[-517.25,53.35,-.42],[-542.10,-76.97,.78],
+    [-538.39,-168.65,-.58],[-639.70,-183.86,-.02],[-714.22,-187.50,-.26],
+    [-825.21,-136.09,-.42],[-841.68,-31.66,-.62],[-846.62,74.37,-.1],[-853,-164,0]
+  ];
+  const names=['九洲清晏','镂月开云','天然图画','碧桐书院','慈云普护','上下天光','杏花春馆','坦坦荡荡','茹古涵今','听泉别院'];
+  // x,z along the walk, x,z at the centre of the view and the eye pitch.
+  const walk=[
+    [-2,33,-2,24,-.19],[-2,27,-1.5,16,-.12],[-2,22,-.72,15.2,-.086],
+    [-.76,16.1,0,4.1,-.046],[-.42,13,0,4.1,-.096],[2.75,11.86,0,4.1,-.085],
+    [5.85,9.86,0,4.1,-.06],[7.76,6.88,0,4.1,-.02],[11.68,6.28,0,4.1,-.01],
+    [11.68,2.17,0,4.1,-.036],
+    [8.0,1.01,-1,3.3,-.09],[5.93,-1.9,-1,-2.8,-.12],[3.08,-3.92,0,-16,-.14],
+    [.25,-5,0,-17,-.19],[0,-10.4,0,-16,-.22],[0,-14.88,0,-18,-.01],
+    [0,-17.35,2,-19,.22],[0,-17.35,4,-17.35,.05],[0,-17.35,2,-12,.03],
+    [0,-17.35,0,4,.024]
+  ];
+  let model,root,spot=-1,step=-1,frac=0,sitting=false,previous='';
+  const inCourt=(x,z)=>Math.abs(x-X)<15.65&&z-Z>=-26.21&&z-Z<33.6;
+  const active=()=>!_t&&!Nt&&!At&&!ft&&!ln&&Pt<0&&inCourt(we.x,we.z)&&!worldPoet.active;
+  function surface(x,z){
+    if(z>27.2)return z<29.1&&Math.abs(x+2)<2.97?Y-.116*Math.floor((z-27.2)/.45):0;
+    if(Math.abs(x)<5.83&&Math.abs(z+17.95)<3.86)return Y+.85;
+    if(Math.abs(x)<2.42&&z<=-12.21&&z>=-14.14)return Y+.228+.15*Math.floor((-z-12.21)/.389);
+    return Y+.084;
+  }
+  function height(x,z){
+    x-=X;z-=Z;
+    if(Math.abs(x)>15.9||z<-27.2||z>29.1)return null;
+    if(z>27.2&&Math.abs(x+2)>2.96)return null;
+    if(Math.hypot(x,z-4.1)<6.71)return Y+3.6;
+    if(Math.abs(z-15.24)<.24&&Math.abs(x+.72)>1.5&&Math.abs(x+.72)<2.51)return Y+5;
+    if(model)for(const [a,b,w,d] of model.obstacles)if(Math.abs(x-a)<w&&Math.abs(z-b)<d)return Y+4.8;
+    return surface(x,z);
+  }
+  function setup(){
+    if(root)return;
+    root=new T.Group();root.name='杏花春馆北 · 听泉别院';root.position.set(X,Y,Z);
+    model=buildListeningCourt(T,root);an.add(root);
+  }
+  function stop(){step=-1;sitting=false;previous=''}
+  function hide(){if(spot<0)return;stop();bar.hidden=true;mi()}
+  function go(i){
+    stop();lake.cancel();document.exitPointerLock?.();
+    if(i===9)setup();
+    xc(1,false);df(...stops[i]);wn=i===9?-.19:-.08;
+    spot=i;mi();$i();Xt.play('warp');
+  }
+  function install(unlock){
+    $('springGo').onclick=()=>{unlock();go(9)};
+    $('nineMapButton').onclick=()=>atlas.open(0,go,()=>{});
+    $('nineReturn').onclick=()=>{
+      Wo.clear();dc=false;document.exitPointerLock?.();cancelAnimationFrame(rf);Xn='nine';
+      atlas.open(spot<0?9:spot,go,()=>{$i()});
+    };
+    $('nineAction').onclick=action;
+  }
+  function action(){
+    if(spot>=0&&spot<9){go(spot===8?9:spot+1);return}
+    if(!active())return;
+    if(step>=0||sitting){stop();return}
+    Wo.clear();on.set(0,0,0);dc=false;document.exitPointerLock?.();
+    if(we.z<Z-14&&Math.abs(we.x-X)<5.5){
+      sitting=true;xt=Math.PI;wn=.024;return;
+    }
+    df(...stops[9]);step=0;frac=0;
+  }
+  function motion(dt){
+    if(step<0&&!sitting)return false;
+    if(!active()||Wo.has('KeyW')||Wo.has('KeyS')||Wo.has('KeyA')||Wo.has('KeyD')||
+       Wo.has('ArrowUp')||Wo.has('ArrowDown')||Wo.has('ArrowLeft')||Wo.has('ArrowRight')||
+       Math.abs(palace.stick.x)+Math.abs(palace.stick.z)>.1){stop();return false}
+    if(sitting)return true;
+    const a=walk[step],b=walk[step+1];
+    frac+=dt/Math.max(.95,Math.hypot(a[0]-b[0],a[1]-b[1])/2.26);
+    const u=Math.min(1,frac),v=u*u*(3-2*u);
+    const x=a[0]+(b[0]-a[0])*u,z=a[1]+(b[1]-a[1])*u;
+    we.set(X+x,surface(x,z),Z+z);
+    const angle=p=>Math.atan2(p[2]-p[0],p[1]-p[3]),diff=angle(b)-angle(a);
+    xt=angle(a)+Math.atan2(Math.sin(diff),Math.cos(diff))*v;
+    wn=a[4]+(b[4]-a[4])*v;
+    if(frac>=1){step++;frac=0;if(step===walk.length-1){step=-1;sitting=true}}
+    return true;
+  }
+  function camera(){
+    if(!active())return false;
+    const eye=we.y+(sitting?1.12:1.62);
+    Kn.position.set(we.x,eye,we.z);
+    Kn.lookAt(we.x+Math.sin(xt)*Math.cos(wn),eye-Math.sin(wn),we.z-Math.cos(xt)*Math.cos(wn));
+    pt.root.visible=false;return true;
+  }
+  function frame(){
+    const dist=Math.hypot(we.x-X,we.z-Z);
+    if(dist<180)setup();
+    if(root){
+      root.visible=dist<185&&!worldPoet.active;
+      if(root.visible)model.update(Kt,garden.season.value);
+    }
+    if(active())spot=9;
+    if(spot>=0&&(!active()&&(spot===9||Math.hypot(we.x-stops[spot][0],we.z-stops[spot][1])>49)
+       ||ft||Pt>=0||At||_t||Nt||garden.active||worldPoet.active)){hide();spot=-1}
+    bar.hidden=spot<0||Ji||!!Xn||Vo!=='play';
+    if(bar.hidden)return;
+    $('region').textContent=spot===9?'听泉别院':names[spot];
+    const inside=spot===9&&we.z<Z-14&&Math.abs(we.x-X)<5.5;
+    const edge=we.z-Z;
+    const part=sitting?'凭栏听泉':inside?'听泉轩':edge>16?'花径入院':edge>10?'月洞观澜':edge> -6?'绕池听泉':'竹影入帘';
+    const title=spot===9?part:names[spot],action=spot!==9?(spot===8?'去别院':'下一景'):sitting?'起身':step>=0?'自由走动':inside?'坐看流泉':edge>20?'漫步赏景':'从门口漫步';
+    if(previous!==title+action||$('mission').textContent!==title){
+      previous=title+action;
+      $('nineAction').textContent=action;
+      $('task').textContent=spot===9?'听泉别院　·　杏花春馆北':'后湖九景　·　'+(spot+1)+' / 9';
+      $('mission').textContent=title;
+      $('tip').textContent=spot!==9?'点「九洲分图」可改选游览地点。':
+        sitting?'拖动画面环顾，起身后可自由走动。':
+        step>=0?'随时按方向键或推摇杆接手。':inside?'回身透过朱柱，望向莲池。':
+        edge>10?'穿过月洞门，沿池畔绕行。':'沿曲廊向北，进听泉轩看水。';
+    }
+    $('goal').hidden=true;Nn.visible=false;
+    if(spot===9)$('prompt').hidden=true;
+  }
+  return {install,frame,motion,camera,height,hide,inside:inCourt};
+}

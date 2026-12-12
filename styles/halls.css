@@ -1,0 +1,65 @@
+#guideList i.printArt::before{background-image:var(--gardenPrint);background-size:305% 203%;background-position:11% 1%}
+#guideList i.chimeArt::before{background:url(../assets/images/chimes.jpg) center/cover}
+#guideList i.springArt::before{background:url(../assets/images/springcourt.jpg) center/cover}
+#concert[open] {
+  inset:0;position:fixed;border:0;padding:0;background:transparent;width:100%;height:100%;
+  max-width:none;max-height:none;margin:0;color:#ffefd2;overflow:hidden;
+}
+#concert::backdrop {background:linear-gradient(#061713aa,transparent 22%,transparent 55%,#081312bf)}
+#concert button {border:1px solid #e6b5689c;background:#102a28e8;border-radius:4px;padding:8px 16px;touch-action:manipulation}
+#concert button:hover {color:#ffde96;border-color:#efc277}
+#concert button:disabled {opacity:.6}
+#concert .musicTop {position:absolute;top:4vh;left:4vw;right:4vw;display:flex;justify-content:space-between;align-items:flex-start;z-index:1;pointer-events:none}
+#concert .musicTop button {pointer-events:auto}
+#concert h2 {font:normal clamp(25px,3.7vw,48px)/1.2 brush,KaiTi,serif;text-shadow:0 2px 5px #231307}
+#concert small {font-size:14px;letter-spacing:.28em;color:#ffdeaa}
+#musicTouch {position:absolute;inset:0;touch-action:none}
+#concert .musicDesk {position:absolute;bottom:max(3vh,env(safe-area-inset-bottom));width:min(95vw,555px);left:50%;transform:translateX(-50%);text-align:center}
+#musicNotes,#concert .musicRow {display:flex;justify-content:center;gap:8px}
+#concert .musicRow {margin-top:10px}
+#musicPhrase {display:inline-block;padding:4px 14px;margin-bottom:7px;background:#081d1ad9;border-radius:4px;font-size:14px}
+#musicNotes button {flex:1;min-width:0;max-width:94px;font:normal 26px/1.4 brush,KaiTi,serif;
+  padding:6px 0;background:#702d21ed;box-shadow:inset 0 0 0 3px #7e3222,inset 0 0 0 4px #c78f58}
+#concert #musicNotes .sounding,#musicExample:enabled {color:#212e23;background:#ffe3a0;box-shadow:0 2px 15px #d99028a6}
+#concert #musicNotes .sounding {transform:translateY(-5px)}
+body.inConcert #travelPad,body.inConcert #almanac,body.inConcert #hud {display:none!important}
+@media(max-width:520px),(max-height:520px) {
+  #concert button {padding:7px 10px;font-size:13px}
+  #concert small {font-size:12px}
+  #concert #musicNotes button {font-size:20px;padding:6px 0}
+  #musicPhrase {font-size:13px}
+  #concert .musicRow,#musicNotes {gap:5px}
+}
+@media(max-height:520px) and (orientation:landscape){
+  #concert .musicTop {top:10px;left:14px;right:14px}
+  #concert .musicDesk {bottom:8px;width:97vw;display:flex;justify-content:center;gap:8px;align-items:center}
+  #concert .musicRow {margin:0}
+  #musicNotes {width:min(342px,53vw)}
+  #musicPhrase {position:absolute;bottom:100%;margin-bottom:4px;font-size:12px}
+  #concert .musicRow button {font-size:12px;padding:8px}
+}
+body.inHall #hallControls {z-index:6}
+@media(max-height:540px) and (orientation:landscape){
+  body.inHall #hallControls {bottom:23%;max-width:78vw}
+}
+@media(max-width:380px){
+  #hallControls button {padding:8px 8px;font-size:12px}
+}
+#book #nineMapButton {
+  float:right;background:#f5d99d;color:#142f2e;border-radius:3px;font-size:13px;padding:3px 8px;
+  letter-spacing:0;line-height:1.55
+}
+#book #nineMapButton:hover {background:#ffefca}
+#nineWalk {position:fixed;bottom:5vh;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:5;white-space:nowrap}
+#nineWalk button {padding:10px 20px;background:#102927ed;border:1px solid #dcc98d99;color:#fff6dc;border-radius:4px}
+#nineWalk #nineAction {background:#f0d69e;color:#112c26}
+#nineWalk button:hover {filter:brightness(1.19)}
+@media(max-width:850px),(pointer:coarse){
+  #nineWalk {bottom:24%;gap:5px}
+  #nineWalk button{padding:8px 12px;font-size:14px}
+  #book #nineMapButton {font-size:12px;padding:3px 8px}
+}
+@media(max-height:540px) and (orientation:landscape){
+  #book #nineMapButton {font-size:12px;padding:2px 7px}
+  #nineWalk {bottom:21%}
+}

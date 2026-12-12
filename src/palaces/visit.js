@@ -1,9 +1,9 @@
 function createPalaces(T){
   const $=id=>document.getElementById(id);
-  const halls=[
-    {x:-662.7,z:259.44,base:1.34001,scale:1,spot:0,title:'正大光明'},
-    {x:696.54,z:419.97,base:1.2941,scale:.9603,spot:11,title:'敷春堂'}
-  ];
+  const halls=parkHalls, stroll=createLakeWalk(T);
+  const prints=createWoodprint(), ensemble=createEnsemble(T);
+  const ateliers=halls.filter(h=>h.art);
+  let lastArtSeason=-1;
   const blossoms=['海棠','荷风','丹桂','寒梅'];
   const verses=['春风拂槛，海棠初绽','夏风过水，荷香满袖','秋月照庭，金桂飘香','冬雪压枝，梅蕊先开'];
   const flowersX=[-12.65,-6.98,6.98,12.65];
@@ -17,28 +17,37 @@ function createPalaces(T){
   const isTouch=()=>navigator.maxTouchPoints>0||matchMedia('(pointer:coarse)').matches;
   const solved=()=>angles.every(n=>n===0);
   const complete=()=>solved()&&acquired===15;
-  const save=()=>({rings:angles.slice(),flowers:acquired});
+  const save=()=>({rings:angles.slice(),flowers:acquired,prints:prints.save(),music:ensemble.save()});
   function persist(){try{localStorage.setItem(key,JSON.stringify(save()))}catch{}}
-  function restore(data){
+  function restore(data,startup=false){
     if(!Array.isArray(data?.rings)||data.rings.length!==3||!data.rings.every(i=>Number.isInteger(i)&&i>=0&&i<8))return;
     angles.splice(0,3,...data.rings);
     acquired=Number.isInteger(data.flowers)&&data.flowers>=0&&data.flowers<=15?data.flowers:0;
+    if(!startup&&data.prints)prints.restore(data.prints);
+    if(!startup&&data.music)ensemble.restore(data.music);
     lastPrompt='';persist();
   }
-  function local(h,x,z){return [(x-h.x)/h.scale,(z-h.z)/h.scale]}
+  function local(h,x,z){return [(x-h.x)/h.scale,(z-h.z)/h.sz]}
   function nearest(x,z){
-    const h=x<0?halls[0]:halls[1];
-    return Math.abs(x-h.x)<18&&Math.abs(z-h.z)<10?h:null;
+    for(const h of halls)if(Math.abs(x-h.x)<18&&Math.abs(z-h.z)<10)return h;
+    return null;
   }
   function height(x,z){
-    const h=nearest(x,z);if(!h)return null;
+    const h=nearest(x,z);if(!h)return stroll.height(x,z);
     const [a,c]=local(h,x,z);
     const w=Math.abs(a),d=Math.abs(c);
     if(w<1.65&&c>5.48&&c<6.88)return h.base+.036;
     if(w>=15.96||d>=6.1)return null;
     if(w>14.38||d>5.55)return h.base+5;
     if((Math.abs(w-4.61)<.39||Math.abs(w-10.92)<.39)&&Math.abs(d-3.62)<.39)return h.base+5;
-    if(h.spot===0){
+    if(h.art){
+      if(h.art==='music'){
+        if((w<3.8&&Math.abs(c+3.2)<1.08)||
+           (Math.abs(a+7)<1.64&&d<.81)||(Math.abs(a-7)<1.36&&d<.98))return h.base+3;
+      }else if((w<2.6&&Math.abs(c+1.86)<.69)||
+               (Math.abs(w-7)<2.02&&Math.abs(c-.1)<.69))return h.base+2.5;
+      if(Math.abs(w-12.65)<1.1&&d<.68)return h.base+3;
+    }else if(h.spot===0){
       if(w<3.52&&c< -1.65&&c> -4.96)return h.base+3;
       if(Math.abs(w-7)<2.03&&Math.abs(c-.22)<.66)return h.base+1.65;
     }else{
@@ -49,11 +58,13 @@ function createPalaces(T){
     return h.base+.036;
   }
   function inDoor(x,z){
-    const h=nearest(x,z);if(!h)return false;
+    const h=nearest(x,z);if(!h)return stroll.inside(x,z);
     const [a,c]=local(h,x,z);
     return (Math.abs(a)<1.95&&c>=5.4&&c<7.45)||(Math.abs(a)<15.96&&Math.abs(c)<6.05);
   }
   function camera(){
+    if(stroll.camera())return true;
+    if(ensemble.active){ensemble.camera();pt.root.visible=false;return true}
     if(_t||At||Nt||!inDoor(we.x,we.z))return false;
     Kn.position.set(we.x,we.y+1.63,we.z);
     Kn.lookAt(we.x+Math.sin(xt)*Math.cos(wn),we.y+1.63-Math.sin(wn),we.z-Math.cos(xt)*Math.cos(wn));
@@ -65,8 +76,13 @@ function createPalaces(T){
       flowers=Array.from({length:4},(_,i)=>paintFlower(i));
     }
     const root=new T.Group();root.name=h.title+' · 内檐陈设';
-    root.position.set(h.x,h.base,h.z);root.scale.setScalar(h.scale);
-    buildInterior(T,root,h.spot===11,paintings,flowers);
+    root.position.set(h.x,h.base,h.z);root.scale.set(h.scale,h.sy,h.sz);
+    h.studio=buildInterior(T,root,h.spot===11||h.art==='print',paintings,flowers,h.art);
+    if(h.art){
+      h.markers=[];
+      an.add(root);h.root=root;
+      return;
+    }
     h.markers=(h.spot?flowersX:[-7,7]).map((pos,i)=>{
       const marker=new T.Group();marker.position.set(pos,h.spot?3.15:1.65,.22);
       const mat=new T.MeshBasicMaterial({color:0xffce68});
@@ -129,15 +145,34 @@ function createPalaces(T){
     const h=halls[i];
     if(scroll.open)scroll.close();
     if(document.pointerLockElement)document.exitPointerLock();
-    resetTouch();xc(h.spot,true);df(h.x,h.z+17*h.scale,0);
-    wn=.035;route=true;mi();$i();Xt.play('warp');
+    resetTouch();xc(h.spot,true);df(h.x,h.z+17*h.sz,0);
+    wn=h.art?-.13:.035;route=true;mi();$i();Xt.play('warp');
   }
   function closestStation(h,a,c){
+    if(h.art){
+      if(Math.abs(a)<3.2&&c<2.6&&c> -3.6)return 0;
+      if(Math.hypot(a+7,c)<3.32)return 1;
+      if(Math.hypot(a-7,c)<3.32)return 2;
+      return -1;
+    }
     const marks=h.spot?flowersX:[-7,7];
     return marks.findIndex(v=>Math.hypot(v-a,c-.22)<2.57);
   }
   function interact(){
     if(!inside)return false;
+    if(inside.art){
+      if(selected<0){yt('走到正中或两侧的案台前，再按 E。');return true}
+      const room=inside, index=selected;
+      Wo.clear();resetTouch();dc=false;document.exitPointerLock?.();on.set(0,0,0);
+      hide();garden.hide();$('hud').hidden=true;
+      if(room.art==='print'){
+        cancelAnimationFrame(rf);Xn='woodprint';
+        prints.open(garden.season.value,['print','paper','gallery'][index],()=>{
+          lastPrompt='';persist();$i();
+        });
+      }else ensemble.open(room,index,()=>{lastPrompt='';persist();Wo.clear()});
+      return true;
+    }
     if(selected===-1){yt(inside.spot?'走近花案，按 N 换到花开的季节':'到殿内两侧的画案旁查看画卷');return true}
     if(!inside.spot){openScroll();return true}
     const flag=1<<selected;
@@ -151,6 +186,7 @@ function createPalaces(T){
   }
   function count(){return acquired.toString(2).split('1').length-1}
   function hide(){
+    stroll.hide();
     $('hallUI').hidden=true;$('travelPad').hidden=true;
     document.body.classList.remove('inHall');resetTouch();lastPrompt='';
   }
@@ -161,11 +197,28 @@ function createPalaces(T){
   function outside(){
     const h=inside;if(!h)return;
     if(Pt>=0)return;
-    const back=Cr;df(h.x,h.z+10.75*h.scale,Math.PI);Cr=back;route=false;
+    const back=Cr;df(h.x,h.z+10.75*h.sz,Math.PI);Cr=back;route=false;
     resetTouch();mi();
   }
   function refreshHall(a,c){
     const h=inside;
+    if(h.art){
+      const ink=h.art==='print', n=ink?prints.count():ensemble.count();
+      const label=ink?['套印山水','挑选画样','翻看画册']:['敲编钟','弹古琴','击鼓'];
+      const stamp=[h.spot,n,selected].join(':');
+      if(lastPrompt===stamp)return;
+      lastPrompt=stamp;
+      $('task').textContent=(ink?'蓬岛瑶台':'方壶胜境')+'　·　'+h.title;
+      $('mission').textContent=(ink?'山水四印　':'钟声三曲　')+n+' / '+(ink?4:3);
+      $('tip').textContent=selected<0?(ink?'正中套印，左案选画，右案赏画。':'正中编钟，左案古琴，右架大鼓。'):
+        (ink?['擦印三道颜色，收下一幅园景。','从四季山水中挑一张画样。','可保存印好的山水画。']:['听一遍钟声，再依次敲响。','试着拨动七根琴弦。','鼓心、鼓边与鼓框，音色各异。'])[selected];
+      $('hallUse').hidden=selected<0;
+      if(selected>=0)$('hallUse').textContent=(isTouch()?'':'E　')+label[selected];
+      $('showAlbum').hidden=true;
+      $('hallRoute').hidden=false;
+      $('hallRoute').textContent=ink?'去乐堂':'去画阁';
+      return;
+    }
     const first=!h.spot;
     const k=garden.season.value;
     const atDoor=c>2.79&&Math.abs(a)<4.8;
@@ -194,6 +247,10 @@ function createPalaces(T){
       if(!hall.root)continue;
       hall.root.visible=distance<66;
       if(!hall.root.visible)continue;
+      if(hall.art==='music')hall.studio.update(dt);
+      if(hall.art==='print'&&lastArtSeason!==garden.season.value&&hallPrintImage.naturalWidth){
+        lastArtSeason=garden.season.value;hall.studio.showSeason(lastArtSeason);
+      }
       hall.markers.forEach((marker,i)=>{
         marker.visible=!Ji&&distance<22&&Math.hypot(we.x-hall.x-marker.position.x*hall.scale,we.z-hall.z-.22*hall.scale)>2.55*hall.scale&&(hall.spot?!(acquired&(1<<i)):!solved());
         marker.rotation.y=Kt*1.7;
@@ -207,6 +264,9 @@ function createPalaces(T){
       if(!inside)mi();
       else route=false;
       priorInside=inside;lastPrompt='';
+    }
+    if(ensemble.active){
+      $('hud').hidden=true;garden.hide();Nn.visible=false;ensemble.frame(dt);return;
     }
     const hidden=Ji||!!Xn||Vo!=='play'||garden.active;
     const show=inside&&!hidden;
@@ -223,7 +283,7 @@ function createPalaces(T){
       const target=halls.find(t=>t.spot===Cr);
       if(target&&Math.hypot(we.x-target.x,we.z-target.z)<29){
         Nn.visible=false;$('goal').hidden=true;$('prompt').hidden=true;
-        $('task').textContent='一卷四时　·　入殿寻画';$('mission').textContent=target.title;
+        $('task').textContent=target.art?(target.art==='print'?'蓬岛瑶台　·　山水套印':'方壶胜境　·　琴钟鼓乐'):'一卷四时　·　入殿寻画';$('mission').textContent=target.title;
         $('tip').textContent=isTouch()?'推动左侧摇杆，穿过两盏宫灯下的正门。':'按住 W 直行，穿过两盏宫灯下的正门。';
       }else {route=false;mi()}
     }
@@ -236,11 +296,17 @@ function createPalaces(T){
       $('dashTap').textContent=At?'加速':'跑';
     }
     light.intensity=within?13:0;
+    stroll.frame();
     if(h)light.position.set(h.x+Math.max(-12,Math.min(12,a))*.84,h.base+4.28,h.z+1.6);
   }
   function install(unlock){
+    stroll.install(unlock);
     light=new T.PointLight(0xffdda6,0,12,1.5);an.add(light);
-    try{restore(JSON.parse(localStorage.getItem(key)))}catch{}
+    try{restore(JSON.parse(localStorage.getItem(key)),true)}catch{}
+    for(const [i,h] of ateliers.entries()){
+      const entry=$(i?'chimeGo':'printGo');
+      entry.onclick=()=>{unlock();visit(halls.indexOf(h))};
+    }
     $('explore').hidden=false;
     $('explore').onclick=()=>{unlock();visit(solved()&&acquired!==15?1:0)};
     $('showAlbum').onclick=openAlbum;
@@ -251,13 +317,13 @@ function createPalaces(T){
       a.download='圆明游记·四时花笺.png';a.href=$('albumArt').toDataURL('image/png');a.click();
     };
     $('hallUse').onclick=()=>{
-      if(inside?.spot&&selected>=0&&garden.season.value!==selected&&!(acquired&(1<<selected))){
+      if(inside?.spot===11&&selected>=0&&garden.season.value!==selected&&!(acquired&(1<<selected))){
         garden.advance();return;
       }
       interact();
     };
     $('hallExit').onclick=outside;
-    $('hallRoute').onclick=()=>visit(inside?.spot?0:1);
+    $('hallRoute').onclick=()=>visit(inside?.art?(inside.spot===4?3:2):(inside?.spot?0:1));
     $('nextHall').onclick=()=>visit(1);
     $('studyScroll').onclick=()=>{preview=!preview;drawScroll()};
     $('closeScroll').onclick=closeScroll;
@@ -304,5 +370,5 @@ function createPalaces(T){
     $('bookTap').onclick=()=>Fh('help');$('mapTap').onclick=()=>Fh('book');
     $('doTap').onclick=()=>mobileAction?.();
   }
-  return {install,hide,save,restore,height,frame,camera,interact,inDoor,stick,complete,cleanShot,get sprint(){return navSprint&&!!(stick.x||stick.z)}};
+  return {install,hide,save,restore,height,frame,camera,walk:stroll.motion,interact,inDoor,stick,complete,cleanShot,get performing(){return ensemble.active},get sprint(){return navSprint&&!!(stick.x||stick.z)}};
 }

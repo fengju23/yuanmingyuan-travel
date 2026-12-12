@@ -1,9 +1,22 @@
+// The instance transform in the original world also determines walkable space.
+// The raised platform is 1.296 local units above the courtyard.
+const parkHalls = [
+  {instance:0,spot:0,title:'正大光明'},
+  {instance:5,spot:11,title:'敷春堂'},
+  {instance:2,spot:4,title:'瑶台画阁',art:'print'},
+  {instance:3,spot:5,title:'方壶乐堂',art:'music'}
+];
+
 function openHallGeometry(T, scene, units) {
-  // These two palaces share a prototype with five distant halls. Keep the
+  // Four open halls share the same mesh with three closed halls. Keep the
   // original instance data for the others, including all three visibility tiers.
   const original = units[6];
-  const selected = [0, 5];
+  const selected = parkHalls.map(h => h.instance);
   const placements = selected.map(index => new T.Matrix4().fromArray(original.ms, 16 * index));
+  placements.forEach(({elements:m},i) => {
+    const h=parkHalls[i];
+    Object.assign(h,{x:m[12],z:m[14],scale:m[0],sy:m[5],sz:m[10],base:m[13]+1.296*m[5]});
+  });
   const source = original.lods[2].geometry;
   const pos = source.attributes.position;
   const index = source.index.array;
@@ -38,7 +51,7 @@ function openHallGeometry(T, scene, units) {
     geo.setDrawRange(0, counts[level]);
     geo.boundingSphere = source.boundingSphere;
     const hall = new T.InstancedMesh(geo, model.material, placements.length);
-    hall.name = '正大光明与敷春堂 · 明间敞门';
+    hall.name = '三园四殿 · 明间敞门';
     hall.instanceMatrix.setUsage(T.DynamicDrawUsage);
     hall.frustumCulled = false;
     hall.receiveShadow = true;
@@ -176,17 +189,17 @@ function openHallGeometry(T, scene, units) {
   }
   const woodGeometry = architecture.geometry(), lightGeometry = silk.geometry();
   // The main palace's courtyard mesh already carries a monumental gilt plaque.
-  // Only Fuchun Hall lacks the sign and its backing.
+  // Give each of the remaining halls an individually lettered plaque.
   const backing = batch();
   backing.add(box, dark, vec(0, 6.57, 8.325), vec(3.08, 1.02, .17));
   for (const x of [-1.475, 1.475]) backing.add(box, gilt, vec(x, 6.57, 8.425), vec(.058, .953, .07));
   for (const y of [6.112, 7.028]) backing.add(box, gilt, vec(0, y, 8.425), vec(3, .048, .075));
   const woodMaterial = new T.MeshPhongMaterial({ vertexColors: true, specular: 0x302319, shininess: 19 });
   const silkMaterial = new T.MeshPhongMaterial({ vertexColors: true, emissive: 0xff4b0e });
-  const signMaterial = new T.MeshBasicMaterial();
+  const signs = [];
   const portals = placements.map((placement, i) => {
     const hall = new T.Group();
-    hall.name = i ? '敷春堂 · 宫灯与门扇' : '正大光明 · 宫灯与门扇';
+    hall.name = parkHalls[i].title + ' · 宫灯与门扇';
     hall.applyMatrix4(placement);
     const frameMesh = new T.Mesh(woodGeometry, woodMaterial);
     frameMesh.castShadow = frameMesh.receiveShadow = true;
@@ -194,6 +207,8 @@ function openHallGeometry(T, scene, units) {
     scene.add(hall);
     if (i === 0) return hall;
     hall.add(new T.Mesh(backing.geometry(), woodMaterial));
+    const signMaterial = new T.MeshBasicMaterial();
+    signs.push(signMaterial);
     const board = document.createElement('canvas');
     board.width = 1024;
     board.height = 320;
@@ -209,7 +224,7 @@ function openHallGeometry(T, scene, units) {
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.font = 'bold 198px KaiTi, STKaiti, "Noto Serif CJK SC", serif';
-    const text = '堂春敷';
+    const text = Array.from(parkHalls[i].title).reverse().join('');
     Array.from(text).forEach((character, k) => ctx.fillText(character, 512 + (k - (text.length - 1) / 2) * 218, 171));
     const texture = new T.CanvasTexture(board);
     texture.colorSpace = T.SRGBColorSpace;
@@ -218,12 +233,13 @@ function openHallGeometry(T, scene, units) {
     const panel = new T.Mesh(new T.PlaneGeometry(2.9, .877), signMaterial);
     panel.position.set(0, 6.57, 8.449);
     hall.add(panel);
+    if (parkHalls[i].art) addHallBanners(T, hall, parkHalls[i].art);
     return hall;
   });
   return (camera, night, time = 0) => {
     const glow = .28 + night * (.84 + .037 * Math.sin(time * 3.3));
     silkMaterial.emissiveIntensity = glow;
-    signMaterial.color.setScalar(.97 - night * .32);
+    for (const signMaterial of signs) signMaterial.color.setScalar(.97 - night * .32);
     for (let i = 0; i < portals.length; i++) {
       const portal = portals[i];
       portal.visible = camera.position.distanceToSquared(portal.position) < 160 * 160;

@@ -1,4 +1,4 @@
-function buildInterior(T,root,isSpring,paintings,flowers){
+function buildInterior(T,root,isSpring,paintings,flowers,theme){
   const {sin,cos,PI}=Math;
   const vec=(x,y,z)=>new T.Vector3(x,y,z);
   const up=vec(0,1,0);
@@ -207,7 +207,10 @@ function buildInterior(T,root,isSpring,paintings,flowers){
       }
     }
   }
-  if(!isSpring){
+  let furnishings;
+  if(theme){
+    furnishings=furnishStudio(T,root,theme,{box,post,pearl,branch,vec,desk,contact,plane,vase,art});
+  }else if(!isSpring){
     furnishHall(T,root);
     contact(0,-3.15,10.05,5.56);
     for(const i of [-1,1]){
@@ -253,6 +256,7 @@ function buildInterior(T,root,isSpring,paintings,flowers){
     data.forEach(([matrix,col],i)=>{mesh.setMatrixAt(i,matrix);mesh.setColorAt(i,col)});
     mesh.receiveShadow=true;root.add(mesh);
   }
+  return furnishings;
 }
 
 function furnishHall(T, scene) {
