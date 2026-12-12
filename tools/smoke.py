@@ -134,7 +134,34 @@ def smoke(profile, browser, url):
         call('Page.reload')
         time.sleep(1.6)
         wait(ready, 'returning to the cover')
-        click('#start')
+        click('#openGuide')
+        click('#guideTabs button:nth-child(3)')
+        click('#guideList [data-launch=axisGo]')
+        wait(lambda: js("document.querySelector('#nineAction').textContent === '前殿题签'"), 'south entrance')
+        # Walk on the ground all the way to the shore using only normal keyboard input.
+        for code, key in [('ShiftLeft', 'Shift'), ('KeyW', 'W')]:
+            call('Input.dispatchKeyEvent', type='keyDown', code=code, key=key)
+        try:
+            wait(lambda: js("document.querySelector('#nineAction').textContent === '坐看风荷'"), 'walk three halls to Houhu')
+        finally:
+            for code, key in [('KeyW', 'W'), ('ShiftLeft', 'Shift')]:
+                call('Input.dispatchKeyEvent', type='keyUp', code=code, key=key)
+        click('#nineReturn')
+        click('#nineAtlas [data-site="0"]')
+        click('#nineGo')
+        wait(lambda: js("document.querySelector('#nineAction').textContent === '前殿题签'"), 'return to the first hall')
+        click('#nineAction')
+        wait(lambda: js("document.querySelector('#nineAction').textContent === '题签'"), 'writing desk')
+        click('#nineAction')
+        wait(lambda: js("document.querySelector('#axisScroll').open && !document.querySelector('#axisConfirm').disabled"), 'painting')
+        click('#axisChoices button:nth-child(2)')
+        click('#axisConfirm')
+        assert js("document.querySelector('#axisScroll').dataset.stage === '1' && document.querySelector('#axisChoices button:nth-child(2)').getAttribute('aria-pressed') === 'true'")
+        click('#axisClose')
+        wait(lambda: js("!document.querySelector('#axisRevisit').hidden"), 'revisit desk')
+        click('#axisRevisit')
+        assert js("document.querySelector('#axisScroll').dataset.stage === '1'")
+        click('#axisClose')
         for event in ('keyDown', 'keyUp'):
             call('Input.dispatchKeyEvent', type=event, code='KeyM', key='m')
         click('#spots button:nth-child(2)')
@@ -161,9 +188,10 @@ def smoke(profile, browser, url):
             click('#guideClose')
             assert js("document.querySelector('#spots button:nth-child(5)').classList.contains('sel')")
         click('#mapGuide')
+        click('#guideTabs button:first-child')
         click('#guideList [data-launch=teaGo]')
         assert js("document.body.classList.contains('inTea13') && !document.querySelector('#guide').open")
-        print('OK: startup, artwork, activity book, Nine Isles, garden walk, map, phone layouts, 3D viewer, tea, saved progress')
+        print('OK: startup, artwork, activity book, three halls, scroll, Nine Isles, garden walk, map, phone layouts, 3D viewer, tea, saved progress')
     finally:
         if ws:
             ws.close()

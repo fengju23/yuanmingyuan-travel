@@ -1,10 +1,10 @@
 // Hooks into the same three-garden world as the original twelve seal destinations.
 function createLakeWalk(T){
   const $=id=>document.getElementById(id);
-  const atlas=createNineAtlas();
+  const atlas=createNineAtlas(),axis=createAxisRoute(T);
   const X=-851,Z=-197,Y=.52,bar=$('nineWalk');
   const stops=[
-    [-671.16,98.5,0],[-517.25,53.35,-.42],[-542.10,-76.97,.78],
+    [-671.16,106.86,0],[-517.25,53.35,-.42],[-542.10,-76.97,.78],
     [-538.39,-168.65,-.58],[-639.70,-183.86,-.02],[-714.22,-187.50,-.26],
     [-825.21,-136.09,-.42],[-841.68,-31.66,-.62],[-846.62,74.37,-.1],[-853,-164,0]
   ];
@@ -30,6 +30,7 @@ function createLakeWalk(T){
     return Y+.084;
   }
   function height(x,z){
+    const floor=axis.height(x,z);if(floor!==null)return floor;
     x-=X;z-=Z;
     if(Math.abs(x)>15.9||z<-27.2||z>29.1)return null;
     if(z>27.2&&Math.abs(x+2)>2.96)return null;
@@ -44,23 +45,25 @@ function createLakeWalk(T){
     model=buildListeningCourt(T,root);an.add(root);
   }
   function stop(){step=-1;sitting=false;previous=''}
-  function hide(){if(spot<0)return;stop();bar.hidden=true;mi()}
+  function hide(){axis.stop();if(spot<0)return;stop();bar.hidden=true;mi()}
   function go(i){
-    stop();lake.cancel();document.exitPointerLock?.();
+    stop();axis.stop();lake.cancel();document.exitPointerLock?.();
     if(i===9)setup();
-    xc(1,false);df(...stops[i]);wn=i===9?-.19:-.08;
+    xc(1,false);df(...stops[i]);wn=i===9?-.19:i===0?-.145:-.08;
     spot=i;mi();$i();Xt.play('warp');
   }
   function install(unlock){
+    $('axisGo').onclick=()=>{unlock();go(0)};
     $('springGo').onclick=()=>{unlock();go(9)};
     $('nineMapButton').onclick=()=>atlas.open(0,go,()=>{});
     $('nineReturn').onclick=()=>{
-      Wo.clear();dc=false;document.exitPointerLock?.();cancelAnimationFrame(rf);Xn='nine';
+      axis.stop();Wo.clear();dc=false;document.exitPointerLock?.();cancelAnimationFrame(rf);Xn='nine';
       atlas.open(spot<0?9:spot,go,()=>{$i()});
     };
     $('nineAction').onclick=action;
   }
   function action(){
+    if(axis.action())return;
     if(spot>=0&&spot<9){go(spot===8?9:spot+1);return}
     if(!active())return;
     if(step>=0||sitting){stop();return}
@@ -71,6 +74,7 @@ function createLakeWalk(T){
     df(...stops[9]);step=0;frac=0;
   }
   function motion(dt){
+    if(axis.motion(dt))return true;
     if(step<0&&!sitting)return false;
     if(!active()||Wo.has('KeyW')||Wo.has('KeyS')||Wo.has('KeyA')||Wo.has('KeyD')||
        Wo.has('ArrowUp')||Wo.has('ArrowDown')||Wo.has('ArrowLeft')||Wo.has('ArrowRight')||
@@ -88,6 +92,7 @@ function createLakeWalk(T){
     return true;
   }
   function camera(){
+    if(axis.camera())return true;
     if(!active())return false;
     const eye=we.y+(sitting?1.12:1.62);
     Kn.position.set(we.x,eye,we.z);
@@ -101,6 +106,7 @@ function createLakeWalk(T){
       root.visible=dist<185&&!worldPoet.active;
       if(root.visible)model.update(Kt,garden.season.value);
     }
+    if(axis.frame()){spot=0;previous='';return}
     if(active())spot=9;
     if(spot>=0&&(!active()&&(spot===9||Math.hypot(we.x-stops[spot][0],we.z-stops[spot][1])>49)
        ||ft||Pt>=0||At||_t||Nt||garden.active||worldPoet.active)){hide();spot=-1}
@@ -124,5 +130,6 @@ function createLakeWalk(T){
     $('goal').hidden=true;Nn.visible=false;
     if(spot===9)$('prompt').hidden=true;
   }
-  return {install,frame,motion,camera,height,hide,inside:inCourt};
+  return {install,frame,motion,camera,height,hide,inside:(x,z)=>inCourt(x,z)||axis.inside(x,z),
+    save:axis.save,restore:axis.restore,interact:axis.interact};
 }

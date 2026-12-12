@@ -20,6 +20,7 @@
       ['四时入画', '换季调天色，取景留影', 7, 'poetGo', 'poetMap']
     ]],
     ['风雅手作', [
+      ['一卷九洲', '穿三殿，题画钤印看后湖', 'axisArt', 'axisGo'],
       ['瑶台画阁', '进画阁，套印四时山水', 'printArt', 'printGo'],
       ['方壶乐堂', '敲编钟，弹古琴，击鼓', 'chimeArt', 'chimeGo'],
       ['灯市奇缘', '逛买卖街，选绢拼灯', 8, 'marketGo', 'marketMap'],
@@ -65,7 +66,7 @@
       }
       const resume = (home === 'post' && Pt >= 0 && !ft) || (home === 'quick' && !!ft);
       if (resume) subtitle.textContent = ft ? '继续本场竞渡' : '继续递送手中的画稿';
-      if (ft && ['post', 'visit', 'explore', 'printGo', 'chimeGo', 'springGo'].includes(home)) {
+      if (ft && ['post', 'visit', 'explore', 'printGo', 'chimeGo', 'springGo', 'axisGo'].includes(home)) {
         button.disabled = true;
         subtitle.textContent = '请先结束竞渡';
       }

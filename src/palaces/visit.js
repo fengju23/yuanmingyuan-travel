@@ -17,7 +17,7 @@ function createPalaces(T){
   const isTouch=()=>navigator.maxTouchPoints>0||matchMedia('(pointer:coarse)').matches;
   const solved=()=>angles.every(n=>n===0);
   const complete=()=>solved()&&acquired===15;
-  const save=()=>({rings:angles.slice(),flowers:acquired,prints:prints.save(),music:ensemble.save()});
+  const save=()=>({rings:angles.slice(),flowers:acquired,prints:prints.save(),music:ensemble.save(),axis:stroll.save()});
   function persist(){try{localStorage.setItem(key,JSON.stringify(save()))}catch{}}
   function restore(data,startup=false){
     if(!Array.isArray(data?.rings)||data.rings.length!==3||!data.rings.every(i=>Number.isInteger(i)&&i>=0&&i<8))return;
@@ -25,6 +25,7 @@ function createPalaces(T){
     acquired=Number.isInteger(data.flowers)&&data.flowers>=0&&data.flowers<=15?data.flowers:0;
     if(!startup&&data.prints)prints.restore(data.prints);
     if(!startup&&data.music)ensemble.restore(data.music);
+    if(!startup&&data.axis)stroll.restore(data.axis);
     lastPrompt='';persist();
   }
   function local(h,x,z){return [(x-h.x)/h.scale,(z-h.z)/h.sz]}
@@ -159,7 +160,7 @@ function createPalaces(T){
     return marks.findIndex(v=>Math.hypot(v-a,c-.22)<2.57);
   }
   function interact(){
-    if(!inside)return false;
+    if(!inside)return stroll.interact();
     if(inside.art){
       if(selected<0){yt('走到正中或两侧的案台前，再按 E。');return true}
       const room=inside, index=selected;

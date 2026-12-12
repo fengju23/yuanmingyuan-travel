@@ -1,0 +1,87 @@
+html body #axisScroll[open] {
+  --space:clamp(13px,1.6vw,20px);--rim:clamp(20px,2.6vw,34px);--ink:#1c423d;--red:#913e30;
+  display:grid!important;gap:var(--space);padding:var(--rim);margin:auto;
+  width:min(96vw,1190px,calc(134dvh + 110px));max-width:98vw;max-height:96dvh;
+  background:linear-gradient(120deg,#fff5d9,#f0e2c4);color:var(--ink);border:1px solid #d0ac72;
+  outline:1px solid #b99152aa;outline-offset:-8px;border-radius:4px;overscroll-behavior:contain;
+  box-shadow:0 24px 100px #0008,inset 0 0 40px #ae7d332b;
+}
+#axisScroll::backdrop {background:#091d20c2;backdrop-filter:blur(6px)}
+#axisScroll header {display:flex;align-items:center;justify-content:space-between;gap:8px}
+#axisHeading {font:normal clamp(32px,3.55vw,48px)/1.1 brush,KaiTi,serif;letter-spacing:.05em}
+#axisScroll button {
+  font:15px/1.55 'Microsoft YaHei','PingFang SC',sans-serif;padding:8px 13px;
+  border:1px solid #a7794669;color:var(--ink);background:#fff8ea88;
+  border-radius:3px;letter-spacing:.06em;touch-action:manipulation
+}
+#axisScroll button:disabled {opacity:.51;cursor:default}
+#axisScroll button:enabled:hover {filter:brightness(1.07);border-color:#a25c3c}
+#axisScroll :is(button,canvas):focus-visible {outline:2px solid #aa5531;outline-offset:1px}
+#axisProgress {display:flex;align-items:center;gap:10px}
+#axisProgress span {font:18px/1.6 KaiTi,STKaiti,serif;padding:1px 11px;color:#665536;border-block:1px solid #ba935a77}
+#axisProgress .finished {color:#246555}
+#axisProgress .here {background:var(--red);color:#fff0cb;border-color:var(--red)}
+#axisScroll .axisDesk {display:grid;grid-template-columns:minmax(0,1fr) max(24%,223px);gap:var(--rim);align-items:center}
+#axisCanvas {
+  display:block;width:100%;height:auto;outline:1px solid #8c6035b5;
+  background:#eddbb0;box-shadow:0 7px 20px #63412542;touch-action:manipulation
+}
+#axisCanvas.canStamp {cursor:crosshair;touch-action:none}
+#axisScroll section {display:grid;align-content:center;text-align:center;gap:var(--space)}
+#axisScroll h3 {margin:0;font:normal clamp(28px,2.5vw,36px)/1.22 brush,KaiTi,serif;color:#553625;letter-spacing:.08em}
+#axisHint {margin:0;line-height:1.7;font-size:15px;color:#625237;text-align:left}
+#axisChoices {display:grid;gap:7px}
+#axisScroll #axisChoices button {display:flex;align-items:center;justify-content:center;gap:9px;font:19px/1.45 KaiTi,STKaiti,serif}
+#axisScroll #axisChoices button[aria-pressed=true] {color:var(--ink);background:#ffe9b7;border-color:#98652c;box-shadow:inset 0 0 0 2px #fffaee,inset 0 0 0 3px #d9ae65}
+#axisScroll[data-index="0"] #axisChoices i {display:none}
+#axisScroll[data-index="1"] #axisChoices i {
+  display:grid;place-items:center;width:24px;height:24px;font:normal 17px/1 KaiTi,serif;
+  border:2px solid #ac3e2e;letter-spacing:0;color:#ac3e2e;
+}
+#axisScroll[data-index="1"] #axisChoices i::before {content:"印"}
+#axisScroll[data-index="1"] #axisChoices button:nth-child(2) i {background:#ac3e2e;color:#fff6e4}
+#axisScroll[data-index="1"] #axisChoices button:nth-child(3) i {border-radius:50%}
+#axisScroll[data-index="2"] #axisChoices i {
+  width:20px;height:20px;border:1px solid #b39057;background-color:#214f50;
+  background-image:repeating-linear-gradient(45deg,transparent 0 4px,#ffe39666 4px 5px)
+}
+#axisScroll[data-index="2"] #axisChoices button:nth-child(2) i {background-color:#ae742c}
+#axisScroll[data-index="2"] #axisChoices button:nth-child(3) i {background-color:#88372e}
+#axisScroll #axisConfirm {
+  color:#fff2d6;background:var(--red);border-color:var(--red);
+  box-shadow:inset 0 0 0 2px var(--red),inset 0 0 0 3px #f8d9a983
+}
+#axisScroll #axisPNG {background:#245348;color:#fff1d1}
+@media (orientation:portrait) and (max-width:870px),(max-width:540px) {
+  html body #axisScroll[open] {--rim:clamp(13px,3.6vw,20px);--space:clamp(8px,1.4dvh,14px);width:min(97vw,690px);outline-offset:-5px}
+  #axisScroll header {display:grid;grid-template-columns:1fr auto;gap:var(--space)}
+  #axisHeading {font-size:clamp(26px,7.7vw,36px)}
+  #axisProgress {grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:repeat(3,1fr);text-align:center;gap:4px}
+  #axisProgress span {font-size:16px;line-height:1.55}
+  #axisScroll .axisDesk {grid-template-columns:minmax(0,1fr);gap:var(--space)}
+  #axisCanvas {width:min(100%,63dvh);justify-self:center}
+  #axisChoices {grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+  #axisScroll #axisChoices button {font-size:clamp(13px,3.65vw,18px);letter-spacing:0;padding:8px 1px;gap:5px}
+  #axisScroll[data-index="2"] #axisChoices i {width:13px;height:16px}
+  #axisScroll button {font-size:14px}
+  #axisScroll h3 {font-size:24px}
+  #axisHint {text-align:center;font-size:14px;line-height:1.5}
+}
+@media (orientation:landscape) and (max-height:565px) and (min-width:541px) {
+  html body #axisScroll[open] {--space:clamp(6px,1.75dvh,10px);--rim:clamp(11px,3.5dvh,17px);outline-offset:-5px;width:min(97vw,calc(136dvh + 162px));max-height:98dvh}
+  #axisHeading {font-size:clamp(23px,7.3dvh,34px)}
+  #axisProgress {gap:5px}
+  #axisProgress span {padding:0 6px;font-size:14px}
+  #axisScroll button {font-size:14px;padding:5px 10px}
+  #axisScroll .axisDesk {grid-template-columns:minmax(0,1fr) max(29%,173px)}
+  #axisScroll h3 {font-size:23px}
+  #axisHint {font-size:13px;line-height:1.45}
+  #axisChoices {gap:4px}
+  #axisScroll #axisChoices button {font-size:16px;padding:4px 2px}
+  #axisScroll[data-index="1"] #axisChoices i {width:20px;height:20px;font-size:14px}
+}
+@media (orientation:landscape) and (max-height:346px) and (min-width:541px) {
+  #axisScroll h3 {display:none}
+  #axisScroll .axisDesk {grid-template-columns:minmax(0,1fr) max(32%,173px)}
+}
+#guideList i.axisArt::before{background:var(--axisPicture) center/cover}
