@@ -1,0 +1,34 @@
+#guideList i.gaoArt::before{background:url("../assets/images/gao.jpg") center/cover}
+#gaoScroll:not([hidden]){
+  position:fixed;z-index:42;left:50%;top:50%;transform:translate(-50%,-50%);
+  box-sizing:content-box;width:min(86vw,113vh,1320px);padding:1.4vh 2.7vh;
+  background:linear-gradient(110deg,#e0bf90,#fff0cf,#e0c398);color:#3f4838;
+  outline:1px solid #936b3c;outline-offset:-6px;pointer-events:auto;
+  font:clamp(16px,2.5vh,26px)/1.35 STKaiti,KaiTi,serif;
+  box-shadow:0 0 0 5px #552e1b,0 0 0 6px #d4ac69,0 14px 80px #141815aa;
+}
+#gaoScroll div{position:relative;margin:1.1vh 0;box-shadow:0 0 0 1px #a48555}
+#gaoScroll header,#gaoScroll footer{display:flex;justify-content:space-between;align-items:center;min-height:5vh}
+#gaoScroll header{letter-spacing:.18em}
+#gaoScroll footer{color:#725333}
+#gaoScroll button,#gaoScroll a{
+  font:inherit;background:#254d42;text-decoration:none;border:0;cursor:pointer;
+  color:#ffefcb;box-shadow:none;padding:.23em 1em;border-radius:1px
+}
+#gaoScroll button{background:#823920}
+#gaoScroll button:hover,#gaoScroll a:hover{filter:brightness(1.16)}
+
+#gaoScroll div{display:flex;aspect-ratio:3/2;background:#74502c}
+#gaoScroll div button{
+  display:block;flex:1 1 0;min-width:0;width:auto;height:auto;padding:0;margin:0;
+  background:var(--gao-picture) center/600% 100% no-repeat;border-radius:0;
+  box-shadow:inset 0 0 0 1px #643b23,inset 0 0 0 3px #ebc27a;transition:transform .18s
+}
+#gaoScroll div button:disabled{cursor:default;opacity:1;filter:none}
+#gaoScroll div:not(.complete) button:disabled{box-shadow:inset 0 0 0 5px #785939}
+#gaoScroll div button[aria-pressed=true],#gaoScroll div button:focus-visible{
+  transform:translateY(-1.3vh);box-shadow:inset 0 0 0 5px #b63c23,0 5px 12px #301e17a8;z-index:1
+}
+#gaoScroll div.complete button{box-shadow:none}
+#gaoScroll footer button{margin-left:auto;margin-right:.7em}
+#gaoScroll [hidden]{display:none}

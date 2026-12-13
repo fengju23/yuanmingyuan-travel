@@ -427,6 +427,39 @@ def smoke(profile, browser, url, phones=False):
         time.sleep(1.6)
         wait(ready, 'return from Wuling')
         assert js("localStorage.getItem('YuanMing.wuling.mist.1')==='7'")
+        # Ascend the actual gallery staircase, join the six leaves, then step away.
+        click('#openGuide')
+        click('#guideTabs button:nth-child(2)')
+        for _ in range(5):
+            click('#guideNext')
+        click('#guideList [data-launch=gaoGo]')
+        wait(lambda: js("document.querySelector('#region').textContent==='山前平川'"), 'Gao meadow')
+        call('Input.dispatchKeyEvent', type='keyDown', code='ShiftLeft', key='Shift')
+        call('Input.dispatchKeyEvent', type='keyDown', code='KeyW', key='w')
+        try:
+            for name in ('重楼前廊', '登楼木梯', '山高水长 · 上层'):
+                wait(lambda: js(f"document.querySelector('#region').textContent==='{name}'"), name)
+        finally:
+            call('Input.dispatchKeyEvent', type='keyUp', code='KeyW', key='w')
+            call('Input.dispatchKeyEvent', type='keyUp', code='ShiftLeft', key='Shift')
+        call('Input.dispatchKeyEvent', type='keyDown', code='KeyD', key='d')
+        try:
+            wait(lambda: js("document.querySelector('#region').textContent==='平川叠翠'"), 'Gao picture')
+        finally:
+            call('Input.dispatchKeyEvent', type='keyUp', code='KeyD', key='d')
+        wait(lambda: js("!document.querySelector('#gaoScroll').hidden"), 'Six leaves')
+        for n in (2, 4, 3, 5, 4, 5):
+            click(f'#gaoScroll div button:nth-child({n})')
+        assert js("!document.querySelector('#gaoScroll a').hidden")
+        call('Input.dispatchKeyEvent', type='keyDown', code='KeyA', key='a')
+        try:
+            wait(lambda: js("document.querySelector('#gaoScroll').hidden"), 'Step away from the panels')
+        finally:
+            call('Input.dispatchKeyEvent', type='keyUp', code='KeyA', key='a')
+        call('Page.reload')
+        time.sleep(1.6)
+        wait(ready, 'return from Gao')
+        assert js("localStorage.getItem('YuanMing.gao.panels.1')==='012345'")
         # Walk past the desks at Bitong without opening them. The same
         # walk checks the door cutouts at the three smaller hall placements.
         click('#openGuide')
@@ -635,7 +668,7 @@ def smoke(profile, browser, url, phones=False):
         click('#guideTabs button:first-child')
         click('#guideList [data-launch=teaGo]')
         assert js("document.body.classList.contains('inTea13') && !document.querySelector('#guide').open")
-        print('OK: startup, artwork, activity book, free walk, Ciyun stairs, forecourt, Bitong bridge and halls, Sky pavilion and scroll, Apricot irrigation, Tan fishpond, Rugu stairs and scroll, Changchun crane card, Wanfang east bridge and silk, Wuling bridges and mist, Tianran Tuhua, West gallery, Louyue, Huayue, three halls, scroll, Nine Isles, garden walk, map, Qianhu ferry, Qinzheng, 3D viewer, tea, saved progress')
+        print('OK: startup, artwork, activity book, free walk, Ciyun stairs, forecourt, Bitong bridge and halls, Sky pavilion and scroll, Apricot irrigation, Tan fishpond, Rugu stairs and scroll, Changchun crane card, Wanfang east bridge and silk, Wuling bridges and mist, Gao staircase and panels, Tianran Tuhua, West gallery, Louyue, Huayue, three halls, scroll, Nine Isles, garden walk, map, Qianhu ferry, Qinzheng, 3D viewer, tea, saved progress')
     finally:
         if ws:
             ws.close()
