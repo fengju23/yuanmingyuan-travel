@@ -180,7 +180,7 @@ function createPeonyRoute(T){
     if(!active()||moving.some(k=>Wo.has(k))||abs(palace.stick.x)+abs(palace.stick.z)>.1){stop();return false}
     if(seat)return true;
     const a=origin,b=queue[0],delta=Math.atan2(Math.sin(b[2]-a[2]),Math.cos(b[2]-a[2]));
-    elapsed+=dt/Math.max(.38,abs(delta)*.35,distance(a,b)/3.64);
+    elapsed+=dt/Math.max(.38,abs(delta)*.35,distance(a,b)/gardenStride.walk);
     const u=Math.min(1,elapsed),v=u*u*(3-2*u);
     const x=a[0]+(b[0]-a[0])*u,z=a[1]+(b[1]-a[1])*u,y=mt.ground(x,z);
     if(y>we.y+.82||y<-.4){stop();yt('前面有阻挡，请回到石路上。');return false}
@@ -204,7 +204,7 @@ function createPeonyRoute(T){
       const zoom=Math.max((10-nearHall)/4.3,(8.5-nearWest)/4,(6-galleryDistance)/3.8);
       return courtyardCamera(zoom,seat?1.12:west?1.43:1.59);
     }
-    const eye=we.y+(seat?1.12:west?1.43:1.59);
+    const eye=we.y+gardenEye(seat?1.12:west?1.43:1.59);
     Kn.position.set(we.x,eye,we.z);
     Kn.lookAt(we.x+Math.sin(xt)*Math.cos(wn),eye-Math.sin(wn),we.z-Math.cos(xt)*Math.cos(wn));
     pt.root.visible=false;return true;

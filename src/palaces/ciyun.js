@@ -76,7 +76,7 @@ function createCiyunRoute(T){
     const s=palace.stick.x+key('KeyD')-key('KeyA')+key('ArrowRight')-key('ArrowLeft');
     let x=(we.x-X)/S,z=(we.z-Z)/S,h=(we.y-Y)/S;
     if(oct(x,z)>5.65)h=decks[0]; // A jump onto the outer plinth lands on stone.
-    const pace=(palace.sprint||key('ShiftLeft')||key('ShiftRight'))?3.55:2.32;
+    const pace=(palace.sprint||key('ShiftLeft')||key('ShiftRight'))?2.61:1.65;
     const rate=pace*min(dt,.055)/max(1,hypot(f,s));
     const dx=(f*sin(xt)+s*cos(xt))*rate,dz=(s*sin(xt)-f*cos(xt))*rate;
     const fromX=x,fromZ=z;

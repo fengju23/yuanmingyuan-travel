@@ -25,7 +25,8 @@
       ['御苑生灵', '寻鹿观鹭，拍照集册', 6, 'wildGo', 'wildMap'],
       ['四时入画', '换季调天色，取景留影', 7, 'poetGo', 'poetMap'],
       ['花月长卷', '穿月门，展卷赏花', 'huayueArt', 'huayueGo'],
-      ['西楼四时', '登楼看湖，集花鸟四屏', 'xilouArt', 'xilouGo']
+      ['西楼四时', '登楼看湖，集花鸟四屏', 'xilouArt', 'xilouGo'],
+      ['桐院听雨', '过木桥，听桐叶与檐声', 'tongyuArt', 'tongyuGo']
     ]],
     ['风雅手作', [
       ['重门春晓', '穿宫门，看沙盘，拆梁架', 'forecourtArt', 'forecourtGo'],
@@ -75,7 +76,7 @@
       }
       const resume = (home === 'post' && Pt >= 0 && !ft) || (home === 'quick' && !!ft);
       if (resume) subtitle.textContent = ft ? '继续本场竞渡' : '继续递送手中的画稿';
-      if (ft && ['post', 'visit', 'explore', 'printGo', 'chimeGo', 'springGo', 'axisGo', 'peonyGo', 'tianGo', 'bitongGo', 'ciyunGo', 'forecourtGo', 'qianhuGo', 'qinGo', 'huayueGo', 'xilouGo'].includes(home)) {
+      if (ft && ['post', 'visit', 'explore', 'printGo', 'chimeGo', 'springGo', 'axisGo', 'peonyGo', 'tianGo', 'bitongGo', 'ciyunGo', 'forecourtGo', 'qianhuGo', 'qinGo', 'huayueGo', 'xilouGo', 'tongyuGo'].includes(home)) {
         button.disabled = true;
         subtitle.textContent = '请先结束竞渡';
       }

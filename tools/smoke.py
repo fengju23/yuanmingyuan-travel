@@ -208,6 +208,24 @@ def smoke(profile, browser, url, phones=False):
         call('Page.reload')
         time.sleep(1.6)
         wait(ready, 'returning from Qinzheng')
+        # Walk across the existing channel to the new gatehouse. Leave the
+        # centreline clear for visitors who do not stop at the listening desk.
+        click('#openGuide')
+        click('#guideTabs button:nth-child(2)')
+        for _ in range(3):
+            click('#guideNext')
+        click('#guideList [data-launch=tongyuGo]')
+        wait(lambda: js("document.body.classList.contains('freeGarden')"), 'Bitong riverbank')
+        call('Input.dispatchKeyEvent', type='keyDown', code='KeyW', key='w')
+        try:
+            for region in ('桐溪木桥', '桐荫门', '书院西庭'):
+                wait(lambda: js("document.querySelector('#region').textContent === " + json.dumps(region)), region)
+                assert js("document.querySelector('#tongRain').hidden")
+        finally:
+            call('Input.dispatchKeyEvent', type='keyUp', code='KeyW', key='w')
+        call('Page.reload')
+        time.sleep(1.6)
+        wait(ready, 'returning from Tongyin gate')
         # Walk past the desks at Bitong without opening them. The same
         # walk checks the door cutouts at the three smaller hall placements.
         click('#openGuide')
@@ -416,7 +434,7 @@ def smoke(profile, browser, url, phones=False):
         click('#guideTabs button:first-child')
         click('#guideList [data-launch=teaGo]')
         assert js("document.body.classList.contains('inTea13') && !document.querySelector('#guide').open")
-        print('OK: startup, artwork, activity book, free walk, Ciyun stairs, forecourt, Bitong, Tianran Tuhua, West gallery, Louyue, Huayue, three halls, scroll, Nine Isles, garden walk, map, Qianhu ferry, Qinzheng, 3D viewer, tea, saved progress')
+        print('OK: startup, artwork, activity book, free walk, Ciyun stairs, forecourt, Bitong bridge and halls, Tianran Tuhua, West gallery, Louyue, Huayue, three halls, scroll, Nine Isles, garden walk, map, Qianhu ferry, Qinzheng, 3D viewer, tea, saved progress')
     finally:
         if ws:
             ws.close()

@@ -61,3 +61,26 @@
   #bitongDesk .btTitle button{font-size:14px;padding-inline:6px}
 }
 @media(prefers-reduced-motion:reduce){#bitongDesk{animation:none}}
+
+#guideList i.tongyuArt::before{
+  background:url("../assets/images/tongyu.jpg") 40% 56%/cover;
+}
+#tongRain:not([hidden]){
+  position:fixed;z-index:42;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:min(79vw,124vh,1070px);box-sizing:border-box;padding:16px 26px 14px;
+  color:#332b1d;pointer-events:auto;font:17px/1.55 'KaiTi','STKaiti',serif;
+  background:linear-gradient(112deg,#dac092,#fcf3db 52%,#e9d4ab);
+  outline:1px solid #8c6134;outline-offset:-8px;box-shadow:0 16px 78px #1b130fa6;
+}
+#tongRain header{display:flex;align-items:center;gap:18px;padding:0 0 10px}
+#tongRain strong{color:#18493e;font-size:1.52em;letter-spacing:.14em}
+#tongRain header span,#tongRain p{color:#705533;font-size:15px}
+#tongRain p{text-align:center;margin:10px 0 3px}
+#tongRain .tongSilk{box-shadow:0 0 0 2px #b28e51;aspect-ratio:2}
+#tongRain img{display:block;width:100%;height:100%}
+#tongRain button{font:inherit;cursor:pointer;color:#733b28;border:1px solid #ae865c;background:#f6e9cd80;padding:5px 15px}
+#tongRain .tongClose{margin-left:auto;font-size:15px}
+#tongRain .tongMix{display:flex;gap:13px;justify-content:center;margin-top:16px}
+#tongRain button:hover{border-color:#7e3621}
+#tongRain button[data-gain="1"]{background:#bdd2b9;color:#1e433c;border-color:#5e8976}
+#tongRain button[data-gain="2"]{background:#245248;color:#fff0cb;border-color:#174439}

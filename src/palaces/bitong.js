@@ -1,31 +1,52 @@
+// Keep all three centres and the gallery openings. Only the study shells grow,
+// so a visitor can walk around the original desks on both sides.
+const bitongSize=[.735,.755,1.03];
+function fitBitong(T,units){
+  const source=units[7];
+  for(const slot of [35,36,37]){
+    const offset=slot*16,m=new T.Matrix4().fromArray(source.ms,offset);
+    m.elements[0]=bitongSize[0];m.elements[5]=bitongSize[1];m.elements[10]=bitongSize[2];
+    m.toArray(source.ms,offset);
+    source.ctr[slot]=source.lods[2].geometry.boundingSphere.clone().applyMatrix4(m);
+  }
+}
+
 // Three open reading rooms and both existing side galleries in one continuous world.
 function createBitongRoute(T){
   const $=id=>document.getElementById(id),{sin,cos,abs,hypot,PI}=Math;
-  const X=-549.9,Z=-200.22,base=.03499+.696*.7,rooms=[14,0,-14];
+  const [sx,sy,sz]=bitongSize;
+  const {X,Z}=tongCourt,base=.03499+.696*sy,rooms=[14,0,-14];
   const names=['碧桐书院','听雨堂','藏书斋'],tasks=['摘句','拓叶','装订'];
-  const trees=[[-3.34,9.38],[4.42,5.32],[3.18,-9.35],[-4.52,-5.31]];
+  const trees=[[-4.72,8.97],[5.37,5.61],[4.69,-9.05],[-5.14,-5.64]];
   const image=new Image();image.src='assets/images/bitong.jpg';
   const book=createBitongBook(image),bar=$('nineWalk');
-  const near=(x,z)=>abs(x-X)<14.85&&z>Z-28.6&&z<Z+27.4;
+  const west=createTongCourt(T);
+  const near=(x,z)=>abs(x-X)<14.85&&z>Z-31.35&&z<Z+27.4||west.near(x-X,z-Z);
   const active=()=>!_t&&!Nt&&!At&&!ft&&!ln&&Pt<0&&!worldPoet.active&&!garden.active&&near(we.x,we.z);
   const desks=createNearbyDesk(book,active);
   const set=(id,t)=>{if($(id).textContent!==t)$(id).textContent=t};
   let root,court,focused=false,lastDrop=-1;
   const studios=[],crowns=[];
   function inside(x,z){
-    return abs(x-X)<6.22&&rooms.some(d=>abs(z-Z-d)<1.98);
+    return west.inside(x-X,z-Z)||abs(x-X)<6.22&&rooms.some(d=>abs(z-Z-d)<3.1*sz);
   }
   function height(x,z){
     if(!near(x,z))return null;
     x-=X;z-=Z;
+    const floor=west.height(x,z);
+    if(floor!==null)return floor;
     const w=abs(x);
-    if(z< -18.18&&court)return court.height(x,z+14);
+    if(z< -20.32&&court){
+      const stone=court.height(x,z+16.23);
+      return stone===null?null:stone+.09;
+    }
     for(const center of rooms){
-      const d=abs(z-center)/.63,u=w/.735;
+      const d=abs(z-center)/sz,u=w/sx;
       if(d>6.12||u>10.51)continue;
       if(u<1.12&&d<4.34)return base;
       if(d<2.55&&u<8.08){
-        if(abs(u-4.75)<1.78&&d<.82)return 4;
+        if(abs(u-4.75)<1.78&&abs(z-center)<.529)return 4;
+        if(u>2.25&&u<7.48&&z-center< -2.28*sz)return 4;
         return base;
       }
       if(d<3.15&&u<8.64)return 4;
@@ -34,7 +55,7 @@ function createBitongRoute(T){
         if(abs(u-10.07)<.22&&(d<.22||abs(d-2.87)<.22))return 4;
         return base;
       }
-      if(u<2.016&&d<6.1)return .035+.7*(d<5.04?.68:d<5.38?.51:d<5.72?.34:.17);
+      if(u<2.016&&d<6.1)return .035+sy*(d<5.04?.68:d<5.38?.51:d<5.72?.34:.17);
     }
     for(const [a,b] of trees)if((x-a)**2+(z-b)**2<.61)return 4;
     const gap=abs(abs(z)-7.35),cross=abs(w-10.5);
@@ -51,7 +72,7 @@ function createBitongRoute(T){
       return .298;
     }
     if(gap<.824&&w<8.66)return .076;
-    if(w<1.293&&z> -18.24&&z<25.1)return .079;
+    if(w<1.293&&z> -20.47&&z<25.1)return .079;
     return null;
   }
   function setup(){
@@ -60,14 +81,15 @@ function createBitongRoute(T){
       const g=new T.Group();g.name=name;g.position.set(x,y,z);root.add(g);return g;
     }
     rooms.forEach((z,i)=>{
-      const g=group(names[i],0,base,z);g.scale.set(.735,.7,.63);
+      const g=group(names[i],0,base,z);g.scale.set(sx,sy,sz);
       studios.push([g,furnishBitong(T,g,i,image)]);
     });
     trees.forEach(([x,z],i)=>crowns.push(growBitong(T,group('庭梧',x,0,z),i)));
-    court=buildRainCourt(T,group('竹引清泉',0,0,-14));
+    court=buildRainCourt(T,group('竹引清泉',0,.09,-16.23));
+    west.build(root);
     const blocks=[],stone=[0xbcb9a4,0xb2b29f,0xc0baaa,0xb9b7aa];
     const brick=(c,x,y,z,w,h,d,a=0)=>blocks.push([c,x,y,z,w,h,d,a]);
-    for(const [a,b] of [[-18.24,-17.81],[-10.19,-3.81],[3.81,10.19],[17.81,25.08]]){
+    for(const [a,b] of [[-20.47,-20.26],[-7.74,-6.26],[6.26,7.74],[20.26,25.08]]){
       const count=Math.ceil((b-a)/.64),dz=(b-a)/count;
       for(let i=0;i<count;i++){
         const z=a+(i+.5)*dz;
@@ -107,11 +129,12 @@ function createBitongRoute(T){
   }
   function desk(){
     if(abs(we.x-X+3.491)>1.82)return -1;
-    return rooms.findIndex(z=>abs(we.z-Z-z)<1.557);
+    return rooms.findIndex(z=>abs(we.z-Z-z)<1.56);
   }
-  function stop(){desks.hide();book.close()}
+  function stop(){west.stop();desks.hide();book.close()}
   function action(){
     if(!active()||Ji||Xn||Vo!=='play')return false;
+    if(west.action())return true;
     const i=desk();if(i<0)return false;
     if(book.visible())book.close();
     else desks.open(i);
@@ -120,10 +143,10 @@ function createBitongRoute(T){
   function camera(){
     if(!active())return false;
     const x=abs(we.x-X),z=we.z-Z;
-    const factor=Math.min((14.85-x)/3.2,(27.4-z)/6.1,(28.6+z)/3);
-    // Low eaves in the scaled pavilions need extra headroom on both sides.
-    const eave=Math.max(...rooms.map(d=>Math.min(1,(4.23-abs(z-d))/1.36,(9.22-x)/2.1)));
-    return courtyardCamera(factor,1.56-.189*Math.max(0,eave));
+    const factor=Math.min((14.85-x)/3.2,(27.4-z)/6.1,(31.35+z)/3);
+
+    const blend=west.camera(we.x-X,z);
+    return courtyardCamera(Math.max(factor,blend),1.57);
   }
   function frame(){
     const range=hypot(we.x-X,we.z-Z);
@@ -133,6 +156,7 @@ function createBitongRoute(T){
       root.visible=range<112&&!worldPoet.active;
       if(root.visible){
         const night=Li(.52-sin((gn-6)*PI/12)*3.5,0,1);
+        west.draw(Kt,season,night);
         court.update(Kt,season,night);
         for(const update of crowns)update(Kt,season,night);
         for(const [i,[g,update]] of studios.entries()){
@@ -145,17 +169,24 @@ function createBitongRoute(T){
       return false;
     }
     focused=true;
-    const x=we.x-X,z=we.z-Z,h=rooms.findIndex(d=>abs(z-d)<1.97&&abs(x)<6.16),i=desk();
+    const x=we.x-X,z=we.z-Z,h=rooms.findIndex(d=>abs(z-d)<3.08*sz&&abs(x)<6.16),i=desk();
     const guide=gardenGuides(),quiet=!Ji&&!Xn&&Vo==='play';
+    const label=west.frame(x,z);
+    if(label){
+      desks.hide();set('region',label);$('goal').hidden=true;$('prompt').hidden=true;Nn.visible=false;
+      bar.hidden=!guide||!quiet||!west.offer();
+      if(!bar.hidden){set('nineAction','听雨');set('mission',label);set('tip','按 E 调整雨声，走开即收起。')}
+      return true;
+    }
     if(!guide)desks.update(i);
     else if(i<0||!quiet||hypot(on.x,on.z)>.23)desks.hide();
     const tick=Math.floor(Kt*.626*3);
-    if(tick!==lastDrop&&season!==3&&z< -18.5&&abs(z+22.1)<3.58&&abs(x)<4.83&&quiet){
+    if(tick!==lastDrop&&season!==3&&z< -20.6&&abs(z+24.33)<3.58&&abs(x)<4.83&&quiet){
       if(tick%3===0)Xt.play('porcelainL');
       if(tick%3===2)Xt.play('porcelainR');
     }
     lastDrop=tick;
-    const place=h>=0?names[h]:z< -18?'竹引清泉':abs(x)>9?'书院回廊':z<10.2?'梧桐庭':'书院南径';
+    const place=h>=0?names[h]:z< -20.28?'竹引清泉':abs(x)>9?'书院回廊':z<10.2?'梧桐庭':'书院南径';
     set('region',place);$('goal').hidden=true;$('prompt').hidden=true;Nn.visible=false;
     bar.hidden=!guide||!quiet||book.visible()||i<0;
     if(guide){

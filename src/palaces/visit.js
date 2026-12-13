@@ -86,8 +86,8 @@ function createPalaces(T){
       }
     }
     if(!inDoor(we.x,we.z))return false;
-    Kn.position.set(we.x,we.y+1.63,we.z);
-    Kn.lookAt(we.x+Math.sin(xt)*Math.cos(wn),we.y+1.63-Math.sin(wn),we.z-Math.cos(xt)*Math.cos(wn));
+    Kn.position.set(we.x,we.y+gardenEye(1.63),we.z);
+    Kn.lookAt(we.x+Math.sin(xt)*Math.cos(wn),we.y+gardenEye(1.63)-Math.sin(wn),we.z-Math.cos(xt)*Math.cos(wn));
     pt.root.visible=false;return true;
   }
   function models(h){

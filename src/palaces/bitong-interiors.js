@@ -12,6 +12,9 @@ function furnishBitong(T,room,index,image){
   const id=new T.Quaternion(),block=new T.BoxGeometry(),ball=new T.SphereGeometry(1,8,5);
   const shaft=new T.CylinderGeometry(1,1,1,8),disk=new T.CylinderGeometry(1,1,1,28);
   // Furniture and the lit paper of the lanterns have independent materials.
+  // Keep the old book, screen and table dimensions independent of the room.
+  let furnishing=false;
+  const fixY=.7/bitongSize[1],fixZ=.63/bitongSize[2];
   function batch(){
     const pts=[],ns=[],rgb=[],ids=[];
     function put(g,c,x,y,z,w,h,d,q=id){
@@ -20,7 +23,11 @@ function furnishBitong(T,room,index,image){
       for(let i=0;i<position.count;i++){
         P.fromBufferAttribute(position,i);P.set(P.x*w,P.y*h,P.z*d).applyQuaternion(q);
         N.fromBufferAttribute(normal,i);N.set(N.x/w,N.y/h,N.z/d).normalize().applyQuaternion(q);
-        pts.push(P.x+x,P.y+y,P.z+z);ns.push(N.x,N.y,N.z);rgb.push(C.r,C.g,C.b);
+        if(furnishing){
+          pts.push(P.x+x,(P.y+y)*fixY,(P.z+z)*fixZ);
+          N.y/=fixY;N.z/=fixZ;N.normalize();
+        }else pts.push(P.x+x,P.y+y,P.z+z);
+        ns.push(N.x,N.y,N.z);rgb.push(C.r,C.g,C.b);
       }
       for(const i of g.index.array)ids.push(offset+i);
     }
@@ -86,7 +93,8 @@ function furnishBitong(T,room,index,image){
   function print(corners,x=0,y=0,w=1536,h=1024){
     const a=points.length/3;
     for(let i=0;i<4;i++){
-      points.push(...corners[i]);
+      const [a,b,c]=corners[i];
+      points.push(a,furnishing?b*fixY:b,furnishing?c*fixZ:c);
       uv.push((x+(i>1?w-2:2))/1536,1-(y+(i===1||i===2?h-2:2))/1536);
     }
     faces.push(a,a+1,a+2,a,a+2,a+3);
@@ -396,6 +404,7 @@ function furnishBitong(T,room,index,image){
   }
 
   roomShell();scrolls();backRack();
+  furnishing=true;
   const y=[1.16,1.02,1.13][index];
   table(west,y);
   [poem,water,binding][index](west,y);

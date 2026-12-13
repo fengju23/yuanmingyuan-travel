@@ -19,6 +19,11 @@ def measure(data, groups, group, slot):
     if not 0 <= slot < copies:
         raise ValueError(f'{title} has {copies} placements')
     m = struct.unpack_from('<16f', data, matrices + slot * 64)
+    if group == 7 and 35 <= slot <= 37:
+        source = (ROOT / 'src/palaces/bitong.js').read_text(encoding='utf8')
+        plan = source.split('const bitongSize=', 1)[1].split(';', 1)[0]
+        m = list(m)
+        m[0], m[5], m[10] = map(float, plan.strip('[]').split(','))
     if group == 7 and 38 <= slot <= 41:
         source = (ROOT / 'src/palaces/qinzheng.js').read_text(encoding='utf8')
         plan = json.loads(source.split('const qinSizes=', 1)[1].split(';', 1)[0])

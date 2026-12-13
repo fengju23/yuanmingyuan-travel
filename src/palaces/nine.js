@@ -5,7 +5,7 @@ function createLakeWalk(T){
   const X=-851,Z=-197,Y=.52,bar=$('nineWalk');
   const stops=[
     [-671.16,106.86,0],[-517.25,53.35,-.42],[-524.52,-75.96,0],
-    [-549.9,-174.22,0],[-639.44,-178.16,0],[-714.22,-187.50,-.26],
+    [-549.9,-171.74,0],[-639.44,-178.16,0],[-714.22,-187.50,-.26],
     [-825.21,-136.09,-.42],[-841.68,-31.66,-.62],[-846.62,74.37,-.1],[-853,-164,0]
   ];
   const names=['九洲清晏','镂月开云','天然图画','碧桐书院','慈云普护','上下天光','杏花春馆','坦坦荡荡','茹古涵今','听泉别院'];
@@ -77,6 +77,10 @@ function createLakeWalk(T){
       xc(0,false);df(-662.7,406.44,0);wn=-.089;mi();$i();Xt.play('warp');
     };
     $('ciyunGo').onclick=()=>{unlock();go(4)};
+    $('tongyuGo').onclick=()=>{
+      unlock();hide();spot=-1;lake.cancel();document.exitPointerLock?.();
+      xc(1,false);df(tongCourt.X+tongCourt.gate.x,tongCourt.Z+56.4,0);wn=-.095;mi();$i();Xt.play('warp');
+    };
     $('bitongGo').onclick=()=>{unlock();go(3)};
     $('xilouGo').onclick=()=>{
       unlock();hide();spot=-1;lake.cancel();document.exitPointerLock?.();
@@ -113,7 +117,7 @@ function createLakeWalk(T){
        Math.abs(palace.stick.x)+Math.abs(palace.stick.z)>.1){stop();return false}
     if(sitting)return true;
     const a=walk[step],b=walk[step+1];
-    frac+=dt/Math.max(.95,Math.hypot(a[0]-b[0],a[1]-b[1])/2.26);
+    frac+=dt/Math.max(.95,Math.hypot(a[0]-b[0],a[1]-b[1])/gardenStride.walk);
     const u=Math.min(1,frac),v=u*u*(3-2*u);
     const x=a[0]+(b[0]-a[0])*u,z=a[1]+(b[1]-a[1])*u;
     we.set(X+x,surface(x,z),Z+z);
@@ -127,7 +131,7 @@ function createLakeWalk(T){
     if(axis.camera()||peony.camera()||tian.camera()||bitong.camera()||ciyun.camera()||forecourt.camera()||qianhu.camera()||qin.camera())return true;
     if(!active())return false;
     if(!gardenGuides())return courtyardCamera(Math.min((33.6-we.z+Z)/5,(15.65-Math.abs(we.x-X))/2.3),sitting?1.12:1.62);
-    const eye=we.y+(sitting?1.12:1.62);
+    const eye=we.y+gardenEye(sitting?1.12:1.62);
     Kn.position.set(we.x,eye,we.z);
     Kn.lookAt(we.x+Math.sin(xt)*Math.cos(wn),eye-Math.sin(wn),we.z-Math.cos(xt)*Math.cos(wn));
     pt.root.visible=false;return true;

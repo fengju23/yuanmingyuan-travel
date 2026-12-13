@@ -1,3 +1,8 @@
+// One on-foot scale for outfits, the walking camera and clearance probes.
+// Keep horses, boats and the detached flying camera at their original size.
+const gardenStride=Object.freeze({scale:.8,walk:2.16,inside:1.34,run:5.45,radius:.192,probe:.104});
+function gardenEye(height){return height*gardenStride.scale}
+
 // Free exploration is the default. The route helper is available only by opt-in in the journal.
 const routePreference=document.getElementById('gardenGuides');
 function gardenGuides(){return routePreference.checked}
@@ -45,12 +50,12 @@ function createNearbyDesk(sheet,visible){
 function courtyardCamera(weight,eye=1.59){
   if(weight<=0)return false;
   const t=Math.min(1,weight),u=t*t*(3-2*t);
-  const y=we.y+(Rs?eye:1.19+(eye-1.19)*u);
+  const y=we.y+gardenEye(Rs?eye:1.19+(eye-1.19)*u);
   const a=-Math.sin(xt)*Math.cos(wn),b=Math.cos(xt)*Math.cos(wn),p=Math.sin(wn);
   let gap=Rs?.02:Ho*(1-u)+.02*u;
   for(let d=.25;d<gap;d+=.19)if(mt.ground(we.x+d*a,we.z+d*b)>y+d*p-.2){gap=Math.max(.13,d-.17);break}
   Kn.position.set(we.x+gap*a,Math.max(-.32,y+gap*p),we.z+gap*b);
   Kn.lookAt(we.x-a*.2,y-p*.2,we.z-b*.2);
-  pt.root.visible=!Rs&&gap>1.03;
+  pt.root.visible=!Rs&&gap>1.55;
   return true;
 }

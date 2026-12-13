@@ -207,7 +207,7 @@ function createAxisRoute(T){
     if(!active()||movement.some(k=>Wo.has(k))||abs(palace.stick.x)+abs(palace.stick.z)>.1){stop();return false}
     if(seated)return true;
     const b=route[0],a=from,dx=b[0]-a[0],dz=b[1]-a[1];
-    time+=dt/Math.max(.51,Math.hypot(dx,dz)/3.84);
+    time+=dt/Math.max(.51,Math.hypot(dx,dz)/gardenStride.walk);
     const u=Math.min(1,time),v=u*u*(3-2*u),x=X+a[0]+dx*u,z=a[1]+dz*u;
     const ground=mt.ground(x,z);
     if(ground>we.y+.8){stop();yt('请回到正门或中间的石路上，再继续引路。');return false}
@@ -224,7 +224,7 @@ function createAxisRoute(T){
       const zoom=Math.min((101-we.z)/5,(14-radius)/2.5);
       return courtyardCamera(zoom,seated?1.09:1.62);
     }
-    const eye=we.y+(seated?1.09:1.62);
+    const eye=we.y+gardenEye(seated?1.09:1.62);
     Kn.position.set(we.x,eye,we.z);
     Kn.lookAt(we.x+Math.sin(xt)*Math.cos(wn),eye-Math.sin(wn),we.z-Math.cos(xt)*Math.cos(wn));
     pt.root.visible=false;return true;
