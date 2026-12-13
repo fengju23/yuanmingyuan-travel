@@ -118,7 +118,16 @@ def smoke(profile, browser, url):
         click('#roster14 button:nth-child(3)')
         assert js("document.querySelector('#fullName14').innerText === '祝伯'")
         click('#switch15')
+        assert not js("document.querySelector('#gardenGuides').checked")
         click('#visit14')
+        wait(lambda: js("document.body.classList.contains('freeShops')"), 'tea house approach')
+        assert not js("document.querySelector('#teaNear').offsetWidth")
+        call('Input.dispatchKeyEvent', type='keyDown', code='KeyW', key='w')
+        try:
+            wait(lambda: js("document.querySelector('#teaNear').offsetWidth > 0"), 'walk into tea house')
+        finally:
+            call('Input.dispatchKeyEvent', type='keyUp', code='KeyW', key='w')
+        click('#teaNear')
         wait(lambda: js("!document.querySelector('#teaPlay').hidden"), 'tea house')
         click('#teaPicks button:nth-child(4)')
         assert js("document.querySelector('#teaSeq').innerText.includes('添火')")
@@ -127,6 +136,20 @@ def smoke(profile, browser, url):
         call('Page.reload')
         time.sleep(1.6)
         wait(ready, 'reloading')
+        # Check the default free visit and the opt-in guided route in the same profile.
+        click('#openGuide')
+        click('#guideTabs button:nth-child(2)')
+        click('#guideList [data-launch=peonyGo]')
+        wait(lambda: js("document.body.classList.contains('freeGarden')"), 'Louyue entrance')
+        assert js("document.querySelector('#nineWalk').hidden && !document.querySelector('#peonyBook').open")
+        for event in ('keyDown', 'keyUp'):
+            call('Input.dispatchKeyEvent', type=event, code='KeyH', key='h')
+        wait(lambda: js("document.querySelector('#gardenGuides').offsetWidth > 0"), 'journal')
+        click('#gardenGuides')
+        call('Page.reload')
+        time.sleep(1.6)
+        wait(ready, 'guide preference')
+        assert js("document.querySelector('#gardenGuides').checked")
         click('#teaGo')
         click('#teaIn')
         click('#teaIn')
@@ -134,6 +157,24 @@ def smoke(profile, browser, url):
         call('Page.reload')
         time.sleep(1.6)
         wait(ready, 'returning to the cover')
+        click('#openGuide')
+        click('#guideTabs button:nth-child(2)')
+        click('#guideList [data-launch=peonyGo]')
+        wait(lambda: js("document.querySelector('#nineAction').textContent === '去正殿'"), 'garden path')
+        click('#nineAction')
+        wait(lambda: js("document.querySelector('#nineAction').textContent === '入画寻芳'"), 'flower table')
+        click('#nineAction')
+        wait(lambda: js("document.querySelector('#peonyBook').open"), 'artwork')
+        for fx, fy in [(.275, .624), (.403, .45), (.242, .277), (.281, .056)]:
+            js('''(() => {
+              const el=document.querySelector('#peonyPainting'),r=el.getBoundingClientRect();
+              el.dispatchEvent(new MouseEvent('click',{clientX:r.left+%s*r.width,clientY:r.top+%s*r.height}));
+            })()''' % (fx, fy))
+        assert js("document.querySelector('#peonyPage').textContent.includes('4 / 4')")
+        click('#peonyClose')
+        call('Page.reload')
+        time.sleep(1.6)
+        wait(ready, 'returning from Louyue')
         click('#openGuide')
         click('#guideTabs button:nth-child(3)')
         click('#guideList [data-launch=axisGo]')
@@ -191,7 +232,7 @@ def smoke(profile, browser, url):
         click('#guideTabs button:first-child')
         click('#guideList [data-launch=teaGo]')
         assert js("document.body.classList.contains('inTea13') && !document.querySelector('#guide').open")
-        print('OK: startup, artwork, activity book, three halls, scroll, Nine Isles, garden walk, map, phone layouts, 3D viewer, tea, saved progress')
+        print('OK: startup, artwork, activity book, free walk, Louyue, three halls, scroll, Nine Isles, garden walk, map, phone layouts, 3D viewer, tea, saved progress')
     finally:
         if ws:
             ws.close()

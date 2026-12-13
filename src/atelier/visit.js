@@ -4,6 +4,7 @@ function makeAtelier8(T){
   const X=62.57,Z=-86.16,Y=.083,eye=new T.Vector3(),target=new T.Vector3();
   let step='',room,brush,quiet=false,paint=0,drafts=[[],[],[]],lamp=false,opening=0,latched=0,dayHour=15.76;
   let oldFov=57,pitch=0,angle=0,x=0,z=8.4,drag,stick=[0,0],canOpen=false,tool=0,tone=0,mirror=true;
+  let atTable=false;
   let fabrics13=[0,0,0];const save=()=>({index:paint,drafts,fabrics13});
   function store(){
     try{localStorage.setItem(key,JSON.stringify(save()));$('aSaved').textContent='本机已存 · '+drafts[paint].length+' 笔'}
@@ -113,9 +114,20 @@ function makeAtelier8(T){
   function inspect(){screen('desk')}
   function windowView(){screen('window')}
   function draw(){screen('draw')}
+  // Normal play stays in park coordinates, including while the painting sheet is open.
+  function useTable(){
+    if(!canOpen||step)return;
+    if(gardenGuides()&&!indoors(we.x,we.z)){enter();begin();return}
+    document.exitPointerLock?.();dc=false;on.set(0,0,0);palace.hide();oldFov=Kn.fov;
+    atTable=true;canOpen=false;document.body.classList.add('inArt8');draw();
+  }
   function enter(inside=false){
     document.exitPointerLock?.();kite.cancel();west.cancel();lake.cancel();market.cancel();palace.hide();
     dc=false;Wo.clear();oldFov=Kn.fov;
+    if(!gardenGuides()){
+      build();df(X,Z-8.34,PI);wn=-.055;$i();Xt.play('warp');
+      yt('丹青鸢坊　沿石阶入门，走到画案旁。');return;
+    }
     df(X,Z-6.03,PI);seasonLabel();gn=lamp?19.12:dayHour;rainLevel.value=0;
     build();document.body.classList.add('inArt8');$('atelier8').hidden=false;
     screen(inside?'desk':'outside');$i()
@@ -123,19 +135,42 @@ function makeAtelier8(T){
   function cancel(){
     canOpen=false;$('atelier8').hidden=true;
     if(!step)return;
-    resetView();step='';opening=latched=0;
+    resetView();step='';if(!atTable)opening=latched=0;
+    atTable=false;
     pt.root.visible=true;Kn.fov=oldFov;Kn.updateProjectionMatrix();dc=false;document.body.classList.remove('inArt8')
   }
   function leave(){
+    if(atTable){cancel();return}
     if(step==='outside'||step==='exit'){cancel();df(X,Z-5.54,PI);wn=.085;return}
     Xt.play('gate');screen('exit')
   }
   function fly(){
-    store();cancel();kite.custom(paint,room.maps[paint],()=>enter(true))
+    const back=atTable?[we.x,we.z,xt,wn,Rs,gn]:null;
+    store();cancel();kite.custom(paint,room.maps[paint],()=>{
+      if(!back){enter(true);return}
+      df(back[0],back[1],back[2]);wn=back[3];Rs=back[4];gn=back[5];latched=1;$i()
+    })
+  }
+  function indoors(a,b){
+    return Math.abs(a-X)<5.28&&Math.abs(Z-b)<3.49;
+  }
+  function height(a,b){
+    const w=Math.abs(a-X),v=Z-b;
+    if(w<5.39&&v>=-3.49&&v<=4.1)return Y+.32;
+    if(w<1.70&&v>4.1&&v<4.8)return Y+(v<4.45?.215:.108);
+    return null;
   }
   function blocked(a,b){
     const dx=Math.abs(a-X),d=Z-b;
-    return dx<5.25&&d>=-3.49&&d<=4.27||dx<1.98&&d>=4.27&&d<5
+    if(dx>=5.28||d< -3.49||d>5)return false;
+    if(Nt||gardenGuides()&&!indoors(we.x,we.z))
+      return d<=4.27||dx<1.98;
+    // The two leaves swing inwards around (+/-1.196,3.191) on the raised porch.
+    if(d>3.49)return false;
+    if(d>2.85)return dx>.89||latched<.94;
+    if(dx>3.33||d< -2.19)return true;
+    if(d>1.72&&Math.abs(dx-1.2)<.32)return true;
+    return dx<1.93&&d<.25&&d> -1.75;
   }
   function motion(dt){
     if(!step)return false;
@@ -155,6 +190,7 @@ function makeAtelier8(T){
     return true
   }
   function camera(){
+    if(atTable)return false;
     if(!step)return false;
     const portrait=Kn.aspect<.97;
     let fov=portrait?76:65;
@@ -180,26 +216,37 @@ function makeAtelier8(T){
     const visible=Math.abs(we.x-X)<64&&Math.abs(we.z-Z)<58&&!worldPoet.active;
     if(!visible&&!step){if(room)room.root.visible=false;$('atelier8').hidden=true;canOpen=false;return}
     build();room.root.visible=true;
+    const w=Math.abs(we.x-X),d=Z-we.z,inside=indoors(we.x,we.z);
+    const free=!gardenGuides()||inside;
+    if(!step){
+      const open=free&&!_t&&!Nt&&!At&&(inside||w<2.32&&d>=3.49&&d<7.26);
+      latched=limit(latched+(open?1:-1)*dt*2.8,0,1);
+    }
     const dusk=limit(.52-sin((gn-6)*PI/12)*3.5,0,1);
     room.warmth(dusk);room.house.update(Kt,latched,dusk);room.furn.update(Kt,dusk);
     for(let i=0;i<3;i++)if(paint!==i)room.toys[i].update(Kt,.09);
     if(step){
       As.visible=Nn.visible=false;for(const o of kh)o.visible=false
     }else{
-      canOpen=!Ji&&!Xn&&!ft&&!garden.active&&!Nt&&!At&&!_t&&!kite.active&&Vo==='play'&&Pt<0&&Math.abs(we.x-X)<2.35&&Z-we.z>4.4&&Z-we.z<7.74;
-      $('atelier8').hidden=$('aOpen').hidden=!canOpen
+      const near=free?w<2.28&&d>-.45&&d<1.55:w<2.35&&d>4.4&&d<7.74;
+      canOpen=near&&!Ji&&!Xn&&!ft&&!garden.active&&!Nt&&!At&&!_t&&!kite.active&&Vo==='play'&&Pt<0;
+      $('atelier8').hidden=$('aOpen').hidden=!canOpen;
+      if(canOpen){
+        const label=free?'坐下作画　E':'推门进鸢坊　E';
+        if($('aOpen').textContent!==label)$('aOpen').textContent=label;
+      }
     }
   }
   function install(unlock){
     try{restore(JSON.parse(localStorage.getItem(key)))}catch{}
     $('studioGo8').hidden=false;$('studioGo8').onclick=()=>{unlock();enter()};$('studioMap8').onclick=()=>enter();
-    $('aOpen').onclick=()=>{enter();begin()};
+    $('aOpen').onclick=useTable;
     $('aQuarter').onclick=()=>{garden.advance();seasonLabel();Xt.play('tap')};
     $('aLight').onclick=()=>{lamp=!lamp;gn=lamp?19.12:dayHour;$('aLight').textContent=lamp?'日景':'掌灯';Xt.play('tap')};
     $('aLeave').onclick=leave;
     $('aUndo').onclick=()=>{brush.undo();commit();store()};$('aRedo').onclick=()=>{brush.redo();commit();store()};
     $('aClear').onclick=()=>{brush.clear();commit();store()};
-    $('aStand').onclick=inspect;$('aFly').onclick=fly;
+    $('aStand').onclick=()=>atTable?cancel():inspect();$('aFly').onclick=fly;
     $('aKeep').onclick=()=>{
       const a=document.createElement('a');a.download='丹青鸢坊·'+names[paint]+'.png';a.href=$('aSheet').toDataURL('image/png');
       document.body.appendChild(a);a.click();a.remove()
@@ -236,7 +283,7 @@ function makeAtelier8(T){
       if(wild.active||Xn||Vo!=='play'||worldPoet.active||garden.active||kite.active)return;
       const c=e.code;
       if(!step){
-        if(canOpen&&c==='KeyE'&&!e.repeat){e.preventDefault();e.stopImmediatePropagation();enter();begin()}
+        if(canOpen&&c==='KeyE'&&!e.repeat){e.preventDefault();e.stopImmediatePropagation();useTable()}
         return
       }
       e.stopImmediatePropagation();
@@ -247,7 +294,8 @@ function makeAtelier8(T){
       if(c==='Tab'||c==='Enter'||e.altKey)return;
       e.preventDefault();if(e.repeat)return;
       if(c==='Escape'){
-        if(step==='draw')inspect();
+        if(atTable)cancel();
+        else if(step==='draw')inspect();
         else if(step==='window'||step==='desk')screen('inside');else leave();
         return
       }
@@ -260,7 +308,7 @@ function makeAtelier8(T){
     addEventListener('keyup',e=>{if(step)Wo.delete(e.code)},true);
     addEventListener('blur',()=>{if(step)Wo.clear()})
   }
-  return {install,restore,save,frame,blocked,cancel,motion,camera,get active(){return !!step}}
+  return {install,restore,save,frame,height,indoors,blocked,cancel,motion,camera,get active(){return !!step}}
 }
 function studioLights8(T,root){
   const dusk={value:0},seen=new Set();

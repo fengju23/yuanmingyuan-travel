@@ -13,11 +13,12 @@ function createPalaces(T){
   const key='YuanMing.paint.1';
   let light,paintings,flowers,inside=null,selected=null,preview=false,acquired=0,lastPrompt='',priorInside=null;
   let mobileAction=null,look=null,stickId=null,navSprint=false,route=false;
+  let desk='',station='',still=0,dismissed=false;
   const stick={x:0,z:0};
   const isTouch=()=>navigator.maxTouchPoints>0||matchMedia('(pointer:coarse)').matches;
   const solved=()=>angles.every(n=>n===0);
   const complete=()=>solved()&&acquired===15;
-  const save=()=>({rings:angles.slice(),flowers:acquired,prints:prints.save(),music:ensemble.save(),axis:stroll.save()});
+  const save=()=>({rings:angles.slice(),flowers:acquired,prints:prints.save(),music:ensemble.save(),axis:stroll.save(),peony:stroll.peony.save()});
   function persist(){try{localStorage.setItem(key,JSON.stringify(save()))}catch{}}
   function restore(data,startup=false){
     if(!Array.isArray(data?.rings)||data.rings.length!==3||!data.rings.every(i=>Number.isInteger(i)&&i>=0&&i<8))return;
@@ -26,6 +27,7 @@ function createPalaces(T){
     if(!startup&&data.prints)prints.restore(data.prints);
     if(!startup&&data.music)ensemble.restore(data.music);
     if(!startup&&data.axis)stroll.restore(data.axis);
+    if(!startup&&data.peony)stroll.peony.restore(data.peony);
     lastPrompt='';persist();
   }
   function local(h,x,z){return [(x-h.x)/h.scale,(z-h.z)/h.sz]}
@@ -59,14 +61,28 @@ function createPalaces(T){
     return h.base+.036;
   }
   function inDoor(x,z){
+    if(tea13.inside(x,z)||atelier.indoors(x,z))return true;
     const h=nearest(x,z);if(!h)return stroll.inside(x,z);
     const [a,c]=local(h,x,z);
     return (Math.abs(a)<1.95&&c>=5.4&&c<7.45)||(Math.abs(a)<15.96&&Math.abs(c)<6.05);
   }
   function camera(){
     if(stroll.camera())return true;
-    if(ensemble.active){ensemble.camera();pt.root.visible=false;return true}
-    if(_t||At||Nt||!inDoor(we.x,we.z))return false;
+    if(ensemble.active&&!desk){ensemble.camera();pt.root.visible=false;return true}
+    if(_t||At||Nt)return false;
+    if(!gardenGuides()){
+      const x=we.x,z=we.z;
+      if(Math.abs(x-62.57)<7.9&&Math.abs(z+86.16)<10.6)
+        return courtyardCamera(Math.min((10.6-Math.abs(z+86.16))/5.5,(7.9-Math.abs(x-62.57))/2.4));
+      if(Math.abs(x-165)<10&&Math.abs(z+111)<11.8)
+        return courtyardCamera(Math.min((11.8-Math.abs(z+111))/4.4,(10-Math.abs(x-165))/2.6));
+      const h=nearest(x,z);
+      if(h){
+        const [a,c]=local(h,x,z);
+        return courtyardCamera(Math.min((11.4-Math.abs(c))/4.1,(18-Math.abs(a))/2.3));
+      }
+    }
+    if(!inDoor(we.x,we.z))return false;
     Kn.position.set(we.x,we.y+1.63,we.z);
     Kn.lookAt(we.x+Math.sin(xt)*Math.cos(wn),we.y+1.63-Math.sin(wn),we.z-Math.cos(xt)*Math.cos(wn));
     pt.root.visible=false;return true;
@@ -109,7 +125,8 @@ function createPalaces(T){
     $('paintTitle').textContent=done?'山水归卷':'重拼山水';
     $('paintLocation').textContent='正大光明　/　'+(selected===0?'西案':'东案');
     $('paintHint').textContent=done?(acquired===15?'四时花信已齐。你已获得月白新衣，收卷后可保存四时花笺。':'画边题着「四时花信」。去敷春堂，在四座花案前，调到与花相应的季节。'):(isTouch()?'轻点画环旋转。':'轻点画环或按 1、2、3 旋转。')+'把红日移到右上，接好石桥与两岸。';
-    $('spinTools').hidden=done;$('studyScroll').hidden=done;$('nextHall').hidden=!done||acquired===15;
+    $('spinTools').hidden=done;$('studyScroll').hidden=done;$('nextHall').hidden=!done||acquired===15||!gardenGuides();
+    if(desk)$('paintHint').textContent=done?'石桥相接，山水归卷。':'轻点画环旋转，让石桥和两岸相接。';
     $('studyScroll').textContent=preview?'继续拼画':'查看原画';
   }
   function turn(i){
@@ -126,7 +143,7 @@ function createPalaces(T){
   }
   function closeScroll(){
     if(!scroll.open)return;
-    scroll.close();$i();
+    scroll.close();if(desk)leaveDesk();else $i();
   }
   function cleanShot(){
     const markers=halls.flatMap(h=>h.markers||[]).filter(m=>m.visible);
@@ -134,22 +151,39 @@ function createPalaces(T){
     return ()=>markers.forEach(m=>m.visible=true);
   }
   function openAlbum(){
+    if(!gardenGuides()){
+      if(desk||!inside||selected<0)return;
+      renderFlowerCard($('albumArt'),flowers,acquired);sit('album');return;
+    }
     Wo.clear();resetTouch();dc=false;document.exitPointerLock?.();cancelAnimationFrame(rf);
     Xn='album';$('hud').hidden=true;hide();garden.hide();
     renderFlowerCard($('albumArt'),flowers,acquired);$('album').showModal();
   }
   function closeAlbum(){
     if(!$('album').open)return;
-    $('album').close();$i();
+    $('album').close();if(desk)leaveDesk();else $i();
   }
   function visit(i){
     const h=halls[i];
     if(scroll.open)scroll.close();
     if(document.pointerLockElement)document.exitPointerLock();
     resetTouch();xc(h.spot,true);df(h.x,h.z+17*h.sz,0);
-    wn=h.art?-.13:.035;route=true;mi();$i();Xt.play('warp');
+    wn=h.art?-.13:.035;route=gardenGuides();mi();$i();Xt.play('warp');
   }
   function closestStation(h,a,c){
+    if(!gardenGuides()){
+      // Distances from the actual front and side edges, measured in metres.
+      const near=(x,z,w,d)=>Math.hypot(Math.max(0,Math.abs(a-x)-w)*h.scale,
+        Math.max(0,Math.abs(c-z)-d)*h.sz)<1.38;
+      if(h.art){
+        const music=h.art==='music';
+        if(music?near(0,-3.2,3.34,1.08):near(0,-1.86,2.6,.69))return 0;
+        if(near(-7,0,music?1.64:2.02,.76))return 1;
+        if(near(7,0,music?1.36:2.02,.84))return 2;
+        return -1;
+      }
+      return (h.spot?flowersX:[-7,7]).findIndex(x=>near(x,.22,h.spot?1.41:2.03,.67));
+    }
     if(h.art){
       if(Math.abs(a)<3.2&&c<2.6&&c> -3.6)return 0;
       if(Math.hypot(a+7,c)<3.32)return 1;
@@ -159,8 +193,60 @@ function createPalaces(T){
     const marks=h.spot?flowersX:[-7,7];
     return marks.findIndex(v=>Math.hypot(v-a,c-.22)<2.57);
   }
+  // Non-modal desks leave the scene clock, viewpoint and movement controls alone.
+  // Closing a desk by hand suppresses reopening it until the visitor steps away.
+  function leaveDesk(){
+    if(!desk)return;
+    const panel=$(desk);
+    panel.classList.remove('atDesk');
+    document.body.classList.remove('atHallDesk');
+    desk='';dismissed=true;still=0;lastPrompt='';
+    persist();
+  }
+  function putAway(){
+    if(!desk)return;
+    if(desk==='concert')ensemble.close();
+    else if(desk==='woodprint')prints.close();
+    else if(desk==='album')closeAlbum();
+    else closeScroll();
+  }
+  function sit(id){
+    desk=id;dc=false;
+    if(document.pointerLockElement)document.exitPointerLock?.();
+    document.body.classList.add('atHallDesk');
+    $('hallUI').hidden=true;
+    if(id==='concert')ensemble.open(inside,selected,leaveDesk,true);
+    else if(id==='woodprint')prints.open(garden.season.value,['print','paper','gallery'][selected],leaveDesk,true);
+    else{
+      if(id==='scrollGame'){preview=false;drawScroll()}
+      $(id).classList.add('atDesk');$(id).show();
+    }
+    // show() focuses its first button. Don't turn the next movement key into a click.
+    if($(id).contains(document.activeElement))document.activeElement.blur();
+  }
+  function freeDesk(dt,show){
+    const next=show&&selected>=0?inside.spot+'/'+selected:'';
+    const moving=!!(stick.x||stick.z)||Math.hypot(on.x,on.z)>.1||
+      ['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space'].some(k=>Wo.has(k));
+    if(next!==station||moving||!next){
+      const changed=next!==station||!!desk;
+      putAway();still=0;
+      if(changed)dismissed=false;
+      station=next;
+    }
+    if(!next||moving||desk||dismissed||(!inside.art&&inside.spot))return;
+    still+=dt;
+    if(still>=.55)sit(inside.art==='music'?'concert':inside.art==='print'?'woodprint':'scrollGame');
+  }
   function interact(){
     if(!inside)return stroll.interact();
+    if(!gardenGuides()){
+      if(desk){putAway();return true}
+      if(selected<0)return true;
+      if(inside.art||!inside.spot){
+        sit(inside.art==='music'?'concert':inside.art==='print'?'woodprint':'scrollGame');return true;
+      }
+    }
     if(inside.art){
       if(selected<0){yt('走到正中或两侧的案台前，再按 E。');return true}
       const room=inside, index=selected;
@@ -187,9 +273,10 @@ function createPalaces(T){
   }
   function count(){return acquired.toString(2).split('1').length-1}
   function hide(){
+    putAway();station='';still=0;dismissed=false;
     stroll.hide();
     $('hallUI').hidden=true;$('travelPad').hidden=true;
-    document.body.classList.remove('inHall');resetTouch();lastPrompt='';
+    document.body.classList.remove('inHall','freeHall');resetTouch();lastPrompt='';
   }
   function resetTouch(){
     stick.x=stick.z=0;stickId=null;look=null;
@@ -242,6 +329,7 @@ function createPalaces(T){
   }
   function frame(dt){
     const h=nearest(we.x,we.z);
+    const guided=gardenGuides();
     for(const hall of halls){
       const distance=Math.hypot(we.x-hall.x,we.z-hall.z);
       if(distance<61&&!hall.root)models(hall);
@@ -253,7 +341,7 @@ function createPalaces(T){
         lastArtSeason=garden.season.value;hall.studio.showSeason(lastArtSeason);
       }
       hall.markers.forEach((marker,i)=>{
-        marker.visible=!Ji&&distance<22&&Math.hypot(we.x-hall.x-marker.position.x*hall.scale,we.z-hall.z-.22*hall.scale)>2.55*hall.scale&&(hall.spot?!(acquired&(1<<i)):!solved());
+        marker.visible=guided&&!Ji&&distance<22&&Math.hypot(we.x-hall.x-marker.position.x*hall.scale,we.z-hall.z-.22*hall.scale)>2.55*hall.scale&&(hall.spot?!(acquired&(1<<i)):!solved());
         marker.rotation.y=Kt*1.7;
         marker.position.y=(hall.spot?3.15:1.65)+.085*Math.sin(Kt*2+i);
       });
@@ -266,21 +354,26 @@ function createPalaces(T){
       else route=false;
       priorInside=inside;lastPrompt='';
     }
-    if(ensemble.active){
+    if(ensemble.active&&!desk){
       $('hud').hidden=true;garden.hide();Nn.visible=false;ensemble.frame(dt);return;
     }
     const hidden=Ji||!!Xn||Vo!=='play'||garden.active;
     const show=inside&&!hidden;
+    document.body.classList.toggle('freeHall',!!show&&!guided);
     document.body.classList.toggle('inHall',!!show);
-    $('hallUI').hidden=!show;
     $('travelPad').hidden=hidden||!isTouch();
+    selected=show?closestStation(inside,a,c):-1;
+    if(!guided||desk||station)freeDesk(dt,!guided&&show);
+    if(desk==='concert')ensemble.frame(dt);
+    $('hallUI').hidden=!show||!!desk||(!guided&&selected<0);
     if(show){
-      selected=closestStation(inside,a,c);refreshHall(a,c);Nn.visible=false;
-    }else if(!hidden&&h&&c>6&&Math.abs(a)<4.6&&!_t&&Pt<0){
+      if(guided||selected>=0)refreshHall(a,c);
+      Nn.visible=false;
+    }else if(guided&&!hidden&&h&&c>6&&Math.abs(a)<4.6&&!_t&&Pt<0){
       $('prompt').hidden=false;
       $('prompt').textContent=Nt?'按 R 下马，再步行入殿':'穿过两盏宫灯下的正门入殿';
     }
-    if(route&&!hidden&&!inside&&Pt<0){
+    if(guided&&route&&!hidden&&!inside&&Pt<0){
       const target=halls.find(t=>t.spot===Cr);
       if(target&&Math.hypot(we.x-target.x,we.z-target.z)<29){
         Nn.visible=false;$('goal').hidden=true;$('prompt').hidden=true;
@@ -337,10 +430,12 @@ function createPalaces(T){
     [...$('spinTools').children].forEach((b,i)=>b.onclick=()=>turn(i));
     addEventListener('keydown',e=>{
       if($('album').open){
+        if(desk&&e.code!=='Escape')return;
         e.stopImmediatePropagation();if(e.code==='Escape'){e.preventDefault();closeAlbum()}
         return;
       }
       if(!scroll.open)return;
+      if(desk&&e.code!=='Escape'&&!/^Digit[1-3]$/.test(e.code))return;
       e.stopImmediatePropagation();
       if(e.repeat)return;
       if(e.code==='Escape'){e.preventDefault();closeScroll()}
@@ -371,5 +466,5 @@ function createPalaces(T){
     $('bookTap').onclick=()=>Fh('help');$('mapTap').onclick=()=>Fh('book');
     $('doTap').onclick=()=>mobileAction?.();
   }
-  return {install,hide,save,restore,height,frame,camera,walk:stroll.motion,interact,inDoor,stick,complete,cleanShot,get performing(){return ensemble.active},get sprint(){return navSprint&&!!(stick.x||stick.z)}};
+  return {install,hide,save,restore,height,frame,camera,walk:stroll.motion,interact,inDoor,stick,complete,cleanShot,get performing(){return ensemble.active&&!desk},get sprint(){return navSprint&&!!(stick.x||stick.z)}};
 }

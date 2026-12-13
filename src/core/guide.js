@@ -13,6 +13,7 @@
       ['福海人物笺', '看人物小传与三维造型', 3, 'castGo14']
     ]],
     ['湖山游赏', [
+      ['镂月寻芳', '入画寻芳，描香篆，倚亭看湖', 'peonyArt', 'peonyGo'],
       ['听泉别院', '穿月洞，绕莲池，入轩', 'springArt', 'springGo'],
       ['福海夜航', '掌舵画舫，循灯入夜', 4, 'sailGo', 'sailMap'],
       ['曲院听荷', '喂锦鲤，放一盏荷灯', 5, 'lakeGo', 'lakeMap'],
@@ -66,7 +67,7 @@
       }
       const resume = (home === 'post' && Pt >= 0 && !ft) || (home === 'quick' && !!ft);
       if (resume) subtitle.textContent = ft ? '继续本场竞渡' : '继续递送手中的画稿';
-      if (ft && ['post', 'visit', 'explore', 'printGo', 'chimeGo', 'springGo', 'axisGo'].includes(home)) {
+      if (ft && ['post', 'visit', 'explore', 'printGo', 'chimeGo', 'springGo', 'axisGo', 'peonyGo'].includes(home)) {
         button.disabled = true;
         subtitle.textContent = '请先结束竞渡';
       }

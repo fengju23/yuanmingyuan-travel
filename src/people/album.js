@@ -42,7 +42,10 @@ function makeFolio14(source){
     $('visit14').onclick=()=>{
       book.close();
       if(origin==='home'){
-        $('teaGo').click();$('teaMonths').children[people[n][3]].click();$('teaIn').click();$('teaIn').click()
+        $('teaGo').click();
+        if(gardenGuides()){
+          $('teaMonths').children[people[n][3]].click();$('teaIn').click();$('teaIn').click()
+        }else garden.change(people[n][3])
       }
     };
     [...$('roster14').children].forEach((b,k)=>b.onclick=()=>show(k));

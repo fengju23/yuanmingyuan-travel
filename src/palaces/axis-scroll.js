@@ -126,7 +126,7 @@ function createAxisScroll(image) {
     if(!loaded())hint.textContent=image.complete?'画卷未能展开，请离席后刷新重试。':'正在展卷…';
     else if(blocked)hint.textContent='请先离席，前往'+halls[stage]+'完成'+tasks[stage]+'，再来此处。';
     else if((saved || index===2 && !dirty) && stage===3)hint.textContent='画卷已收藏。可在九洲清晏保存成品。';
-    else if(saved)hint.textContent=tasks[index]+'已定。离席后请到'+halls[stage]+'继续'+tasks[stage]+'。';
+    else if(saved)hint.textContent=tasks[index]+'已定。请到'+halls[stage]+'继续'+tasks[stage]+'。';
     else hint.textContent=guide[index];
     paint();
   }
@@ -167,6 +167,7 @@ function createAxisScroll(image) {
   d.oncancel=e=>{e.preventDefault();close()};
   window.addEventListener('keydown',e=>{
     if(!d.open)return;
+    if(!gardenGuides()&&e.code!=='Escape'&&e.code!=='KeyE')return;
     e.stopImmediatePropagation();
     if(e.code==='Escape'||e.key==='Escape'){e.preventDefault();close()}
     else if(e.target===canvas && ['Space','Enter'].includes(e.code)){
@@ -175,13 +176,14 @@ function createAxisScroll(image) {
   },true);
   const refresh=()=>{if(d.open)render()};
   image.addEventListener('load',refresh);image.addEventListener('error',refresh);
-  function open(i,onClose){
+  function open(i,onClose,near=false){
+    $('#axisClose').textContent=near?'收起　×':'离席　×';
     index=[0,1,2].includes(i)?i:0;
     draft=save();resume=onClose;
     render();
-    if(!d.open)d.showModal();
+    if(!d.open){if(near)d.show();else d.showModal()}
     d.scrollTop=0;
     document.fonts?.load('102px brush',choices[0].join('')).then(()=>{if(d.open)paint()}).catch(()=>{});
   }
-  return {open,save,restore,get active(){return d.open},get stage(){return committed.stage}};
+  return {open,save,restore,close,get active(){return d.open},get stage(){return committed.stage}};
 }

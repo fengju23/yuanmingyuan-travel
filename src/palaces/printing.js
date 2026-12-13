@@ -157,11 +157,13 @@ function createWoodprint() {
   d.oncancel=e=>{e.preventDefault();close()};
   window.addEventListener('keydown',e=>{
     if (!d.open) return;
+    if (d.classList.contains('atDesk') && e.code!=='Escape' && e.key!=='Escape') return;
     e.stopImmediatePropagation();
     if (e.key==='Escape' || e.code==='Escape') {e.preventDefault();close()}
   },true);
-  function open(season,view,onClose) {
+  function open(season,view,onClose,atDesk=false) {
     callback=onClose;
+    d.classList.toggle('atDesk',atDesk);
     if (!image) {
       image=hallPrintImage;
       const refresh=()=>{if(d.open)show(idx,mode)};
@@ -169,7 +171,7 @@ function createWoodprint() {
       image.addEventListener('error',refresh);
     }
     show([0,1,2,3].includes(season)?season:0,view);
-    if (!d.open) d.showModal();
+    if (!d.open) atDesk?d.show():d.showModal();
   }
-  return {open,save,restore,count,get active(){return d.open}};
+  return {open,close,save,restore,count,get active(){return d.open}};
 }

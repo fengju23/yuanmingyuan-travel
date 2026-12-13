@@ -86,8 +86,17 @@ function makeMarket(T){
   function enter(){
     lake.cancel();
     if(!root)build();
-    df(ux-22.31,uz+6.05,1.024);wn=-.029;Ho=3.36;
-    gn=state.owned?18.46:17.32;lastHour=state.owned?2:1;Wo.clear();screen='';$i();Xt.play('warp');
+    if(gardenGuides()){
+      df(ux-22.31,uz+6.05,1.024);wn=-.029;Ho=3.36;
+      gn=state.owned?18.46:17.32;lastHour=state.owned?2:1;
+    }else{
+      // Land on the street facing the relevant doorway, never behind its counter.
+      const i=next()===4?0:next();
+      df(ux+xs[i],uz+(i===3?4.36:6.05),i===3?Math.PI:0);wn=i===3?.09:-.094;
+      lastHour=gn<15?0:gn<18.5?1:2;
+      yt(i===3?'走到花摊前，与小满说话。':'沿台阶走进'+town[i]+'，靠近柜台。');
+    }
+    Wo.clear();screen='';$i();Xt.play('warp');
   }
   function cancel(){
     path=[];target=-1;fete=-1;hide();
@@ -96,6 +105,7 @@ function makeMarket(T){
     path=[];target=-1;Wo.clear();on.set(0,0,0);Go=Er=0;screen='';dc=false;
   }
   function approach(i){
+    if(!gardenGuides()){yt(town[i]+'　·　'+['街西第一家','长街中间','街东第一家','灯坊斜对面'][i]);return}
     stop();document.exitPointerLock?.();
     let a=X(),b=Z(),shop=inside(a,b);
     if(shop<0&&(b<.22||b>9.73||Math.abs(a)>27.63)){
@@ -117,19 +127,24 @@ function makeMarket(T){
     Xt.play('tap');
   }
   function celebrate(){
-    stop();df(ux+11.2,uz+7.28,-.09);wn=.04;fete=0;gn=18.63;lastHour=2;step=-1;Xt.play('finish');
+    stop();
+    if(gardenGuides()){df(ux+11.2,uz+7.28,-.09);wn=.04}
+    else yt('灯会开了，走到街上抬头看烟花。');
+    fete=0;gn=18.63;lastHour=2;step=-1;Xt.play('finish');
   }
   function endShow(){
-    fete=-1;df(ux+14.51,uz+5.32,-1.33);wn=.006;Ho=3.8;screen='';
+    fete=-1;screen='';
+    if(gardenGuides()){df(ux+14.51,uz+5.32,-1.33);wn=.006;Ho=3.8}
   }
   function motion(dt){
     if(fete>=0){
       fete+=dt;gn=18.63+clip(fete/5)*.6;
       if(fete>=16)endShow();
       else if(Math.floor(fete/2.06)!==step){step=Math.floor(fete/2.06);if(step)Xt.play('gate')}
-      return true;
+      return gardenGuides();
     }
     if(!path.length)return false;
+    if(!gardenGuides()){stop();return false}
     const [tx,tz]=path[0],dx=tx-X(),dz=tz-Z(),d=Math.hypot(dx,dz);
     const rate=Z()<.85?3.5:5.45,v=Math.min(rate*dt,d);
     if(d>.001){
@@ -149,7 +164,7 @@ function makeMarket(T){
     return true;
   }
   function camera(){
-    if(fete>=0){
+    if(fete>=0&&gardenGuides()){
       let u=clip(fete/6);u=u*u*(3-2*u);let narrow=clip((1.2-Kn.aspect)*1.7);
       Kn.position.set(ux+11.84-(8.3-5.1*narrow)*u+Math.sin(fete*.32)*1.5,2.34+(5.51-1.09*narrow)*u,uz+10.55+.96*narrow+u*(10.75-4.13*narrow));
       Kn.lookAt(ux+11.67+(-5.67+9.95*narrow)*u,1.17+u*(5.45-1.99*narrow),uz+7.58-(12.2-4*narrow)*u);
@@ -158,6 +173,10 @@ function makeMarket(T){
     if(_t||Nt||At||!near(X(),Z()))return false;
     const face=indoors()||Z()<1.74&&Z()>-.66||Rs||Z()>9.23||(!path.length&&Math.hypot(X()-12,Z()-8.5)<2.56);
     let r=face?0:Math.min(Ho,3.65);
+    if(!gardenGuides()){
+      const u=clip((Z()-.58)/3.54);
+      r=Rs?0:Math.min(Ho,3.65)*u*u*(3-2*u);
+    }
     if(r>0){
       for(let j=.24;j<=r;j+=.18){
         const a=X()-Math.sin(xt)*j,b=Z()+Math.cos(xt)*j;
@@ -165,7 +184,7 @@ function makeMarket(T){
       }
     }
     const vx=Math.sin(xt)*Math.cos(wn),vy=-Math.sin(wn),vz=-Math.cos(xt)*Math.cos(wn);
-    const y=we.y+(r<.96?1.59:1.38);
+    const y=we.y+(gardenGuides()?(r<.96?1.59:1.38):1.59-.21*clip(r/3.65));
     Kn.position.set(we.x-vx*r,Math.max(we.y+.35,y-vy*r),we.z-vz*r);
     Kn.lookAt(we.x+vx,y+vy,we.z+vz);pt.root.visible=r>.96;return true;
   }
@@ -182,6 +201,7 @@ function makeMarket(T){
     stop();Xn='market';document.exitPointerLock?.();cancelAnimationFrame(rf);
     hide();$('hud').hidden=true;garden.hide();lake.hide();palace.hide();
     dialog.showModal();craft(i);$('leaveShop').focus({preventScroll:true});
+    if(!gardenGuides())return;
     // Separate, stationary portrait shot while the player considers a choice.
     const start=performance.now(),cast=locals[i];
     let tick=-200,faceOnly=i<4;
@@ -207,27 +227,31 @@ function makeMarket(T){
   }
   function vendor(){
     if(Math.hypot(X()-12,Z()-8.5)<2.58)return 3;
-    const i=inside(X(),Z());return i>=0&&Z()<-1.19?i:-1;
+    const i=inside(X(),Z());
+    if(!gardenGuides())return i>=0&&Z()<-2.54&&Math.abs(X()-xs[i])<2.78?i:-1;
+    return i>=0&&Z()<-1.19?i:-1;
   }
   function primary(){
-    if(fete>=0){endShow();return}
+    if(fete>=0&&gardenGuides()){endShow();return}
     if(path.length){stop();return}
     const i=vendor();
     if(i>=0)trade(i);
-    else if(next()===4)celebrate();else approach(next());
+    else if(gardenGuides()){if(next()===4)celebrate();else approach(next())}
   }
   function other(){
+    if(!gardenGuides())return;
     if(fete>=0){s_();return}
     const i=vendor();
     if(i>=0&&(i===next()||next()===4)){const k=inside(X(),Z());df(ux+xs[i],uz+(k>=0?3.44:4.05),k>=0?0:Math.PI);return}
     if(i>=0&&i!==next())approach(next());else if(next()===4)approach(0);else trade(4);
   }
   function ui(){
-    if(Ji||Xn||Vo!=='play'||garden.active||!near(X(),Z())||_t||Nt||At||Pt>=0||ft){if(hadUI)hide();return}
+    const guided=gardenGuides(),i=vendor();
+    if(Ji||Xn||Vo!=='play'||garden.active||!near(X(),Z())||_t||Nt||At||Pt>=0||ft||!guided&&i<0){if(hadUI)hide();return}
     Nn.visible=false;$('goal').hidden=true;$('prompt').hidden=true;hadUI=true;
     document.body.classList.add('inTown');$('marketUI').hidden=false;
-    const p=next(),i=vendor(),walking=path.length>0,show=fete>=0;
-    const stamp=[state.money,p,i,walking,show,lastHour,state.wear,target,indoors(),state.owned].join('|');
+    const p=next(),walking=path.length>0,show=fete>=0&&guided;
+    const stamp=[guided,state.money,p,i,walking,show,lastHour,state.wear,target,indoors(),state.owned].join('|');
     if(stamp===screen)return;screen=stamp;
     document.body.classList.toggle('onParade',walking||show);document.body.classList.toggle('watchFete',show);
     let task=['到茶庄备茶','到绸庄买绢','到灯坊拼画','去花摊找小满','再看灯会'];
@@ -242,7 +266,7 @@ function makeMarket(T){
     }
     $('purse').textContent='灯谱　'+names.filter((_,j)=>state.owned&(1<<j)).length+'/3　·　'+state.money+' 文　↗';
     $('streetTitle').textContent=title;$('streetTip').textContent=tip;
-    $('mAct').textContent=label;$('mNext').textContent=alt;$('mNext').hidden=!alt;
+    $('mAct').textContent=label;$('mNext').textContent=alt;$('mNext').hidden=!guided||!alt;
     $('streetTime').textContent=['晨光','夕照','夜市'][lastHour]+'　↻';
   }
   function frame(dt){
@@ -259,14 +283,14 @@ function makeMarket(T){
     const active=vendor();
     shops.forEach(({anim,home,goods},i)=>{
       let close=Math.hypot(a-xs[i],b+5)<33;
-      goods.visible=locals[i].root.visible=close;home.visible=shop<0||shop===i;
+      goods.visible=locals[i].root.visible=close;home.visible=!gardenGuides()||shop<0||shop===i;
       if(home.visible)anim(Kt,season,.42,night);
       if(close)locals[i].update(Kt+i*1.14,0,active===i?1:0);
     });
-    const kid=locals[3];kid.root.visible=shop<0;
+    const kid=locals[3];kid.root.visible=!gardenGuides()||shop<0;
     kid.root.rotation.y=fete>=0?Math.PI:Math.atan2(a-12,b-8.5);kid.update(Kt,0,active===3?.9:0);
     walkers.forEach(m=>{
-      m.root.visible=shop<0&&Math.abs(a)<59&&Math.abs(b)<38;
+      m.root.visible=(!gardenGuides()||shop<0)&&Math.abs(a)<59&&Math.abs(b)<38;
       if(!m.root.visible)return;
       const slow=Math.hypot(m.root.position.x-a,m.root.position.z-b)<1.89;
       const speed=slow?.17:1;
@@ -284,6 +308,15 @@ function makeMarket(T){
   function install(unlock){
     let saved;try{saved=JSON.parse(localStorage.getItem(key))}catch{}restore(saved);
     dialog=$('workshop');craft=lanternWorkshop($,state,names,town,approach,leave,celebrate,storage,next);
+    // In free play, workshop directions are plain hints, not travel controls.
+    new MutationObserver(()=>{
+      if(!dialog.open||gardenGuides())return;
+      for(const btn of $('sales').querySelectorAll('button.buy')){
+        if(!btn.textContent.startsWith('去'))continue;
+        const hint=document.createElement('span');
+        hint.textContent='下一步　'+btn.textContent;btn.replaceWith(hint);
+      }
+    }).observe($('sales'),{childList:true});
     $('marketGo').hidden=false;$('marketGo').onclick=()=>{unlock();enter()};
     $('marketMap').onclick=enter;$('mAct').onclick=primary;$('mNext').onclick=other;
     $('purse').onclick=()=>{if(!path.length&&fete<0)trade(4)};
@@ -292,11 +325,11 @@ function makeMarket(T){
     $('leaveShop').onclick=leave;dialog.oncancel=e=>{e.preventDefault();leave()};
     addEventListener('keydown',e=>{
       if(dialog.open){e.stopImmediatePropagation();if(e.code==='Escape'){e.preventDefault();leave()}return}
-      if(Xn||Vo!=='play'||garden.active||$('marketUI').hidden&&fete<0&&!path.length)return;
+      if(Xn||Vo!=='play'||garden.active||$('marketUI').hidden&&(fete<0||!gardenGuides())&&!path.length)return;
       if(e.code==='KeyE'||e.code==='KeyT'&&vendor()>=0){
         e.stopImmediatePropagation();if(!e.repeat)primary();return;
       }
-      if(!path.length&&fete<0)return;
+      if(!path.length&&(fete<0||!gardenGuides()))return;
       if(e.code==='Escape'){primary();e.stopImmediatePropagation();return}
       if(path.length&&['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowLeft','ArrowDown','ArrowRight'].includes(e.code)){stop();return}
       if(!['KeyK','KeyV','KeyM','KeyH'].includes(e.code))e.stopImmediatePropagation();

@@ -1,0 +1,64 @@
+/* The desk stays in the live garden. Keep a clear path to the thumbstick. */
+body.freeHall :is(#hallExit,#hallRoute,#nextHall,#objective),
+body.atHallDesk :is(#mobileKeys,#almanac,#hallUI,#hud){display:none!important}
+body.atHallDesk .atDesk[open]{
+  position:fixed;inset:0;z-index:7;margin:auto;overscroll-behavior:contain;
+}
+body.atHallDesk :is(#scrollGame,#album).atDesk[open] {
+  border-radius:5px;box-shadow:0 15px 54px #081c1e99;overflow:auto;
+}
+body.atHallDesk #scrollGame.atDesk[open] {width:min(760px,87vw);max-height:87dvh}
+body.atHallDesk #paintHint{min-height:0}
+body.atHallDesk .paintGrid {padding:clamp(15px,2vw,28px);gap:clamp(13px,2.3vw,30px)}
+html body.atHallDesk #woodprint.atDesk[open] {
+  width:min(900px,91vw,calc(134dvh + 10px));max-height:90dvh;overflow:auto;
+}
+#concert.atDesk[open] {pointer-events:none}
+#concert.atDesk #musicTouch,#concert.atDesk .musicTop div{display:none}
+#concert.atDesk .musicTop{justify-content:flex-end}
+#concert.atDesk button{pointer-events:auto}
+#concert.atDesk .musicDesk{bottom:5vh}
+@media (pointer:coarse) and (orientation:portrait), (max-width:540px) and (orientation:portrait){
+  body.atHallDesk #scrollGame.atDesk[open],body.atHallDesk #album.atDesk[open],
+  html body.atHallDesk #woodprint.atDesk[open]{
+    inset:0 0 142px;max-height:calc(96dvh - 142px);width:min(94vw,610px);
+  }
+  body.atHallDesk #frameScroll {width:min(62vw,32dvh)}
+  body.atHallDesk #concert.atDesk .musicDesk {bottom:142px}
+  body.atHallDesk #paintTitle{font-size:25px}
+  body.atHallDesk #spinTools{margin:6px 0}
+  body.atHallDesk #albumArt {width:min(100%,calc((94dvh - 206px)*.85));margin:auto}
+  body.atHallDesk #album>div{gap:5px}
+  body.atHallDesk #album button{padding:7px 10px}
+  html body.atHallDesk #woodprint.atDesk[open]{--air:7px;--rim:14px}
+  body.atHallDesk #woodprint small{display:none}
+  body.atHallDesk #woodprint .woodFrame{width:min(100%,calc(110dvh - 360px))}
+}
+@media (orientation:landscape) and (pointer:coarse), (orientation:landscape) and (max-height:540px){
+  body.atHallDesk #scrollGame.atDesk[open],body.atHallDesk #album.atDesk[open],
+  html body.atHallDesk #woodprint.atDesk[open]{
+    inset:0 0 0 min(24vw,157px);width:min(75vw,130dvh,900px);max-height:94dvh;
+  }
+  body.atHallDesk #scrollGame #paintText small,body.atHallDesk #woodprint small{display:none}
+  body.atHallDesk #concert.atDesk .musicDesk{left:61%;width:min(74vw,530px)}
+  body.atHallDesk #albumArt{width:min(100%,calc((91dvh - 62px)*.85));margin:auto}
+  html body.atHallDesk #woodprint.atDesk[open]{--air:7px;--rim:13px}
+  body.atHallDesk #woodprint .woodDesk{grid-template-columns:minmax(0,1fr) minmax(155px,33%)}
+  body.atHallDesk #woodprint #woodPlates span{font-size:12px;padding:3px 0}
+  body.atHallDesk #woodprint section{gap:6px}
+  body.atHallDesk #woodprint section p{font-size:12px;line-height:1.45}
+  body.atHallDesk #woodprint section h3{font-size:21px}
+}
+@media (orientation:portrait) and (max-height:670px){
+  body.atHallDesk #walkPad{bottom:1.6vh;transform:scale(.75);transform-origin:bottom left}
+  body.atHallDesk #scrollGame.atDesk[open],body.atHallDesk #album.atDesk[open],
+  html body.atHallDesk #woodprint.atDesk[open]{
+    inset:0 0 95px;max-height:calc(98dvh - 95px)
+  }
+  html body.atHallDesk #woodprint.atDesk[open]{--air:5px;--rim:12px}
+  body.atHallDesk #woodprint .woodFrame{width:min(100%,calc(100dvh - 332px))}
+  body.atHallDesk #woodprint section p{line-height:1.42;font-size:13px}
+  body.atHallDesk #woodprint #woodPlates span{padding:5px 2px}
+  body.atHallDesk #woodprint h3{font-size:22px}
+  body.atHallDesk #concert.atDesk .musicDesk{bottom:100px}
+}

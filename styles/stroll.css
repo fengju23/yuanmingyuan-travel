@@ -1,0 +1,29 @@
+#help .guideChoice{display:flex;gap:.68em;align-items:center;line-height:1.55;padding:9px 0;
+  font-size:15px;color:inherit;cursor:pointer}
+#help #gardenGuides{appearance:auto;accent-color:#276459;flex:none;width:17px;height:17px;margin:0}
+body.freeShops :is(#objective,#goal,#actions,#prompt),
+body.freeGarden #objective,body.freeGarden #actions,body.freeGarden #goal,
+body.freeGarden #nineReturn,body.nearArtwork #hud,body.nearArtwork #almanac,
+body.nearArtwork #mobileKeys{display:none!important}
+body.nearArtwork #travelPad{z-index:12}
+html body.nearArtwork :is(#peonyBook,#axisScroll)[open]{
+  position:fixed;z-index:11;inset:0;margin:auto;max-height:88dvh;
+  width:min(82vw,986px,118dvh);animation:unfoldPaper .26s ease-out;
+  box-shadow:0 12px 36px #0a100d7a,inset 0 0 28px #ae7d332b
+}
+@keyframes unfoldPaper{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){
+ html body.nearArtwork :is(#peonyBook,#axisScroll)[open]{animation:none}
+}
+@media(pointer:coarse) and (orientation:landscape){
+ html body.nearArtwork :is(#peonyBook,#axisScroll)[open]{
+   left:clamp(108px,14vw,161px);width:min(80vw,165dvh);max-height:95dvh
+ }
+ body.nearArtwork #walkPad{left:2vw;bottom:5vh;transform:scale(.78);transform-origin:left bottom}
+}
+@media(orientation:portrait){
+ html body.nearArtwork :is(#peonyBook,#axisScroll)[open]{
+   bottom:13dvh;width:min(95vw,655px);max-height:84dvh
+ }
+ body.nearArtwork #walkPad{left:4vw;bottom:2vh;transform:scale(.74);transform-origin:left bottom}
+}

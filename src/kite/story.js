@@ -368,7 +368,7 @@ function makeKiteTrip(T){
         $('kMeter').style.setProperty('--stage',100*route.s/route.len+'%');
       }
     }else{
-      if(Xn||Vo!=='play'||garden.active||Ji||_t||ft||Nt||At||Pt>=0)near=-1;
+      if(Xn||Vo!=='play'||garden.active||Ji||_t||ft||Nt||At||Pt>=0||(!gardenGuides()&&nn>2.35))near=-1;
       if(near!==closeTo||!$('kiteUI').hidden&&near<0||$('kiteUI').hidden&&near>=0){
         closeTo=near;$('kiteUI').hidden=near<0;
         if(near>=0){

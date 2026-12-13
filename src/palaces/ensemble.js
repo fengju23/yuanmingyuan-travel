@@ -84,8 +84,9 @@ function createEnsemble(T) {
     dialog.close();document.body.classList.remove('inConcert');
     room=null;mode='free';closed();
   }
-  function open(h,i,done){
-    room=h;instrument=i;closed=done;audio();
+  function open(h,i,done,atDesk=false){
+    room=h;instrument=i;closed=done;
+    if(!atDesk)audio();
     song=Math.min(2,learned);
     $('musicName').textContent=['编钟回响','七弦清音','堂鼓试声'][i];
     $('musicExample').hidden=$('musicFree').hidden=i!==0;
@@ -95,8 +96,9 @@ function createEnsemble(T) {
       button.setAttribute('aria-label',label+'，数字键 '+(n+1));
       notes.append(button);
     });
-    free();document.body.classList.add('inConcert');
-    dialog.showModal();
+    free();document.body.classList.toggle('inConcert',!atDesk);
+    dialog.classList.toggle('atDesk',atDesk);
+    if(atDesk)dialog.show();else dialog.showModal();
   }
   function camera(){
     // Keep the actual hall visible behind the controls. Frame the instrument in the upper half.
@@ -110,9 +112,9 @@ function createEnsemble(T) {
     Kn.position.set(cx,room.base+(y+high)*room.sy,cz+dz*room.sz);
     Kn.lookAt(cx,room.base+(y-depth*factor*(aspect>1.65?.28:.18))*room.sy,cz);
   }
-  $('musicTouch').onclick=e=>{
+  function playHere(e){
     // Intersect the player's ray with the drum skin or the plane of the strings.
-    if(instrument){
+    if(instrument||dialog.classList.contains('atDesk')){
       const ray=new T.Raycaster();
       ray.setFromCamera(new T.Vector2(e.clientX/innerWidth*2-1,1-e.clientY/innerHeight*2),Kn);
       const local=ray.ray.applyMatrix4(room.root.matrixWorld.clone().invert()),hit=new T.Vector3();
@@ -120,12 +122,16 @@ function createEnsemble(T) {
         if(!local.intersectPlane(new T.Plane(new T.Vector3(0,0,1),-.513),hit))return;
         const r=Math.hypot(hit.x-7,hit.y-1.575);
         if(r<.76)press(r<.25?0:r<.524?1:2);
-      }else{
+      }else if(instrument===1){
         if(!local.intersectPlane(new T.Plane(new T.Vector3(0,1,0),-1.122),hit))return;
         if(Math.abs(hit.x+7)<1.12&&Math.abs(hit.z)<.26){
           const spacing=.029*(.86+.14*(hit.x+7));
           press(Math.max(0,Math.min(6,Math.round(hit.z/spacing)+3)));
         }
+      }else{
+        if(!local.intersectPlane(new T.Plane(new T.Vector3(0,0,1),3.2),hit))return;
+        const n=Math.round((hit.x+2.04)/1.36);
+        if(n>=0&&n<4&&Math.abs(hit.y-1.5)<.9)press(n);
       }
       return;
     }
@@ -134,7 +140,17 @@ function createEnsemble(T) {
     const px=points.map(p=>(p.x+1)*innerWidth/2);
     const n=Math.round((e.clientX-px[0])/(px[1]-px[0]));
     if(n>=0&&n<4)press(n);
-  };
+  }
+  $('musicTouch').onclick=playHere;
+  // In a free walk the garden canvas still owns drags, so riding the view never strikes a note.
+  let down=null;
+  $('gl').addEventListener('pointerdown',e=>{
+    down=dialog.open&&dialog.classList.contains('atDesk')?[e.clientX,e.clientY]:null;
+  },true);
+  $('gl').addEventListener('click',e=>{
+    if(down&&dialog.open&&dialog.classList.contains('atDesk')&&Math.hypot(e.clientX-down[0],e.clientY-down[1])<6)playHere(e);
+    down=null;
+  });
   $('musicNext').onclick=()=>{song=(song+1)%3;listen()};
   $('musicFree').onclick=free;
   $('musicExample').onclick=listen;
@@ -142,6 +158,7 @@ function createEnsemble(T) {
   dialog.oncancel=e=>{e.preventDefault();close()};
   window.addEventListener('keydown',e=>{
     if(!dialog.open)return;
+    if(dialog.classList.contains('atDesk')&&!/^(Escape|KeyV|(?:Digit|Numpad)[1-7])$/.test(e.code))return;
     e.stopImmediatePropagation();
     if(e.repeat)return;
     if(e.code==='Escape'){e.preventDefault();close()}
@@ -149,5 +166,5 @@ function createEnsemble(T) {
     const n=Number(e.code.replace(/^(Digit|Numpad)/,''))-1;
     if(n>=0&&n<notes.children.length)press(n);
   },true);
-  return {open,frame,camera,save,restore,count:()=>learned,get active(){return dialog.open}};
+  return {open,close,frame,camera,save,restore,count:()=>learned,get active(){return dialog.open}};
 }

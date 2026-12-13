@@ -21,6 +21,7 @@ function createAxisRoute(T){
   const active=()=>!_t&&!Nt&&!At&&!ft&&!ln&&Pt<0&&!worldPoet.active&&!garden.active&&
       ((we.z>=38&&we.z<=108.2&&abs(we.x-X)<13.8)||
        (we.z<38&&we.z>15.8&&abs(we.x-X)<(we.z>22.96?4:3.4)));
+  const nearbyDesk=createNearbyDesk(scroll,active);
   function height(x,z){
     const w=abs(x-X);
     if(w>14||z>98||z<15.8)return null;
@@ -149,7 +150,7 @@ function createAxisRoute(T){
   const nearDesk=()=>Z.findIndex(z=>abs(we.z-z)<2.93&&abs(we.x-X+7.6)<3.14);
   const onPier=()=>we.z<22.89&&abs(we.x-X)<2.58;
   const atSeal=()=>sf()===1;
-  function stop(){route=[];seated=false;revisit.hidden=true}
+  function stop(){nearbyDesk.hide();route=[];seated=false;revisit.hidden=true}
   function begin(){
     Wo.clear();on.set(0,0,0);dc=false;document.exitPointerLock?.();
   }
@@ -186,6 +187,11 @@ function createAxisRoute(T){
     if(route.length||seated){stop();return true}
     if(atSeal()){Y8();return true}
     const i=nearDesk(),stage=scroll.stage;
+    if(!gardenGuides()){
+      if(i>=0)nearbyDesk.open(i);
+      else if(onPier()){begin();seated=true}
+      return true;
+    }
     if(i>=0&&(i===stage||edit&&i<stage))work(i);
     else if(onPier()){begin();seated=true;xt=-.83;wn=.10}
     else walkTo(stage);
@@ -213,6 +219,11 @@ function createAxisRoute(T){
   }
   function camera(){
     if(!active())return false;
+    if(!gardenGuides()){
+      const radius=Math.abs(we.x-X);
+      const zoom=Math.min((101-we.z)/5,(14-radius)/2.5);
+      return courtyardCamera(zoom,seated?1.09:1.62);
+    }
     const eye=we.y+(seated?1.09:1.62);
     Kn.position.set(we.x,eye,we.z);
     Kn.lookAt(we.x+Math.sin(xt)*Math.cos(wn),eye-Math.sin(wn),we.z-Math.cos(xt)*Math.cos(wn));
@@ -233,6 +244,16 @@ function createAxisRoute(T){
       return false;
     }
     focused=true;bar.hidden=Ji||!!Xn||Vo!=='play';
+    if(!gardenGuides()){
+      const desk=nearDesk();
+      nearbyDesk.update(desk>=0&&desk<=scroll.stage?desk:-1);
+      bar.hidden=bar.hidden||!onPier();
+      if(!bar.hidden)set('nineAction',seated?'起身':'坐看风荷');
+      set('region',onPier()?'后湖观景台':we.z<45?'涵光门':'九洲清晏');
+      if(!atSeal())$('prompt').hidden=true;
+      if(um()!==Lt[1])Nn.visible=false;
+      return true;
+    }
     if(bar.hidden)return true;
     const i=nearDesk(),n=scroll.stage,seal=atSeal(),walking=route.length>0;
     const title=we.z<23?'后湖观景台':we.z<45?'涵光门':we.z<60.5?names[2]:we.z<80?names[1]:we.z<85?'前庭':names[0];

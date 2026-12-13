@@ -38,6 +38,60 @@ function makeTea13(T){
   }
   const sync=()=>we.copy(v(x,height(),z));
   const text=(k,s)=>{if($(k).textContent!==s)$(k).textContent=s};
+  // Enter from the garden without replacing the walk controller. If a visitor
+  // changes guide settings on the deck, leave a way back out through the doors.
+  let localSeat=false,localHour=null;
+  const deck=(a,b)=>abs(a)<7.36&&b>=-5.72&&b<5.71||abs(a)<1.94&&b>=5.71&&b<8.1;
+  const inside=(a,b)=>deck(a-165,b+111);
+  const free=()=>localSeat||!mode&&(!gardenGuides()||inside(we.x,we.z));
+  function solid(a,b,r){
+    const d=abs(a);
+    if(abs(d-7.11)<.105+r&&abs(b)<5.61+r||abs(b+5.57)<.11+r&&d<7.09+r)return true;
+    if(abs(b-5.49)<.124+r&&d>1.82-r&&d<7.18+r)return true;
+    if(abs(d-1.86)<.11+r&&b>5.52-r&&b<7.92+r)return true;
+    if(abs(b+3.9)<.145+r&&d<5.73+r||abs(d-5.6)<.145+r&&abs(b)<4.02+r)return true;
+    if(abs(b-3.9)<.17+r&&d>1.53-r&&d<5.72+r)return true;
+    return abs(b-4.18)<.12+r&&d<3.34+r&&d<1.657*open+1.62+r&&d>=1.657*open-.01-r
+  }
+  function floor(a,b){
+    a-=165;b+=111;
+    if(!deck(a,b)||!free())return null;
+    if(solid(a,b,0))return 4.3;
+    // The five risers match court.js. Never query mt.ground from its own hook.
+    if(b<5.67||abs(a)>1.94)return .76;
+    return .76-.142*min(5,1+Math.floor((b-5.67)/.455))
+  }
+  function blocks(a,b){
+    a-=165;b+=111;
+    const d=abs(a);
+    if(d>7.8||b< -6.4||b>8.2)return false;
+    if(!free()||Nt)return d<7.67&&abs(b)<6.37||d<2.37&&b>=6&&b<8.16;
+    if(solid(a,b,.24))return true;
+    // Low furniture blocks feet, not the third-person line of sight.
+    return d<1.6&&abs(b+.86)<1.035||abs(d-4.98)<.67&&abs(b)<1.5||
+      hypot(d-3.6,abs(b)-2.81)<.72||hypot(d-2.39,b-5.19)<.59
+  }
+  function atTable(){
+    const dx=max(0,abs(we.x-165)-1.33),dz=max(0,abs(we.z+111.86)-.76);
+    return hypot(dx,dz)<1.86&&abs(we.y-.76)<.45&&!ln&&Zn
+  }
+  function available(){
+    return Vo==='play'&&!Xn&&!At&&!Nt&&!Ji&&!ft&&!_t&&Pt<0&&!garden.active&&!cruise.active&&!moon.active&&
+      !life.active&&!wild.active&&!kite.active&&!worldPoet.active&&!atelier.active
+  }
+  function takeTea(){
+    if(mode||!near||!available())return;
+    if(!free()){enter();return}
+    if(!atTable())return;
+    // The seated camera is temporary; we, xt, wn and the chosen camera mode
+    // stay on the exact tile and bearing from which the tea was selected.
+    document.exitPointerLock?.();dc=false;Wo.clear();on.set(0,0,0);palace.hide();
+    prior=[Kn.fov,gn,rainLevel.value,garden.season.value];
+    localSeat=true;localHour=gn;st.s=garden.season.value;
+    st.h=hours.reduce((best,h,i)=>abs(h-gn)<abs(hours[best]-gn)?i:best,0);
+    ready();near=false;pt.root.visible=Nn.visible=false;document.body.classList.add('inTea13');
+    $('teaUI').hidden=false;$('teaNear').hidden=true;seat()
+  }
   function hush(){if(noise){try{noise.stop()}catch{}noise=null}}
   function sound(heat){
     if(!gc)return;
@@ -65,7 +119,11 @@ function makeTea13(T){
     if(mode)return;
     document.exitPointerLock?.();dc=false;Wo.clear();moon.cancel();life.cancel();cruise.cancel();wild.cancel();atelier.cancel();kite.cancel();west.cancel();lake.cancel();market.cancel();palace.hide();
     prior=[Kn.fov,gn,rainLevel.value,garden.season.value];
-    ready();df(165,-95.3,0);gn=hours[st.h];rainLevel.value=0;garden.change(st.s);
+    ready();df(165,-95.3,0);
+    if(!gardenGuides()){
+      wn=-.061;mi();$i();Xt.play('warp');return;
+    }
+    gn=hours[st.h];rainLevel.value=0;garden.change(st.s);
     pt.root.visible=Nn.visible=false;world.root.visible=true;document.body.classList.add('inTea13');
     $('teaUI').hidden=false;$('teaNear').hidden=true;
     x=0;z=15.64;yaw=0;pitch=.081;open=0;sync();set('walk');$i();Xt.play('warp')
@@ -73,18 +131,22 @@ function makeTea13(T){
   function cancel(){
     near=false;$('teaUI').hidden=true;if(!mode)return;
     write();set('');document.body.classList.remove('inTea13');
-    Kn.fov=prior[0];Kn.updateProjectionMatrix();gn=prior[1];rainLevel.value=prior[2];garden.change(prior[3]);
-    pt.root.visible=true;dc=false;df(165,-95.3,0)
+    Kn.fov=prior[0];Kn.updateProjectionMatrix();gn=prior[1];rainLevel.value=prior[2];
+    if(garden.season.value!==prior[3])garden.change(prior[3]);
+    pt.root.visible=true;dc=false;
+    if(localSeat){localSeat=false;localHour=null;Wo.clear();on.set(0,0,0);return}
+    df(165,-95.3,0)
   }
   function change(i){
-    write();st.s=i;st.h=[0,2,2,2][i];garden.change(i);gn=hours[st.h];write();set(mode);Xt.play('tap')
+    write();localHour=null;st.s=i;st.h=[0,2,2,2][i];garden.change(i);gn=hours[st.h];write();set(mode);Xt.play('tap')
   }
   function seat(m='brew'){
+    if(localSeat){open=1;set('brew');return}
     x=0;z=2.23;yaw=0;pitch=-.07;open=1;sync();set(m)
   }
   function back(){
     if(pause){pause=false;$('teaSheet').hidden=true;return}
-    if(mode==='walk'){cancel();return}
+    if(localSeat||mode==='walk'){cancel();return}
     write();seat('walk')
   }
   function main(){
@@ -226,7 +288,7 @@ function makeTea13(T){
   }
   function motion(dt){
     if(!mode)return false;
-    gn=hours[st.h];if(pause)return true;elapsed+=dt;
+    gn=localHour??hours[st.h];if(pause)return true;elapsed+=dt;
     if(mode==='brew'){brew(dt);return true}
     const down=k=>keys.has(k)||[...touch.values()].includes(k);
     if(mode!=='walk')return true;
@@ -268,7 +330,9 @@ function makeTea13(T){
   }
   function frame(dt){
     if(!mode){
-      near=Vo==='play'&&!Xn&&!At&&!Nt&&!Ji&&!ft&&!_t&&Pt<0&&!garden.active&&!cruise.active&&!moon.active&&!life.active&&!wild.active&&!kite.active&&!worldPoet.active&&!atelier.active&&abs(we.x-165)<6.4&&we.z< -89&&we.z> -105;
+      const walking=free();
+      near=available()&&(walking?atTable():abs(we.x-165)<6.4&&we.z< -89&&we.z> -105);
+      if(near)text('teaNear',walking?'入座泡茶　E':'进听雪茶舍　E');
       $('teaUI').hidden=$('teaNear').hidden=!near;
       if(abs(we.x-165)>79||abs(we.z+111)>92||Vo!=='play'){if(world)world.root.visible=false;return}
       ready()
@@ -280,7 +344,8 @@ function makeTea13(T){
       }
     }
     const s=mode?st.s:garden.season.value,night=clamp(.51-sin((gn-6)*PI/12)*3.4);
-    const on=mode&&(inHouse()||abs(x)<2.8&&z>0&&z<7.52);
+    const on=localSeat||(mode?inHouse()||abs(x)<2.8&&z>0&&z<7.52:
+      free()&&!_t&&!At&&!Nt&&abs(we.x-165)<3.16&&abs(we.z+106.9)<4.32);
     open=clamp(open+(on?1:-1)*dt*1.8);world.root.visible=true;
     world.house.frame(open,s,night);world.court.frame(Kt,s,night);
     const r=row();world.set.root.scale.setScalar(mode==='brew'&&r.part===4?.74:1);world.set.root.visible=!!mode||Kn.position.distanceToSquared(world.root.position)<850;
@@ -296,9 +361,9 @@ function makeTea13(T){
   }
   function install(unlock){
     try{const a=localStorage.getItem(key);if(a)restore(JSON.parse(a))}catch{}
-    cast14.install();$('teaGo').hidden=false;$('teaGo').onclick=()=>{unlock();enter()};$('teaMap').onclick=$('teaNear').onclick=enter;
+    cast14.install();$('teaGo').hidden=false;$('teaGo').onclick=()=>{unlock();enter()};$('teaMap').onclick=enter;$('teaNear').onclick=takeTea;
     $('teaBook').onclick=book;$('teaClose').onclick=$('teaExit').onclick=back;
-    $('teaHour').onclick=()=>{st.h=(st.h+1)%4;gn=hours[st.h];write();text('teaHour',times[st.h]+' ▾')};
+    $('teaHour').onclick=()=>{localHour=null;st.h=(st.h+1)%4;gn=hours[st.h];write();text('teaHour',times[st.h]+' ▾')};
     $('teaShot').onclick=()=>{photo=true};
     $('teaTour').onclick=()=>{seat(mode==='view'?'walk':'view');if(mode==='view')pitch=0};
     $('teaIn').onclick=$('teaDone').onclick=main;$('teaRetry').onclick=reset;
@@ -333,7 +398,7 @@ function makeTea13(T){
     addEventListener('keyup',e=>{keys.delete(e.code);if(mode&&e.code==='Space')stop()},true);
     addEventListener('keydown',e=>{
       const k=e.code;
-      if(!mode){if(near&&k==='KeyE'&&!e.repeat){e.stopImmediatePropagation();e.preventDefault();enter()}return}
+      if(!mode){if(near&&k==='KeyE'&&!e.repeat){e.stopImmediatePropagation();e.preventDefault();takeTea()}return}
       e.stopImmediatePropagation();if(e.ctrlKey||e.metaKey||e.altKey||k==='Tab'||k==='Enter')return;
       e.preventDefault();if(e.repeat)return;
       if(k==='Escape'){back();return}
@@ -348,5 +413,5 @@ function makeTea13(T){
       else if(mode==='walk')keys.add(k)
     },true)
   }
-  return {install,motion,camera,frame,record,save,restore,cancel,get active(){return !!mode},blocks(a,b){return abs(a-165)<7.67&&abs(b+111)<6.37||abs(a-165)<2.37&&b>=-105&&b< -102.84}}
+  return {install,motion,camera,frame,record,save,restore,cancel,floor,inside,blocks,get active(){return !!mode}}
 }
