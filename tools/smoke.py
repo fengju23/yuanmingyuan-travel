@@ -249,6 +249,37 @@ def smoke(profile, browser, url, phones=False):
         call('Page.reload')
         time.sleep(1.6)
         wait(ready, 'returning from Tianran Tuhua')
+        # Follow the existing stone stair. Through traffic in the middle of the
+        # upper deck should never open a bird painting. Move to the east to read.
+        click('#openGuide')
+        click('#guideTabs button:nth-child(2)')
+        for _ in range(3):
+            click('#guideNext')
+        click('#guideList [data-launch=xilouGo]')
+        wait(lambda: js("document.body.classList.contains('freeGarden')"), 'West gallery')
+        call('Input.dispatchKeyEvent', type='keyDown', code='KeyW', key='w')
+        try:
+            for region in ('西楼长阶', '西楼画廊'):
+                wait(lambda: js("document.querySelector('#region').textContent === " + json.dumps(region)), region)
+            assert js("document.querySelector('#tianBirds').hidden")
+            call('Input.dispatchKeyEvent', type='keyDown', code='KeyD', key='d')
+            try:
+                wait(lambda: js("document.querySelector('#region').textContent.includes('杏岸双燕')"), 'spring bay')
+            finally:
+                call('Input.dispatchKeyEvent', type='keyUp', code='KeyD', key='d')
+        finally:
+            call('Input.dispatchKeyEvent', type='keyUp', code='KeyW', key='w')
+        wait(lambda: js("!document.querySelector('#tianBirds').hidden"), 'spring picture')
+        assert js("document.querySelector('#tianBirds a').hidden")
+        call('Input.dispatchKeyEvent', type='keyDown', code='KeyA', key='a')
+        try:
+            wait(lambda: js("document.querySelector('#tianBirds').hidden && !document.body.classList.contains('nearArtwork')"), 'leave picture')
+        finally:
+            call('Input.dispatchKeyEvent', type='keyUp', code='KeyA', key='a')
+        call('Page.reload')
+        time.sleep(1.6)
+        wait(ready, 'returning from west gallery')
+        assert js("localStorage.getItem('YuanMing.xilou.1') === '1'")
         # Reach the study on foot. The scroll waits for a pause and releases
         # the movement keys without a scene change. Works in the offline bundle.
         click('#openGuide')
@@ -385,7 +416,7 @@ def smoke(profile, browser, url, phones=False):
         click('#guideTabs button:first-child')
         click('#guideList [data-launch=teaGo]')
         assert js("document.body.classList.contains('inTea13') && !document.querySelector('#guide').open")
-        print('OK: startup, artwork, activity book, free walk, Ciyun stairs, forecourt, Bitong, Tianran Tuhua, Louyue, Huayue, three halls, scroll, Nine Isles, garden walk, map, Qianhu ferry, Qinzheng, 3D viewer, tea, saved progress')
+        print('OK: startup, artwork, activity book, free walk, Ciyun stairs, forecourt, Bitong, Tianran Tuhua, West gallery, Louyue, Huayue, three halls, scroll, Nine Isles, garden walk, map, Qianhu ferry, Qinzheng, 3D viewer, tea, saved progress')
     finally:
         if ws:
             ws.close()

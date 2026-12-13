@@ -78,6 +78,10 @@ function createLakeWalk(T){
     };
     $('ciyunGo').onclick=()=>{unlock();go(4)};
     $('bitongGo').onclick=()=>{unlock();go(3)};
+    $('xilouGo').onclick=()=>{
+      unlock();hide();spot=-1;lake.cancel();document.exitPointerLock?.();
+      xc(1,false);df(-524.52+tianWest.x,-94.74+21,0);wn=-.19;mi();$i();Xt.play('warp');
+    };
     $('tianGo').onclick=()=>{unlock();go(2)};
     $('peonyGo').onclick=()=>{unlock();go(1)};
     $('axisGo').onclick=()=>{unlock();go(0)};

@@ -33,3 +33,27 @@ body.tianViewing :is(#hud,#almanac,#mobileKeys,#nineWalk){display:none!important
   #tianScroll{width:min(62vw,123dvh)}
   #tianScroll .tianFoot span{display:none}
 }
+
+#guideList i.xilouArt::before{
+  background:url("../assets/images/tian-seasons.jpg") 33.3% center/400% auto;
+}
+#tianBirds:not([hidden]){
+  position:fixed;left:5vw;top:50%;transform:translateY(-50%);z-index:42;
+  width:min(64vw,76vh);padding:17px;box-sizing:border-box;display:grid;
+  grid-template-columns:51% 1fr;gap:5%;align-items:center;color:#34291c;
+  background:linear-gradient(112deg,#dec295,#fff3d9 62%,#ead6ae);
+  outline:1px solid #997444;outline-offset:-8px;box-shadow:0 12px 55px #23170099;
+  font:clamp(15px,1.9vh,21px)/1.9 "KaiTi","STKaiti",serif;pointer-events:auto;
+}
+#tianBirds .birdSilk{
+  aspect-ratio:1/2;background:url("../assets/images/tian-seasons.jpg") 0 center /400% auto;
+  border:1px solid #8c6841;box-shadow:0 0 0 3px #c4a46d;
+}
+#tianBirds section{padding-right:10%}
+#tianBirds h2{font-size:1.76em;letter-spacing:.07em;color:#234b44;margin:.32em 0}
+#tianBirds small{color:#76502d}
+#tianBirds button{position:absolute;top:14px;right:16px;background:none;border:0;color:#683726;font-size:24px;cursor:pointer}
+#tianBirds .birdMarks{display:flex;gap:.54em;margin:2em 0 .85em}
+#tianBirds .birdMarks span{border:1px solid #a88654;color:#816644;line-height:1.68em;width:1.68em;text-align:center}
+#tianBirds .birdMarks .seen{background:#933728;color:#fff0cb;border-color:#893525}
+#tianBirds a{margin-left:1em;color:#8b2f1b;text-underline-offset:4px}

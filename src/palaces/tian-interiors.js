@@ -171,7 +171,7 @@ function furnishTianHalls(T,room,which){
     }
   }
   function scrollDesk(x){
-    const y=table(x,1.01,3.113,1.239);
+    const y=table(x,.808,3.113,1.239);
     box(0xcba469,x,y+.023,0,1.96,.044,.936);
     box(ivory,x,y+.046,0,1.634,.01,.858);picture(2,x,y+.053,0,1.422,.796,true);
     for(const s of [-1,1]){
