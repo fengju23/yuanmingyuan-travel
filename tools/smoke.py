@@ -306,6 +306,32 @@ def smoke(profile, browser, url, phones=False):
         time.sleep(1.6)
         wait(ready, 'return from the pond')
         assert js("localStorage.getItem('YuanMing.tanFish.1')==='2'")
+        # Reach the upper studio solely by walking, then restore the five sections.
+        click('#openGuide')
+        click('#guideTabs button:nth-child(2)')
+        for _ in range(4):
+            click('#guideNext')
+        click('#guideList [data-launch=ruGo]')
+        wait(lambda: js("document.querySelector('#region').textContent==='书阁北阶'"), 'Library stairs')
+        for direction, region in [('W', '楼梯转角'), ('A', '西廊'), ('S', '书阁北廊'), ('A', '书阁缀卷')]:
+            call('Input.dispatchKeyEvent', type='keyDown', code='Key'+direction, key=direction.lower())
+            try:
+                wait(lambda: js(f"document.querySelector('#region').textContent==='{region}'"), region)
+            finally:
+                call('Input.dispatchKeyEvent', type='keyUp', code='Key'+direction, key=direction.lower())
+        wait(lambda: js("!document.querySelector('#ruScroll').hidden && document.querySelector('#ruScroll img').naturalWidth>1000"), 'Scroll desk')
+        for piece in [1, 3, 2, 4, 4, 5]:
+            click(f'#ruScroll section button:nth-child({piece})')
+        assert js("document.querySelector('#ruScroll .joined') && !document.querySelector('#ruScroll a').hidden")
+        call('Input.dispatchKeyEvent', type='keyDown', code='KeyD', key='d')
+        try:
+            wait(lambda: js("document.querySelector('#ruScroll').hidden"), 'Close scroll by walking')
+        finally:
+            call('Input.dispatchKeyEvent', type='keyUp', code='KeyD', key='d')
+        call('Page.reload')
+        time.sleep(1.6)
+        wait(ready, 'return from the library')
+        assert js("JSON.parse(localStorage.getItem('YuanMing.ruScroll.1')).earned")
         # Walk past the desks at Bitong without opening them. The same
         # walk checks the door cutouts at the three smaller hall placements.
         click('#openGuide')
@@ -514,7 +540,7 @@ def smoke(profile, browser, url, phones=False):
         click('#guideTabs button:first-child')
         click('#guideList [data-launch=teaGo]')
         assert js("document.body.classList.contains('inTea13') && !document.querySelector('#guide').open")
-        print('OK: startup, artwork, activity book, free walk, Ciyun stairs, forecourt, Bitong bridge and halls, Sky pavilion and scroll, Apricot irrigation, Tan fishpond, Tianran Tuhua, West gallery, Louyue, Huayue, three halls, scroll, Nine Isles, garden walk, map, Qianhu ferry, Qinzheng, 3D viewer, tea, saved progress')
+        print('OK: startup, artwork, activity book, free walk, Ciyun stairs, forecourt, Bitong bridge and halls, Sky pavilion and scroll, Apricot irrigation, Tan fishpond, Rugu stairs and scroll, Tianran Tuhua, West gallery, Louyue, Huayue, three halls, scroll, Nine Isles, garden walk, map, Qianhu ferry, Qinzheng, 3D viewer, tea, saved progress')
     finally:
         if ws:
             ws.close()

@@ -30,6 +30,13 @@ def measure(data, groups, group, slot):
         plan = json.loads(source.split('const qinSizes=', 1)[1].split(';', 1)[0])
         m = list(m)
         m[0], m[5], m[10] = plan[slot - 38]
+    if (group == 7 and 23 <= slot <= 25) or (group == 8 and slot in (32, 33)):
+        source = (ROOT / 'src/palaces/ru.js').read_text(encoding='utf8')
+        depths = json.loads(source.split('const ruDepth=', 1)[1].split(';', 1)[0])
+        factor = depths[2 if group == 8 else int(slot != 23)] / math.hypot(m[2], m[10])
+        m = list(m)
+        m[2] *= factor
+        m[10] *= factor
     if group == 9 and slot in (69, 70):
         source = (ROOT / 'src/palaces/tan.js').read_text(encoding='utf8')
         x, z = json.loads(source.split('const tanRocks=', 1)[1].split(';', 1)[0])[slot - 69]
@@ -60,6 +67,8 @@ def measure(data, groups, group, slot):
     lo, hi = [float('inf')] * 3, [-float('inf')] * 3
     for q in struct.iter_unpack('<3H', memoryview(data)[coords:coords + count * 6]):
         x, y, z = (origin[k] + step[k] * q[k] for k in range(3))
+        if group == 7 and slot == 23 and y > 5.05:
+            y = 5.05 + (y - 5.05) * .305
         if group == 8 and slot in (28, 29) and y > 4.32:
             y = 4.32 + (y - 4.32) * .72
         if group == 8 and slot == 38 and y > 4.32:

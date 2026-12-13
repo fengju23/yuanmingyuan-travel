@@ -1,0 +1,23 @@
+#guideList i.ruArt::before{background:url("../assets/images/rugu.jpg") center/cover}
+#ruScroll:not([hidden]){
+  position:fixed;z-index:42;box-sizing:border-box;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:min(92vw,139vh,1330px);padding:14px 28px;pointer-events:auto;color:#55391f;
+  background:linear-gradient(110deg,#dfc293,#fff3d9,#dfc399);box-shadow:0 16px 56px #25190680;
+  outline:1px solid #946734;outline-offset:-7px;font:clamp(16px,1.4vw,21px)/1.5 KaiTi,STKaiti,serif;
+}
+#ruScroll header,#ruScroll footer{display:flex;gap:1em;align-items:center;min-height:2.6em}
+#ruScroll header{font-size:1.3em}
+#ruScroll small{font-size:.69em;color:#795331}
+#ruScroll section{display:flex;aspect-ratio:2;outline:2px solid #754e2a;background:#5a3721}
+#ruScroll section button{position:relative;overflow:hidden;width:20%;border:0;padding:0;border-radius:0;cursor:pointer;opacity:1}
+#ruScroll section img{position:absolute;top:0;width:500%;height:100%;max-width:none;pointer-events:none}
+#ruScroll section button::after{content:"";position:absolute;inset:0;border:2px solid #6e4926}
+#ruScroll section button:hover::after{border-color:#ffe5ac}
+#ruScroll section button[aria-pressed=true]::after{border:6px solid #a43422;box-shadow:inset 0 0 0 2px #ffeab1}
+#ruScroll .joined button::after{display:none}
+#ruScroll .joined button{cursor:default}
+#ruScroll header button,#ruScroll footer button,#ruScroll a{
+  cursor:pointer;font:17px KaiTi,serif;text-decoration:none;color:#fff2d5;background:#853824;
+  border:1px solid #ac783e;padding:6px 16px;white-space:nowrap
+}
+#ruScroll header button,#ruScroll footer button{margin-left:auto}

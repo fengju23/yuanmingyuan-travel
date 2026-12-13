@@ -4,6 +4,18 @@
 
 **开发从本仓库的 `main` 分支开始。** 网页直接读取本仓库的源文件。修改后先预览，再提交并推送。GitHub Pages 从 `main` 的根目录发布，游戏网址保持不变。单独在电脑上执行 `git commit` 只会生成本地提交，还要执行 `git push`。
 
+![从花间长廊看重檐书阁](gallery/书阁缀卷/court.jpg)
+
+### 依图重构 · 茹古涵今
+
+**从南岸登阁**　在九洲分图选「茹古涵今」，沿[朱栏木桥](gallery/书阁缀卷/bridge.jpg)向前过南门，穿过[花间长廊](gallery/书阁缀卷/walk.jpg)。正对你的是重檐书阁，透过[前后两道门](gallery/书阁缀卷/room.jpg)能看见北墙的圆窗。穿过正堂，走到[窗前](gallery/书阁缀卷/window.jpg)向左转，上四十级[木梯](gallery/书阁缀卷/stairs.jpg)。在顶端往左转，沿[回廊](gallery/书阁缀卷/upper.jpg)折回，到楼上正门再往右转。进屋绕过书案，往南走到[栏边](gallery/书阁缀卷/view.jpg)可以俯看前院。
+
+**修画与藏画**　想直接从楼梯脚下起步，可以在「游园活动 → 湖山游赏」[第五页](gallery/书阁缀卷/catalog.jpg)选「书阁缀卷」。登楼后在[书案](gallery/书阁缀卷/desk.jpg)前停一下，散页就会展开。点两段交换位置，松瀑靠左、柳舟靠右，顺着山脊和水岸[接回五段长卷](gallery/书阁缀卷/solved.jpg)。走开自动收起，**Esc** 暂收，**E** 重看。浏览器记住已经拼好的部分，完成后可保存画卷，重排也保留收藏资格。
+
+**顺路看两边**　沿正院横路可分别穿过西书斋和东书斋。沿长廊向两端走，顺石径绕到南面，可以进松风轩、花影轩，从[月窗](gallery/书阁缀卷/moon.jpg)看竹影。窗下没有进出按钮。
+
+[图 11 对照与尺度](docs/atlas-77.md) · [游戏实景](gallery/书阁缀卷/) · [书阁缀卷原画](originals/paintings/书阁缀卷.png)
+
 ![从观鱼池西岸望向东亭](gallery/鱼乐观澜/pool.jpg)
 
 ### 依图重构 · 坦坦荡荡
@@ -224,6 +236,7 @@
 | 第 7 至 9 辑 | 纸鸢春信、丹青鸢坊、御苑生灵。扎鸢、自由绘制、放飞和观察动物 | [纸鸢](src/kite/)、[鸢坊](src/atelier/)、[生灵](src/wildlife/) |
 | 第 10 至 12 辑 | 福海夜航、御苑人生、蓬岛寻月。画舫、人物日常与团圆故事、望月阁机关 | [夜航](src/cruise/)、[人物故事](src/life/)、[望月阁](src/moon/) |
 | 第 13 辑 | 四时茶约与福海人物笺。选茶、添火、斟茶、四季来客、保存画笺与三维人物查看 | [茶舍](src/tea/)、[人物](src/people/) |
+| 书阁缀卷 | 茹古涵今、藏书阁、两斋两轩与南桥 | [步行和尺度](src/palaces/ru.js)、[廊桥与重檐](src/palaces/ru-house.js)、[拼画与存档](src/palaces/ru-scroll.js) |
 | 鱼乐观澜 | 坦坦荡荡、南廊、双亭与三群游鱼 | [步行、观鱼与存档](src/palaces/tan.js)、[池岸、鱼群与陈设](src/palaces/tan-pool.js) |
 | 杏畦引水 | 杏花春馆、分水斋、菜畦和听泉别院之间的石径 | [穿堂与尺度](src/palaces/xing.js)、[屋内和田间](src/palaces/xing-farm.js)、[杏树](src/palaces/xing-trees.js)、[分水图](src/palaces/xing-water.js) |
 | 天光寻影 | 临湖重楼、东西折廊、观荷石阶、画中寻景 | [步行路线](src/palaces/sky.js)、[重楼与阶](src/palaces/sky-hall.js)、[曲廊](src/palaces/sky-walk.js)、[寻影](src/palaces/sky-art.js) |

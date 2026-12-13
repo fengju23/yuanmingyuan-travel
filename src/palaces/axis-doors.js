@@ -2,8 +2,8 @@
 // Leave every other placement, including market shop 71, intact.
 function openAxisHalls(T, scene, units) {
   const original = units[7];
-  const titles = ['圆明园', '奉三无私', '九洲清晏', '天然图画', '碧桐书院', '听雨堂', '藏书斋', '舆图馆', '木作馆', ...qinNames, '坦坦荡荡'];
-  const ids = [29, 30, 31, 34, 35, 36, 37, 3, 14, 38, 39, 40, 41, 22];
+  const titles = ['圆明园', '奉三无私', '九洲清晏', '天然图画', '碧桐书院', '听雨堂', '藏书斋', '舆图馆', '木作馆', ...qinNames, '坦坦荡荡', '茹古涵今', '西书斋', '东书斋'];
+  const ids = [29, 30, 31, 34, 35, 36, 37, 3, 14, 38, 39, 40, 41, 22, 23, 24, 25];
   const source = original.lods[2].geometry;
   const index = source.index.array;
   const matrices = new Float32Array(ids.length * 16);
@@ -49,10 +49,14 @@ function openAxisHalls(T, scene, units) {
   // visibility loop skips these reserved slots by its distance test.
   original.ctr = original.ctr.slice();
   for (const id of ids) original.ctr[id] = new T.Sphere(new T.Vector3(0,-10000,0), 0);
+  // Only the library has an occupied storey above the lower eaves.
+  const library=ids.indexOf(23);
+  ruLowerEaves(T,scene,units,lods,counts,matrices.slice(library*16,library*16+16),bounds[library]);
+  bounds[library]=new T.Sphere(new T.Vector3(0,-10000,0),0);
   units.push({lods, ctr:bounds, ms:matrices, num:ids.length, counts, tree:false});
 
   // Bake the details once in the prototype's local dimensions. Share the
-  // resulting geometry between all twenty-eight facades, with separate glowing silk.
+  // resulting geometry between all thirty-four facades, with separate glowing silk.
   const V = (x,y,z) => new T.Vector3(x,y,z);
   const Y = V(0,1,0), Z = V(0,0,1);
   const turn = (axis,a) => new T.Quaternion().setFromAxisAngle(axis,a);
