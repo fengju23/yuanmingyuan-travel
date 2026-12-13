@@ -136,6 +136,25 @@ def smoke(profile, browser, url):
         call('Page.reload')
         time.sleep(1.6)
         wait(ready, 'reloading')
+        # Ciyun's stairs occupy the same x/z positions on different storeys.
+        # Enter from the path, climb the first flight, then walk back down.
+        click('#openGuide')
+        click('#guideTabs button:nth-child(2)')
+        assert js("document.querySelectorAll('#guideList [data-launch]').length === 4")
+        click('#guideList [data-launch=ciyunGo]')
+        wait(lambda: js("document.querySelector('#region').textContent === '慈云南径'"), 'Ciyun path')
+        for k, targets in [('w', ['一层 · 松风', '下层折梯']), ('s', ['一层 · 松风', '慈云南径'])]:
+            code = 'Key' + k.upper()
+            call('Input.dispatchKeyEvent', type='keyDown', code=code, key=k)
+            try:
+                for label in targets:
+                    wait(lambda: js("document.querySelector('#region').textContent === " + json.dumps(label)), label)
+                    assert js("document.querySelector('#nineWalk').hidden")
+            finally:
+                call('Input.dispatchKeyEvent', type='keyUp', code=code, key=k)
+        call('Page.reload')
+        time.sleep(1.6)
+        wait(ready, 'returning from Ciyun')
         # Walk past the desks at Bitong without opening them. The same
         # walk checks the door cutouts at the three smaller hall placements.
         click('#openGuide')
@@ -273,7 +292,7 @@ def smoke(profile, browser, url):
         click('#guideTabs button:first-child')
         click('#guideList [data-launch=teaGo]')
         assert js("document.body.classList.contains('inTea13') && !document.querySelector('#guide').open")
-        print('OK: startup, artwork, activity book, free walk, Bitong, Tianran Tuhua, Louyue, three halls, scroll, Nine Isles, garden walk, map, phone layouts, 3D viewer, tea, saved progress')
+        print('OK: startup, artwork, activity book, free walk, Ciyun stairs, Bitong, Tianran Tuhua, Louyue, three halls, scroll, Nine Isles, garden walk, map, phone layouts, 3D viewer, tea, saved progress')
     finally:
         if ws:
             ws.close()

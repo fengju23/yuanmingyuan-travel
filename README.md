@@ -4,6 +4,22 @@
 
 **开发从本仓库的 `main` 分支开始。** 网页直接读取本仓库的源文件。修改后先预览，再提交并推送。GitHub Pages 从 `main` 的根目录发布，游戏网址保持不变。单独在电脑上执行 `git commit` 只会生成本地提交，还要执行 `git push`。
 
+![从后湖北岸的石灯间望向慈云普护，两侧海棠正开](gallery/慈云普护/spring.jpg)
+
+### 慈云普护 · 听三层楼的风铃
+
+打开「游园活动 → 湖山游赏 → 慈云听铃」，也可以在「舆图 → 九洲清晏 → 九洲分图」选慈云普护。落脚处在后湖北岸，转身几步就到听荷台。往前走，南门里能看见[镶铜边的木梯](gallery/慈云普护/stair.jpg)。从右手边上楼，在小平台折返一次就到二层。再往上一层，向南看[朱栏外的后湖](gallery/慈云普护/lake.jpg)。下楼沿原梯返回，底层绕过木梯两侧就能穿到北门。
+
+| 到哪儿听 | 铃下的景色 |
+| --- | --- |
+| 一层西侧 · [松风](gallery/慈云普护/pine.jpg) | 青绿背屏托着深铜色的铃 |
+| 二层东侧 · [水纹](gallery/慈云普护/water.jpg) | 从灯下看水边的拱桥和春树 |
+| 三层西侧 · [云影](gallery/慈云普护/cloud.jpg) | 越过树梢，望见对岸 |
+
+走近时铃自动摇响，开着游戏声音可以听出三种音高。每听一只，一层东墙的[工笔画](gallery/慈云普护/painting.jpg)下就添一方红印。听齐后，在任一铃旁按 **E** 或轻点「三铃合奏」，能听到一段八音小曲。回到画前按 **E** 或点「留存画笺」，可保存带有当季题款的 1620 × 1080 PNG。走开即可收起操作，人物一直留在园中。
+
+从南门下来，沿西侧[半月廊](gallery/慈云普护/gallery.jpg)绕过花坞，过石桥到[听荷台](gallery/慈云普护/lotus.jpg)。换季再回头，可以看到[秋叶衬金顶](gallery/慈云普护/autumn.jpg)和[冬夜灯影](gallery/慈云普护/night.jpg)。楼阁沿用园区现有位置和三重屋顶，折梯、回栏、三铃曲、廊汀与[《慈云听铃》原画](originals/paintings/慈云听铃.png)是游戏创作，未作史实复原。
+
 ![秋日碧桐书院，梧桐掩映着从东廊通向西廊的石径](gallery/碧桐书院/orange.jpg)
 
 ### 碧桐书院 · 在三张书案上做一册书
@@ -108,6 +124,7 @@
 | 第 7 至 9 辑 | 纸鸢春信、丹青鸢坊、御苑生灵。扎鸢、自由绘制、放飞和观察动物 | [纸鸢](src/kite/)、[鸢坊](src/atelier/)、[生灵](src/wildlife/) |
 | 第 10 至 12 辑 | 福海夜航、御苑人生、蓬岛寻月。画舫、人物日常与团圆故事、望月阁机关 | [夜航](src/cruise/)、[人物故事](src/life/)、[望月阁](src/moon/) |
 | 第 13 辑 | 四时茶约与福海人物笺。选茶、添火、斟茶、四季来客、保存画笺与三维人物查看 | [茶舍](src/tea/)、[人物](src/people/) |
+| 慈云听铃 | 两门穿行、折梯登楼、听三铃与合奏、画笺留存、半月廊与听荷台 | [楼内行走](src/palaces/ciyun.js)、[铃与画](src/palaces/ciyun-bells.js)、[水岸](src/palaces/ciyun-shore.js) |
 | 碧桐书院 | 三进穿堂、两侧游廊、竹引清泉、摘句、手拓桐叶和四孔装订 | [步行](src/palaces/bitong.js)、[诗册](src/palaces/bitong-book.js)、[绘制与导出](src/palaces/bitong-paper.js) |
 | 天然图画 | 南廊、正殿、听松轩、映竹斋、月门小池与三景长卷 | [步行与取景](src/palaces/tian.js)、[庭园](src/palaces/tian-garden.js)、[装裱](src/palaces/tian-scroll.js) |
 | 镂月开云 | 牡丹庭、花案寻芳、听香斋、描香篆、收藏画扇、折廊与湖亭 | [游线](src/palaces/peony.js)、[案头操作](src/palaces/peony-album.js)、[自由游览](src/core/stroll.js) |
@@ -167,6 +184,7 @@ git status -sb
 
 - [分图与景点](src/palaces/atlas.js) 负责游览示意，[路线](src/palaces/nine.js) 里的 stops 对应九景与别院三维落点，walk 定义位置和视线。地面单位为米，向北走时 Z 减小。增加观景点时检查传送和徒步两条路径。
 - [自由漫游](src/core/stroll.js) 处理近案停留、移动收起、手记偏好和入门镜头。新建筑先在原地接通行走面与门洞。让桌案、花木和人物在靠近前就可见。导航、跨景跳转和自动带路只在玩家主动选择后出现。不能用强制入场和出门传送代替正常步行。
+- [慈云普护](src/palaces/ciyun.js) 以 (-640.14, 0.065991, -205.86) 为楼心，比例为 0.759。[开门与回栏](src/palaces/ciyun-shell.js) 单独处理第 27 组的 0 号楼，保留另外五座楼。[折梯](src/palaces/ciyun-stair.js) 的三层楼面高度为 1.29、8.31、14.94，半层平台高度为 4.8、11.625，均为楼内坐标。四段梯共 56 级，行走时根据上一步脚底高度判定当前梯段。[岸边](src/palaces/ciyun-shore.js) 按世界坐标的米制尺度搭建。[三铃与画笺](src/palaces/ciyun-bells.js) 的进度存入浏览器 `YuanMing.ciyun.1` 和手记 `palace.ciyun.heard`，低三位分别代表松风、水纹和云影。旧存档可缺省。改动后要双向走过两个转身平台，检查俯看天井、步行穿过南北门、退开收起、刷新重听与画笺导出。
 - [碧桐书院](src/palaces/bitong.js) 以中进中心 (-549.9, -200.22) 为原点，前后两进各相距 14 米。第 13 组 33、34、37、38 号游廊在两院石径交汇处留出入口。两进间的[梧桐](src/palaces/bitong-trees.js)、[陈设](src/palaces/bitong-interiors.js)和[北庭](src/palaces/bitong-rain.js)按距离加载。三张书案的操作使用同一张[工笔画](assets/images/bitong.jpg)与[交互样式](styles/bitong.css)。完成后写入浏览器 `YuanMing.bitong.1` 和手记的 `palace.bitong`。旧存档可不含此项。
 - [天然图画](src/palaces/tian.js) 以正殿中心 (-524.52, -94.74) 为原点，两翼按原矩阵旋转。第 13 组的 30 号[游廊](src/palaces/tian-passage.js) 在正对台阶的一跨卸去南北两段栏杆。[室内](src/palaces/tian-interiors.js)、[松石](src/palaces/tian-pine.js)与北庭在靠近时才创建。取景照按房屋存入浏览器的 `YuanMing.tianViews.1.0` 至 `YuanMing.tianViews.1.2`，保留各自季节。切换房屋和地图时检查画卷收起、旧景恢复与移动端的[取景样式](styles/tian.css)。
 - [小筑门窗](src/palaces/peony-doors.js) 处理园区第 8 组的第 38、39 号实例（镂月开云）和第 40、41 号实例（天然图画）。[室内](src/palaces/peony-interiors.js) 随原房屋缩放和旋转。[牡丹](src/palaces/peony-beds.js)、[疏竹](src/palaces/peony-bamboo.js)、[花径与蝶](src/palaces/peony-path.js) 从世界坐标放置。[折廊](src/palaces/peony-gallery.js) 以 (-530.19, 0, 25) 为南端原点，沿两处转折到临湖亭。更换地形时检查台阶、转角、大门中线和窗外视线。
@@ -214,7 +232,7 @@ python tools/smoke.py
 python tools/smoke.py --offline
 ```
 
-测试会使用临时浏览器资料，检查启动、资源、活动翻页、从园路步行进入茶舍、碧桐书院穿三进到北庭、天然图画穿堂收景、自由与引导模式切换、镂月开云寻芳、步行穿三殿到后湖、题签与重访、九洲分图、别院漫步、人物切换、手机横竖屏布局、选茶和刷新后存档。还要实际玩一遍改动过的任务，检查旧进度和跨场景切换。手机模拟不能代替真机性能检查。
+测试会使用临时浏览器资料，检查启动、资源、活动翻页、从园路步行进入茶舍、慈云普护沿南径进门和上下首段木梯、碧桐书院穿三进到北庭、天然图画穿堂收景、自由与引导模式切换、镂月开云寻芳、步行穿三殿到后湖、题签与重访、九洲分图、别院漫步、人物切换、手机横竖屏布局、选茶和刷新后存档。还要实际玩一遍改动过的任务，检查旧进度和跨场景切换。手机模拟不能代替真机性能检查。
 
 ### 4. 提交与上线
 
