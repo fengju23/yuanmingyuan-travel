@@ -9,8 +9,10 @@ function createPeonyRoute(T){
   review.hidden=true;review.id='peonyReview';bar.insertBefore(review,$('nineAction'));
   const halls=[[-530.19,30.57,.9639],[-540.72,44.34,.7452]],gx=-530.19,gz=25;
   const beds=[[-533.06,36.44,0],[-527.23,36.44,0],[-545.35,44.34,1],
-    [-528.45,48.6,0],[-521.2,40.41,1],[-534.66,24.02,0]];
-  const bamboo=[[-547.1,43.04],[-547.96,44.98],[-543.94,41.75],[-535.28,22.68],[-527.98,21.52]];
+    [-528.45,48.6,0],[-521.2,40.41,1],[-534.66,24.02,0],
+    [-536.95,36.8,0],[-523.51,35.86,1],[-521.2,46.62,0],
+    [-519.38,22.62,0],[-511.42,22.62,0]];
+  const bamboo=[[-547.1,43.04],[-547.96,44.98],[-543.94,41.75],[-535.28,22.68],[-527.98,21.52],[-517.63,8.19],[-513.25,8.68]];
   const plants=[],studios=[];
   let root,gallery,flight,focused=false,seat=false,queue=[],origin,elapsed=0;
   function local(i,x,z){
@@ -23,12 +25,15 @@ function createPeonyRoute(T){
       return abs(u)<4.89&&abs(v)<2.53;
     });
   }
-  const nearby=(x,z)=>x> -549.6&&x< -515&&z>4&&z<56.3;
+  const court=createHuayue(T);
+  const nearby=(x,z)=>court.near(x,z)||x> -549.6&&x< -515&&z>4&&z<56.3;
   const active=()=>!_t&&!Nt&&!At&&!ft&&!ln&&Pt<0&&!worldPoet.active&&!garden.active&&nearby(we.x,we.z);
-  const inside=(x,z)=>nearby(x,z)&&(roomAt(x,z)>=0||!!gallery&&gallery.height(x-gx,z-gz)!==null);
+  const inside=(x,z)=>nearby(x,z)&&(court.inside(x,z)||roomAt(x,z)>=0||!!gallery&&gallery.height(x-gx,z-gz)!==null);
   const nearbyDesk=createNearbyDesk(album,active);
   function height(x,z){
     if(!nearby(x,z))return null;
+    const surface=court.height(x,z);
+    if(surface!==null)return surface;
     if(z<26&&gallery){
       const h=gallery.height(x-gx,z-gz);
       if(h!==null)return h;
@@ -126,7 +131,7 @@ function createPeonyRoute(T){
   const atView=()=>abs(we.x+538.19)<2.19&&we.z<10.21&&we.z>5.87;
   const atWindow=()=>abs(we.z-44.34)<1.12&&we.x< -539.88&&we.x> -542.21;
   const moving=['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space'];
-  function stop(){nearbyDesk.hide();queue=[];seat=false;review.hidden=true}
+  function stop(){court.stop();nearbyDesk.hide();queue=[];seat=false;review.hidden=true}
   function prepare(){
     Wo.clear();dc=false;on.set(0,0,0);document.exitPointerLock?.();
   }
@@ -151,6 +156,7 @@ function createPeonyRoute(T){
   function action(edit=false){
     if(!active())return false;
     if(queue.length||seat){stop();return true}
+    if(court.action())return true;
     const i=desk(),n=album.stage;
     if(!gardenGuides()){
       if(i>=0)nearbyDesk.open(i);
@@ -185,6 +191,7 @@ function createPeonyRoute(T){
   }
   function camera(){
     if(!active())return false;
+    if(court.camera())return true;
     const west=abs(we.z-44.34)<3.98&&abs(we.x+540.72)<3.12;
     if(!gardenGuides()){
       const x=we.x,z=we.z;
@@ -205,6 +212,7 @@ function createPeonyRoute(T){
   const set=(id,v)=>{if($(id).textContent!==v)$(id).textContent=v};
   function frame(){
     const dist=Math.hypot(we.x+532,we.z-31);
+    court.draw(dist);
     if(dist<98&&!root)setup();
     if(root){
       root.visible=dist<105&&!worldPoet.active;
@@ -223,6 +231,13 @@ function createPeonyRoute(T){
       return false;
     }
     focused=true;bar.hidden=Ji||!!Xn||Vo!=='play';
+    if(court.frame()){
+      nearbyDesk.hide();bar.hidden=bar.hidden||!court.offer();review.hidden=true;
+      if(!bar.hidden){
+        set('mission','花月轩');set('tip','按 E 展卷，走开合卷。');set('nineAction','展卷');
+      }
+      $('prompt').hidden=true;Nn.visible=false;return true;
+    }
     if(!gardenGuides()){
       nearbyDesk.update(desk());
       bar.hidden=bar.hidden||!atView();

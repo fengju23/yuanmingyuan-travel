@@ -611,6 +611,7 @@ function re(j,W,me,le,xe){let Me=(me-6)*i/24,Se=Math.sin(Me),G=o(-.17,.15,Se),oe
       // Keep the shoreline willow beside the lookout, clear of the east eave.
       for(const tree of d.willow||[])if(Math.abs(tree[0]+535.8)<.1&&Math.abs(tree[1]+5.64)<.1)tree[0]+=5.6;
       qianhuTrees(d,c);
+      huayueTrees(d);
       fitQinzheng(Mr,v);
       stillWater.sceneData(v,g);
       palace.forecourt.load(v,s);

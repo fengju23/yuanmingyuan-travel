@@ -60,6 +60,10 @@ function createLakeWalk(T){
     spot=i;mi();$i();Xt.play('warp');
   }
   function install(unlock){
+    $('huayueGo').onclick=()=>{
+      unlock();hide();spot=-1;lake.cancel();document.exitPointerLock?.();
+      xc(1,false);df(flowerStudy.x,33,0);wn=-.066;mi();$i();Xt.play('warp');
+    };
     $('qinGo').onclick=()=>{
       unlock();hide();spot=-1;lake.cancel();document.exitPointerLock?.();
       xc(0,false);df(-504.78,296.42,0);wn=-.066;mi();$i();Xt.play('warp');

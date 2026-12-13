@@ -2,7 +2,7 @@
 // local to the original porch, including the smaller, rotated side house.
 function openPeonyHalls(T,scene,units) {
   const source=units[8], g=source.lods[2].geometry, triangles=g.index.array;
-  const ids=[38,39,40,41], ms=new Float32Array(ids.length*16), ctr=ids.map(i=>source.ctr[i]);
+  const ids=[38,39,40,41,-1], ms=new Float32Array(ids.length*16), ctr=ids.map(i=>source.ctr[i]);
   // The rear infill, central doors and their applied lattice are separate
   // triangle ranges. Preserve both column feet and all three display levels.
   const counts=[], opened=new triangles.constructor(triangles.length);
@@ -27,10 +27,18 @@ function openPeonyHalls(T,scene,units) {
   });
   source.ctr=source.ctr.slice();
   ids.forEach((id,i)=>{
+    if(id<0){
+      const {x,y,z,k}=flowerStudy;
+      const m=new T.Matrix4().makeScale(k,k,k).setPosition(x,y,z);
+      m.toArray(ms,i*16);ctr[i]=g.boundingSphere.clone().applyMatrix4(m);
+      return;
+    }
     ms.set(source.ms.subarray(id*16,16*(id+1)),i*16);
     // Retain the numbering of the other houses on the original mesh.
     source.ctr[id]=new T.Sphere(new T.Vector3(0,-10000,0),0);
   });
+  louyueShell(T,scene,units,g,index,counts,ms,ctr[0],source);
+  ctr[0]=new T.Sphere(new T.Vector3(0,-10000,0),0);
   units.push({lods,ctr,ms,num:ids.length,counts,tree:false});
 
   const {PI,sin,cos}=Math;
@@ -219,7 +227,7 @@ function openPeonyHalls(T,scene,units) {
     const sign=new T.Mesh(new T.PlaneGeometry(2.338,.636),new T.MeshBasicMaterial({map:tex}));
     sign.position.set(0,3.522,3.587);return sign;
   }
-  const halls=['镂月开云','听香斋','听松轩','映竹斋'].map((name,i)=>{
+  const halls=['镂月开云','听香斋','听松轩','映竹斋','花月轩'].map((name,i)=>{
     const entry=new T.Group();entry.name=name+' · 门廊';
     entry.applyMatrix4(new T.Matrix4().fromArray(ms,i*16));
     const sign=plaque(name);

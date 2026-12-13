@@ -249,6 +249,43 @@ def smoke(profile, browser, url, phones=False):
         call('Page.reload')
         time.sleep(1.6)
         wait(ready, 'returning from Tianran Tuhua')
+        # Reach the study on foot. The scroll waits for a pause and releases
+        # the movement keys without a scene change. Works in the offline bundle.
+        click('#openGuide')
+        click('#guideTabs button:nth-child(2)')
+        click('#guideNext')
+        click('#guideNext')
+        click('#guideList [data-launch=huayueGo]')
+        wait(lambda: js("document.body.classList.contains('freeGarden')"), 'Huayue path')
+        call('Input.dispatchKeyEvent', type='keyDown', code='KeyW', key='w')
+        try:
+            for room in ['牡丹后院', '花月轩 · 画案']:
+                wait(lambda: js("document.querySelector('#region').textContent === '%s'" % room), room)
+            assert js("document.querySelector('#huayueDesk').hidden")
+        finally:
+            call('Input.dispatchKeyEvent', type='keyUp', code='KeyW', key='w')
+        wait(lambda: js("!document.querySelector('#huayueDesk').hidden && document.querySelector('#huayueDesk img').naturalWidth > 0"), 'handscroll')
+        js("""(() => {
+            const el=document.querySelector('#huayueDesk');
+            for(let i=0;i<12;i++) el.dispatchEvent(new WheelEvent('wheel',{deltaY:100}));
+        })()""")
+        assert js("document.querySelector('#huayueDesk').dataset.part === '2'")
+        for event in ('keyDown', 'keyUp'):
+            call('Input.dispatchKeyEvent', type=event, code='Escape', key='Escape')
+        assert js("document.querySelector('#huayueDesk').hidden")
+        for event in ('keyDown', 'keyUp'):
+            call('Input.dispatchKeyEvent', type=event, code='KeyE', key='e')
+        wait(lambda: js("!document.querySelector('#huayueDesk').hidden"), 'unroll again')
+        call('Input.dispatchKeyEvent', type='keyDown', code='KeyS', key='s')
+        try:
+            wait(lambda: js("document.querySelector('#region').textContent === '镂月开云'"), 'back through the gate')
+            assert js("document.querySelector('#huayueDesk').hidden && !document.body.classList.contains('nearArtwork')")
+        finally:
+            call('Input.dispatchKeyEvent', type='keyUp', code='KeyS', key='s')
+        call('Page.reload')
+        time.sleep(1.6)
+        wait(ready, 'returning from Huayue')
+        assert js("localStorage.getItem('YuanMing.huayue.1') === '7'")
         # Check the default free visit and the opt-in guided route in the same profile.
         click('#openGuide')
         click('#guideTabs button:nth-child(2)')
@@ -348,7 +385,7 @@ def smoke(profile, browser, url, phones=False):
         click('#guideTabs button:first-child')
         click('#guideList [data-launch=teaGo]')
         assert js("document.body.classList.contains('inTea13') && !document.querySelector('#guide').open")
-        print('OK: startup, artwork, activity book, free walk, Ciyun stairs, forecourt, Bitong, Tianran Tuhua, Louyue, three halls, scroll, Nine Isles, garden walk, map, Qianhu ferry, Qinzheng, 3D viewer, tea, saved progress')
+        print('OK: startup, artwork, activity book, free walk, Ciyun stairs, forecourt, Bitong, Tianran Tuhua, Louyue, Huayue, three halls, scroll, Nine Isles, garden walk, map, Qianhu ferry, Qinzheng, 3D viewer, tea, saved progress')
     finally:
         if ws:
             ws.close()

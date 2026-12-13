@@ -30,6 +30,9 @@ def measure(data, groups, group, slot):
     lo, hi = [float('inf')] * 3, [-float('inf')] * 3
     for q in struct.iter_unpack('<3H', memoryview(data)[coords:coords + count * 6]):
         x, y, z = (origin[k] + step[k] * q[k] for k in range(3))
+        if group == 8 and slot == 38 and y > 4.32:
+            # Mirror the private, lower two-colour roof in louyueShell.
+            y = 4.32 + (y - 4.32) * .8
         if group == 0 and slot == 6 and y > 6.03:
             # Mirror shapeMainGate in src/palaces/forecourt-art.js.
             y = 6.03 + (y - 6.03) * .75

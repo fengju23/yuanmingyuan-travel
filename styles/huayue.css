@@ -1,0 +1,30 @@
+#guideList i.huayueArt::before{
+  background:url("../assets/images/huayue.jpg") 48% center / cover;
+}
+#huayueDesk:not([hidden]){
+  position:fixed;z-index:42;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:min(86vw,107vh,1050px);box-sizing:border-box;padding:12px 29px 20px;
+  background:linear-gradient(102deg,#e0c698,#faf1d9 47%,#edddbb 80%,#dec494);
+  box-shadow:0 22px 86px #120c05ad,inset 0 0 35px #794a2130;
+  outline:1px solid #97633490;outline-offset:-7px;color:#423221;
+  font:16px/1.5 'STKaiti','KaiTi','SimSun',serif;user-select:none;
+  pointer-events:auto;
+}
+#huayueDesk header,#huayueDesk footer{display:flex;gap:17px;align-items:center;min-height:47px;margin:2px 3px}
+#huayueDesk header strong{font-size:25px;letter-spacing:.18em;color:#253e3a}
+#huayueDesk header span,#huayueDesk small{color:#73532f;font-size:14px;letter-spacing:.06em}
+#huayueDesk button{
+  margin-left:auto;border:1px solid #874535;color:#813628;background:none;
+  padding:4px 10px;border-radius:3px;cursor:pointer;font:inherit;
+}
+#huayueDesk button:hover{background:#883a29;color:#fff5e2}
+#huayueDesk .hySilk{
+  overflow:hidden;aspect-ratio:1.5;cursor:grab;touch-action:none;
+  border-inline:7px solid #6b3a21;box-shadow:0 0 0 2px #ba9457,0 3px 11px #74522e70;
+}
+#huayueDesk .hySilk:active{cursor:grabbing}
+#huayueDesk img{display:block;height:100%;width:200%;max-width:none;pointer-events:none}
+#huayueDesk footer strong{color:#8b3625;font-size:19px;white-space:nowrap}
+#huayueDesk footer small{margin-left:auto;white-space:nowrap}
+#huayueDesk .hyTrack{height:3px;position:relative;background:#9a734036}
+#huayueDesk .hyTrack i{position:absolute;width:50%;height:100%;background:#a44733}

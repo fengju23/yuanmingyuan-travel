@@ -125,7 +125,10 @@ function buildPeonyGallery(T,root){
     run(-4,z,-1.16,z,4.06,z===-4.34?1:0,true);
   }
   run(-9.16,-6.66,-9.16,-4.34,4.06,1,true);
-  run(1.16,-6.66,1.16,-4.34,4.06,-1,true);
+  // Open the eastern rail toward the side gate, retaining both posts.
+  run(1.16,-6.66,1.16,-4.34,4.06,0,true);
+  slab(1.42,1.77,-6.39,-4.61,.39);
+  slab(1.77,2.15,-6.39,-4.61,.24);
   run(-9.16,-4.34,-6.84,-4.34,4.06,-2);
   run(-1.16,-6.66,1.16,-6.66,4.06,2);
   run(-1.16,-.24,1.16,-.24,3.63,0,true);
@@ -200,7 +203,7 @@ function buildPeonyGallery(T,root){
   });
   banners.name='折廊 · 山水彩画';root.add(banners);
   function height(x,z){
-    if(x< -10.63||x>1.43||z< -19.13||z>.8)return null;
+    if(x< -10.63||x>2.15||z< -19.13||z>.8)return null;
     for(const [a,b,w,d] of blocks)if(abs(x-a)<w&&abs(z-b)<d)return 4;
     for(const [x1,x2,z1,z2,y] of floor)if(x>=x1&&x<=x2&&z>=z1&&z<=z2)return y;
     return null;
