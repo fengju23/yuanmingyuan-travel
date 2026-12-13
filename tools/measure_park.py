@@ -19,6 +19,14 @@ def measure(data, groups, group, slot):
     if not 0 <= slot < copies:
         raise ValueError(f'{title} has {copies} placements')
     m = struct.unpack_from('<16f', data, matrices + slot * 64)
+    if group == 7 and 38 <= slot <= 41:
+        source = (ROOT / 'src/palaces/qinzheng.js').read_text(encoding='utf8')
+        plan = json.loads(source.split('const qinSizes=', 1)[1].split(';', 1)[0])
+        m = list(m)
+        m[0], m[5], m[10] = plan[slot - 38]
+    if group == 8 and 42 <= slot <= 49:
+        m = list(m)
+        m[5] = .966
     lo, hi = [float('inf')] * 3, [-float('inf')] * 3
     for q in struct.iter_unpack('<3H', memoryview(data)[coords:coords + count * 6]):
         x, y, z = (origin[k] + step[k] * q[k] for k in range(3))

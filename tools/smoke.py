@@ -191,6 +191,23 @@ def smoke(profile, browser, url, phones=False):
         call('Page.reload')
         time.sleep(1.6)
         wait(ready, 'returning from Qianhu')
+        # The central line goes through all four halls without auto-opening
+        # a petition. Check the region text in both HTTP and bundled builds.
+        click('#openGuide')
+        click('#guideTabs button:nth-child(2)')
+        click('#guideNext')
+        click('#guideList [data-launch=qinGo]')
+        wait(lambda: js("document.querySelector('#region').textContent === '勤政亲贤 · 南门'"), 'Qinzheng gate')
+        call('Input.dispatchKeyEvent', type='keyDown', code='KeyW', key='w')
+        try:
+            for label in ['勤政殿', '无逸斋', '岚庭', '澄怀堂', '勤政亲贤']:
+                wait(lambda: js("document.querySelector('#region').textContent === " + json.dumps(label)), label)
+                assert js("document.querySelector('#qinDesk').hidden")
+        finally:
+            call('Input.dispatchKeyEvent', type='keyUp', code='KeyW', key='w')
+        call('Page.reload')
+        time.sleep(1.6)
+        wait(ready, 'returning from Qinzheng')
         # Walk past the desks at Bitong without opening them. The same
         # walk checks the door cutouts at the three smaller hall placements.
         click('#openGuide')
@@ -331,7 +348,7 @@ def smoke(profile, browser, url, phones=False):
         click('#guideTabs button:first-child')
         click('#guideList [data-launch=teaGo]')
         assert js("document.body.classList.contains('inTea13') && !document.querySelector('#guide').open")
-        print('OK: startup, artwork, activity book, free walk, Ciyun stairs, forecourt, Bitong, Tianran Tuhua, Louyue, three halls, scroll, Nine Isles, garden walk, map, Qianhu ferry, 3D viewer, tea, saved progress')
+        print('OK: startup, artwork, activity book, free walk, Ciyun stairs, forecourt, Bitong, Tianran Tuhua, Louyue, three halls, scroll, Nine Isles, garden walk, map, Qianhu ferry, Qinzheng, 3D viewer, tea, saved progress')
     finally:
         if ws:
             ws.close()
