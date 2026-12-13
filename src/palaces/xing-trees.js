@@ -1,12 +1,12 @@
 // Seeded apricot boughs. Branches carry the same buds, leaves or fruit across seasons.
-function xingOrchard(T,root,craft){
+function xingOrchard(T,root,craft,trees=xingSite.trees){
   const {V,batch}=craft,{sin,cos,PI}=Math;
   const trunks=batch(),tips=batch(),bud=[],fallen=[];
   let state=284;
   function rand(){state=(Math.imul(state,1664525)+1013904223)>>>0;return state/4294967296}
   const dir=(a,r,y)=>V(cos(a)*r,y,sin(a)*r);
   const branch=(mesh,a,b,r,color)=>mesh.rod(color,a,b,r);
-  for(const [x,z] of xingSite.trees){
+  for(const [x,z] of trees){
     const a=rand()*6.28,k=.82+rand()*.29;
     const base=V(x,-.076,z),knee=base.clone().add(dir(a,.129,.756*k));
     const neck=knee.clone().add(dir(a-.54,.215,.746*k));

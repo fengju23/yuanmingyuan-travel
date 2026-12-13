@@ -1,0 +1,14 @@
+#guideList i.tanArt::before{background:url("../assets/images/yule.jpg") center/cover}
+#tanAlbum:not([hidden]),#tanWatch:not([hidden]){
+  position:fixed;z-index:42;box-sizing:border-box;left:50%;color:#523321;
+  font:clamp(16px,1.42vw,21px)/1.55 KaiTi,STKaiti,serif;
+  background:linear-gradient(120deg,#e6cda1,#fff3d4,#dfc795);
+  box-shadow:0 12px 42px #21160763;outline:1px solid #987141;outline-offset:-6px;
+}
+#tanWatch:not([hidden]){top:12%;transform:translateX(-50%);pointer-events:none;padding:.55em 1.45em}
+#tanAlbum:not([hidden]){top:50%;transform:translate(-50%,-50%);width:min(90vw,139vh,1320px);padding:15px 25px;pointer-events:auto}
+#tanAlbum img{display:block;width:100%;box-shadow:0 0 0 2px #967248}
+#tanAlbum header,#tanAlbum footer{display:flex;align-items:center;gap:1em;min-height:2.5em}
+#tanAlbum header{font-size:1.24em}
+#tanAlbum button,#tanAlbum a{margin-left:auto;font:17px KaiTi,serif;cursor:pointer;text-decoration:none;background:#863827;color:#fff8e0;border:1px solid #ac7434;padding:6px 14px}
+#tanAlbum header span{font-size:.72em;color:#7f5b32}

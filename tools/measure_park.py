@@ -30,6 +30,20 @@ def measure(data, groups, group, slot):
         plan = json.loads(source.split('const qinSizes=', 1)[1].split(';', 1)[0])
         m = list(m)
         m[0], m[5], m[10] = plan[slot - 38]
+    if group == 9 and slot in (69, 70):
+        source = (ROOT / 'src/palaces/tan.js').read_text(encoding='utf8')
+        x, z = json.loads(source.split('const tanRocks=', 1)[1].split(';', 1)[0])[slot - 69]
+        a = math.radians(1)
+        m = list(m)
+        m[3], m[7] = -854.46 + x*math.cos(a) + z*math.sin(a), -.0623
+        m[11] = -45.12 + z*math.cos(a) - x*math.sin(a)
+    if (group, slot) in ((7, 22), (8, 30), (8, 31)):
+        source = (ROOT / 'src/palaces/tan.js').read_text(encoding='utf8')
+        depths = json.loads(source.split('const tanDepth=', 1)[1].split(';', 1)[0])
+        scale = depths[int(group == 8)] / math.hypot(m[2], m[10])
+        m = list(m)
+        m[2] *= scale
+        m[10] *= scale
     if group == 8 and slot in (28, 29):
         source = (ROOT / 'src/palaces/xing.js').read_text(encoding='utf8')
         row = source.split('const xingHomes=[', 1)[1].split('];', 1)[0].splitlines()[slot-27]

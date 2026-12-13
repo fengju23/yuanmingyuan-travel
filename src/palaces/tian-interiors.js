@@ -1,6 +1,6 @@
 // Furniture is in the local floor coordinates of the original main hall and
 // two angled cottages. Keep the central doorway and round window unobstructed.
-function furnishTianHalls(T,room,which){
+function furnishTianHalls(T,room,which,depth=1,scroll=null){
   const {sin,cos,PI}=Math,tau=PI*2,main=which===0,pine=which===1;
   const x0=main?4.75:3.34,z0=main?0:-.38;
   const plank=[0x683024,0x4c2b1d,0x6b3723][which],edge=[0xa04c31,0x825237,0x9b5e37][which];
@@ -76,7 +76,7 @@ function furnishTianHalls(T,room,which){
     for(let j=-2;j<=2;j++)rod(j===0?gold:cinnabar,x,y-.365,z,x+j*.021,y-.562+.017*Math.abs(j),z,.013);
   }
   function trimRoom(){
-    const w=main?8.16:4.75,d=main?2.59:2.07,h=main?3.81:3.078;
+    const w=main?8.16:4.75,d=(main?2.59:2.07)*depth,h=main?3.81:3.078;
     box(dark,0,h,0,2*w,.121,2*d);
     // Grey square paving with narrow seams. Slight changes of tone make the
     // strip of light at an open door visible without another shadow map.
@@ -173,7 +173,10 @@ function furnishTianHalls(T,room,which){
   function scrollDesk(x){
     const y=table(x,.808,3.113,1.239);
     box(0xcba469,x,y+.023,0,1.96,.044,.936);
-    box(ivory,x,y+.046,0,1.634,.01,.858);picture(2,x,y+.053,0,1.422,.796,true);
+    box(ivory,x,y+.046,0,1.634,.01,.858);if(scroll){
+        const paper=new T.Mesh(new T.PlaneGeometry(1.56,.78),scroll);
+        paper.rotation.x=-PI/2;paper.position.set(x,y+.055,0);room.add(paper);
+      }else picture(2,x,y+.053,0,1.422,.796,true);
     for(const s of [-1,1]){
       const a=x+s*.963;
       rod(0xdab17a,a,y+.09,-.47,a,y+.09,.47,.09);

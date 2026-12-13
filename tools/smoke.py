@@ -285,6 +285,27 @@ def smoke(profile, browser, url, phones=False):
         time.sleep(1.6)
         wait(ready, 'returning from the vegetable garden')
         assert js("JSON.parse(localStorage.getItem('YuanMing.apricot.1')).earned")
+        # Walk through the gallery and both doors, then wait for the centre shoal.
+        click('#openGuide')
+        click('#guideTabs button:nth-child(2)')
+        for _ in range(4):
+            click('#guideNext')
+        click('#guideList [data-launch=tanGo]')
+        wait(lambda: js("document.querySelector('#region').textContent==='坦坦荡荡'"), 'South path')
+        call('Input.dispatchKeyEvent', type='keyDown', code='KeyW', key='w')
+        try:
+            for name in ('观鱼南廊', '坦坦荡荡', '观鱼池'):
+                wait(lambda: js(f"document.querySelector('#region').textContent==='{name}'"), name)
+            assert js("document.querySelector('#tanAlbum').hidden")
+            wait(lambda: js("document.querySelector('#region').textContent==='观鱼池 · 丹顶'"), 'Pond rim')
+        finally:
+            call('Input.dispatchKeyEvent', type='keyUp', code='KeyW', key='w')
+        wait(lambda: js("!document.querySelector('#tanWatch').hidden && localStorage.getItem('YuanMing.tanFish.1')==='2'"), 'White fish')
+        assert js("document.querySelector('#tanAlbum img').naturalWidth>1000")
+        call('Page.reload')
+        time.sleep(1.6)
+        wait(ready, 'return from the pond')
+        assert js("localStorage.getItem('YuanMing.tanFish.1')==='2'")
         # Walk past the desks at Bitong without opening them. The same
         # walk checks the door cutouts at the three smaller hall placements.
         click('#openGuide')
@@ -493,7 +514,7 @@ def smoke(profile, browser, url, phones=False):
         click('#guideTabs button:first-child')
         click('#guideList [data-launch=teaGo]')
         assert js("document.body.classList.contains('inTea13') && !document.querySelector('#guide').open")
-        print('OK: startup, artwork, activity book, free walk, Ciyun stairs, forecourt, Bitong bridge and halls, Sky pavilion and scroll, Apricot irrigation, Tianran Tuhua, West gallery, Louyue, Huayue, three halls, scroll, Nine Isles, garden walk, map, Qianhu ferry, Qinzheng, 3D viewer, tea, saved progress')
+        print('OK: startup, artwork, activity book, free walk, Ciyun stairs, forecourt, Bitong bridge and halls, Sky pavilion and scroll, Apricot irrigation, Tan fishpond, Tianran Tuhua, West gallery, Louyue, Huayue, three halls, scroll, Nine Isles, garden walk, map, Qianhu ferry, Qinzheng, 3D viewer, tea, saved progress')
     finally:
         if ws:
             ws.close()

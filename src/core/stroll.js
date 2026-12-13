@@ -47,11 +47,11 @@ function createNearbyDesk(sheet,visible){
 
 // Blend from the standard trailing camera to eye level at an open threshold.
 // A wall or a column can shorten the available distance at any time.
-function courtyardCamera(weight,eye=1.59){
+function courtyardCamera(weight,eye=1.59,pitch=wn){
   if(weight<=0)return false;
   const t=Math.min(1,weight),u=t*t*(3-2*t);
   const y=we.y+gardenEye(Rs?eye:1.19+(eye-1.19)*u);
-  const a=-Math.sin(xt)*Math.cos(wn),b=Math.cos(xt)*Math.cos(wn),p=Math.sin(wn);
+  const a=-Math.sin(xt)*Math.cos(pitch),b=Math.cos(xt)*Math.cos(pitch),p=Math.sin(pitch);
   let gap=Rs?.02:Ho*(1-u)+.02*u;
   for(let d=.25;d<gap;d+=.19)if(mt.ground(we.x+d*a,we.z+d*b)>y+d*p-.2){gap=Math.max(.13,d-.17);break}
   Kn.position.set(we.x+gap*a,Math.max(-.32,y+gap*p),we.z+gap*b);

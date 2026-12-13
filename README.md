@@ -4,6 +4,16 @@
 
 **开发从本仓库的 `main` 分支开始。** 网页直接读取本仓库的源文件。修改后先预览，再提交并推送。GitHub Pages 从 `main` 的根目录发布，游戏网址保持不变。单独在电脑上执行 `git commit` 只会生成本地提交，还要执行 `git push`。
 
+![从观鱼池西岸望向东亭](gallery/鱼乐观澜/pool.jpg)
+
+### 依图重构 · 坦坦荡荡
+
+**从石桥看进去**　在九洲分图选「坦坦荡荡」，按 **W** 走过[石拱桥](gallery/鱼乐观澜/bridge.jpg)，穿过两棵花树和[南廊](gallery/鱼乐观澜/gate.jpg)，沿正殿中间直走，从[北门](gallery/鱼乐观澜/room.jpg)出来就是鱼池。从桥南走到池边，普通步速约需 30 秒游戏时间。沿横路还能走进西边的[听水轩](gallery/鱼乐观澜/qin.jpg)和东边的[临渊斋](gallery/鱼乐观澜/fan.jpg)。两屋与正殿之间各有一条[通往水亭的小路](gallery/鱼乐观澜/lane.jpg)。
+
+**看鱼，收画**　也可以在「游园活动 → 湖山游赏」[第五页](gallery/鱼乐观澜/catalog.jpg)选「鱼乐观澜」，直接从南廊前起步。走到池边，面向水面，用 **A / D** 沿岸走。在三块不同颜色的[花砖](gallery/鱼乐观澜/landing.jpg)上各停一会儿，看朱鳞、丹顶和墨金游近。三种鱼没有先后顺序。返回正殿，靠近西侧的[画案](gallery/鱼乐观澜/table.jpg)就能赏画，见齐三种鱼还能[保存画卷](gallery/鱼乐观澜/album.jpg)。走开自动收起，**Esc** 暂收，**E** 重看。观鱼记录存在当前浏览器里。
+
+[图 10 对照与尺度](docs/atlas-77.md) · [游戏实景](gallery/鱼乐观澜/) · [鱼乐观澜原画](originals/paintings/鱼乐观澜.png)
+
 ![从春馆南廊看杏花与菜畦](gallery/杏畦引水/passage.jpg)
 
 ### 依图重构 · 杏花春馆
@@ -214,6 +224,7 @@
 | 第 7 至 9 辑 | 纸鸢春信、丹青鸢坊、御苑生灵。扎鸢、自由绘制、放飞和观察动物 | [纸鸢](src/kite/)、[鸢坊](src/atelier/)、[生灵](src/wildlife/) |
 | 第 10 至 12 辑 | 福海夜航、御苑人生、蓬岛寻月。画舫、人物日常与团圆故事、望月阁机关 | [夜航](src/cruise/)、[人物故事](src/life/)、[望月阁](src/moon/) |
 | 第 13 辑 | 四时茶约与福海人物笺。选茶、添火、斟茶、四季来客、保存画笺与三维人物查看 | [茶舍](src/tea/)、[人物](src/people/) |
+| 鱼乐观澜 | 坦坦荡荡、南廊、双亭与三群游鱼 | [步行、观鱼与存档](src/palaces/tan.js)、[池岸、鱼群与陈设](src/palaces/tan-pool.js) |
 | 杏畦引水 | 杏花春馆、分水斋、菜畦和听泉别院之间的石径 | [穿堂与尺度](src/palaces/xing.js)、[屋内和田间](src/palaces/xing-farm.js)、[杏树](src/palaces/xing-trees.js)、[分水图](src/palaces/xing-water.js) |
 | 天光寻影 | 临湖重楼、东西折廊、观荷石阶、画中寻景 | [步行路线](src/palaces/sky.js)、[重楼与阶](src/palaces/sky-hall.js)、[曲廊](src/palaces/sky-walk.js)、[寻影](src/palaces/sky-art.js) |
 | 桐院听雨 | 南岸桥、穿堂门、西庭、调雨与三进书屋 | [木桥](src/palaces/bitong-bridge.js)、[西庭](src/palaces/bitong-west.js)、[听雨](src/palaces/bitong-sound.js)、[正屋](src/palaces/bitong.js) |
