@@ -18,7 +18,7 @@ function createPalaces(T){
   const isTouch=()=>navigator.maxTouchPoints>0||matchMedia('(pointer:coarse)').matches;
   const solved=()=>angles.every(n=>n===0);
   const complete=()=>solved()&&acquired===15;
-  const save=()=>({rings:angles.slice(),flowers:acquired,prints:prints.save(),music:ensemble.save(),axis:stroll.save(),peony:stroll.peony.save()});
+  const save=()=>({rings:angles.slice(),flowers:acquired,prints:prints.save(),music:ensemble.save(),axis:stroll.save(),peony:stroll.peony.save(),bitong:stroll.bitong.save()});
   function persist(){try{localStorage.setItem(key,JSON.stringify(save()))}catch{}}
   function restore(data,startup=false){
     if(!Array.isArray(data?.rings)||data.rings.length!==3||!data.rings.every(i=>Number.isInteger(i)&&i>=0&&i<8))return;
@@ -28,6 +28,7 @@ function createPalaces(T){
     if(!startup&&data.music)ensemble.restore(data.music);
     if(!startup&&data.axis)stroll.restore(data.axis);
     if(!startup&&data.peony)stroll.peony.restore(data.peony);
+    if(!startup&&data.bitong)stroll.bitong.restore(data.bitong);
     lastPrompt='';persist();
   }
   function local(h,x,z){return [(x-h.x)/h.scale,(z-h.z)/h.sz]}

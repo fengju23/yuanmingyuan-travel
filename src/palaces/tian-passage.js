@@ -1,31 +1,39 @@
-// A single opening across the south gallery of Tianran Tuhua.
-// The first and last lods share the same position, normal and colour buffers.
-function openTianPassage(T,scene,units){
-  const unit=units[13],id=30,src=unit.lods[2].geometry;
-  const a=src.index.array,b=new a.constructor(a.length),counts=[];
-  let used=0;
-  for(let i=0;i<a.length;i+=3){
-    const face=i/3;
-    // Only remove the paired rails in the +0..3 bay. The columns are shared.
-    if(!(face>=1296&&face<1344||face>=11872&&face<12016)){
-      b[used++]=a[i];b[used++]=a[i+1];b[used++]=a[i+2];
+// Open one bay in each selected gallery. The original numbering and all
+// three visibility levels remain valid for the other galleries in the park.
+function openGardenPassages(T,scene,units){
+  open([30],1,'天然图画 · 南廊过道');
+  open([33,37],0,'碧桐书院 · 南院穿廊');
+  open([34,38],2,'碧桐书院 · 北院穿廊');
+  function open(ids,bay,name){
+    const unit=units[13],src=unit.lods[2].geometry;
+    const rails=1248+bay*48,lattice=11728+bay*144;
+    const a=src.index.array,b=new a.constructor(a.length),counts=[];
+    let used=0;
+    for(let i=0;i<a.length;i+=3){
+      const face=i/3;
+      // Each pair of low rails contains 48 faces and 144 fine lattice faces.
+      if(!(face>=rails&&face<rails+48||face>=lattice&&face<lattice+144)){
+        b[used++]=a[i];b[used++]=a[i+1];b[used++]=a[i+2];
+      }
+      if(unit.counts.includes(i+3))counts.push(used);
     }
-    if(unit.counts.includes(i+3))counts.push(used);
+    const index=new T.BufferAttribute(b.subarray(0,used),1);
+    const lods=unit.lods.map((old,i)=>{
+      const g=new T.BufferGeometry();
+      g.attributes=src.attributes;g.setIndex(index);g.setDrawRange(0,counts[i]);
+      g.boundingSphere=src.boundingSphere;
+      const model=new T.InstancedMesh(g,old.material,ids.length);
+      model.instanceMatrix.setUsage(T.DynamicDrawUsage);
+      model.frustumCulled=false;model.visible=false;
+      model.castShadow=i>0;model.receiveShadow=true;
+      model.name=name;scene.add(model);
+      return model;
+    });
+    const ms=new Float32Array(16*ids.length);
+    ids.forEach((id,j)=>ms.set(unit.ms.subarray(16*id,16*(id+1)),16*j));
+    units.push({lods,counts,ctr:ids.map(id=>unit.ctr[id]),ms,num:ids.length,tree:false});
+    for(const id of ids)unit.ctr[id]=new T.Sphere(new T.Vector3(0,-10000,0),0);
   }
-  const index=new T.BufferAttribute(b.subarray(0,used),1);
-  const lods=unit.lods.map((old,i)=>{
-    const g=new T.BufferGeometry();
-    g.attributes=src.attributes;g.setIndex(index);g.setDrawRange(0,counts[i]);
-    g.boundingSphere=src.boundingSphere;
-    const model=new T.InstancedMesh(g,old.material,1);
-    model.instanceMatrix.setUsage(T.DynamicDrawUsage);
-    model.frustumCulled=false;model.visible=false;
-    model.castShadow=i>0;model.receiveShadow=true;
-    model.name='天然图画 · 南廊过道';scene.add(model);
-    return model;
-  });
-  units.push({lods,counts,ctr:[unit.ctr[id]],ms:unit.ms.slice(16*id,16*(id+1)),num:1,tree:false});
-  unit.ctr[id]=new T.Sphere(new T.Vector3(0,-10000,0),0);
 }
 
 // The new walkway meets the angled wings at their existing stone stairs.

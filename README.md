@@ -4,6 +4,26 @@
 
 **开发从本仓库的 `main` 分支开始。** 网页直接读取本仓库的源文件。修改后先预览，再提交并推送。GitHub Pages 从 `main` 的根目录发布，游戏网址保持不变。单独在电脑上执行 `git commit` 只会生成本地提交，还要执行 `git push`。
 
+![秋日碧桐书院，梧桐掩映着从东廊通向西廊的石径](gallery/碧桐书院/orange.jpg)
+
+### 碧桐书院 · 在三张书案上做一册书
+
+打开「游园活动 → 湖山游赏 → 碧桐书院」，或从「舆图 → 九洲清晏 → 九洲分图」选碧桐书院。沿南径往北进门，在前殿能透过[重重门扇](gallery/碧桐书院/doors.jpg)看到尽头。走进[梧桐庭](gallery/碧桐书院/leaves.jpg)后可以从中路继续向北，也能转进东西[回廊](gallery/碧桐书院/wing.jpg)，从下一座院子的侧面回来。
+
+在任意一间屋子的西案旁站定，书页就会展开。三项工序没有先后之分。走开自动收起，按 **Esc** 可留在案前看摆设，按 **E** 可再次展开。开启游览引导时，走到书案旁按 **E** 或点工序名。
+
+| 从南往北 | 在西案可以做什么 |
+| --- | --- |
+| 碧桐书院 | [读诗简](gallery/碧桐书院/brush.jpg)，选「桐影」「雨声」或「书香」。从右往左看淡墨，按顺序点选[四枚诗简](gallery/碧桐书院/thin.jpg) |
+| 听雨堂 | 在[浮叶水盂](gallery/碧桐书院/cups.jpg)旁选石绿、朱砂或花青。在叶子上来回擦拓，或点「补拓一处」。转身可见[五折画屏](gallery/碧桐书院/fan.jpg) |
+| 藏书斋 | 在[线装册](gallery/碧桐书院/collect.jpg)旁选封面颜色，按金圈提示从上向下[穿过四孔](gallery/碧桐书院/thread.jpg)。能滑动穿线，也能逐孔点按 |
+
+每完成一道工序，书案上会添一方朱印。集齐三方即可在任意西案点「翻看诗册」，保存[诗画跨页](gallery/碧桐书院/spread.png)（1920 × 1152 PNG）。完成的选择随手记保存。重做时，新页完成才会替换旧页。
+
+穿过藏书斋，北庭有[两架竹槽和六角景门](gallery/碧桐书院/north.jpg)。打开游戏声音，走近[青瓷缸](gallery/碧桐书院/copper.jpg)，可听到两种音高的水滴声。[夜里石灯亮起](gallery/碧桐书院/lamps.jpg)，[冬季水面结冰](gallery/碧桐书院/frost.jpg)，滴水声也会停下。
+
+三座殿堂和两侧游廊沿用园区已有模型。听雨堂和藏书斋的题名、梧桐与水景、陈设、三联诗句、简化的装订玩法和[《桐阴书院》工笔画](originals/paintings/桐阴书院.png)是游戏创作，未作史实复原。
+
 ![走到天然图画北门，透过汀步看见月门外的春树](assets/images/tian.jpg)
 
 ### 天然图画 · 借三景成一卷
@@ -88,6 +108,7 @@
 | 第 7 至 9 辑 | 纸鸢春信、丹青鸢坊、御苑生灵。扎鸢、自由绘制、放飞和观察动物 | [纸鸢](src/kite/)、[鸢坊](src/atelier/)、[生灵](src/wildlife/) |
 | 第 10 至 12 辑 | 福海夜航、御苑人生、蓬岛寻月。画舫、人物日常与团圆故事、望月阁机关 | [夜航](src/cruise/)、[人物故事](src/life/)、[望月阁](src/moon/) |
 | 第 13 辑 | 四时茶约与福海人物笺。选茶、添火、斟茶、四季来客、保存画笺与三维人物查看 | [茶舍](src/tea/)、[人物](src/people/) |
+| 碧桐书院 | 三进穿堂、两侧游廊、竹引清泉、摘句、手拓桐叶和四孔装订 | [步行](src/palaces/bitong.js)、[诗册](src/palaces/bitong-book.js)、[绘制与导出](src/palaces/bitong-paper.js) |
 | 天然图画 | 南廊、正殿、听松轩、映竹斋、月门小池与三景长卷 | [步行与取景](src/palaces/tian.js)、[庭园](src/palaces/tian-garden.js)、[装裱](src/palaces/tian-scroll.js) |
 | 镂月开云 | 牡丹庭、花案寻芳、听香斋、描香篆、收藏画扇、折廊与湖亭 | [游线](src/palaces/peony.js)、[案头操作](src/palaces/peony-album.js)、[自由游览](src/core/stroll.js) |
 | 后湖九洲 | 九洲分图、听泉别院、三殿穿行、画卷题签与钤印、湖岸观景。另开放瑶台画阁与方壶乐堂 | [游线](src/palaces/nine.js)、[三殿](src/palaces/axis.js)、[殿内互动](src/palaces/visit.js) |
@@ -146,10 +167,11 @@ git status -sb
 
 - [分图与景点](src/palaces/atlas.js) 负责游览示意，[路线](src/palaces/nine.js) 里的 stops 对应九景与别院三维落点，walk 定义位置和视线。地面单位为米，向北走时 Z 减小。增加观景点时检查传送和徒步两条路径。
 - [自由漫游](src/core/stroll.js) 处理近案停留、移动收起、手记偏好和入门镜头。新建筑先在原地接通行走面与门洞。让桌案、花木和人物在靠近前就可见。导航、跨景跳转和自动带路只在玩家主动选择后出现。不能用强制入场和出门传送代替正常步行。
+- [碧桐书院](src/palaces/bitong.js) 以中进中心 (-549.9, -200.22) 为原点，前后两进各相距 14 米。第 13 组 33、34、37、38 号游廊在两院石径交汇处留出入口。两进间的[梧桐](src/palaces/bitong-trees.js)、[陈设](src/palaces/bitong-interiors.js)和[北庭](src/palaces/bitong-rain.js)按距离加载。三张书案的操作使用同一张[工笔画](assets/images/bitong.jpg)与[交互样式](styles/bitong.css)。完成后写入浏览器 `YuanMing.bitong.1` 和手记的 `palace.bitong`。旧存档可不含此项。
 - [天然图画](src/palaces/tian.js) 以正殿中心 (-524.52, -94.74) 为原点，两翼按原矩阵旋转。第 13 组的 30 号[游廊](src/palaces/tian-passage.js) 在正对台阶的一跨卸去南北两段栏杆。[室内](src/palaces/tian-interiors.js)、[松石](src/palaces/tian-pine.js)与北庭在靠近时才创建。取景照按房屋存入浏览器的 `YuanMing.tianViews.1.0` 至 `YuanMing.tianViews.1.2`，保留各自季节。切换房屋和地图时检查画卷收起、旧景恢复与移动端的[取景样式](styles/tian.css)。
 - [小筑门窗](src/palaces/peony-doors.js) 处理园区第 8 组的第 38、39 号实例（镂月开云）和第 40、41 号实例（天然图画）。[室内](src/palaces/peony-interiors.js) 随原房屋缩放和旋转。[牡丹](src/palaces/peony-beds.js)、[疏竹](src/palaces/peony-bamboo.js)、[花径与蝶](src/palaces/peony-path.js) 从世界坐标放置。[折廊](src/palaces/peony-gallery.js) 以 (-530.19, 0, 25) 为南端原点，沿两处转折到临湖亭。更换地形时检查台阶、转角、大门中线和窗外视线。
 - [原画](originals/paintings/镂月寻芳.png) 对应的[网页图](assets/images/peony.jpg) 供挂画、活动册、寻芳和扇面共用。寻芳点位按 1536 × 1024 映射。[香篆](src/palaces/peony-incense.js) 使用独立 1024 × 768 画布。浏览器键为 `YuanMing.louyue.1`，导入导出使用 `palace.peony`，旧手记可以不含这个字段。
-- [三殿游线](src/palaces/axis.js) 控制步行、台阶与家具碰撞、视角和引路。[中轴殿门](src/palaces/axis-doors.js) 处理园区模型第 7 组的 29、30、31 号实例及天然图画第 34 号实例，[涵光门](src/palaces/axis-lake.js) 在第 23 组原墙上开洞。更换园区模型时须核对网格索引、三个显示精度下的门洞与集市共用实例。[陈设](src/palaces/axis-objects.js) 在各殿局部坐标中摆放，[湖岸](src/palaces/axis-pier.js) 随季节更新荷花。
+- [三殿游线](src/palaces/axis.js) 控制步行、台阶与家具碰撞、视角和引路。[中轴殿门](src/palaces/axis-doors.js) 处理园区模型第 7 组的 29、30、31 号实例，天然图画第 34 号实例和碧桐书院第 35、36、37 号实例，[涵光门](src/palaces/axis-lake.js) 在第 23 组原墙上开洞。更换园区模型时须核对网格索引、三个显示精度下的门洞与集市共用实例。[陈设](src/palaces/axis-objects.js) 在各殿局部坐标中摆放，[湖岸](src/palaces/axis-pier.js) 随季节更新荷花。
 - [画卷](src/palaces/axis-scroll.js) 与活动封面、殿内挂画共用[网页图](assets/images/axis.jpg)。[《九洲春晓》原画](originals/paintings/九洲春晓.png)单独归档。只有确认后才记录进度，浏览器键为 `YuanMing.axisScroll.1`，手记中通过 `palace.save().axis` 导出。画卷界面使用[独立样式](styles/axis-scroll.css)。
 - [听泉别院](src/palaces/listening.js) 用局部坐标组织场景，世界中心为 (-851, 0.52, -197)。[瓦顶](src/palaces/roofs.js)、[泉池](src/palaces/watercourt.js)和[花木](src/palaces/planting.js)单独建模。新构件需同步登记碰撞边界。基础世界的树木按院墙范围避让。
 - [开门](src/palaces/architecture.js) 按原始实例变换获取每座殿的三个轴向比例，保留封闭原型。其他原型须先核对门板网格。新增殿堂先检查柱网、台阶和行走面，再修改[室内摆设](src/palaces/studio.js)和[通行、交互与存档](src/palaces/visit.js)。
@@ -190,7 +212,7 @@ python tools/smoke.py
 python tools/smoke.py --offline
 ```
 
-测试会使用临时浏览器资料，检查启动、资源、活动翻页、从园路步行进入茶舍、天然图画穿堂收景、自由与引导模式切换、镂月开云寻芳、步行穿三殿到后湖、题签与重访、九洲分图、别院漫步、人物切换、手机横竖屏布局、选茶和刷新后存档。还要实际玩一遍改动过的任务，检查旧进度和跨场景切换。手机模拟不能代替真机性能检查。
+测试会使用临时浏览器资料，检查启动、资源、活动翻页、从园路步行进入茶舍、碧桐书院穿三进到北庭、天然图画穿堂收景、自由与引导模式切换、镂月开云寻芳、步行穿三殿到后湖、题签与重访、九洲分图、别院漫步、人物切换、手机横竖屏布局、选茶和刷新后存档。还要实际玩一遍改动过的任务，检查旧进度和跨场景切换。手机模拟不能代替真机性能检查。
 
 ### 4. 提交与上线
 

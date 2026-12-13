@@ -136,6 +136,22 @@ def smoke(profile, browser, url):
         call('Page.reload')
         time.sleep(1.6)
         wait(ready, 'reloading')
+        # Walk past the desks at Bitong without opening them. The same
+        # walk checks the door cutouts at the three smaller hall placements.
+        click('#openGuide')
+        click('#guideTabs button:nth-child(2)')
+        click('#guideList [data-launch=bitongGo]')
+        wait(lambda: js("document.querySelector('#region').textContent === '书院南径'"), 'Bitong path')
+        call('Input.dispatchKeyEvent', type='keyDown', code='KeyW', key='w')
+        try:
+            for label in ['碧桐书院', '听雨堂', '藏书斋', '竹引清泉']:
+                wait(lambda: js("document.querySelector('#region').textContent === " + json.dumps(label)), label)
+                assert js("document.querySelector('#bitongDesk').hidden && document.querySelector('#nineWalk').hidden")
+        finally:
+            call('Input.dispatchKeyEvent', type='keyUp', code='KeyW', key='w')
+        call('Page.reload')
+        time.sleep(1.6)
+        wait(ready, 'returning from Bitong')
         # Walk through the open bay in the southern gallery. The same sequence
         # exercises the single-file release without reaching inside its script.
         click('#openGuide')
@@ -257,7 +273,7 @@ def smoke(profile, browser, url):
         click('#guideTabs button:first-child')
         click('#guideList [data-launch=teaGo]')
         assert js("document.body.classList.contains('inTea13') && !document.querySelector('#guide').open")
-        print('OK: startup, artwork, activity book, free walk, Tianran Tuhua, Louyue, three halls, scroll, Nine Isles, garden walk, map, phone layouts, 3D viewer, tea, saved progress')
+        print('OK: startup, artwork, activity book, free walk, Bitong, Tianran Tuhua, Louyue, three halls, scroll, Nine Isles, garden walk, map, phone layouts, 3D viewer, tea, saved progress')
     finally:
         if ws:
             ws.close()

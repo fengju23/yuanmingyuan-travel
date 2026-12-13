@@ -1,0 +1,63 @@
+#guideList i.bitongArt::before{background:url("../assets/images/bitong.jpg") 48% 52%/cover}
+#bitongDesk{
+  box-sizing:border-box;position:fixed;inset:0;z-index:11;margin:auto;height:fit-content;
+  width:min(958px,89vw,157dvh);max-height:90dvh;overflow:auto;overscroll-behavior:contain;
+  padding:17px 20px 20px;border:1px solid #8b6842;border-radius:5px;
+  background:linear-gradient(114deg,#ebd9b2,#fcf3dc 34%,#f6eacc 73%,#e3cda3);
+  box-shadow:0 12px 25px #1b160f80,inset 0 0 0 5px #f5e3bf,inset 0 0 0 6px #9b7448;
+  color:#33291e;font:16px/1.55 KaiTi,STKaiti,serif;animation:unfoldPaper .19s ease-out
+}
+#bitongDesk .btTitle{display:flex;white-space:nowrap;gap:1em;align-items:center;margin-bottom:12px;color:#1e433e}
+#bitongDesk strong{font:27px brush,KaiTi,serif;letter-spacing:.09em}
+#bitongDesk .btTitle span{margin-right:auto;color:#8d4128}
+#bitongDesk .btWork{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,27%);gap:17px;align-items:center}
+#bitongDesk .btTools{display:flex;flex-direction:column;gap:13px}
+#bitongDesk canvas{width:100%;height:auto;display:block;border-radius:2px}
+#bitongDesk.working canvas{touch-action:none;cursor:crosshair}
+#bitongDesk p{font-size:16px;line-height:1.65;color:#5e4127;letter-spacing:.03em;margin:0}
+#bitongDesk button{
+  font:inherit;cursor:pointer;color:#473120;border:1px solid #98785391;
+  background:#fffaeb8f;font-weight:600;padding:6px 11px;min-height:39px;white-space:nowrap;
+  border-radius:4px;letter-spacing:.025em;touch-action:manipulation;
+}
+#bitongDesk button:disabled{opacity:.4;cursor:default}
+#bitongDesk button:is(:focus-visible,:hover):not(:disabled){outline:1px solid #91602e;outline-offset:1px}
+#bitongDesk :is(button[aria-pressed=true],.btView,button[data-item=save]){background:#255247;color:#fff1cd}
+#bitongDesk .btChoice{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+#bitongDesk .btChoice button{padding-inline:4px}
+#bitongDesk .btMore,#bitongDesk .btSlips{display:flex;gap:8px;flex-wrap:wrap}
+#bitongDesk :is(.btMore,.btSlips):empty{display:none}
+#bitongDesk .btMore:not(:has(button:not([hidden]))){display:none}
+#bitongDesk[data-task=poem] .btSlips{display:grid;grid-template-columns:1fr 1fr}
+#bitongDesk[data-task=poem] .btSlips button{font:22px brush,KaiTi,serif;background:#fef9eaff;padding:7px 3px}
+#bitongDesk .btSlips button:disabled{background:#ccb89266}
+@media(orientation:portrait),(max-width:670px) and (min-height:520px){
+  #bitongDesk{bottom:13dvh;width:min(95vw,650px);padding:12px 14px;max-height:82dvh}
+  #bitongDesk .btWork{grid-template-columns:1fr;gap:10px}
+  #bitongDesk .btTools{gap:8px}
+  #bitongDesk .btTitle{gap:9px;margin-bottom:8px}
+  #bitongDesk strong{font-size:clamp(18px,5.3vw,24px)}
+  #bitongDesk .btTitle span{font-size:13px}
+  #bitongDesk p{font-size:15px;line-height:1.4}
+  #bitongDesk button{min-height:34px;padding:4px 10px;font-size:15px}
+  #bitongDesk[data-task=poem] .btSlips:not(:empty){grid-template-columns:repeat(4,1fr);gap:4px}
+  #bitongDesk[data-task=poem] .btSlips button{font-size:min(5.4vw,22px)}
+}
+@media(max-height:530px) and (orientation:landscape){
+  #bitongDesk{left:14vw;width:min(83vw,193dvh);padding:10px 13px;max-height:94dvh}
+  #bitongDesk .btWork{grid-template-columns:minmax(0,1fr) minmax(180px,32%);gap:12px}
+  #bitongDesk .btTitle{margin-bottom:4px}
+  #bitongDesk strong{font-size:20px}
+  #bitongDesk .btTools{gap:6px}
+  #bitongDesk p{font-size:14px;line-height:1.4}
+  #bitongDesk button{min-height:31px;padding:4px 8px;font-size:14px}
+  #bitongDesk[data-task=poem] .btSlips button{font-size:17px;padding:3px}
+  #bitongDesk .btMore,#bitongDesk .btSlips{gap:5px}
+}
+@media(max-width:370px){
+  #bitongDesk .btTitle{gap:6px}
+  #bitongDesk .btTitle span{font-size:12px;letter-spacing:-.04em}
+  #bitongDesk .btTitle strong{font-size:min(5.08vw,18px);letter-spacing:.01em}
+  #bitongDesk .btTitle button{font-size:14px;padding-inline:6px}
+}
+@media(prefers-reduced-motion:reduce){#bitongDesk{animation:none}}
