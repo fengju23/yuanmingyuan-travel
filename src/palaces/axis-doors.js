@@ -2,8 +2,8 @@
 // Leave every other placement, including market shop 71, intact.
 function openAxisHalls(T, scene, units) {
   const original = units[7];
-  const titles = ['圆明园', '奉三无私', '九洲清晏', '天然图画', '碧桐书院', '听雨堂', '藏书斋', '舆图馆', '木作馆', ...qinNames, '坦坦荡荡', '茹古涵今', '西书斋', '东书斋', '长春仙馆', '静松堂', '照花堂'];
-  const ids = [29, 30, 31, 34, 35, 36, 37, 3, 14, 38, 39, 40, 41, 22, 23, 24, 25, 26, 27, 28];
+  const titles = ['圆明园', '奉三无私', '九洲清晏', '天然图画', '碧桐书院', '听雨堂', '藏书斋', '舆图馆', '木作馆', ...qinNames, '坦坦荡荡', '茹古涵今', '西书斋', '东书斋', '长春仙馆', '静松堂', '照花堂', '武陵春色', '听涧堂', '看山堂'];
+  const ids = [29, 30, 31, 34, 35, 36, 37, 3, 14, 38, 39, 40, 41, 22, 23, 24, 25, 26, 27, 28, 50, 51, 52];
   const source = original.lods[2].geometry;
   const index = source.index.array;
   const matrices = new Float32Array(ids.length * 16);

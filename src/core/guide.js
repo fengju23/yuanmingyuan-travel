@@ -32,7 +32,8 @@
       ['鱼乐观澜', '坦坦荡荡 · 临池看三尾鱼', 'tanArt', 'tanGo'],
       ['书阁缀卷', '茹古涵今 · 登楼修复长卷', 'ruArt', 'ruGo'],
       ['松鹤题笺', '长春仙馆 · 题字落印', 'changArt', 'changGo'],
-      ['四时花窗', '万方安和 · 寻鸟集四屏', 'wanArt', 'wanGo']
+      ['四时花窗', '万方安和 · 寻鸟集四屏', 'wanArt', 'wanGo'],
+      ['桃溪拂雾', '武陵春色 · 踏溪登山，拂雾寻源', 'wulingArt', 'wulingGo']
     ]],
     ['风雅手作', [
       ['重门春晓', '穿宫门，看沙盘，拆梁架', 'forecourtArt', 'forecourtGo'],
@@ -82,7 +83,7 @@
       }
       const resume = (home === 'post' && Pt >= 0 && !ft) || (home === 'quick' && !!ft);
       if (resume) subtitle.textContent = ft ? '继续本场竞渡' : '继续递送手中的画稿';
-      if (ft && ['post', 'visit', 'explore', 'printGo', 'chimeGo', 'springGo', 'axisGo', 'peonyGo', 'tianGo', 'bitongGo', 'ciyunGo', 'forecourtGo', 'qianhuGo', 'qinGo', 'huayueGo', 'xilouGo', 'tongyuGo', 'skyGo', 'xingGo', 'tanGo', 'ruGo', 'changGo', 'wanGo'].includes(home)) {
+      if (ft && ['post', 'visit', 'explore', 'printGo', 'chimeGo', 'springGo', 'axisGo', 'peonyGo', 'tianGo', 'bitongGo', 'ciyunGo', 'forecourtGo', 'qianhuGo', 'qinGo', 'huayueGo', 'xilouGo', 'tongyuGo', 'skyGo', 'xingGo', 'tanGo', 'ruGo', 'changGo', 'wanGo', 'wulingGo'].includes(home)) {
         button.disabled = true;
         subtitle.textContent = '请先结束竞渡';
       }

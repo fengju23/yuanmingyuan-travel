@@ -390,6 +390,43 @@ def smoke(profile, browser, url, phones=False):
         time.sleep(1.6)
         wait(ready, 'return from Wanfang')
         assert js("localStorage.getItem('YuanMing.wan.birds.1')==='1'")
+        # Walk from the south bank past the open gate and up to the studio.
+        click('#openGuide')
+        click('#guideTabs button:nth-child(2)')
+        for _ in range(5):
+            click('#guideNext')
+        click('#guideList [data-launch=wulingGo]')
+        wait(lambda: js("document.querySelector('#region').textContent==='武陵南径'"), 'Wuling south bank')
+        call('Input.dispatchKeyEvent', type='keyDown', code='ShiftLeft', key='Shift')
+        call('Input.dispatchKeyEvent', type='keyDown', code='KeyW', key='w')
+        try:
+            for name in ('武陵溪桥', '武陵南门', '桃花涧', '山馆前阶', '武陵春色 · 正馆'):
+                wait(lambda: js(f"document.querySelector('#region').textContent==='{name}'"), name)
+            call('Input.dispatchKeyEvent', type='keyUp', code='ShiftLeft', key='Shift')
+            wait(lambda: js("document.querySelector('#region').textContent==='武陵春色 · 堂心'"), 'Main room')
+        finally:
+            call('Input.dispatchKeyEvent', type='keyUp', code='KeyW', key='w')
+            call('Input.dispatchKeyEvent', type='keyUp', code='ShiftLeft', key='Shift')
+        call('Input.dispatchKeyEvent', type='keyDown', code='KeyA', key='a')
+        try:
+            wait(lambda: js("document.querySelector('#region').textContent==='桃溪拂雾'"), 'Western desk')
+        finally:
+            call('Input.dispatchKeyEvent', type='keyUp', code='KeyA', key='a')
+        wait(lambda: js("!document.querySelector('#wulingMist').hidden && document.querySelector('#wulingMist img').naturalWidth===1536"), 'Misty silk')
+        for x, y in [(.18, .86), (.49, .52), (.81, .21)]:
+            cx, cy = js(f"(()=>{{const r=document.querySelector('#wulingMist canvas').getBoundingClientRect();return [r.x+{x}*r.width,r.y+{y}*r.height]}})()")
+            for event in ('mousePressed', 'mouseReleased'):
+                call('Input.dispatchMouseEvent', type=event, x=cx, y=cy, button='left', clickCount=1)
+        assert js("!document.querySelector('#wulingMist a').hidden")
+        call('Input.dispatchKeyEvent', type='keyDown', code='KeyD', key='d')
+        try:
+            wait(lambda: js("document.querySelector('#wulingMist').hidden"), 'Step away from the silk')
+        finally:
+            call('Input.dispatchKeyEvent', type='keyUp', code='KeyD', key='d')
+        call('Page.reload')
+        time.sleep(1.6)
+        wait(ready, 'return from Wuling')
+        assert js("localStorage.getItem('YuanMing.wuling.mist.1')==='7'")
         # Walk past the desks at Bitong without opening them. The same
         # walk checks the door cutouts at the three smaller hall placements.
         click('#openGuide')
@@ -598,7 +635,7 @@ def smoke(profile, browser, url, phones=False):
         click('#guideTabs button:first-child')
         click('#guideList [data-launch=teaGo]')
         assert js("document.body.classList.contains('inTea13') && !document.querySelector('#guide').open")
-        print('OK: startup, artwork, activity book, free walk, Ciyun stairs, forecourt, Bitong bridge and halls, Sky pavilion and scroll, Apricot irrigation, Tan fishpond, Rugu stairs and scroll, Changchun crane card, Wanfang east bridge and silk, Tianran Tuhua, West gallery, Louyue, Huayue, three halls, scroll, Nine Isles, garden walk, map, Qianhu ferry, Qinzheng, 3D viewer, tea, saved progress')
+        print('OK: startup, artwork, activity book, free walk, Ciyun stairs, forecourt, Bitong bridge and halls, Sky pavilion and scroll, Apricot irrigation, Tan fishpond, Rugu stairs and scroll, Changchun crane card, Wanfang east bridge and silk, Wuling bridges and mist, Tianran Tuhua, West gallery, Louyue, Huayue, three halls, scroll, Nine Isles, garden walk, map, Qianhu ferry, Qinzheng, 3D viewer, tea, saved progress')
     finally:
         if ws:
             ws.close()

@@ -2,7 +2,7 @@
 // local to the original porch, including the smaller, rotated side house.
 function openPeonyHalls(T,scene,units) {
   const source=units[8], g=source.lods[2].geometry, triangles=g.index.array;
-  const ids=[38,39,40,41,-1,-2,-3,30,31,32,33,34,35,28,29], ms=new Float32Array(ids.length*16), ctr=ids.map(i=>source.ctr[i]);
+  const ids=[38,39,40,41,-1,-2,-3,30,31,32,33,34,35,54,55,28,29], ms=new Float32Array(ids.length*16), ctr=ids.map(i=>source.ctr[i]);
   // The rear infill, central doors and their applied lattice are separate
   // triangle ranges. Preserve both column feet and all three display levels.
   const counts=[], opened=new triangles.constructor(triangles.length);
@@ -230,7 +230,7 @@ function openPeonyHalls(T,scene,units) {
     const sign=new T.Mesh(new T.PlaneGeometry(2.338,.636),new T.MeshBasicMaterial({map:tex}));
     sign.position.set(0,3.522,3.587);return sign;
   }
-  const halls=['镂月开云','听香斋','听松轩','映竹斋','花月轩','桐荫门','听桐轩','听水轩','临渊斋','松风轩','花影轩','听桐斋','涵芳斋','杏花春馆','分水斋'].map((name,i)=>{
+  const halls=['镂月开云','听香斋','听松轩','映竹斋','花月轩','桐荫门','听桐轩','听水轩','临渊斋','松风轩','花影轩','听桐斋','涵芳斋','临溪斋','映霞轩','杏花春馆','分水斋'].map((name,i)=>{
     const entry=new T.Group();entry.name=name+' · 门廊';
     entry.applyMatrix4(new T.Matrix4().fromArray(ms,i*16));
     const sign=plaque(name);

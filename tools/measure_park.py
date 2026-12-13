@@ -30,6 +30,19 @@ def measure(data, groups, group, slot):
         plan = json.loads(source.split('const qinSizes=', 1)[1].split(';', 1)[0])
         m = list(m)
         m[0], m[5], m[10] = plan[slot - 38]
+    if (group == 7 and 50 <= slot <= 52) or (group == 8 and slot in (54, 55)):
+        source = (ROOT / 'src/palaces/wuling.js').read_text(encoding='utf8')
+        sizes = json.loads(re.sub(r'(?<![0-9])\.(?=\d)', '0.',
+                           source.split('const wulingSizes=', 1)[1].split(';', 1)[0]))
+        ix = slot - (50 if group == 7 else 51)
+        x, z, w, h, d, base = sizes[ix]
+        yaw = math.radians(-3)
+        a = yaw + [0, 1, -1, 0, 0][ix] * math.pi / 2
+        c, s = math.cos(a), math.sin(a)
+        m = (c*w, 0, s*d, -989.82 + x*math.cos(yaw) + z*math.sin(yaw),
+             0, h, 0, base, -s*w, 0, c*d, -516.06 + z*math.cos(yaw) - x*math.sin(yaw), 0, 0, 0, 1)
+    if group == 35 and slot == 0:
+        title += '（已撤下，列出旧尺寸）'
     if (group == 7 and 26 <= slot <= 28) or (group == 8 and slot in (34, 35)):
         source = (ROOT / 'src/palaces/chang.js').read_text(encoding='utf8')
         sizes = json.loads(source.split('const changSizes=', 1)[1].split(';', 1)[0])

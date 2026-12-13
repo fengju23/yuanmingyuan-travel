@@ -1,0 +1,21 @@
+#guideList i.wulingArt::before{background:url("../assets/images/wuling.jpg") center/cover}
+#wulingMist:not([hidden]){
+  position:fixed;z-index:42;left:50%;top:50%;transform:translate(-50%,-50%);
+  box-sizing:content-box;width:min(86vw,113vh,1320px);padding:1.4vh 2.7vh;
+  background:linear-gradient(110deg,#e0bf90,#fff0cf,#e0c398);color:#3f4838;
+  outline:1px solid #936b3c;outline-offset:-6px;pointer-events:auto;
+  font:clamp(16px,2.5vh,26px)/1.35 STKaiti,KaiTi,serif;
+  box-shadow:0 0 0 5px #552e1b,0 0 0 6px #d4ac69,0 14px 80px #141815aa;
+}
+#wulingMist div{position:relative;margin:1.1vh 0;box-shadow:0 0 0 1px #a48555}
+#wulingMist img{width:100%;aspect-ratio:3/2;display:block;user-select:none}
+#wulingMist canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+#wulingMist header,#wulingMist footer{display:flex;justify-content:space-between;align-items:center;min-height:5vh}
+#wulingMist header{letter-spacing:.18em}
+#wulingMist footer{color:#725333}
+#wulingMist button,#wulingMist a{
+  font:inherit;background:#254d42;text-decoration:none;border:0;cursor:pointer;
+  color:#ffefcb;box-shadow:none;padding:.23em 1em;border-radius:1px
+}
+#wulingMist button{background:#823920}
+#wulingMist button:hover,#wulingMist a:hover{filter:brightness(1.16)}
