@@ -346,6 +346,45 @@
 <button id="challenge">福海竞渡　·　进入计时挑战</button>
 </div>
 <script id="world" type="application/octet-stream" data-src="assets/world/park.bin"></script>
+<script>
+// A missing classic script can leave later scene builders undefined. Rebuild
+// the dependency chain from a clean load, only once and only during startup.
+(() => {
+  const world=document.getElementById('world');
+  if(!world.dataset.src || !/^https?:$/.test(location.protocol))return;
+  const key='YuanMing.loadingRetry.1';
+  function missing(event){
+    const tag=event.target;
+    if(tag instanceof HTMLScriptElement && tag.defer && tag.src)world.dataset.incomplete='yes';
+  }
+  window.addEventListener('error',missing,true);
+  document.addEventListener('DOMContentLoaded',()=>{
+    window.removeEventListener('error',missing,true);
+    if(!world.dataset.incomplete){
+      try{sessionStorage.removeItem(key)}catch{}
+      return;
+    }
+    const button=document.getElementById('start'),error=document.getElementById('error');
+    let retry=false;
+    try{
+      if(!sessionStorage.getItem(key)){
+        sessionStorage.setItem(key,'1');
+        retry=true;
+      }
+    }catch{}
+    if(retry){
+      button.textContent='正在重新载入园景…';
+      setTimeout(()=>location.reload(),900);
+    }else{
+      error.hidden=false;
+      error.textContent='园景文件没有载入完整，请检查网络后重试。';
+      button.textContent='重新载入';
+      button.disabled=false;
+      button.onclick=()=>location.reload();
+    }
+  },{once:true});
+})();
+</script>
 <script defer src="src/vendor/three.js"></script>
 <script defer src="src/core/stroll.js"></script>
 <script defer src="src/core/guide.js"></script>
