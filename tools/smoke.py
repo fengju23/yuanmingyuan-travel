@@ -136,6 +136,31 @@ def smoke(profile, browser, url):
         call('Page.reload')
         time.sleep(1.6)
         wait(ready, 'reloading')
+        # Walk through the open bay in the southern gallery. The same sequence
+        # exercises the single-file release without reaching inside its script.
+        click('#openGuide')
+        click('#guideTabs button:nth-child(2)')
+        click('#guideList [data-launch=tianGo]')
+        wait(lambda: js("document.body.classList.contains('freeGarden')"), 'Tianran Tuhua')
+        assert js("document.querySelector('#nineWalk').hidden")
+        call('Input.dispatchKeyEvent', type='keyDown', code='KeyW', key='w')
+        try:
+            wait(lambda: js("document.querySelector('#region').textContent === '天然图画殿'"), 'cross gallery')
+        finally:
+            call('Input.dispatchKeyEvent', type='keyUp', code='KeyW', key='w')
+        wait(lambda: js("!document.querySelector('#nineWalk').hidden"), 'frame moon gate')
+        click('#nineAction')
+        wait(lambda: js("!document.querySelector('#tianScroll').hidden"), 'first borrowed view')
+        assert js("document.querySelector('#tianScroll .tianHead span').textContent.includes('1 / 3')")
+        call('Input.dispatchKeyEvent', type='keyDown', code='KeyW', key='w')
+        try:
+            wait(lambda: js("document.querySelector('#tianScroll').hidden"), 'roll up on movement')
+            wait(lambda: js("document.querySelector('#region').textContent === '月门小池'"), 'north steps')
+        finally:
+            call('Input.dispatchKeyEvent', type='keyUp', code='KeyW', key='w')
+        call('Page.reload')
+        time.sleep(1.6)
+        wait(ready, 'returning from Tianran Tuhua')
         # Check the default free visit and the opt-in guided route in the same profile.
         click('#openGuide')
         click('#guideTabs button:nth-child(2)')
@@ -232,7 +257,7 @@ def smoke(profile, browser, url):
         click('#guideTabs button:first-child')
         click('#guideList [data-launch=teaGo]')
         assert js("document.body.classList.contains('inTea13') && !document.querySelector('#guide').open")
-        print('OK: startup, artwork, activity book, free walk, Louyue, three halls, scroll, Nine Isles, garden walk, map, phone layouts, 3D viewer, tea, saved progress')
+        print('OK: startup, artwork, activity book, free walk, Tianran Tuhua, Louyue, three halls, scroll, Nine Isles, garden walk, map, phone layouts, 3D viewer, tea, saved progress')
     finally:
         if ws:
             ws.close()

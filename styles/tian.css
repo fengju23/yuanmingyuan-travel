@@ -1,0 +1,35 @@
+#guideList i.tianArt::before{background:url("../assets/images/tian.jpg") 50% 54%/cover}
+body.tianViewing :is(#hud,#almanac,#mobileKeys,#nineWalk){display:none!important}
+#tianScroll{
+  box-sizing:border-box;position:fixed;left:50%;top:46%;transform:translate(-50%,-50%);
+  z-index:10;width:min(880px,88vw,148dvh);padding:12px 18px 16px;
+  background:linear-gradient(115deg,#18382dfc,#102b2af7);color:#fef2ce;
+  border:1px solid #d7b376;box-shadow:0 10px 32px #140f0a70,inset 0 0 0 4px #163631,inset 0 0 0 5px #d5b88570;
+  border-radius:6px;font-size:15px;animation:tianOpen .24s ease-out
+}
+@keyframes tianOpen{from{opacity:0;transform:translate(-50%,-46%)}}
+#tianScroll canvas{display:block;width:100%;height:auto;cursor:pointer;margin:10px 0}
+#tianScroll :is(.tianHead,.tianFoot){display:flex;gap:12px;align-items:center}
+#tianScroll strong{font:25px brush,KaiTi,serif;letter-spacing:.14em;color:#ffdfa1}
+#tianScroll span{margin-right:auto;line-height:1.5;color:#ede0c6}
+#tianScroll button{color:inherit;border:1px solid #cda96e98;background:#294a3e;white-space:nowrap;
+  font-size:15px;border-radius:4px;min-height:38px;padding:6px 14px}
+#tianScroll #tianAll{color:#153f39;background:#f7dda1}
+#tianScroll button:is(:focus-visible,:hover){outline:1px solid #ffd696;filter:brightness(1.14)}
+@media(max-width:680px),(max-height:495px){
+  #tianScroll{padding:10px 12px;width:min(96vw,136dvh);font-size:13px;top:41%}
+  #tianScroll :is(.tianHead,.tianFoot){gap:6px}
+  #tianScroll :is(.tianFoot){flex-wrap:wrap;justify-content:flex-end}
+  #tianScroll canvas{margin:6px 0}
+  #tianScroll strong{font-size:19px}
+  #tianScroll .tianFoot span{flex-basis:100%;text-align:center}
+  #tianScroll .tianFoot{justify-content:center}
+  #tianScroll button{font-size:14px;padding:4px 8px;min-height:34px}
+}
+@media(max-height:495px) and (orientation:landscape){
+  #tianScroll{width:min(65vw,130dvh);top:50%}
+}
+@media(max-height:345px) and (orientation:landscape){
+  #tianScroll{width:min(62vw,123dvh)}
+  #tianScroll .tianFoot span{display:none}
+}

@@ -1,10 +1,10 @@
 // Hooks into the same three-garden world as the original twelve seal destinations.
 function createLakeWalk(T){
   const $=id=>document.getElementById(id);
-  const atlas=createNineAtlas(),axis=createAxisRoute(T),peony=createPeonyRoute(T);
+  const atlas=createNineAtlas(),axis=createAxisRoute(T),peony=createPeonyRoute(T),tian=createTianRoute(T);
   const X=-851,Z=-197,Y=.52,bar=$('nineWalk');
   const stops=[
-    [-671.16,106.86,0],[-517.25,53.35,-.42],[-542.10,-76.97,.78],
+    [-671.16,106.86,0],[-517.25,53.35,-.42],[-524.52,-75.96,0],
     [-538.39,-168.65,-.58],[-639.70,-183.86,-.02],[-714.22,-187.50,-.26],
     [-825.21,-136.09,-.42],[-841.68,-31.66,-.62],[-846.62,74.37,-.1],[-853,-164,0]
   ];
@@ -30,6 +30,7 @@ function createLakeWalk(T){
     return Y+.084;
   }
   function height(x,z){
+    const tile=tian.height(x,z);if(tile!==null)return tile;
     const ground=peony.height(x,z);if(ground!==null)return ground;
     const floor=axis.height(x,z);if(floor!==null)return floor;
     x-=X;z-=Z;
@@ -46,26 +47,27 @@ function createLakeWalk(T){
     model=buildListeningCourt(T,root);an.add(root);
   }
   function stop(){step=-1;sitting=false;previous=''}
-  function hide(){document.body.classList.remove('freeGarden');axis.stop();peony.stop();if(spot<0)return;stop();bar.hidden=true;mi()}
+  function hide(){document.body.classList.remove('freeGarden');axis.stop();peony.stop();tian.stop();if(spot<0)return;stop();bar.hidden=true;mi()}
   function go(i){
-    stop();axis.stop();peony.stop();lake.cancel();document.exitPointerLock?.();
+    stop();axis.stop();peony.stop();tian.stop();lake.cancel();document.exitPointerLock?.();
     if(i===9)setup();
     xc(1,false);df(...stops[i]);wn=i===9?-.19:i===0?-.145:-.08;
     spot=i;mi();$i();Xt.play('warp');
   }
   function install(unlock){
+    $('tianGo').onclick=()=>{unlock();go(2)};
     $('peonyGo').onclick=()=>{unlock();go(1)};
     $('axisGo').onclick=()=>{unlock();go(0)};
     $('springGo').onclick=()=>{unlock();go(9)};
     $('nineMapButton').onclick=()=>atlas.open(0,go,()=>{});
     $('nineReturn').onclick=()=>{
-      axis.stop();peony.stop();Wo.clear();dc=false;document.exitPointerLock?.();cancelAnimationFrame(rf);Xn='nine';
+      axis.stop();peony.stop();tian.stop();Wo.clear();dc=false;document.exitPointerLock?.();cancelAnimationFrame(rf);Xn='nine';
       atlas.open(spot<0?9:spot,go,()=>{$i()});
     };
     $('nineAction').onclick=action;
   }
   function action(){
-    if(axis.action()||peony.action())return;
+    if(axis.action()||peony.action()||tian.action())return;
     if(!gardenGuides()&&!active())return;
     if(spot>=0&&spot<9){go(spot===8?9:spot+1);return}
     if(!active())return;
@@ -95,7 +97,7 @@ function createLakeWalk(T){
     return true;
   }
   function camera(){
-    if(axis.camera()||peony.camera())return true;
+    if(axis.camera()||peony.camera()||tian.camera())return true;
     if(!active())return false;
     if(!gardenGuides())return courtyardCamera(Math.min((33.6-we.z+Z)/5,(15.65-Math.abs(we.x-X))/2.3),sitting?1.12:1.62);
     const eye=we.y+(sitting?1.12:1.62);
@@ -121,7 +123,7 @@ function createLakeWalk(T){
       Nn.visible=false;
       if(!Ji)$('region').textContent=byTea?'听雪茶舍':byKite?'丹青鸢坊':'买卖街';
     }
-    const here=axis.frame()?0:peony.frame()?1:-1;
+    const here=axis.frame()?0:peony.frame()?1:tian.frame()?2:-1;
     document.body.classList.toggle('freeGarden',!gardenGuides()&&(here>=0||active()));
     if(here>=0){spot=here;previous='';return}
     if(active())spot=9;
@@ -154,6 +156,6 @@ function createLakeWalk(T){
     $('goal').hidden=true;Nn.visible=false;
     if(spot===9)$('prompt').hidden=true;
   }
-  return {install,frame,motion,camera,height,hide,inside:(x,z)=>inCourt(x,z)||axis.inside(x,z)||peony.inside(x,z),
-    save:axis.save,restore:axis.restore,peony,interact:()=>axis.interact()||peony.interact()};
+  return {install,frame,motion,camera,height,hide,inside:(x,z)=>inCourt(x,z)||axis.inside(x,z)||peony.inside(x,z)||tian.inside(x,z),
+    save:axis.save,restore:axis.restore,peony,interact:()=>axis.interact()||peony.interact()||tian.action()};
 }

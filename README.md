@@ -4,6 +4,22 @@
 
 **开发从本仓库的 `main` 分支开始。** 网页直接读取本仓库的源文件。修改后先预览，再提交并推送。GitHub Pages 从 `main` 的根目录发布，游戏网址保持不变。单独在电脑上执行 `git commit` 只会生成本地提交，还要执行 `git push`。
 
+![走到天然图画北门，透过汀步看见月门外的春树](assets/images/tian.jpg)
+
+### 天然图画 · 借三景成一卷
+
+从「游园活动 → 湖山游赏 → 天然图画」来到南廊外。也可以从「舆图 → 九洲清晏 → 九洲分图」选天然图画。沿石阶往北走，穿过南廊就是[正殿](gallery/天然图画/south.jpg)。走到[殿中](gallery/天然图画/interior.jpg)，两道门框里渐渐露出远处的月洞门。再往北，沿汀步走过浅池，从月门另一侧回头看。两边都能直接走，不用点进门或离开。
+
+| 走到哪里 | 能看见什么 |
+| --- | --- |
+| 西边的听松轩 | [琴案](gallery/天然图画/music.jpg)旁有一扇圆窗，松枝横过粉墙，冬天枝头落雪 |
+| 天然图画正殿 | 从画案与博古架之间穿过，北庭有[夏荷和游鱼](gallery/天然图画/lotus.jpg)、[秋叶](gallery/天然图画/fall.jpg)和[雪中月门](gallery/天然图画/snow.jpg) |
+| 东边的映竹斋 | 青花瓶旁有折扇，圆窗外疏竹随风轻摇 |
+
+在任一间屋子中央停一下，转身选景，按 **E** 或轻点「收景」。画卷截取屏幕正中的方形画面，盖上当季印记。走动、按 **Esc** 或点「收起」即可继续游园。重拍后若更喜欢原来那张，收卷前点「留原景」。三幅可分季拍、任意顺序拍，凑齐后可保存[三景长卷](gallery/天然图画/scroll.png)，也能点选其中一幅单独保存。
+
+取景照留在当前浏览器中，不随手记导出。换设备、清理浏览器数据前，请先保存 PNG。三座建筑沿用原模型位置。两翼题名、开门与圆窗、陈设、松竹和北庭水景都是游园创作。
+
 ![从听香斋圆窗望见窗外的牡丹和竹子](gallery/镂月开云/windowlow.jpg)
 
 ### 镂月开云 · 隔窗看花，穿廊听水
@@ -72,6 +88,7 @@
 | 第 7 至 9 辑 | 纸鸢春信、丹青鸢坊、御苑生灵。扎鸢、自由绘制、放飞和观察动物 | [纸鸢](src/kite/)、[鸢坊](src/atelier/)、[生灵](src/wildlife/) |
 | 第 10 至 12 辑 | 福海夜航、御苑人生、蓬岛寻月。画舫、人物日常与团圆故事、望月阁机关 | [夜航](src/cruise/)、[人物故事](src/life/)、[望月阁](src/moon/) |
 | 第 13 辑 | 四时茶约与福海人物笺。选茶、添火、斟茶、四季来客、保存画笺与三维人物查看 | [茶舍](src/tea/)、[人物](src/people/) |
+| 天然图画 | 南廊、正殿、听松轩、映竹斋、月门小池与三景长卷 | [步行与取景](src/palaces/tian.js)、[庭园](src/palaces/tian-garden.js)、[装裱](src/palaces/tian-scroll.js) |
 | 镂月开云 | 牡丹庭、花案寻芳、听香斋、描香篆、收藏画扇、折廊与湖亭 | [游线](src/palaces/peony.js)、[案头操作](src/palaces/peony-album.js)、[自由游览](src/core/stroll.js) |
 | 后湖九洲 | 九洲分图、听泉别院、三殿穿行、画卷题签与钤印、湖岸观景。另开放瑶台画阁与方壶乐堂 | [游线](src/palaces/nine.js)、[三殿](src/palaces/axis.js)、[殿内互动](src/palaces/visit.js) |
 
@@ -129,9 +146,10 @@ git status -sb
 
 - [分图与景点](src/palaces/atlas.js) 负责游览示意，[路线](src/palaces/nine.js) 里的 stops 对应九景与别院三维落点，walk 定义位置和视线。地面单位为米，向北走时 Z 减小。增加观景点时检查传送和徒步两条路径。
 - [自由漫游](src/core/stroll.js) 处理近案停留、移动收起、手记偏好和入门镜头。新建筑先在原地接通行走面与门洞。让桌案、花木和人物在靠近前就可见。导航、跨景跳转和自动带路只在玩家主动选择后出现。不能用强制入场和出门传送代替正常步行。
-- [镂月开云门窗](src/palaces/peony-doors.js) 单独处理园区第 8 组的第 38、39 号实例。[室内](src/palaces/peony-interiors.js) 随原房屋缩放和旋转。[牡丹](src/palaces/peony-beds.js)、[疏竹](src/palaces/peony-bamboo.js)、[花径与蝶](src/palaces/peony-path.js) 从世界坐标放置。[折廊](src/palaces/peony-gallery.js) 以 (-530.19, 0, 25) 为南端原点，沿两处转折到临湖亭。更换地形时检查台阶、转角、大门中线和窗外视线。
+- [天然图画](src/palaces/tian.js) 以正殿中心 (-524.52, -94.74) 为原点，两翼按原矩阵旋转。第 13 组的 30 号[游廊](src/palaces/tian-passage.js) 在正对台阶的一跨卸去南北两段栏杆。[室内](src/palaces/tian-interiors.js)、[松石](src/palaces/tian-pine.js)与北庭在靠近时才创建。取景照按房屋存入浏览器的 `YuanMing.tianViews.1.0` 至 `YuanMing.tianViews.1.2`，保留各自季节。切换房屋和地图时检查画卷收起、旧景恢复与移动端的[取景样式](styles/tian.css)。
+- [小筑门窗](src/palaces/peony-doors.js) 处理园区第 8 组的第 38、39 号实例（镂月开云）和第 40、41 号实例（天然图画）。[室内](src/palaces/peony-interiors.js) 随原房屋缩放和旋转。[牡丹](src/palaces/peony-beds.js)、[疏竹](src/palaces/peony-bamboo.js)、[花径与蝶](src/palaces/peony-path.js) 从世界坐标放置。[折廊](src/palaces/peony-gallery.js) 以 (-530.19, 0, 25) 为南端原点，沿两处转折到临湖亭。更换地形时检查台阶、转角、大门中线和窗外视线。
 - [原画](originals/paintings/镂月寻芳.png) 对应的[网页图](assets/images/peony.jpg) 供挂画、活动册、寻芳和扇面共用。寻芳点位按 1536 × 1024 映射。[香篆](src/palaces/peony-incense.js) 使用独立 1024 × 768 画布。浏览器键为 `YuanMing.louyue.1`，导入导出使用 `palace.peony`，旧手记可以不含这个字段。
-- [三殿游线](src/palaces/axis.js) 控制步行、台阶与家具碰撞、视角和引路。[中轴殿门](src/palaces/axis-doors.js) 只处理园区模型第 7 组的 29、30、31 号实例，[涵光门](src/palaces/axis-lake.js) 在第 23 组原墙上开洞。更换园区模型时须核对网格索引、三个显示精度下的门洞与集市共用实例。[陈设](src/palaces/axis-objects.js) 在各殿局部坐标中摆放，[湖岸](src/palaces/axis-pier.js) 随季节更新荷花。
+- [三殿游线](src/palaces/axis.js) 控制步行、台阶与家具碰撞、视角和引路。[中轴殿门](src/palaces/axis-doors.js) 处理园区模型第 7 组的 29、30、31 号实例及天然图画第 34 号实例，[涵光门](src/palaces/axis-lake.js) 在第 23 组原墙上开洞。更换园区模型时须核对网格索引、三个显示精度下的门洞与集市共用实例。[陈设](src/palaces/axis-objects.js) 在各殿局部坐标中摆放，[湖岸](src/palaces/axis-pier.js) 随季节更新荷花。
 - [画卷](src/palaces/axis-scroll.js) 与活动封面、殿内挂画共用[网页图](assets/images/axis.jpg)。[《九洲春晓》原画](originals/paintings/九洲春晓.png)单独归档。只有确认后才记录进度，浏览器键为 `YuanMing.axisScroll.1`，手记中通过 `palace.save().axis` 导出。画卷界面使用[独立样式](styles/axis-scroll.css)。
 - [听泉别院](src/palaces/listening.js) 用局部坐标组织场景，世界中心为 (-851, 0.52, -197)。[瓦顶](src/palaces/roofs.js)、[泉池](src/palaces/watercourt.js)和[花木](src/palaces/planting.js)单独建模。新构件需同步登记碰撞边界。基础世界的树木按院墙范围避让。
 - [开门](src/palaces/architecture.js) 按原始实例变换获取每座殿的三个轴向比例，保留封闭原型。其他原型须先核对门板网格。新增殿堂先检查柱网、台阶和行走面，再修改[室内摆设](src/palaces/studio.js)和[通行、交互与存档](src/palaces/visit.js)。
@@ -172,7 +190,7 @@ python tools/smoke.py
 python tools/smoke.py --offline
 ```
 
-测试会使用临时浏览器资料，检查启动、资源、活动翻页、从园路步行进入茶舍、自由与引导模式切换、镂月开云寻芳、步行穿三殿到后湖、题签与重访、九洲分图、别院漫步、人物切换、手机横竖屏布局、选茶和刷新后存档。还要实际玩一遍改动过的任务，检查旧进度和跨场景切换。手机模拟不能代替真机性能检查。
+测试会使用临时浏览器资料，检查启动、资源、活动翻页、从园路步行进入茶舍、天然图画穿堂收景、自由与引导模式切换、镂月开云寻芳、步行穿三殿到后湖、题签与重访、九洲分图、别院漫步、人物切换、手机横竖屏布局、选茶和刷新后存档。还要实际玩一遍改动过的任务，检查旧进度和跨场景切换。手机模拟不能代替真机性能检查。
 
 ### 4. 提交与上线
 

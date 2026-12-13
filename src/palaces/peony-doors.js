@@ -1,8 +1,8 @@
-// Open the two Jiangnan houses at Louyue Kaiyun. All dimensions below are
+// Open the Jiangnan houses at Louyue Kaiyun and Tianran Tuhua. All dimensions below are
 // local to the original porch, including the smaller, rotated side house.
 function openPeonyHalls(T,scene,units) {
   const source=units[8], g=source.lods[2].geometry, triangles=g.index.array;
-  const ids=[38,39], ms=new Float32Array(32), ctr=ids.map(i=>source.ctr[i]);
+  const ids=[38,39,40,41], ms=new Float32Array(ids.length*16), ctr=ids.map(i=>source.ctr[i]);
   // The rear infill, central doors and their applied lattice are separate
   // triangle ranges. Preserve both column feet and all three display levels.
   const counts=[], opened=new triangles.constructor(triangles.length);
@@ -21,14 +21,14 @@ function openPeonyHalls(T,scene,units) {
     shell.boundingSphere=g.boundingSphere;
     const model=new T.InstancedMesh(shell,old.material,ids.length);
     model.instanceMatrix.setUsage(T.DynamicDrawUsage);
-    model.name='镂月开云 · 两座小筑';
+    model.name='镂月开云与天然图画 · 江南小筑';
     model.frustumCulled=false;model.visible=false;model.castShadow=level>0;model.receiveShadow=true;
     scene.add(model);return model;
   });
   source.ctr=source.ctr.slice();
   ids.forEach((id,i)=>{
     ms.set(source.ms.subarray(id*16,16*(id+1)),i*16);
-    // Retain the numbering of the other 162 houses on the original mesh.
+    // Retain the numbering of the other houses on the original mesh.
     source.ctr[id]=new T.Sphere(new T.Vector3(0,-10000,0),0);
   });
   units.push({lods,ctr,ms,num:ids.length,counts,tree:false});
@@ -219,7 +219,7 @@ function openPeonyHalls(T,scene,units) {
     const sign=new T.Mesh(new T.PlaneGeometry(2.338,.636),new T.MeshBasicMaterial({map:tex}));
     sign.position.set(0,3.522,3.587);return sign;
   }
-  const halls=['镂月开云','听香斋'].map((name,i)=>{
+  const halls=['镂月开云','听香斋','听松轩','映竹斋'].map((name,i)=>{
     const entry=new T.Group();entry.name=name+' · 门廊';
     entry.applyMatrix4(new T.Matrix4().fromArray(ms,i*16));
     const sign=plaque(name);
@@ -227,7 +227,7 @@ function openPeonyHalls(T,scene,units) {
     if(i===0){
       const rear=opening.clone();rear.rotation.y=PI;
       entry.add(rear,steps.mesh('北阶'));
-    }else entry.add(moon.mesh('听香斋 · 临湖月窗'));
+    }else entry.add(moon.mesh(name+' · 借景月窗'));
     scene.add(entry);
     return {entry,sign};
   });

@@ -1,9 +1,9 @@
-// Open the three existing five-bay halls on the same axis as their original stairs.
-// The other 119 placements share this mesh, including shop 71 in the market.
+// Reuse the five-bay prototype on the central axis and at Tianran Tuhua.
+// Leave every other placement, including market shop 71, intact.
 function openAxisHalls(T, scene, units) {
   const original = units[7];
-  const titles = ['圆明园', '奉三无私', '九洲清晏'];
-  const ids = [29, 30, 31];
+  const titles = ['圆明园', '奉三无私', '九洲清晏', '天然图画'];
+  const ids = [29, 30, 31, 34];
   const source = original.lods[2].geometry;
   const index = source.index.array;
   const matrices = new Float32Array(ids.length * 16);
@@ -36,7 +36,7 @@ function openAxisHalls(T, scene, units) {
     g.setDrawRange(0, counts[level]);
     g.boundingSphere = source.boundingSphere;
     const mesh = new T.InstancedMesh(g, old.material, ids.length);
-    mesh.name = '九洲清晏 · 中轴通门';
+    mesh.name = '九洲清晏与天然图画 · 通门';
     mesh.frustumCulled = false;
     mesh.instanceMatrix.setUsage(T.DynamicDrawUsage);
     mesh.castShadow = level > 0;
@@ -46,13 +46,13 @@ function openAxisHalls(T, scene, units) {
     return mesh;
   });
   // Keep market.tag(), reflection data and instance IDs stable. The original
-  // visibility loop skips these three reserved slots by its distance test.
+  // visibility loop skips these reserved slots by its distance test.
   original.ctr = original.ctr.slice();
   for (const id of ids) original.ctr[id] = new T.Sphere(new T.Vector3(0,-10000,0), 0);
   units.push({lods, ctr:bounds, ms:matrices, num:ids.length, counts, tree:false});
 
   // Bake the details once in the prototype's local dimensions. Share the
-  // resulting geometry between all six facades, with separate glowing silk.
+  // resulting geometry between all eight facades, with separate glowing silk.
   const V = (x,y,z) => new T.Vector3(x,y,z);
   const Y = V(0,1,0), Z = V(0,0,1);
   const turn = (axis,a) => new T.Quaternion().setFromAxisAngle(axis,a);
