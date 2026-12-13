@@ -1,6 +1,7 @@
 // Open one bay in each selected gallery. The original numbering and all
 // three visibility levels remain valid for the other galleries in the park.
 function openGardenPassages(T,scene,units){
+  open([10],2,'杏花春馆 · 南廊通正屋');
   open([30],1,'天然图画 · 南廊过道');
   open([33,37],0,'碧桐书院 · 南院穿廊');
   open([34,38],2,'碧桐书院 · 北院穿廊');

@@ -7,6 +7,7 @@ local scene is not a historical survey. Props modelled in JS are separate.
 import argparse
 import gzip
 import json
+import math
 from pathlib import Path
 import re
 import struct
@@ -29,12 +30,24 @@ def measure(data, groups, group, slot):
         plan = json.loads(source.split('const qinSizes=', 1)[1].split(';', 1)[0])
         m = list(m)
         m[0], m[5], m[10] = plan[slot - 38]
+    if group == 8 and slot in (28, 29):
+        source = (ROOT / 'src/palaces/xing.js').read_text(encoding='utf8')
+        row = source.split('const xingHomes=[', 1)[1].split('];', 1)[0].splitlines()[slot-27]
+        row = row.replace('xingSite.gate', source.split('gate:', 1)[1].split(',', 1)[0])
+        x, z, w, h, d = (float(re.search(k + r':([.0-9-]+)', row)[1]) for k in 'xzwhd')
+        yaw = math.radians(10)
+        a = yaw + (math.pi/2 if slot == 29 else 0)
+        c, s = math.cos(a), math.sin(a)
+        m = (c*w, 0, s*d, -834.72 + x*math.cos(yaw) + z*math.sin(yaw),
+             0, h, 0, .043493, -s*w, 0, c*d, -152.28 + z*math.cos(yaw) - x*math.sin(yaw), 0, 0, 0, 1)
     if group == 8 and 42 <= slot <= 49:
         m = list(m)
         m[5] = .966
     lo, hi = [float('inf')] * 3, [-float('inf')] * 3
     for q in struct.iter_unpack('<3H', memoryview(data)[coords:coords + count * 6]):
         x, y, z = (origin[k] + step[k] * q[k] for k in range(3))
+        if group == 8 and slot in (28, 29) and y > 4.32:
+            y = 4.32 + (y - 4.32) * .72
         if group == 8 and slot == 38 and y > 4.32:
             # Mirror the private, lower two-colour roof in louyueShell.
             y = 4.32 + (y - 4.32) * .8

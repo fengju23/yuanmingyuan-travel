@@ -1,0 +1,31 @@
+#guideList i.xingArt::before{background:url("../assets/images/xingqi.jpg") center/cover}
+#xingWater:not([hidden]){
+  position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:42;
+  box-sizing:border-box;width:min(89vw,143vh,1220px);padding:18px 28px;
+  color:#483723;font:clamp(14px,1.45vw,18px)/1.55 KaiTi,STKaiti,serif;pointer-events:auto;
+  background:linear-gradient(113deg,#e1c692,#fcf3d9 43%,#e8d4ac);
+  outline:1px solid #986c40;outline-offset:-8px;box-shadow:0 18px 78px #21120cb5;
+}
+#xingWater header,#xingWater footer,#xingWater section{display:flex;align-items:center;gap:1em}
+#xingWater footer,#xingWater header{min-height:2.4em}
+#xingWater header span,#xingWater footer span{color:#695336;font-size:.94em;margin-right:auto}
+#xingWater strong{color:#165346;font-size:1.52em;letter-spacing:.13em}
+#xingWater section{margin:12px 0;align-items:stretch}
+#xingWater .xingSilk{flex:1;box-shadow:0 0 0 2px #936536;position:relative;background:#edded0}
+#xingWater .xingSilk img{display:block;width:100%;height:100%;position:absolute;object-fit:cover;object-position:38% 50%}
+#xingWater.xingView .xingSilk{aspect-ratio:2}
+#xingWater.xingView .xingPlay{display:none}
+#xingWater button,#xingWater a{padding:.2em .82em;font:inherit;color:#68381d;cursor:pointer;border:1px solid #a37847;background:#f7e7c9;text-decoration:none}
+#xingWater a{background:#235246;color:#fff4cf}
+#xingWater .xingPlay{width:49%;text-align:center}
+#xingWater p{margin:.5em 0 .85em}
+#xingWater .xingMap{display:flex;align-items:center;justify-content:center;margin:0 0 .75em;gap:.33em}
+#xingWater .xingTiles{display:grid;grid-template-columns:repeat(3,1fr);width:min(30vw,47vh,365px);aspect-ratio:1;gap:3px;background:#593821;border:5px double #956640;box-shadow:0 4px 7px #47240c48}
+#xingWater .xingTiles button{display:block;padding:0;border:0;min-width:0;aspect-ratio:1;color:#997248;background:repeating-linear-gradient(7deg,#c29a61,#d9ae76 6%,#c89b63 9%,#d2a970 12%)}
+#xingWater .xingTiles button:hover,#xingWater .xingTiles button:focus-visible{outline:3px solid #ffe794;outline-offset:-4px}
+#xingWater svg{display:block;width:100%}
+#xingWater .xingTiles .wet{color:#75ded6}
+#xingWater .xingOut{display:flex;flex-direction:column;justify-content:space-around;height:min(30vw,47vh,365px)}
+#xingWater .xingIn,#xingWater .xingOut span{width:2.87em;display:block;padding:.16em 0;background:#ddc195;box-shadow:inset 0 0 0 1px #926b3b}
+#xingWater .xingIn,#xingWater .xingOut .wet{background:#246964;color:#fff4d3;box-shadow:inset 0 0 0 1px #1d4b45}
+@media(max-height:620px){#xingWater:not([hidden]){font-size:14px;padding:12px 19px}#xingWater section{margin:6px 0}}

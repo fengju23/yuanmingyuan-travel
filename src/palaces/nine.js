@@ -1,12 +1,12 @@
 // Hooks into the same three-garden world as the original twelve seal destinations.
 function createLakeWalk(T){
   const $=id=>document.getElementById(id);
-  const sky=createSkyRoute(T),atlas=createNineAtlas(),axis=createAxisRoute(T),peony=createPeonyRoute(T),tian=createTianRoute(T),bitong=createBitongRoute(T),ciyun=createCiyunRoute(T),forecourt=createForecourt(T),qianhu=createQianhu(T),qin=createQinzheng(T);
+  const xing=createXingRoute(T),sky=createSkyRoute(T),atlas=createNineAtlas(),axis=createAxisRoute(T),peony=createPeonyRoute(T),tian=createTianRoute(T),bitong=createBitongRoute(T),ciyun=createCiyunRoute(T),forecourt=createForecourt(T),qianhu=createQianhu(T),qin=createQinzheng(T);
   const X=-851,Z=-197,Y=.52,bar=$('nineWalk');
   const stops=[
     [-671.16,106.86,0],[-517.25,53.35,-.42],[-524.52,-75.96,0],
     [-549.9,-171.74,0],[-639.44,-178.16,0],[skySite.X,skySite.Z+16.55,Math.PI],
-    [-825.21,-136.09,-.42],[-841.68,-31.66,-.62],[-846.62,74.37,-.1],[-853,-164,0]
+    [...xingWorld(xingSite.gate,20.85),-xingSite.a],[-841.68,-31.66,-.62],[-846.62,74.37,-.1],[-853,-164,0]
   ];
   const names=['九洲清晏','镂月开云','天然图画','碧桐书院','慈云普护','上下天光','杏花春馆','坦坦荡荡','茹古涵今','听泉别院'];
   // x,z along the walk, x,z at the centre of the view and the eye pitch.
@@ -30,6 +30,7 @@ function createLakeWalk(T){
     return Y+.084;
   }
   function height(x,z){
+    const farm=xing.height(x,z);if(farm!==null)return farm;
     const deck=sky.height(x,z);if(deck!==null)return deck;
     const study=qin.height(x,z);if(study!==null)return study;
     const shore=qianhu.height(x,z);if(shore!==null)return shore;
@@ -53,9 +54,9 @@ function createLakeWalk(T){
     model=buildListeningCourt(T,root);an.add(root);
   }
   function stop(){step=-1;sitting=false;previous=''}
-  function hide(){qin.stop();qianhu.stop();forecourt.stop();document.body.classList.remove('freeGarden');axis.stop();peony.stop();tian.stop();bitong.stop();ciyun.stop();sky.stop();if(spot<0)return;stop();bar.hidden=true;mi()}
+  function hide(){qin.stop();qianhu.stop();forecourt.stop();document.body.classList.remove('freeGarden');axis.stop();peony.stop();tian.stop();bitong.stop();ciyun.stop();sky.stop();xing.stop();if(spot<0)return;stop();bar.hidden=true;mi()}
   function go(i){
-    stop();axis.stop();peony.stop();tian.stop();bitong.stop();ciyun.stop();sky.stop();lake.cancel();document.exitPointerLock?.();
+    stop();axis.stop();peony.stop();tian.stop();bitong.stop();ciyun.stop();sky.stop();xing.stop();lake.cancel();document.exitPointerLock?.();
     if(i===9)setup();
     xc(1,false);df(...stops[i]);wn=i===5?-.2:i===4?-.165:i===9?-.19:i===0?-.145:-.08;
     spot=i;mi();$i();Xt.play('warp');
@@ -78,6 +79,10 @@ function createLakeWalk(T){
       xc(0,false);df(-662.7,406.44,0);wn=-.089;mi();$i();Xt.play('warp');
     };
     $('ciyunGo').onclick=()=>{unlock();go(4)};
+    $('xingGo').onclick=()=>{
+      unlock();hide();spot=-1;lake.cancel();document.exitPointerLock?.();
+      xc(1,false);df(...xingWorld(-8.42,5.22),-Math.PI/2-xingSite.a);wn=-.11;mi();$i();Xt.play('warp');
+    };
     $('skyGo').onclick=()=>{
       unlock();hide();spot=-1;lake.cancel();document.exitPointerLock?.();
       xc(1,false);df(skySite.X-6,skySite.Z+16.55,Math.PI);wn=-.14;mi();$i();Xt.play('warp');
@@ -97,13 +102,13 @@ function createLakeWalk(T){
     $('springGo').onclick=()=>{unlock();go(9)};
     $('nineMapButton').onclick=()=>atlas.open(0,go,()=>{});
     $('nineReturn').onclick=()=>{
-      axis.stop();peony.stop();tian.stop();bitong.stop();ciyun.stop();sky.stop();Wo.clear();dc=false;document.exitPointerLock?.();cancelAnimationFrame(rf);Xn='nine';
+      axis.stop();peony.stop();tian.stop();bitong.stop();ciyun.stop();sky.stop();xing.stop();Wo.clear();dc=false;document.exitPointerLock?.();cancelAnimationFrame(rf);Xn='nine';
       atlas.open(spot<0?9:spot,go,()=>{$i()});
     };
     $('nineAction').onclick=action;
   }
   function action(){
-    if(axis.action()||peony.action()||tian.action()||bitong.action()||ciyun.action()||sky.action()||forecourt.action()||qianhu.action()||qin.action())return;
+    if(axis.action()||peony.action()||tian.action()||bitong.action()||ciyun.action()||sky.action()||xing.action()||forecourt.action()||qianhu.action()||qin.action())return;
     if(!gardenGuides()&&!active())return;
     if(spot>=0&&spot<9){go(spot===8?9:spot+1);return}
     if(!active())return;
@@ -133,7 +138,7 @@ function createLakeWalk(T){
     return true;
   }
   function camera(){
-    if(axis.camera()||peony.camera()||tian.camera()||bitong.camera()||ciyun.camera()||sky.camera()||forecourt.camera()||qianhu.camera()||qin.camera())return true;
+    if(axis.camera()||peony.camera()||tian.camera()||bitong.camera()||ciyun.camera()||sky.camera()||xing.camera()||forecourt.camera()||qianhu.camera()||qin.camera())return true;
     if(!active())return false;
     if(!gardenGuides())return courtyardCamera(Math.min((33.6-we.z+Z)/5,(15.65-Math.abs(we.x-X))/2.3),sitting?1.12:1.62);
     const eye=we.y+gardenEye(sitting?1.12:1.62);
@@ -159,7 +164,7 @@ function createLakeWalk(T){
       Nn.visible=false;
       if(!Ji)$('region').textContent=byTea?'听雪茶舍':byKite?'丹青鸢坊':'买卖街';
     }
-    const here=axis.frame()?0:peony.frame()?1:tian.frame()?2:bitong.frame()?3:ciyun.frame()?4:sky.frame()?5:-1;
+    const here=axis.frame()?0:peony.frame()?1:tian.frame()?2:bitong.frame()?3:ciyun.frame()?4:sky.frame()?5:xing.frame()?6:-1;
     const court=forecourt.frame()||qianhu.frame()||qin.frame();
     document.body.classList.toggle('freeGarden',!gardenGuides()&&(here>=0||court||active()));
     if(court){spot=-1;previous='';return}
@@ -194,6 +199,6 @@ function createLakeWalk(T){
     $('goal').hidden=true;Nn.visible=false;
     if(spot===9)$('prompt').hidden=true;
   }
-  return {install,frame,motion,camera,height,hide,inside:(x,z)=>inCourt(x,z)||axis.inside(x,z)||peony.inside(x,z)||tian.inside(x,z)||bitong.inside(x,z)||ciyun.inside(x,z)||sky.inside(x,z)||forecourt.inside(x,z)||qin.inside(x,z),
-    save:axis.save,restore:axis.restore,qin,peony,bitong,ciyun,forecourt,interact:()=>axis.interact()||peony.interact()||tian.action()||bitong.action()||ciyun.action()||sky.action()||forecourt.action()||qianhu.action()||qin.action()};
+  return {install,frame,motion,camera,height,hide,inside:(x,z)=>inCourt(x,z)||axis.inside(x,z)||peony.inside(x,z)||tian.inside(x,z)||bitong.inside(x,z)||ciyun.inside(x,z)||sky.inside(x,z)||xing.inside(x,z)||forecourt.inside(x,z)||qin.inside(x,z),
+    save:axis.save,restore:axis.restore,qin,peony,bitong,ciyun,forecourt,interact:()=>axis.interact()||peony.interact()||tian.action()||bitong.action()||ciyun.action()||sky.action()||xing.action()||forecourt.action()||qianhu.action()||qin.action()};
 }

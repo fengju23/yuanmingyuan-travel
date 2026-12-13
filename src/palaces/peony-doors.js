@@ -2,7 +2,7 @@
 // local to the original porch, including the smaller, rotated side house.
 function openPeonyHalls(T,scene,units) {
   const source=units[8], g=source.lods[2].geometry, triangles=g.index.array;
-  const ids=[38,39,40,41,-1,-2,-3], ms=new Float32Array(ids.length*16), ctr=ids.map(i=>source.ctr[i]);
+  const ids=[38,39,40,41,-1,-2,-3,28,29], ms=new Float32Array(ids.length*16), ctr=ids.map(i=>source.ctr[i]);
   // The rear infill, central doors and their applied lattice are separate
   // triangle ranges. Preserve both column feet and all three display levels.
   const counts=[], opened=new triangles.constructor(triangles.length);
@@ -21,7 +21,7 @@ function openPeonyHalls(T,scene,units) {
     shell.boundingSphere=g.boundingSphere;
     const model=new T.InstancedMesh(shell,old.material,ids.length);
     model.instanceMatrix.setUsage(T.DynamicDrawUsage);
-    model.name='镂月开云、天然图画与碧桐书院 · 江南小筑';
+    model.name='镂月开云、天然图画、碧桐书院与杏花春馆 · 江南小筑';
     model.frustumCulled=false;model.visible=false;model.castShadow=level>0;model.receiveShadow=true;
     scene.add(model);return model;
   });
@@ -40,7 +40,9 @@ function openPeonyHalls(T,scene,units) {
   });
   louyueShell(T,scene,units,g,index,counts,ms,ctr[0],source);
   ctr[0]=new T.Sphere(new T.Vector3(0,-10000,0),0);
-  units.push({lods,ctr,ms,num:ids.length,counts,tree:false});
+  const split=ids.indexOf(28);
+  xingCottages(T,scene,units,g,index,counts,ms.slice(split*16),ctr.slice(split),source);
+  units.push({lods,ctr:ctr.slice(0,split),ms:ms.slice(0,split*16),num:split,counts,tree:false});
 
   const {PI,sin,cos}=Math;
   const red=0x8b3023,wood=0x5a281d,ink=0x30221d,pearl=0xefdbac;
@@ -228,12 +230,12 @@ function openPeonyHalls(T,scene,units) {
     const sign=new T.Mesh(new T.PlaneGeometry(2.338,.636),new T.MeshBasicMaterial({map:tex}));
     sign.position.set(0,3.522,3.587);return sign;
   }
-  const halls=['镂月开云','听香斋','听松轩','映竹斋','花月轩','桐荫门','听桐轩'].map((name,i)=>{
+  const halls=['镂月开云','听香斋','听松轩','映竹斋','花月轩','桐荫门','听桐轩','杏花春馆','分水斋'].map((name,i)=>{
     const entry=new T.Group();entry.name=name+' · 门廊';
     entry.applyMatrix4(new T.Matrix4().fromArray(ms,i*16));
     const sign=plaque(name);
     entry.add(opening.clone(),eaves.clone(),lamps.clone(),sign);
-    if(i===0||ids[i]===-2){
+    if(i===0||ids[i]===-2||ids[i]===28){
       const rear=opening.clone();rear.rotation.y=PI;
       entry.add(rear,steps.mesh('北阶'));
     }else entry.add(moon.mesh(name+' · 借景月窗'));
