@@ -226,6 +226,37 @@ def smoke(profile, browser, url, phones=False):
         call('Page.reload')
         time.sleep(1.6)
         wait(ready, 'returning from Tongyin gate')
+        # The public keyboard path also exercises the closed-scope offline build.
+        click('#openGuide')
+        click('#guideTabs button:nth-child(2)')
+        for _ in range(3):
+            click('#guideNext')
+        click('#guideList [data-launch=skyGo]')
+        wait(lambda: js("document.querySelector('#region').textContent === '上下天光 · 柳径'"), 'Sky path')
+        call('Input.dispatchKeyEvent', type='keyDown', code='KeyW', key='w')
+        try:
+            for region in ('临湖木梯', '天光寻影'):
+                wait(lambda: js("document.querySelector('#region').textContent === " + json.dumps(region)), region)
+                assert js("document.querySelector('#skyScroll').hidden")
+        finally:
+            call('Input.dispatchKeyEvent', type='keyUp', code='KeyW', key='w')
+        wait(lambda: js("!document.querySelector('#skyScroll').hidden && document.querySelector('.skySilk img').naturalWidth > 1000"), 'Sky painting')
+        for u,v in ((.16,.81),(.8,.235),(.54,.812),(.92,.88)):
+            js("""(() => {
+                const el=document.querySelector('.skySilk'),r=el.getBoundingClientRect();
+                el.dispatchEvent(new MouseEvent('click',{clientX:r.x+r.width*%s,clientY:r.y+r.height*%s}));
+            })()""" % (u,v))
+        assert js("document.querySelectorAll('#skyScroll .found').length===4 && !!document.querySelector('#skyScroll a[download]')")
+        call('Input.dispatchKeyEvent', type='keyDown', code='KeyS', key='s')
+        try:
+            wait(lambda: js("document.querySelector('#region').textContent === '上下天光 · 柳径'"), 'Back down from Sky')
+            assert js("document.querySelector('#skyScroll').hidden")
+        finally:
+            call('Input.dispatchKeyEvent', type='keyUp', code='KeyS', key='s')
+        call('Page.reload')
+        time.sleep(1.6)
+        wait(ready, 'returning from Sky')
+        assert js("localStorage.getItem('YuanMing.skyScroll.1')==='15'")
         # Walk past the desks at Bitong without opening them. The same
         # walk checks the door cutouts at the three smaller hall placements.
         click('#openGuide')
@@ -434,7 +465,7 @@ def smoke(profile, browser, url, phones=False):
         click('#guideTabs button:first-child')
         click('#guideList [data-launch=teaGo]')
         assert js("document.body.classList.contains('inTea13') && !document.querySelector('#guide').open")
-        print('OK: startup, artwork, activity book, free walk, Ciyun stairs, forecourt, Bitong bridge and halls, Tianran Tuhua, West gallery, Louyue, Huayue, three halls, scroll, Nine Isles, garden walk, map, Qianhu ferry, Qinzheng, 3D viewer, tea, saved progress')
+        print('OK: startup, artwork, activity book, free walk, Ciyun stairs, forecourt, Bitong bridge and halls, Sky pavilion and scroll, Tianran Tuhua, West gallery, Louyue, Huayue, three halls, scroll, Nine Isles, garden walk, map, Qianhu ferry, Qinzheng, 3D viewer, tea, saved progress')
     finally:
         if ws:
             ws.close()

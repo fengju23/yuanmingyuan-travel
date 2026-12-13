@@ -1,0 +1,20 @@
+#guideList i.skyArt::before{background:url("../assets/images/tianguang.jpg") center/cover}
+#skyScroll:not([hidden]){
+  position:fixed;z-index:42;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:min(86vw,139vh,1200px);box-sizing:border-box;padding:15px 26px 14px;
+  color:#3e3423;pointer-events:auto;font:17px/1.5 'KaiTi','STKaiti',serif;
+  background:linear-gradient(112deg,#dcbf88,#fcf2d8 42%,#e4cda0);
+  outline:1px solid #966931;outline-offset:-7px;box-shadow:0 16px 70px #120f0db5;
+}
+#skyScroll header,#skyScroll footer{display:flex;align-items:center;gap:20px}
+#skyScroll strong{font-size:26px;letter-spacing:.14em;color:#16463d}
+#skyScroll header span{color:#70512d;font-size:16px}
+#skyScroll button,#skyScroll a{color:#7b3a22;cursor:pointer;font:inherit;border:1px solid #ad8254;padding:3px 15px;background:#ffedce75;text-decoration:none}
+#skyScroll button{margin-left:auto}
+#skyScroll .skySilk{aspect-ratio:2;position:relative;cursor:crosshair;margin:10px 0;box-shadow:0 0 0 2px #a67846;overflow:hidden}
+#skyScroll img{display:block;width:100%;height:100%}
+#skyScroll .skyLens{position:absolute;pointer-events:none;visibility:hidden;transform:translate(-50%,-50%);width:128px;height:128px;border-radius:50%;border:3px double #fce4ab;box-shadow:0 1px 15px #231600a0;background-color:#d5bf98}
+#skyScroll footer{justify-content:center;min-height:37px;gap:3.3%}
+#skyScroll footer span{letter-spacing:.12em;border-bottom:1px solid #aa895d;padding:1px 4px}
+#skyScroll .found{color:#fff2cb;background:#8b3b27;outline:1px solid #8b3b27;outline-offset:2px}
+#skyScroll a{background:#215148;color:#ffeecc}
