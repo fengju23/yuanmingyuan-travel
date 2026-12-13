@@ -1,0 +1,33 @@
+#guideList i.wanArt::before{background:url("../assets/images/wan.jpg") 33% 45%/220% auto}
+#wanAlbum:not([hidden]){
+  --height:min(77vh,45vw,820px);
+  position:fixed;inset:50% auto auto 50%;transform:translate(-50%,-50%);z-index:42;
+  display:flex;align-items:stretch;gap:calc(.07 * var(--height));padding:calc(.035 * var(--height));
+  background:linear-gradient(112deg,#debf8c,#faedce 47%,#f3e1bc);color:#3b3225;
+  box-shadow:0 14px 70px #171a18ab,0 0 0 5px #50341e,0 0 0 6px #b39159;
+  outline:1px solid #a1814e;outline-offset:-8px;
+  font:calc(.035 * var(--height))/1.7 STKaiti,KaiTi,serif;pointer-events:auto;
+}
+#wanAlbum button,#wanAlbum a{font:inherit;cursor:pointer;border:none;border-radius:0;box-shadow:none}
+#wanAlbum .wanSilk,#wanAlbum .wanGot{
+  background:url("../assets/images/wan.jpg") var(--strip) center/400% 100% no-repeat;
+  color:transparent;padding:0;box-shadow:0 0 0 1px #a88655;
+}
+#wanAlbum .wanSilk{height:var(--height);aspect-ratio:3/8;position:relative;cursor:crosshair;transform:none}
+#wanAlbum .wanSilk i{display:none}
+#wanAlbum .wanFound i{
+  display:block;position:absolute;bottom:5%;right:10%;color:#fff1cf;font-style:normal;
+  background:#a63724e8;outline:1px solid #f5d9a3;outline-offset:-3px;font-size:1.5em;padding:0 .33em;
+}
+#wanAlbum section{width:calc(.78 * var(--height));padding:0 1em 0 0;display:flex;flex-direction:column;justify-content:center}
+#wanAlbum header{display:flex;justify-content:space-between;align-items:center;color:#73583b;border-bottom:1px solid #b99864;padding-bottom:.42em}
+#wanAlbum header button{color:#73351f;background:none;padding:.3em}
+#wanAlbum header button:hover{color:#b03b25}
+#wanAlbum small{margin-top:1.55em;color:#99482b;letter-spacing:.2em}
+#wanAlbum h2{font:2.1em/1.3 STKaiti,KaiTi,serif;letter-spacing:.18em;margin:.14em 0;color:#1e4339}
+#wanAlbum p{margin:.2em 0;min-height:3.4em;font:inherit}
+#wanAlbum section div{display:flex;justify-content:space-between;margin:.74em 0 1em}
+#wanAlbum span{display:grid;place-items:center;width:20%;aspect-ratio:3/8;background:#e3d0a9;color:#876740;outline:1px solid #b79c70;outline-offset:-4px}
+#wanAlbum span.wanGot{outline:none}
+#wanAlbum footer{color:#795836;font-size:.87em}
+#wanAlbum a:not([hidden]){display:block;color:#fff4d2;background:#245143;text-decoration:none;text-align:center;margin-top:.48em;padding:.18em}

@@ -4,6 +4,16 @@
 
 **开发从本仓库的 `main` 分支开始。** 网页直接读取本仓库的源文件。修改后先预览，再提交并推送。GitHub Pages 从 `main` 的根目录发布，游戏网址保持不变。单独在电脑上执行 `git commit` 只会生成本地提交，还要执行 `git push`。
 
+![从水面回看万方安和东桥与四翼](gallery/四时花窗/boat.jpg)
+
+### 依图重构 · 万方安和
+
+**从东岸走进水殿**　在舆图选「万方安和」，或在「游园活动 → 湖山游赏」[第五页](gallery/四时花窗/guide.jpg)选「四时花窗」。两处都从东岸出发。沿[桃树下的石路](gallery/四时花窗/peach.jpg)走上朱栏桥，靠近[桥头](gallery/四时花窗/seal.jpg)按 **E** 可拓「安和」印。过桥直接走进东门。想先看水殿全貌，沿桥南的[柳岸](gallery/四时花窗/lane.jpg)转个弯，再隔水回望。
+
+**顺窗找画**　进东门先向右转，顺长案走到[桃汀归燕](gallery/四时花窗/spring.jpg)。在画屏前停步，点画中的燕子。走开时画册自动收起，**Esc** 暂收，**E** 重看。回到[中殿](gallery/四时花窗/hub.jpg)，其余三翼也都能走通。四条路上分别能看见[古琴](gallery/四时花窗/qin.jpg)、[棋盘](gallery/四时花窗/qi.jpg)、[诗册](gallery/四时花窗/shu.jpg)与[画卷](gallery/四时花窗/hua.jpg)。找到四种鸟后，在画册下方点[保存四联画](gallery/四时花窗/complete.jpg)即可下载。收藏进度保存在当前浏览器。
+
+[图 13 对照与尺度](docs/atlas-77.md) · [游戏实景](gallery/四时花窗/) · [四时花窗原画](originals/paintings/四时花窗.png)
+
 ![从长春仙馆岸边看桥亭与双鹤](gallery/松鹤题笺/shore.jpg)
 
 ### 依图重构 · 长春仙馆
@@ -248,6 +258,7 @@
 | 第 7 至 9 辑 | 纸鸢春信、丹青鸢坊、御苑生灵。扎鸢、自由绘制、放飞和观察动物 | [纸鸢](src/kite/)、[鸢坊](src/atelier/)、[生灵](src/wildlife/) |
 | 第 10 至 12 辑 | 福海夜航、御苑人生、蓬岛寻月。画舫、人物日常与团圆故事、望月阁机关 | [夜航](src/cruise/)、[人物故事](src/life/)、[望月阁](src/moon/) |
 | 第 13 辑 | 四时茶约与福海人物笺。选茶、添火、斟茶、四季来客、保存画笺与三维人物查看 | [茶舍](src/tea/)、[人物](src/people/) |
+| 四时花窗 | 万方安和、临水回廊与四翼画屏 | [通行与门窗](src/palaces/wan.js)、[水殿与岸路](src/palaces/wan-hall.js)、[赏画寻鸟](src/palaces/wan-art.js) |
 | 松鹤题笺 | 长春仙馆、双廊和桥亭 | [通行与尺度](src/palaces/chang.js)、[院落与桥亭](src/palaces/chang-court.js)、[题字落印](src/palaces/chang-card.js) |
 | 书阁缀卷 | 茹古涵今、藏书阁、两斋两轩与南桥 | [步行和尺度](src/palaces/ru.js)、[廊桥与重檐](src/palaces/ru-house.js)、[拼画与存档](src/palaces/ru-scroll.js) |
 | 鱼乐观澜 | 坦坦荡荡、南廊、双亭与三群游鱼 | [步行、观鱼与存档](src/palaces/tan.js)、[池岸、鱼群与陈设](src/palaces/tan-pool.js) |

@@ -362,6 +362,34 @@ def smoke(profile, browser, url, phones=False):
         wait(ready, 'return from Changchun')
         card = js("JSON.parse(localStorage.getItem('YuanMing.songhe.1'))")
         assert card['title'] == 1 and card['seal'] == 2 and card['placed'] and abs(card['x']-146)<5
+        # Cross the existing east bridge, turn north and collect the first bird.
+        click('#openGuide')
+        click('#guideTabs button:nth-child(2)')
+        for _ in range(4):
+            click('#guideNext')
+        click('#guideList [data-launch=wanGo]')
+        for direction, names in [('W', ['万方安和 · 东桥', '水殿东门', '万方安和 · 东翼']), ('D', ['桃汀归燕'])]:
+            call('Input.dispatchKeyEvent', type='keyDown', code='Key'+direction, key=direction.lower())
+            try:
+                for name in names:
+                    wait(lambda: js(f"document.querySelector('#region').textContent==='{name}'"), name)
+            finally:
+                call('Input.dispatchKeyEvent', type='keyUp', code='Key'+direction, key=direction.lower())
+        wait(lambda: js("!document.querySelector('#wanAlbum').hidden"), 'East screen')
+        assert js("document.querySelector('#wanAlbum a').hidden")
+        cx, cy = js("(()=>{const r=document.querySelector('#wanAlbum button').getBoundingClientRect();return [r.x+.66*r.width,r.y+.24*r.height]})()")
+        for event in ('mousePressed', 'mouseReleased'):
+            call('Input.dispatchMouseEvent', type=event, x=cx, y=cy, button='left', clickCount=1)
+        assert js("document.querySelectorAll('#wanAlbum .wanGot').length===1")
+        call('Input.dispatchKeyEvent', type='keyDown', code='KeyA', key='a')
+        try:
+            wait(lambda: js("document.querySelector('#wanAlbum').hidden"), 'Walk away from silk')
+        finally:
+            call('Input.dispatchKeyEvent', type='keyUp', code='KeyA', key='a')
+        call('Page.reload')
+        time.sleep(1.6)
+        wait(ready, 'return from Wanfang')
+        assert js("localStorage.getItem('YuanMing.wan.birds.1')==='1'")
         # Walk past the desks at Bitong without opening them. The same
         # walk checks the door cutouts at the three smaller hall placements.
         click('#openGuide')
@@ -570,7 +598,7 @@ def smoke(profile, browser, url, phones=False):
         click('#guideTabs button:first-child')
         click('#guideList [data-launch=teaGo]')
         assert js("document.body.classList.contains('inTea13') && !document.querySelector('#guide').open")
-        print('OK: startup, artwork, activity book, free walk, Ciyun stairs, forecourt, Bitong bridge and halls, Sky pavilion and scroll, Apricot irrigation, Tan fishpond, Rugu stairs and scroll, Changchun crane card, Tianran Tuhua, West gallery, Louyue, Huayue, three halls, scroll, Nine Isles, garden walk, map, Qianhu ferry, Qinzheng, 3D viewer, tea, saved progress')
+        print('OK: startup, artwork, activity book, free walk, Ciyun stairs, forecourt, Bitong bridge and halls, Sky pavilion and scroll, Apricot irrigation, Tan fishpond, Rugu stairs and scroll, Changchun crane card, Wanfang east bridge and silk, Tianran Tuhua, West gallery, Louyue, Huayue, three halls, scroll, Nine Isles, garden walk, map, Qianhu ferry, Qinzheng, 3D viewer, tea, saved progress')
     finally:
         if ws:
             ws.close()

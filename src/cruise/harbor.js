@@ -1,5 +1,5 @@
 // 月洞桥 · Long pliant shoots emerge in small clumps along the forked boughs.
-function buildWillows10(T,root){
+function buildWillows10(T,root,placements){
   const {sin,cos,PI,max,min}=Math,tau=2*PI;
   let seed=99267;
   const r=()=>((seed=seed*16807%2147483647)/2147483647),signed=()=>r()*2-1;
@@ -129,7 +129,8 @@ function buildWillows10(T,root){
       }
     }
   }
-  for(const s of [-1,1]){
+  if(placements)placements.forEach(p=>tree(...p));
+  else for(const s of [-1,1]){
     const x=120+32.5*s,dir=s>0?0:PI;
     tree(x+3.47*s,-184.65,1.12+.11*r(),1.05,dir+.83);
     tree(x+4.82*s,-178.88,.76+.17*r(),.91,dir-.12);
