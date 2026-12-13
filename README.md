@@ -6,7 +6,15 @@
 
 ![从后湖北岸的石灯间望向慈云普护，两侧海棠正开](gallery/慈云普护/spring.jpg)
 
-### 慈云普护 · 听三层楼的风铃
+### 依图重构 · 慈云普护
+
+[全园 77 幅对照记录](docs/atlas-77.md)列出四十景、西洋楼、建筑复原和历史测绘的图号、现有模型坐标与待核实之处。首轮对照《圆明园四十景图咏》第 22 页的慈云普护，沿用原有岛岸和塔址，调整三重檐瓦色，添上图中塔右的临水楼，西边用木桥通到水汊对岸。[俯看这一带](gallery/慈云普护/full.jpg)。
+
+站在南径面向塔，右转沿石路走，会先经过[紫藤下的小轩](gallery/慈云普护/vine.jpg)，再看见灰瓦压顶的[起伏粉墙](gallery/慈云普护/courts.jpg)。朝右数到第三扇花窗，往前一步，能看见[窗中楼](gallery/慈云普护/window.jpg)。从旁边的小门进去，沿[池面汀步](gallery/慈云普护/court.jpg)走，低头能看到[游鱼](gallery/慈云普护/fish.jpg)。楼里两侧有[靠窗的茶案](gallery/慈云普护/balcony.jpg)，从一层能一直穿到后庭。冬季镜池结冰，入夜能看到[楼窗亮起](gallery/慈云普护/blue.jpg)。临水楼二层目前只做了外观。
+
+从塔前的半月廊北端向西走，跨三折木桥可以抵达西边小洲。在[桥上回望](gallery/慈云普护/bridge.jpg)能看清三层塔，走回来从[池边](gallery/慈云普护/pondWest.jpg)还能看到临水楼和塔的高低关系。门、桥、藤架都能直接步行穿过。
+
+### 登塔听铃
 
 打开「游园活动 → 湖山游赏 → 慈云听铃」，也可以在「舆图 → 九洲清晏 → 九洲分图」选慈云普护。落脚处在后湖北岸，转身几步就到听荷台。往前走，南门里能看见[镶铜边的木梯](gallery/慈云普护/stair.jpg)。从右手边上楼，在小平台折返一次就到二层。再往上一层，向南看[朱栏外的后湖](gallery/慈云普护/lake.jpg)。下楼沿原梯返回，底层绕过木梯两侧就能穿到北门。
 
@@ -18,7 +26,7 @@
 
 走近时铃自动摇响，开着游戏声音可以听出三种音高。每听一只，一层东墙的[工笔画](gallery/慈云普护/painting.jpg)下就添一方红印。听齐后，在任一铃旁按 **E** 或轻点「三铃合奏」，能听到一段八音小曲。回到画前按 **E** 或点「留存画笺」，可保存带有当季题款的 1620 × 1080 PNG。走开即可收起操作，人物一直留在园中。
 
-从南门下来，沿西侧[半月廊](gallery/慈云普护/gallery.jpg)绕过花坞，过石桥到[听荷台](gallery/慈云普护/lotus.jpg)。换季再回头，可以看到[秋叶衬金顶](gallery/慈云普护/autumn.jpg)和[冬夜灯影](gallery/慈云普护/night.jpg)。楼阁沿用园区现有位置和三重屋顶，折梯、回栏、三铃曲、廊汀与[《慈云听铃》原画](originals/paintings/慈云听铃.png)是游戏创作，未作史实复原。
+从南门下来，沿西侧[半月廊](gallery/慈云普护/gallery.jpg)绕过花坞，过石桥到[听荷台](gallery/慈云普护/lotus.jpg)。换季再回头，可以看到[秋叶衬青瓦](gallery/慈云普护/autumn.jpg)和[冬夜灯影](gallery/慈云普护/night.jpg)。三层塔的折梯、回栏、三铃曲、廊汀、镜池汀步、茶案与[《慈云听铃》原画](originals/paintings/慈云听铃.png)是游戏创作，未作史实复原。
 
 ![秋日碧桐书院，梧桐掩映着从东廊通向西廊的石径](gallery/碧桐书院/orange.jpg)
 
@@ -184,6 +192,7 @@ git status -sb
 
 - [分图与景点](src/palaces/atlas.js) 负责游览示意，[路线](src/palaces/nine.js) 里的 stops 对应九景与别院三维落点，walk 定义位置和视线。地面单位为米，向北走时 Z 减小。增加观景点时检查传送和徒步两条路径。
 - [自由漫游](src/core/stroll.js) 处理近案停留、移动收起、手记偏好和入门镜头。新建筑先在原地接通行走面与门洞。让桌案、花木和人物在靠近前就可见。导航、跨景跳转和自动带路只在玩家主动选择后出现。不能用强制入场和出门传送代替正常步行。
+- [图录 07](docs/atlas-77.md) 的[粉墙](src/palaces/ciyun-wall.js)、[藤架](src/palaces/ciyun-vines.js)、[池面](src/palaces/ciyun-pool.js)、[临水楼](src/palaces/ciyun-pavilion.js)及[木桥](src/palaces/ciyun-bridge.js)以塔心为水平原点，使用米制坐标。复测从南门沿 X=14 穿过汀步到北阶，从 X=5.24 穿过藤架，从 Z=11.49 往返西洲，并从 Z=8.72 走出东门。改图时检查桥端与旧岸、窗格与楼、踏石与实际脚底的对应关系。
 - [慈云普护](src/palaces/ciyun.js) 以 (-640.14, 0.065991, -205.86) 为楼心，比例为 0.759。[开门与回栏](src/palaces/ciyun-shell.js) 单独处理第 27 组的 0 号楼，保留另外五座楼。[折梯](src/palaces/ciyun-stair.js) 的三层楼面高度为 1.29、8.31、14.94，半层平台高度为 4.8、11.625，均为楼内坐标。四段梯共 56 级，行走时根据上一步脚底高度判定当前梯段。[岸边](src/palaces/ciyun-shore.js) 按世界坐标的米制尺度搭建。[三铃与画笺](src/palaces/ciyun-bells.js) 的进度存入浏览器 `YuanMing.ciyun.1` 和手记 `palace.ciyun.heard`，低三位分别代表松风、水纹和云影。旧存档可缺省。改动后要双向走过两个转身平台，检查俯看天井、步行穿过南北门、退开收起、刷新重听与画笺导出。
 - [碧桐书院](src/palaces/bitong.js) 以中进中心 (-549.9, -200.22) 为原点，前后两进各相距 14 米。第 13 组 33、34、37、38 号游廊在两院石径交汇处留出入口。两进间的[梧桐](src/palaces/bitong-trees.js)、[陈设](src/palaces/bitong-interiors.js)和[北庭](src/palaces/bitong-rain.js)按距离加载。三张书案的操作使用同一张[工笔画](assets/images/bitong.jpg)与[交互样式](styles/bitong.css)。完成后写入浏览器 `YuanMing.bitong.1` 和手记的 `palace.bitong`。旧存档可不含此项。
 - [天然图画](src/palaces/tian.js) 以正殿中心 (-524.52, -94.74) 为原点，两翼按原矩阵旋转。第 13 组的 30 号[游廊](src/palaces/tian-passage.js) 在正对台阶的一跨卸去南北两段栏杆。[室内](src/palaces/tian-interiors.js)、[松石](src/palaces/tian-pine.js)与北庭在靠近时才创建。取景照按房屋存入浏览器的 `YuanMing.tianViews.1.0` 至 `YuanMing.tianViews.1.2`，保留各自季节。切换房屋和地图时检查画卷收起、旧景恢复与移动端的[取景样式](styles/tian.css)。

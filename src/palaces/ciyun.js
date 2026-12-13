@@ -9,10 +9,10 @@ function createCiyunRoute(T){
   const rootKey='YuanMing.ciyun.1',bar=$('nineWalk');
   const oct=(x,z)=>max(abs(x),abs(z),(abs(x)+abs(z))/SQRT2);
   const inside=(x,z)=>oct(x-X,z-Z)<6.2*S;
-  const near=(x,z)=>abs(x-X)<12.5&&z-Z> -10.6&&z-Z<39.3;
+  const near=(x,z)=>x-X> -36&&x-X<27&&z-Z> -13.6&&z-Z<39.3;
   const active=()=>near(we.x,we.z)&&!_t&&!Nt&&!At&&!ft&&!ln&&Pt<0&&!worldPoet.active&&!garden.active;
   const set=(id,s)=>{if($(id).textContent!==s)$(id).textContent=s};
-  let root,tower,shore,bells,focused=false,mask=0,last=-1,score=-1,beat=0;
+  let root,tower,shore,bells,bridge,pavilion,wall,pool,vines,focused=false,mask=0,last=-1,score=-1,beat=0;
   const save=()=>({heard:mask});
   function restore(data){
     if(!Number.isInteger(data?.heard)||data.heard<0||data.heard>7)return;
@@ -26,13 +26,19 @@ function createCiyunRoute(T){
     buildCiyunStair(T,tower);
     bells=buildCiyunBells(T,tower,positions,decks);
     shore=buildCiyunShore(T,root);
+    bridge=buildCiyunBridge(T,root);
+    wall=buildCiyunWall(T,root);
+    pavilion=buildCiyunPavilion(T,root);
+    pool=buildCiyunPool(T,root);
+    vines=buildCiyunVines(T,root);
     an.add(root);
   }
   function height(x,z){
     if(!near(x,z))return null;
     const a=x-X,b=z-Z;
     if(shore){
-      const floor=shore.height(a,b);if(floor!==null)return floor;
+      const floor=shore.height(a,b)??bridge.height(a,b)??vines.height(a,b)??wall.height(a,b)??pavilion.height(a,b)??pool.height(a,b);
+      if(floor!=null)return floor;
     }
     if(oct(a,b)>7.24*S)return null; // Keep both original stone flights.
     if(!_t&&!Nt&&inside(x,z)&&inside(we.x,we.z)&&hypot(we.x-x,we.z-z)<.74)
@@ -91,8 +97,8 @@ function createCiyunRoute(T){
   }
   function camera(){
     if(!active())return false;
-    const a=abs(we.x-X),b=we.z-Z;
-    const weight=min((12.5-a)/2.2,(10.6+b)/4,(39.3-b)/1.55);
+    const a=we.x-X,b=we.z-Z;
+    const weight=min((27-a)/2.2,(36+a)/2.55,(13.6+b)/4,(39.3-b)/1.55);
     return courtyardCamera(weight,1.51);
   }
   function nearby(){
@@ -124,7 +130,11 @@ function createCiyunRoute(T){
       root.visible=range<120&&!worldPoet.active;
       if(root.visible){
         const night=Li(.52-sin((gn-6)*PI/12)*3.5,0,1);
-        shore.update(Kt,garden.season.value,night);
+        const season=garden.season.value;
+        shore.update(Kt,season,night);
+        bridge.update(Kt,season,night);pavilion.update(Kt,season,night);wall.update(Kt,season,night);
+        vines.update(Kt,season,night);
+        pool.update(Kt,season,night,we.x-X,we.z-Z);
         tower.visible=range<57;
         if(tower.visible)bells.update(Kt,mask,night);
       }
@@ -151,6 +161,9 @@ function createCiyunRoute(T){
     }
     const count=(mask&1)+(mask>>1&1)+(mask>>2&1);
     let place=z>32?'听荷台':x< -3&&z>10?'半月廊':z>8?'慈云南径':'慈云普护';
+    if(x>=3&&x<=7.94&&z>17.54&&z<24.36)place='藤荫小轩';
+    if(x< -13&&abs(z-12.1)<3.3)place='西汊木桥';
+    if(x>7.3&&z<26)place=z>19?'花窗小院':z>1.4?'踏石观鱼':'临水楼';
     if(inside(we.x,we.z)){
       place=h>14.89?'三层 · 云影':h>8.36?'上层折梯':h>8.26?'二层 · 水纹':h>1.34?'下层折梯':'一层 · 松风';
       if(i>=0&&i<3&&mask===7)place='一层东壁 · 留笺';
@@ -165,5 +178,5 @@ function createCiyunRoute(T){
     }
     return true;
   }
-  return {height,inside,action,stop,save,restore,frame,motion,camera};
+  return {height,inside:(x,z)=>inside(x,z)||abs(x-X-14)<5.1&&abs(z-Z+3)<2.7,action,stop,save,restore,frame,motion,camera};
 }

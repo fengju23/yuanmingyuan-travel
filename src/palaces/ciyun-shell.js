@@ -38,9 +38,19 @@ function openCiyunTower(T,scene,units) {
     position.setXYZ(i,x*k,lower?Math.min(y,8.26):y,z*k);
   }
   const openIndex=new T.BufferAttribute(index.subarray(0,size),1);
+  // 图录 07，图咏第 22 页。Deep grey-green tiled roofs with a warm finial.
+  // park.bin stores squared channels. Share the new palette only among this
+  // tower's LODs so the other five buildings keep their own original finish.
+  const color=source.attributes.color.clone();
+  for(let i=0;i<color.count;i++){
+    if(position.getY(i)>22.69)continue;
+    const r=Math.round(255*Math.sqrt(color.getX(i))),g=Math.round(255*Math.sqrt(color.getY(i)));
+    if(r===219&&g===140)color.setXYZ(i,.079,.128,.125);
+    if(r===182&&g===100)color.setXYZ(i,.041,.074,.073);
+  }
   const lods=original.lods.map((old,level)=>{
     const g=new T.BufferGeometry();
-    g.attributes={...source.attributes,position};
+    g.attributes={...source.attributes,position,color};
     g.setIndex(openIndex);
     g.setDrawRange(0,counts[level]);
     g.boundingSphere=source.boundingSphere;
