@@ -620,6 +620,7 @@ function re(j,W,me,le,xe){let Me=(me-6)*i/24,Se=Math.sin(Me),G=o(-.17,.15,Se),oe
       fitXing(Mr,v);
       fitTan(Mr,v);
       fitRu(Mr,v);
+      fitChang(Mr,v);
       fitQinzheng(Mr,v);
       stillWater.sceneData(v,g);
       palace.forecourt.load(v,s);

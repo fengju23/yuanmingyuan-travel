@@ -332,6 +332,36 @@ def smoke(profile, browser, url, phones=False):
         time.sleep(1.6)
         wait(ready, 'return from the library')
         assert js("JSON.parse(localStorage.getItem('YuanMing.ruScroll.1')).earned")
+        # A blank card is never marked as completed just by walking past the desk.
+        click('#openGuide')
+        click('#guideTabs button:nth-child(2)')
+        for _ in range(4):
+            click('#guideNext')
+        click('#guideList [data-launch=changGo]')
+        wait(lambda: js("document.querySelector('#region').textContent==='长春仙馆 · 正馆'"), 'Changchun main hall')
+        call('Input.dispatchKeyEvent', type='keyDown', code='KeyW', key='w')
+        try:
+            wait(lambda: js("document.querySelector('#region').textContent==='松鹤题笺'"), 'Crane desk')
+        finally:
+            call('Input.dispatchKeyEvent', type='keyUp', code='KeyW', key='w')
+        wait(lambda: js("!document.querySelector('#changCard').hidden"), 'Crane stationery')
+        assert js("document.querySelector('#changCard a').hidden")
+        click('#changCard nav:nth-of-type(1) button:nth-child(2)')
+        click('#changCard nav:nth-of-type(2) button:nth-child(3)')
+        cx, cy = js("(()=>{const r=document.querySelector('#changCard canvas').getBoundingClientRect();return [r.x+.095*r.width,r.y+.59*r.height]})()")
+        for event in ('mousePressed', 'mouseReleased'):
+            call('Input.dispatchMouseEvent', type=event, x=cx, y=cy, button='left', clickCount=1)
+        assert js("!document.querySelector('#changCard a').hidden && document.querySelector('#changCard canvas').toDataURL().length>100000")
+        call('Input.dispatchKeyEvent', type='keyDown', code='KeyS', key='s')
+        try:
+            wait(lambda: js("document.querySelector('#changCard').hidden"), 'Step away from desk')
+        finally:
+            call('Input.dispatchKeyEvent', type='keyUp', code='KeyS', key='s')
+        call('Page.reload')
+        time.sleep(1.6)
+        wait(ready, 'return from Changchun')
+        card = js("JSON.parse(localStorage.getItem('YuanMing.songhe.1'))")
+        assert card['title'] == 1 and card['seal'] == 2 and card['placed'] and abs(card['x']-146)<5
         # Walk past the desks at Bitong without opening them. The same
         # walk checks the door cutouts at the three smaller hall placements.
         click('#openGuide')
@@ -512,7 +542,7 @@ def smoke(profile, browser, url, phones=False):
             call('Input.dispatchKeyEvent', type=event, code='KeyM', key='m')
         click('#spots button:nth-child(2)')
         click('#nineMapButton')
-        assert js("document.querySelector('#nineAtlas').open && document.querySelectorAll('#nineAtlas [data-site]').length === 10")
+        assert js("document.querySelector('#nineAtlas').open && document.querySelectorAll('#nineAtlas [data-site]').length === 11")
         click('#nineAtlas [data-site="9"]')
         click('#nineGo')
         wait(lambda: js("!document.querySelector('#nineWalk').hidden"), 'spring court')
@@ -540,7 +570,7 @@ def smoke(profile, browser, url, phones=False):
         click('#guideTabs button:first-child')
         click('#guideList [data-launch=teaGo]')
         assert js("document.body.classList.contains('inTea13') && !document.querySelector('#guide').open")
-        print('OK: startup, artwork, activity book, free walk, Ciyun stairs, forecourt, Bitong bridge and halls, Sky pavilion and scroll, Apricot irrigation, Tan fishpond, Rugu stairs and scroll, Tianran Tuhua, West gallery, Louyue, Huayue, three halls, scroll, Nine Isles, garden walk, map, Qianhu ferry, Qinzheng, 3D viewer, tea, saved progress')
+        print('OK: startup, artwork, activity book, free walk, Ciyun stairs, forecourt, Bitong bridge and halls, Sky pavilion and scroll, Apricot irrigation, Tan fishpond, Rugu stairs and scroll, Changchun crane card, Tianran Tuhua, West gallery, Louyue, Huayue, three halls, scroll, Nine Isles, garden walk, map, Qianhu ferry, Qinzheng, 3D viewer, tea, saved progress')
     finally:
         if ws:
             ws.close()

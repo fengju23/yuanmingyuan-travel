@@ -174,7 +174,8 @@ function furnishTianHalls(T,room,which,depth=1,scroll=null){
     const y=table(x,.808,3.113,1.239);
     box(0xcba469,x,y+.023,0,1.96,.044,.936);
     box(ivory,x,y+.046,0,1.634,.01,.858);if(scroll){
-        const paper=new T.Mesh(new T.PlaneGeometry(1.56,.78),scroll);
+        const width=scroll.map.isCanvasTexture?1.17:1.56;
+        const paper=new T.Mesh(new T.PlaneGeometry(width,.78),scroll);
         paper.rotation.x=-PI/2;paper.position.set(x,y+.055,0);room.add(paper);
       }else picture(2,x,y+.053,0,1.422,.796,true);
     for(const s of [-1,1]){

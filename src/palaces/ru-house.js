@@ -14,48 +14,7 @@ function buildRuHouse(T,root,image){
     g.scale.set(h.w,h.h,h.w);
     rooms.push([g,furnishTianHalls(T,g,h.small?i-2:0,h.d/h.w,i===0?paper:null)]);
   }
-  function post(x,z,base,cap,r=.123){
-    const a=base+.195;
-    add(tube,stone,x,a-.091,z,r*1.56,.187,r*1.56);
-    add(tube,red,x,(a+cap)/2,z,r,cap-a,r);
-    for(const [y,c] of [[a,dark],[a+.07,gold],[cap-.368,gold],[cap-.24,ink]])
-      add(tube,c,x,y,z,r*1.09,.048,r*1.09);
-    for(let j=0;j<3;j++){
-      box(j%2?jade:green,x,cap-.29+.107*j,z,r*(3.2+1.88*j),.105,r*(3+2*j));
-      box(gold,x,cap-.237+.107*j,z,r*(3.25+1.88*j),.016,r*(3.05+2*j));
-    }
-  }
-  function lantern(x,y,z){
-    add(tube,dark,x,y-.223,z,.019,.473,.019);
-    light.add(ball,0xffbd73,x,y-.644,z,.204,.276,.204);
-    for(let j=0;j<10;j++){
-      const a=j*.2*PI;
-      for(const s of [-1,1])rod(red,V(x+.209*sin(a),y-.644,z+.209*cos(a)),V(x+.124*sin(a),y-.644+s*.229,z+.124*cos(a)),.008);
-    }
-    for(const h of [.409,.891])add(tube,gold,x,y-h,z,.127,.061,.127);
-    add(tube,red,x,y-1.056,z,.026,.27,.026);
-  }
-  function fence(x,z,u,v,y,n){
-    const dx=(u-x)/n,dz=(v-z)/n;
-    for(let j=0;j<=n;j++){
-      const a=x+j*dx,b=z+j*dz;
-      box(red,a,y+.498,b,.119,.939,.119);box(gold,a,y+.954,b,.148,.048,.148);
-      add(ball,wood,a,y+1.045,b,.083,.095,.083);
-      if(j===n)continue;
-      for(const [h,c,r] of [[.185,wood,.046],[.666,green,.032],[.898,red,.063]])
-        rod(c,V(a,y+h,b),V(a+dx,y+h,b+dz),r);
-      for(const t of [.25,.5,.75])box(wood,a+dx*t,y+.419,b+dz*t,.052,.487,.052);
-      detail.box(gold,a+dx*.5,y+.763,b+dz*.5,.111,.111,.111,new T.Quaternion().setFromAxisAngle(axis,PI/4));
-    }
-  }
-  function path(x,z,w,d,n,h){
-    const shades=[0xb8ad98,0xb3ab9a,0xc6bba5,0xc2b79f,0xbab5a6];
-    for(let j=0;j<n;j++){
-      const y=h-.068;
-      if(d>w)box(shades[j%5],x,y,z-d/2+(j+.5)*d/n,w,.136,d/n-.012);
-      else box(shades[j%5],x-w/2+(j+.5)*w/n,y,z,w/n-.012,.136,d);
-    }
-  }
+  const {post,lantern,fence,path}=gardenJoinery(T,craft,structure,light,detail);
   // Slight crown, paired posts and a continuous walking line from the south bank.
   for(let j=0;j<60;j++){
     const z=39+.35*(j+.5),y=ruBridge(z);

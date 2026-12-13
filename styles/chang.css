@@ -1,0 +1,25 @@
+#nineAtlas #nineMap .nineSouth button{
+  position:static;pointer-events:auto;transform:none;padding:0 7px;font:inherit;
+}
+#guideList i.changArt::before{background:url("../assets/images/songhe.jpg") 75% center/cover}
+#changCard:not([hidden]){
+  position:fixed;z-index:42;box-sizing:border-box;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:min(92vw,151vh,1440px);padding:16px 26px 25px;pointer-events:auto;color:#4b361f;
+  font:clamp(15px,1.35vw,20px)/1.5 KaiTi,STKaiti,serif;
+  background:linear-gradient(115deg,#ecd4ab,#fff1d3,#e5c89b);
+  outline:1px solid #987344;outline-offset:-7px;box-shadow:0 12px 58px #2e1b0fc7;
+}
+#changCard header{display:flex;gap:1em;align-items:center;font-size:1.3em;padding:0 0 12px}
+#changCard header small{font-size:.71em;color:#875a32}
+#changCard header button{margin-left:auto}
+#changCard section{display:grid;grid-template-columns:minmax(0,1fr) 22%;align-items:center;gap:2%}
+#changCard canvas{display:block;position:static;width:100%;height:auto;aspect-ratio:1.5;cursor:crosshair;outline:2px solid #966837;pointer-events:auto}
+#changCard canvas:focus-visible{outline:3px solid #9b371e}
+#changCard h3{font-size:1em;font-weight:normal;margin:.63em 0 .27em}
+#changCard nav{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+#changCard nav:nth-of-type(2){grid-template-columns:repeat(3,1fr)}
+#changCard button,#changCard a{background:#fff0cd;color:#563718;cursor:pointer;font:inherit;font-size:.9em;text-decoration:none;border:1px solid #aa8350;padding:.32em .15em}
+#changCard header button,#changCard button[aria-pressed=true],#changCard a{background:#8a3926;color:#fff3da}
+#changCard header button,#changCard a{font-size:17px;padding:6px 15px}
+#changCard p{font-size:.87em;min-height:3em}
+#changCard a:not([hidden]){display:block;text-align:center}

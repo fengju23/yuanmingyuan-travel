@@ -1,12 +1,13 @@
 // 小白鹭。脚底为局部原点，沿 +Z 方向，单位为米。
 // 身体与头部用刚性变换，颈、蓑羽及飞羽分别沿曲线变形，共用一张网格。
-function makeEgret9(T,variant=0){
+// The crane uses the same joints, with a longer, straighter neck, dark remiges and a red crown.
+function makeEgret9(T,variant=0,crane=false){
   const {sin,cos,sqrt,PI,min,max,abs}=Math,tau=PI*2;
   const mix=(a,b,t)=>a+(b-a)*t,V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z);
   const white=0xfffef5,silk=variant?0xeef7fb:0xf6faf7,shade=variant?0xc0d5e1:0xcddde3,
     grey=0xadc5d3,slate=0x263640,ink=0x101a24,iris=variant?0xf8b836:0xf8c745,
-    skin=variant?0xb1d385:0xf1c451,legs=0x324044,feet=variant?0xdeb432:0xe5b332;
-  const root=new T.Group();root.name='汀兰 · 小白鹭';
+    skin=variant?0xb1d385:0xf1c451,legs=0x324044,feet=crane?0x354045:variant?0xdeb432:0xe5b332;
+  const root=new T.Group();root.name=crane?'长春仙馆 · 丹顶鹤':'汀兰 · 小白鹭';
   const xyz=[],rgb=[],idx=[],runs=[],colors=new Map();
   function point(x,y,z,c,q=1){
     if(!colors.has(c))colors.set(c,new T.Color(c));
@@ -65,13 +66,17 @@ function makeEgret9(T,variant=0){
     }
   }
   joint=head;
-  egg(white,0,0,-.006,.033,.035,.052,-.11,15);
-  egg(silk,0,-.013,.009,.027,.018,.036,0,9);
+  egg(crane?ink:white,0,0,-.006,.033,.035,.052,-.11,15);
+  egg(crane?ink:silk,0,-.013,.009,.027,.018,.036,0,9);
+  if(crane){
+    egg(white,0,0,-.032,.032,.034,.033,-.095,13);
+    egg(0xd12921,0,.027,-.005,.026,.014,.033,-.097,13);
+  }
   // 黑喙的上下缘和鼻孔，眼先裸皮、金色虹膜与角膜高光。
-  rod(slate,[0,-.001,.022],[0,-.008,.145],.013,.0008,9);
-  rod(ink,[0,-.009,.024],[0,-.009,.143],.0085,.0007,8);
+  rod(crane?0xb19867:slate,[0,-.001,.022],[0,-.008,.145],.013,.0008,9);
+  rod(crane?0x66523b:ink,[0,-.009,.024],[0,-.009,.143],.0085,.0007,8);
   for(const s of [-1,1]){
-    egg(skin,s*.022,.001,.027,.006,.009,.025,.136,9);
+    egg(crane?ink:skin,s*.022,.001,.027,.006,.009,.025,.136,9);
     egg(ink,s*.0125,-.001,.047,.0017,.0014,.008,.12,7);
     egg(slate,s*.029,.005,.011,.0052,.0107,.0113,0,11);
     egg(iris,s*.032,.005,.011,.0042,.0088,.0093,0,10);
@@ -90,7 +95,7 @@ function makeEgret9(T,variant=0){
     }
   }
   const neckStart=xyz.length/3,neckN=22,ring=10;
-  grid(ring,neckN,(u,h)=>point(0,0,0,silk,.93+.07*cos(u*tau)),true);
+  grid(ring,neckN,(u,h)=>point(0,0,0,crane&&h>.16&&cos(u*tau)<.53?ink:silk,.93+.07*cos(u*tau)),true);
   const wisps=[];
   function strand(type,s,j,c,width){
     const k=xyz.length/3;
@@ -98,9 +103,9 @@ function makeEgret9(T,variant=0){
     wisps.push({type,s,j,k,width});
   }
   for(const s of [-1,1]){
-    strand(0,s,0,white,.0041);strand(0,s,1,silk,.0028);
+    if(!crane){strand(0,s,0,white,.0041);strand(0,s,1,silk,.0028)}
     for(let j=0;j<5;j++)strand(1,s,j,j%2?white:silk,.008);
-    for(let j=0;j<4;j++)strand(2,s,j,j%2?silk:white,.005);
+    for(let j=0;j<4;j++)strand(2,s,j,crane?slate:j%2?silk:white,.005);
   }
   // 展翅的二维样板。每根初级飞羽有独立的尖端和滞后量。
   const feathers=[];
@@ -110,7 +115,7 @@ function makeEgret9(T,variant=0){
       grid(4,6,(u,v)=>{
         const w=r*(2*u-1)*sqrt(max(.002,1-((v-.32)/.68)**2));
         const a=x+ax*v-az*w/len,b=z+az*v+ax*w/len;
-        const k=point(0,0,0,c,.865+.135*sin(PI*u));
+        const k=point(0,0,0,crane&&row<3?ink:c,.865+.135*sin(PI*u));
         feathers.push({k,s,a,b,h:h+.006*sin(PI*u)-.009*v*v,flex:v*v,row});
         return k;
       });
@@ -195,10 +200,10 @@ function makeEgret9(T,variant=0){
       nodes[j].set(yaw*.116*j/4,mix(mix(Y,A,p),H,f)+.008*pop*flutter+.004*breath*(1-p),
         mix(mix(Z,B,p),D,f));
     }
-    neck(1,.521,.164,.31,.171,.4,.141);
-    neck(2,.609,.076,.255,.194,.463,.093);
-    neck(3,.674,.087,.198,.299,.492,.131);
-    neck(4,.711,.155,.105,.341,.493,.204);
+    neck(1,.521,crane?.126:.164,.31,.171,.4,.141);
+    neck(2,crane?.647:.609,crane?.101:.076,.255,.194,.463,.093);
+    neck(3,crane?.758:.674,crane?.118:.087,.198,.299,.492,.131);
+    neck(4,crane?.813:.711,crane?.168:.155,.105,.341,.493,.204);
     head.makeRotationFromEuler(orient.set(.759*p+.041*sin(2.93*t+phase)*(1-p)*(1-f),yaw,-.061*breath*(1-p),'YXZ')).setPosition(nodes[4]);
     for(const run of runs){
       const m=run.joint.elements,d=pos.array;

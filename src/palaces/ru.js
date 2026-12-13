@@ -68,28 +68,6 @@ function createRuRoute(T){
     const x=xx-X,z=zz-Z;
     return near(x,z)&&(room(x,z)>=0||z< -23.2&&x< -1.6||high());
   }
-  function floorAt(x,z,h){
-    const {c,s,d,w,small,floor}=h;
-    const a=(x-h.x)*c-(z-h.z)*s,b=(x-h.x)*s+(z-h.z)*c;
-    const u=abs(a)/w,v=b/d,t=abs(v);
-    if(small){
-      if(t<2.11&&u<4.78)return abs(u-3.34)<1.18&&abs(b+.38*w)<.44?4:floor;
-      if(t<2.51&&u<5.18)return u<1.33&&v>0?floor:4;
-      if(t<3.76&&u<6.55)return abs(u-1.92)<.23&&abs(t-3.215)<.23?4:floor;
-      if(v>=3.76&&v<4.8&&u<1.9)return .0475+h.h*(v<4.096?.441:v<4.436?.294:.147);
-    }else{
-      if(u<1.125&&t<4.33)return floor;
-      if(t<2.531&&u<8.09)return abs(u-4.75)<1.62&&abs(b)<.72*w?4:floor;
-      if(t<3.13&&u<8.63)return 4;
-      if(t<4.71&&u<10.29){
-        if(abs(t-4.17)<.22&&[1.92,5.53,8.35,10.07].some(p=>abs(u-p)<.21))return 4;
-        if(abs(u-10.07)<.22&&(t<.22||abs(t-2.87)<.22))return 4;
-        return floor;
-      }
-      if(u<2&&t<6.1)return .0475+h.h*(t<5.04?.68:t<5.38?.51:t<5.72?.34:.17);
-    }
-    return null;
-  }
   function height(xx,zz){
     const x=xx-X,z=zz-Z,w=abs(x);
     if(w<.34&&abs(z+26.6)<.52)return 5;
@@ -120,7 +98,7 @@ function createRuRoute(T){
     if(across<1.24&&x>=-start&&x<1.4)return .066;
     for(const h of ruHomes){
       if(abs(x-h.x)>13.3||abs(z-h.z)>10.32)continue;
-      const y=floorAt(x,z,h);if(y!==null)return y;
+      const y=gardenHallFloor(x,z,h);if(y!==null)return y;
     }
     if(z>10.96&&z<13.68&&w<24.32){
       if(abs(abs(z-12.32)-1.12)<.176&&w>1.73&&w<21.38&&abs(w-16.37)>1.42)return 4;

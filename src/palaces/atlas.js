@@ -10,7 +10,8 @@ function createNineAtlas() {
     ['杏花春馆',149,181,'后湖西北','穿南廊看杏花，西厢引水，正屋赏画。北面另有听泉别院。'],
     ['坦坦荡荡',111,332,'后湖西岸','过石桥穿南廊，入殿看西案鱼藻图。殿后沿池观鱼，两翼可进。'],
     ['茹古涵今',224,463,'后湖西南','过木桥，穿正堂。到后墙前向左转，上楼沿回廊入阁缀卷。'],
-    ['听泉别院',0,0,'杏花春馆以北 · 创作庭院','穿月洞门，沿漏窗曲廊看叠水莲池，再入小厅听泉。']
+    ['听泉别院',0,0,'杏花春馆以北 · 创作庭院','穿月洞门，沿漏窗曲廊看叠水莲池，再入小厅听泉。'],
+    ['长春仙馆',0,0,'茹古涵今以南','从南门穿过松石庭，入正馆西案题笺。北门外有月洞和桥亭。']
   ];
   const d = document.createElement('dialog');
   d.id='nineAtlas';
@@ -105,7 +106,7 @@ function createNineAtlas() {
         <path d="M371 343H522 M429 352H470" stroke="#386d62" stroke-width="1.8"/>
       </g>
     </svg>
-    <span class="nineSouth"><i>长春仙馆</i><i>南至正大光明 ↓</i><i>勤政亲贤</i></span>`;
+    <span class="nineSouth"><button data-site="10">长春仙馆</button><i>南至正大光明 ↓</i><i>勤政亲贤</i></span>`;
     sites.slice(0,9).forEach(([name,x,y],i)=>{
       const btn=document.createElement('button');
       btn.dataset.site=i;btn.textContent=name;

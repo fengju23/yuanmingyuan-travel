@@ -4,6 +4,18 @@
 
 **开发从本仓库的 `main` 分支开始。** 网页直接读取本仓库的源文件。修改后先预览，再提交并推送。GitHub Pages 从 `main` 的根目录发布，游戏网址保持不变。单独在电脑上执行 `git commit` 只会生成本地提交，还要执行 `git push`。
 
+![从长春仙馆岸边看桥亭与双鹤](gallery/松鹤题笺/shore.jpg)
+
+### 依图重构 · 长春仙馆
+
+**从一座桥走到另一座桥**　在[九洲分图](gallery/松鹤题笺/atlas.jpg)下沿选「长春仙馆」，从南门外沿中路向前走。穿过[松石庭](gallery/松鹤题笺/court.jpg)和正馆，从[月洞门](gallery/松鹤题笺/moon.jpg)里能看见水上的亭子。出门沿石径走，桥头右侧的蒲草间有[一对丹顶鹤](gallery/松鹤题笺/cranes.jpg)。从南门外走到[桥亭](gallery/松鹤题笺/bridge.jpg)约需 50 秒游戏时间。过桥后沿柳树下的石路右转，就是茹古涵今的朱栏木桥。
+
+**走进两侧院子**　从正馆前的十字路向西或向东穿廊，能进静松堂和照花堂。沿[折廊](gallery/松鹤题笺/walk.jpg)回到前院，顺石径绕到两座小轩南面，走进听桐斋或涵芳斋，在[月窗](gallery/松鹤题笺/window.jpg)前看竹。院门、屋门和桥亭都可直接步行通过。
+
+**题一张松鹤笺**　在正馆[西案](gallery/松鹤题笺/desk.jpg)前停步，或从「游园活动 → 湖山游赏」[第五页](gallery/松鹤题笺/catalog.jpg)选「松鹤题笺」，向前走到案边。选题字、印文和印色，点画面落印，再点一次可换位置。[保存画笺](gallery/松鹤题笺/stamped.jpg)会导出 1536 × 1024 的 PNG 图片。走开时自动收起，**Esc** 暂收，**E** 重看。再来时案头画笺会保留上一次的题字和落印位置。
+
+[图 12 对照与尺度](docs/atlas-77.md) · [游戏实景](gallery/松鹤题笺/) · [松鹤题笺原画](originals/paintings/松鹤题笺.png)
+
 ![从花间长廊看重檐书阁](gallery/书阁缀卷/court.jpg)
 
 ### 依图重构 · 茹古涵今
@@ -236,6 +248,7 @@
 | 第 7 至 9 辑 | 纸鸢春信、丹青鸢坊、御苑生灵。扎鸢、自由绘制、放飞和观察动物 | [纸鸢](src/kite/)、[鸢坊](src/atelier/)、[生灵](src/wildlife/) |
 | 第 10 至 12 辑 | 福海夜航、御苑人生、蓬岛寻月。画舫、人物日常与团圆故事、望月阁机关 | [夜航](src/cruise/)、[人物故事](src/life/)、[望月阁](src/moon/) |
 | 第 13 辑 | 四时茶约与福海人物笺。选茶、添火、斟茶、四季来客、保存画笺与三维人物查看 | [茶舍](src/tea/)、[人物](src/people/) |
+| 松鹤题笺 | 长春仙馆、双廊和桥亭 | [通行与尺度](src/palaces/chang.js)、[院落与桥亭](src/palaces/chang-court.js)、[题字落印](src/palaces/chang-card.js) |
 | 书阁缀卷 | 茹古涵今、藏书阁、两斋两轩与南桥 | [步行和尺度](src/palaces/ru.js)、[廊桥与重檐](src/palaces/ru-house.js)、[拼画与存档](src/palaces/ru-scroll.js) |
 | 鱼乐观澜 | 坦坦荡荡、南廊、双亭与三群游鱼 | [步行、观鱼与存档](src/palaces/tan.js)、[池岸、鱼群与陈设](src/palaces/tan-pool.js) |
 | 杏畦引水 | 杏花春馆、分水斋、菜畦和听泉别院之间的石径 | [穿堂与尺度](src/palaces/xing.js)、[屋内和田间](src/palaces/xing-farm.js)、[杏树](src/palaces/xing-trees.js)、[分水图](src/palaces/xing-water.js) |

@@ -30,6 +30,16 @@ def measure(data, groups, group, slot):
         plan = json.loads(source.split('const qinSizes=', 1)[1].split(';', 1)[0])
         m = list(m)
         m[0], m[5], m[10] = plan[slot - 38]
+    if (group == 7 and 26 <= slot <= 28) or (group == 8 and slot in (34, 35)):
+        source = (ROOT / 'src/palaces/chang.js').read_text(encoding='utf8')
+        sizes = json.loads(source.split('const changSizes=', 1)[1].split(';', 1)[0])
+        w, h, d = sizes[2 if group == 8 else int(slot != 26)]
+        m = list(m)
+        for col, width in ((0, w), (2, d)):
+            factor = width / math.hypot(m[col], m[col + 8])
+            m[col] *= factor
+            m[col+8] *= factor
+        m[5] = h
     if (group == 7 and 23 <= slot <= 25) or (group == 8 and slot in (32, 33)):
         source = (ROOT / 'src/palaces/ru.js').read_text(encoding='utf8')
         depths = json.loads(source.split('const ruDepth=', 1)[1].split(';', 1)[0])
