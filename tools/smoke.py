@@ -155,6 +155,22 @@ def smoke(profile, browser, url):
         call('Page.reload')
         time.sleep(1.6)
         wait(ready, 'returning from Ciyun')
+        # Cross the two gates and the middle stone bridge on foot. Neither
+        # exhibit should capture input from the main road.
+        click('#openGuide')
+        click('#guideTabs button:nth-child(3)')
+        click('#guideList [data-launch=forecourtGo]')
+        wait(lambda: js("document.querySelector('#region').textContent === '大宫门'"), 'main gate')
+        call('Input.dispatchKeyEvent', type='keyDown', code='KeyW', key='w')
+        try:
+            for label in ['门内广场', '御河石桥', '二宫门', '正大光明 · 前庭']:
+                wait(lambda: js("document.querySelector('#region').textContent === " + json.dumps(label)), label)
+                assert js("document.querySelector('#nineWalk').hidden")
+        finally:
+            call('Input.dispatchKeyEvent', type='keyUp', code='KeyW', key='w')
+        call('Page.reload')
+        time.sleep(1.6)
+        wait(ready, 'returning from the forecourt')
         # Walk past the desks at Bitong without opening them. The same
         # walk checks the door cutouts at the three smaller hall placements.
         click('#openGuide')
@@ -292,7 +308,7 @@ def smoke(profile, browser, url):
         click('#guideTabs button:first-child')
         click('#guideList [data-launch=teaGo]')
         assert js("document.body.classList.contains('inTea13') && !document.querySelector('#guide').open")
-        print('OK: startup, artwork, activity book, free walk, Ciyun stairs, Bitong, Tianran Tuhua, Louyue, three halls, scroll, Nine Isles, garden walk, map, phone layouts, 3D viewer, tea, saved progress')
+        print('OK: startup, artwork, activity book, free walk, Ciyun stairs, forecourt, Bitong, Tianran Tuhua, Louyue, three halls, scroll, Nine Isles, garden walk, map, phone layouts, 3D viewer, tea, saved progress')
     finally:
         if ws:
             ws.close()

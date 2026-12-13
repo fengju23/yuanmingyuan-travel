@@ -468,5 +468,5 @@ function createPalaces(T){
     $('bookTap').onclick=()=>Fh('help');$('mapTap').onclick=()=>Fh('book');
     $('doTap').onclick=()=>mobileAction?.();
   }
-  return {install,hide,save,restore,height,frame,camera,walk:stroll.motion,interact,inDoor,stick,complete,cleanShot,get performing(){return ensemble.active&&!desk},get sprint(){return navSprint&&!!(stick.x||stick.z)}};
+  return {install,hide,save,restore,height,frame,camera,forecourt:stroll.forecourt,walk:stroll.motion,interact,inDoor,stick,complete,cleanShot,get performing(){return ensemble.active&&!desk},get sprint(){return navSprint&&!!(stick.x||stick.z)}};
 }

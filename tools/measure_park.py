@@ -1,0 +1,56 @@
+"""Report in-game bounds for placed park.bin models, in world units.
+
+Usage: python tools/measure_park.py [unit/placement ...]
+Include all the tiers of each mesh, not just the footprint. The reported
+local scene is not a historical survey. Props modelled in JS are separate.
+"""
+import argparse
+import gzip
+import json
+from pathlib import Path
+import re
+import struct
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def measure(data, groups, group, slot):
+    count, _, copies, origin, step, coords, _, _, matrices, title = groups[group]
+    if not 0 <= slot < copies:
+        raise ValueError(f'{title} has {copies} placements')
+    m = struct.unpack_from('<16f', data, matrices + slot * 64)
+    lo, hi = [float('inf')] * 3, [-float('inf')] * 3
+    for q in struct.iter_unpack('<3H', memoryview(data)[coords:coords + count * 6]):
+        x, y, z = (origin[k] + step[k] * q[k] for k in range(3))
+        if group == 0 and slot == 6 and y > 6.03:
+            # Mirror shapeMainGate in src/palaces/forecourt-art.js.
+            y = 6.03 + (y - 6.03) * .75
+        for i in range(3):
+            j = i * 4
+            value = x * m[j] + y * m[j+1] + z * m[j+2] + m[j+3]
+            lo[i] = min(lo[i], value)
+            hi[i] = max(hi[i], value)
+    dimensions = ' × '.join(f'{b-a:.3f}' for a, b in zip(lo, hi))
+    print(f'{group}/{slot}  {title}  ({m[3]:.2f}, {m[11]:.2f})  {dimensions}')
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('models', nargs='*', default=['0/6', '7/3', '7/14', '0/5', '6/0'])
+    args = parser.parse_args()
+    code = (ROOT / 'src/core/park.js').read_text(encoding='utf8')
+    raw = code.split('D8={units:', 1)[1]
+    groups, _ = json.JSONDecoder().raw_decode(re.sub(r'(?<![0-9])\.(?=\d)', '0.', raw))
+    data = gzip.decompress((ROOT / 'assets/world/park.bin').read_bytes())
+    print('模型组/实例  名称  中心 (X, Z)  世界包围盒 X × Y × Z')
+    for key in args.models:
+        if not re.fullmatch(r'\d+/\d+', key):
+            parser.error('Use group/slot, e.g. 7/3')
+        group, slot = map(int, key.split('/'))
+        if group >= len(groups):
+            parser.error('Unknown group')
+        measure(data, groups, group, slot)
+
+
+if __name__ == '__main__':
+    main()

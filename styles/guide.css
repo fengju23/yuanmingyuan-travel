@@ -190,8 +190,9 @@
   #guide:has(#guidePaging:not([hidden])) #guideList i {height:clamp(66px,min(39vw,44dvh - 172px - max(0px,5vw - 19px)),200px)}
 }
 @media(orientation:landscape) and (max-height:530px) {
-  #guide:has(#guidePaging:not([hidden])) #guideList i {height:clamp(42px,min(19vw,calc(86dvh - 218px)),193px)}
+  #guide:has(#guidePaging:not([hidden])) #guideList i {height:clamp(42px,min(19vw,calc(86dvh - 218px - clamp(0px,24vw - 173px,35px))),193px)}
 }
 @media(prefers-reduced-motion:reduce) {
   #guide button,#guideList i::before {transition:none}
 }
+#guideList i.forecourtArt::before{background:url("../assets/images/forecourt.jpg") center 68%/cover}

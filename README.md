@@ -4,6 +4,14 @@
 
 **开发从本仓库的 `main` 分支开始。** 网页直接读取本仓库的源文件。修改后先预览，再提交并推送。GitHub Pages 从 `main` 的根目录发布，游戏网址保持不变。单独在电脑上执行 `git commit` 只会生成本地提交，还要执行 `git push`。
 
+![从御路看大宫门、石阶与檐下彩画](gallery/重门春晓/gate.jpg)
+
+### 依图重构 · 重门春晓
+
+从「游园活动 → 风雅手作 → 重门春晓」到大宫门外，也可以自己走来。进门后，西边是[舆图馆](gallery/重门春晓/west.jpg)，东边是[木作馆](gallery/重门春晓/timber.jpg)。两座配殿前后都能进出。到北案前按 E 或轻点，西案上会[亮起御路](gallery/重门春晓/light.jpg)，东案上的大宫门会[分层展开](gallery/重门春晓/layers.jpg)。再按一次或走远，模型就复原。沿中路过[石桥](gallery/重门春晓/bridge.jpg)，穿二宫门，可以走到[正大光明](gallery/重门春晓/hall.jpg)。
+
+对照图录 01、61、62、68，先修正大宫门屋面高度，保留原门洞和台阶。两馆陈设与互动为游戏创作。[查看比例与依据](docs/atlas-77.md)　·　[游园实景](gallery/重门春晓/)　·　[重门春晓原画](originals/paintings/重门春晓.png)
+
 ![从后湖北岸的石灯间望向慈云普护，两侧海棠正开](gallery/慈云普护/spring.jpg)
 
 ### 依图重构 · 慈云普护
@@ -132,6 +140,7 @@
 | 第 7 至 9 辑 | 纸鸢春信、丹青鸢坊、御苑生灵。扎鸢、自由绘制、放飞和观察动物 | [纸鸢](src/kite/)、[鸢坊](src/atelier/)、[生灵](src/wildlife/) |
 | 第 10 至 12 辑 | 福海夜航、御苑人生、蓬岛寻月。画舫、人物日常与团圆故事、望月阁机关 | [夜航](src/cruise/)、[人物故事](src/life/)、[望月阁](src/moon/) |
 | 第 13 辑 | 四时茶约与福海人物笺。选茶、添火、斟茶、四季来客、保存画笺与三维人物查看 | [茶舍](src/tea/)、[人物](src/people/) |
+| 重门春晓 | 大宫门过桥至正大光明，东西配殿穿行、点亮沙盘、分看梁架 | [行走与展桌](src/palaces/forecourt.js)、[屋面与木构](src/palaces/forecourt-art.js) |
 | 慈云听铃 | 两门穿行、折梯登楼、听三铃与合奏、画笺留存、半月廊与听荷台 | [楼内行走](src/palaces/ciyun.js)、[铃与画](src/palaces/ciyun-bells.js)、[水岸](src/palaces/ciyun-shore.js) |
 | 碧桐书院 | 三进穿堂、两侧游廊、竹引清泉、摘句、手拓桐叶和四孔装订 | [步行](src/palaces/bitong.js)、[诗册](src/palaces/bitong-book.js)、[绘制与导出](src/palaces/bitong-paper.js) |
 | 天然图画 | 南廊、正殿、听松轩、映竹斋、月门小池与三景长卷 | [步行与取景](src/palaces/tian.js)、[庭园](src/palaces/tian-garden.js)、[装裱](src/palaces/tian-scroll.js) |
@@ -180,7 +189,7 @@
 ```sh
 git clone --depth 1 --filter=blob:none --sparse https://github.com/fengju23/yuanmingyuan-travel.git
 cd yuanmingyuan-travel
-git sparse-checkout set src styles assets tools
+git sparse-checkout set src styles assets tools docs
 git status -sb
 ```
 
@@ -192,6 +201,7 @@ git status -sb
 
 - [分图与景点](src/palaces/atlas.js) 负责游览示意，[路线](src/palaces/nine.js) 里的 stops 对应九景与别院三维落点，walk 定义位置和视线。地面单位为米，向北走时 Z 减小。增加观景点时检查传送和徒步两条路径。
 - [自由漫游](src/core/stroll.js) 处理近案停留、移动收起、手记偏好和入门镜头。新建筑先在原地接通行走面与门洞。让桌案、花木和人物在靠近前就可见。导航、跨景跳转和自动带路只在玩家主动选择后出现。不能用强制入场和出门传送代替正常步行。
+- [图录 01、61、62、68](docs/atlas-77.md) 的比例检查可用 `python tools/measure_park.py`。也可给出模型组和实例号，如 `python tools/measure_park.py 0/6 7/3`。读数包含原模型的挑檐和台基，另加的灯具、树木等不计。改动运行时变形时须同步量尺逻辑。
 - [图录 07](docs/atlas-77.md) 的[粉墙](src/palaces/ciyun-wall.js)、[藤架](src/palaces/ciyun-vines.js)、[池面](src/palaces/ciyun-pool.js)、[临水楼](src/palaces/ciyun-pavilion.js)及[木桥](src/palaces/ciyun-bridge.js)以塔心为水平原点，使用米制坐标。复测从南门沿 X=14 穿过汀步到北阶，从 X=5.24 穿过藤架，从 Z=11.49 往返西洲，并从 Z=8.72 走出东门。改图时检查桥端与旧岸、窗格与楼、踏石与实际脚底的对应关系。
 - [慈云普护](src/palaces/ciyun.js) 以 (-640.14, 0.065991, -205.86) 为楼心，比例为 0.759。[开门与回栏](src/palaces/ciyun-shell.js) 单独处理第 27 组的 0 号楼，保留另外五座楼。[折梯](src/palaces/ciyun-stair.js) 的三层楼面高度为 1.29、8.31、14.94，半层平台高度为 4.8、11.625，均为楼内坐标。四段梯共 56 级，行走时根据上一步脚底高度判定当前梯段。[岸边](src/palaces/ciyun-shore.js) 按世界坐标的米制尺度搭建。[三铃与画笺](src/palaces/ciyun-bells.js) 的进度存入浏览器 `YuanMing.ciyun.1` 和手记 `palace.ciyun.heard`，低三位分别代表松风、水纹和云影。旧存档可缺省。改动后要双向走过两个转身平台，检查俯看天井、步行穿过南北门、退开收起、刷新重听与画笺导出。
 - [碧桐书院](src/palaces/bitong.js) 以中进中心 (-549.9, -200.22) 为原点，前后两进各相距 14 米。第 13 组 33、34、37、38 号游廊在两院石径交汇处留出入口。两进间的[梧桐](src/palaces/bitong-trees.js)、[陈设](src/palaces/bitong-interiors.js)和[北庭](src/palaces/bitong-rain.js)按距离加载。三张书案的操作使用同一张[工笔画](assets/images/bitong.jpg)与[交互样式](styles/bitong.css)。完成后写入浏览器 `YuanMing.bitong.1` 和手记的 `palace.bitong`。旧存档可不含此项。
@@ -241,7 +251,7 @@ python tools/smoke.py
 python tools/smoke.py --offline
 ```
 
-测试会使用临时浏览器资料，检查启动、资源、活动翻页、从园路步行进入茶舍、慈云普护沿南径进门和上下首段木梯、碧桐书院穿三进到北庭、天然图画穿堂收景、自由与引导模式切换、镂月开云寻芳、步行穿三殿到后湖、题签与重访、九洲分图、别院漫步、人物切换、手机横竖屏布局、选茶和刷新后存档。还要实际玩一遍改动过的任务，检查旧进度和跨场景切换。手机模拟不能代替真机性能检查。
+测试会使用临时浏览器资料，检查启动、资源、活动翻页、从园路步行进入茶舍、大宫门过桥穿二宫门到前庭、慈云普护沿南径进门和上下首段木梯、碧桐书院穿三进到北庭、天然图画穿堂收景、自由与引导模式切换、镂月开云寻芳、步行穿三殿到后湖、题签与重访、九洲分图、别院漫步、人物切换、手机横竖屏布局、选茶和刷新后存档。还要实际玩一遍改动过的任务，检查旧进度和跨场景切换。手机模拟不能代替真机性能检查。
 
 ### 4. 提交与上线
 

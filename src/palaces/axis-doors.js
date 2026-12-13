@@ -1,9 +1,9 @@
-// Reuse the five-bay prototype on the central axis, at Tianran Tuhua and at Bitong.
+// Reuse the five-bay prototype on the central axis, at Tianran Tuhua, Bitong and both forecourt wings.
 // Leave every other placement, including market shop 71, intact.
 function openAxisHalls(T, scene, units) {
   const original = units[7];
-  const titles = ['圆明园', '奉三无私', '九洲清晏', '天然图画', '碧桐书院', '听雨堂', '藏书斋'];
-  const ids = [29, 30, 31, 34, 35, 36, 37];
+  const titles = ['圆明园', '奉三无私', '九洲清晏', '天然图画', '碧桐书院', '听雨堂', '藏书斋', '舆图馆', '木作馆'];
+  const ids = [29, 30, 31, 34, 35, 36, 37, 3, 14];
   const source = original.lods[2].geometry;
   const index = source.index.array;
   const matrices = new Float32Array(ids.length * 16);
@@ -52,7 +52,7 @@ function openAxisHalls(T, scene, units) {
   units.push({lods, ctr:bounds, ms:matrices, num:ids.length, counts, tree:false});
 
   // Bake the details once in the prototype's local dimensions. Share the
-  // resulting geometry between all fourteen facades, with separate glowing silk.
+  // resulting geometry between all eighteen facades, with separate glowing silk.
   const V = (x,y,z) => new T.Vector3(x,y,z);
   const Y = V(0,1,0), Z = V(0,0,1);
   const turn = (axis,a) => new T.Quaternion().setFromAxisAngle(axis,a);
