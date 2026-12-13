@@ -196,3 +196,4 @@
   #guide button,#guideList i::before {transition:none}
 }
 #guideList i.forecourtArt::before{background:url("../assets/images/forecourt.jpg") center 68%/cover}
+#guideList i.qianhuArt::before{background:url("../assets/images/qianhu.jpg") center/cover}

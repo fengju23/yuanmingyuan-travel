@@ -4,6 +4,16 @@
 
 **开发从本仓库的 `main` 分支开始。** 网页直接读取本仓库的源文件。修改后先预览，再提交并推送。GitHub Pages 从 `main` 的根目录发布，游戏网址保持不变。单独在电脑上执行 `git commit` 只会生成本地提交，还要执行 `git push`。
 
+![前湖兰舟与隔岸的九洲清晏](gallery/前湖晚渡/boat.jpg)
+
+### 依图重构 · 前湖晚渡
+
+在「游园活动 → 湖山游赏」翻到[第二页](gallery/前湖晚渡/guide.jpg)，选「前湖晚渡」。从[南岸石径](gallery/前湖晚渡/approach.jpg)沿路向北走，穿过两盏石灯，直接踏上船板。按 **E** 或点「舟行九洲」开船。航行时能拖动视角，也能在篷下走动。[靠岸](gallery/前湖晚渡/northGate.jpg)后继续向前，沿[花树间的石径](gallery/前湖晚渡/landing.jpg)进圆明园殿，再穿奉三无私和九洲清晏到[后湖观景台](gallery/前湖晚渡/rear.jpg)。
+
+从「一卷九洲」出发也可以转身往回走。船停在对岸时，走到石埠尽头按 **E** 唤舟。走离渡口，提示自动收起。前湖与后湖各有自己的岸线，不必切换地图。
+
+[从船篷看前殿](gallery/前湖晚渡/canopy.jpg)　·　[暮色行舟](gallery/前湖晚渡/sunset.jpg)　·　[两岸俯瞰](gallery/前湖晚渡/lake.jpg)　·　[冬夜石灯](gallery/前湖晚渡/night.jpg)　·　[活动原画](originals/paintings/前湖晚渡.png)　·　[图录依据与尺寸](docs/atlas-77.md)
+
 ![从御路看大宫门、石阶与檐下彩画](gallery/重门春晓/gate.jpg)
 
 ### 依图重构 · 重门春晓
@@ -140,6 +150,7 @@
 | 第 7 至 9 辑 | 纸鸢春信、丹青鸢坊、御苑生灵。扎鸢、自由绘制、放飞和观察动物 | [纸鸢](src/kite/)、[鸢坊](src/atelier/)、[生灵](src/wildlife/) |
 | 第 10 至 12 辑 | 福海夜航、御苑人生、蓬岛寻月。画舫、人物日常与团圆故事、望月阁机关 | [夜航](src/cruise/)、[人物故事](src/life/)、[望月阁](src/moon/) |
 | 第 13 辑 | 四时茶约与福海人物笺。选茶、添火、斟茶、四季来客、保存画笺与三维人物查看 | [茶舍](src/tea/)、[人物](src/people/) |
+| 前湖晚渡 | 步行登船、唤舟、双向行渡，沿石径接三殿 | [地形与行船](src/palaces/qianhu.js)、[石埠与兰舟](src/palaces/qianhu-art.js) |
 | 重门春晓 | 大宫门过桥至正大光明，东西配殿穿行、点亮沙盘、分看梁架 | [行走与展桌](src/palaces/forecourt.js)、[屋面与木构](src/palaces/forecourt-art.js) |
 | 慈云听铃 | 两门穿行、折梯登楼、听三铃与合奏、画笺留存、半月廊与听荷台 | [楼内行走](src/palaces/ciyun.js)、[铃与画](src/palaces/ciyun-bells.js)、[水岸](src/palaces/ciyun-shore.js) |
 | 碧桐书院 | 三进穿堂、两侧游廊、竹引清泉、摘句、手拓桐叶和四孔装订 | [步行](src/palaces/bitong.js)、[诗册](src/palaces/bitong-book.js)、[绘制与导出](src/palaces/bitong-paper.js) |
@@ -158,8 +169,8 @@
 | 分类 | 收录内容 |
 | --- | --- |
 | 园中故事 | 四时茶约、御苑人生、纸鸢春信、福海人物笺 |
-| 湖山游赏 | 镂月寻芳、听泉别院、福海夜航、曲院听荷、御苑生灵、四时入画 |
-| 风雅手作 | 一卷九洲、瑶台画阁、方壶乐堂、灯市奇缘、丹青鸢坊、四时别院、入殿寻画 |
+| 湖山游赏 | 慈云听铃、碧桐书院、天然图画、镂月寻芳、前湖晚渡、听泉别院、福海夜航、曲院听荷、御苑生灵、四时入画 |
+| 风雅手作 | 重门春晓、一卷九洲、瑶台画阁、方壶乐堂、灯市奇缘、丹青鸢坊、四时别院、入殿寻画 |
 | 解谜挑战 | 蓬岛寻月、水法寻踪、福海竞渡、宫门传画 |
 
 舆图保留十二景、景点说明、设为目标与前往此景。首页保留入园、活动册及茶约和人物笺两个快捷入口。活动册在手机竖屏每行两幅，横屏及电脑通常每行四幅。选过的分类在本次打开游戏期间保留。
@@ -219,7 +230,7 @@ git status -sb
 1. 在 [index.html](index.html) 的隐藏区域 `#guideActions` 放启动按钮，由对应场景的初始化函数绑定。首页进入时要解锁声音，舆图进入时要能退出原场景。两者共用逻辑时可以只用一个按钮。
 2. 在 [guide.js](src/core/guide.js) 的 `sections` 中选择分类，依次填入名称、玩法短句、插画编号或样式类名、首页启动按钮 ID、可选的舆图启动按钮 ID。保留原有 ID，避免破坏其他场景跳转。
 3. [首批十六幅插画](assets/images/activities.jpg) 从左到右、从上到下编号 0 至 15。新图可在 [guide.css](styles/guide.css) 用 `#guideList i.类名::before` 指定单幅背景图及居中裁切方式。保存网页图到 `assets/images/`，[原画](originals/paintings/游园活动.png) 等源文件归入 `originals/paintings/`。
-4. 从首页、舆图分别进入新玩法并退出。在手机横竖屏上检查翻页、触控、返回后所选景点和旧存档。
+4. 从首页、舆图分别进入新玩法并退出。以电脑端键盘和鼠标操作验收，检查翻页、返回后所选景点和旧存档。
 
 - **人物**　阿棠面部在 [tang-face.js](src/people/tang-face.js)，阿蘅和祝伯面部在 [family-faces.js](src/people/family-faces.js)。手型在 [hands.js](src/people/hands.js)，人物查看器在 [viewer.js](src/people/viewer.js)，人物笺在 [album.js](src/people/album.js)。修改后同时看近景、侧面、背面、走动、挥手和握物。
 - **小游戏**　例如改煮茶手感，先看 [tea/story.js](src/tea/story.js) 中的分季目标、按住和松手逻辑。改茶壶造型则看 [tea/teapot.js](src/tea/teapot.js)。入口文字和按钮布局见 [活动册](src/core/guide.js) 与 [界面样式](styles/guide.css)。
@@ -251,7 +262,7 @@ python tools/smoke.py
 python tools/smoke.py --offline
 ```
 
-测试会使用临时浏览器资料，检查启动、资源、活动翻页、从园路步行进入茶舍、大宫门过桥穿二宫门到前庭、慈云普护沿南径进门和上下首段木梯、碧桐书院穿三进到北庭、天然图画穿堂收景、自由与引导模式切换、镂月开云寻芳、步行穿三殿到后湖、题签与重访、九洲分图、别院漫步、人物切换、手机横竖屏布局、选茶和刷新后存档。还要实际玩一遍改动过的任务，检查旧进度和跨场景切换。手机模拟不能代替真机性能检查。
+测试会使用临时浏览器资料，检查启动、资源、活动翻页、从园路步行进入茶舍、大宫门过桥穿二宫门到前庭、慈云普护沿南径进门和上下首段木梯、碧桐书院穿三进到北庭、天然图画穿堂收景、自由与引导模式切换、镂月开云寻芳、步行穿三殿到后湖、题签与重访、九洲分图、别院漫步、人物切换、前湖登船与启航、选茶和刷新后存档。还要实际玩一遍改动过的任务，检查旧进度和跨场景切换。默认只测试电脑端。原有触屏操作保留，旧的布局检查可选加 `--phones`。
 
 ### 4. 提交与上线
 
@@ -262,7 +273,7 @@ git status --short
 git add -- src/tea/story.js styles/tea.css
 git diff --cached --stat
 git diff --cached --check
-git commit -m "调整茶舍斟茶手感与手机布局"
+git commit -m "调整茶舍斟茶手感与桌面布局"
 git push origin main
 git rev-parse HEAD
 ```

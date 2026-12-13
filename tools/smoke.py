@@ -34,7 +34,7 @@ def wait(test, label, timeout=90):
     raise TimeoutError(label)
 
 
-def smoke(profile, browser, url):
+def smoke(profile, browser, url, phones=False):
     proc = subprocess.Popen([
         browser, '--headless=new', '--no-first-run', '--disable-background-networking',
         '--enable-unsafe-swiftshader', '--remote-debugging-port=0',
@@ -110,11 +110,13 @@ def smoke(profile, browser, url):
         assert js("!document.querySelector('#guide').open")
         click('#switch15')
         wait(lambda: js("!document.querySelector('#stage15').hidden && document.querySelector('#model15').width > 200"), 'model')
-        resize(390, 844, True)
+        if phones:
+            resize(390, 844, True)
         click('#roster14 button:nth-child(2)')
         click('#range15 button:nth-child(3)')
         assert js("document.querySelector('#fullName14').innerText === '阿蘅'")
-        resize(844, 390, True)
+        if phones:
+            resize(844, 390, True)
         click('#roster14 button:nth-child(3)')
         assert js("document.querySelector('#fullName14').innerText === '祝伯'")
         click('#switch15')
@@ -171,6 +173,24 @@ def smoke(profile, browser, url):
         call('Page.reload')
         time.sleep(1.6)
         wait(ready, 'returning from the forecourt')
+        # Approach the ferry on foot. Only the deck should expose the action.
+        click('#openGuide')
+        click('#guideTabs button:nth-child(2)')
+        click('#guideNext')
+        click('#guideList [data-launch=qianhuGo]')
+        wait(lambda: js("document.querySelector('#region').textContent === '前湖 · 南渡'"), 'south shore')
+        assert js("document.querySelector('#nineWalk').hidden")
+        call('Input.dispatchKeyEvent', type='keyDown', code='KeyW', key='w')
+        try:
+            wait(lambda: js("!document.querySelector('#nineWalk').hidden && document.querySelector('#nineAction').textContent === '舟行九洲'"), 'on deck')
+        finally:
+            call('Input.dispatchKeyEvent', type='keyUp', code='KeyW', key='w')
+        click('#nineAction')
+        wait(lambda: js("document.querySelector('#nineWalk').hidden && document.querySelector('#region').textContent === '前湖 · 兰舟'"), 'cast off')
+        wait(lambda: js("!document.querySelector('#nineWalk').hidden && document.querySelector('#nineAction').textContent === '舟行南岸'"), 'north landing', 160)
+        call('Page.reload')
+        time.sleep(1.6)
+        wait(ready, 'returning from Qianhu')
         # Walk past the desks at Bitong without opening them. The same
         # walk checks the door cutouts at the three smaller hall placements.
         click('#openGuide')
@@ -294,7 +314,10 @@ def smoke(profile, browser, url):
             call('Input.dispatchKeyEvent', type=event, code='KeyM', key='m')
         click('#spots button:nth-child(5)')
         assert js("!document.querySelector('#panel').hidden && !document.querySelector('#book').hidden")
-        for width, height in [(1160, 720), (390, 844), (844, 390), (320, 568), (568, 320)]:
+        layouts = [(1160, 720)]
+        if phones:
+            layouts.extend([(390, 844), (844, 390), (320, 568), (568, 320)])
+        for width, height in layouts:
             resize(width, height, width < 900)
             click('#mapGuide')
             assert js("document.querySelector('#guide').open")
@@ -308,7 +331,7 @@ def smoke(profile, browser, url):
         click('#guideTabs button:first-child')
         click('#guideList [data-launch=teaGo]')
         assert js("document.body.classList.contains('inTea13') && !document.querySelector('#guide').open")
-        print('OK: startup, artwork, activity book, free walk, Ciyun stairs, forecourt, Bitong, Tianran Tuhua, Louyue, three halls, scroll, Nine Isles, garden walk, map, phone layouts, 3D viewer, tea, saved progress')
+        print('OK: startup, artwork, activity book, free walk, Ciyun stairs, forecourt, Bitong, Tianran Tuhua, Louyue, three halls, scroll, Nine Isles, garden walk, map, Qianhu ferry, 3D viewer, tea, saved progress')
     finally:
         if ws:
             ws.close()
@@ -324,6 +347,7 @@ def main():
     arg = argparse.ArgumentParser()
     arg.add_argument('--browser', help='Path to Chromium, Chrome or Edge')
     arg.add_argument('--offline', action='store_true')
+    arg.add_argument('--phones', action='store_true', help='Also test legacy phone layouts')
     args = arg.parse_args()
     browser = args.browser or next((shutil.which(x) for x in
                                   ('msedge', 'chromium', 'chromium-browser', 'google-chrome', 'chrome')
@@ -341,12 +365,12 @@ def main():
         if args.offline:
             file = ROOT / 'dist' / 'index.html'
             assert file.is_file(), 'Run tools/offline.py first'
-            smoke(Path(temp), browser, file.as_uri())
+            smoke(Path(temp), browser, file.as_uri(), args.phones)
         else:
             with ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(QuietFiles, directory=str(ROOT))) as server:
                 threading.Thread(target=server.serve_forever, daemon=True).start()
                 try:
-                    smoke(Path(temp), browser, 'http://127.0.0.1:%d/' % server.server_port)
+                    smoke(Path(temp), browser, 'http://127.0.0.1:%d/' % server.server_port, args.phones)
                 finally:
                     server.shutdown()
 
