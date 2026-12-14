@@ -34,6 +34,7 @@ const assert = require("node:assert/strict");
     assert.equal(src.split(mark).length,2);
     fs.writeFileSync("dist/qa.html",src.replace(mark,`
       window.place=()=>df(696.54,655,0);
+      window.probeBanks=()=>[642,645,648,652].map(z=>Array.from({length:17},(_,i)=>mt.land(705+2*i,z)));
       window.stateGate=()=>[we.x,we.y,we.z,mt.land(696.54,645.2),mt.ground(696.54,645.2),mt.land(696.54,653),mt.land(696.54,637.5)];
       window.viewGate=(x,y,z,u,v,w)=>{
         Kn.position.set(x,y,z);Kn.lookAt(u,v,w);Kn.updateMatrixWorld();
@@ -42,6 +43,7 @@ const assert = require("node:assert/strict");
       };
     `+mark));
     await start("qa.html");await page.evaluate(()=>window.place());
+    console.log("Slope",JSON.stringify(await page.evaluate(()=>window.probeBanks())));
     await page.keyboard.down("Shift");
     for(const [key,dir] of [["w",-1],["s",1]]){
       await page.keyboard.down(key);
@@ -63,7 +65,8 @@ const assert = require("node:assert/strict");
       ["deck",696.54,3.2,656,696.54,1,638],
       ["bank",683,3.1,645,697,.6,645],
       ["bend",713,14,656,697,0,644],
-      ["gate",696.54,4.5,640,696.54,2,625],
+      ["east",710,3.2,634,718,1,646],
+      ["join",690,8.5,655,688,0,642],
       ["back",696.54,5.2,632,696.54,1,657]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);

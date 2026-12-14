@@ -786,3 +786,13 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49377620865)通过。启动主游园，从影壁东、西端分别向北按键走过横路、穿过相应门洞，返回首页。另查门面、俯视、门内回望及南侧机位前后变化。
 
+### 绮春园 · 二宫门前月河与中路石桥
+
+取嘉庆十四年后至咸丰十年的宫门区。对照[园方《迎晖殿》](https://www.yuanmingyuanpark.cn/cgll/zyjd/qcy/201101/t20110105_231486.html)、[园方展示规划表](https://www.yuanmingyuanpark.cn/ymyyj/yj020/201012/t20101226_229505.html)所记二宫门前月河、[三园地盘河道全图](https://www.dpm.org.cn/Uploads/pdf/1574/T00093_00.pdf)及[图档研究中对绮春园中路的说明](https://www.dpm.org.cn/Uploads/pdf/1574/T00096_00.pdf)。该文将图断为同治重修规划，仅用大宫门、石桥、迎晖殿的前后次序互证。图录[图76](https://commons.wikimedia.org/wiki/File:Yuanmingyuan_plan.jpg)不足以量取单桥，未核得道光三十年《绮春园宫门内外》原件。
+
+对照[旧地形实机俯视](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49375317146)的 river、site、axis。从原西侧水湾接出月河，沿用游戏水面，东端收在坡脚。行走高度与地形网格按同一断面修改，移除入水及挡住桥头的植株。以迎晖殿院落和0/29现门中线为准，添一座缓起石桥，中心 (696.54,645.20)，长15、宽约5.12，均为游戏单位。
+
+实桥位置、孔数、桥身曲度、河口方向和东西水系是否贯通仍待测图。未将敷春堂残桥套用于此，未改大宫门开间和南北两院定位。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49381660278)通过。启动游园，定位至南岸，首次步行跨桥等待超时，复测按住 Shift 往返过桥（Z约636.50、653.88，桥面中心高0.605、河床−1.72、南北接岸均约0.02），返回首页。查桥面、河弯、迎晖殿院门和三处旧机位。东岸背景坡坎偏陡，西湾衔接偏窄，下一轮修顺。
+

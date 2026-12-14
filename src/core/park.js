@@ -13,34 +13,46 @@ async function openParkStream(element) {
 // 嘉庆十四年后绮春园宫门区。依现有大宫门 0/27 定中线，尺寸为游戏推定。
 const qichunEntry={x:699.36,z:722.08,screen:10.02,halfWidth:11.4,side:14.24,clear:1.35};
 // 园方记二宫门前有月河。沿迎晖殿院中线过水，河弯和石桥尺寸为拟合。
-const qichunMoon={x:696.54,z:645.2,span:7.5,width:2.56};
+const qichunMoon={x:696.54,z:645.2,span:7.5,width:2.56,west:670,east:734,north:629,south:666};
+function withinMoonBanks(x,z){
+  const b=qichunMoon;
+  return x>b.west&&x<b.east&&z>b.north&&z<b.south;
+}
 function qichunCut(x,z,y){
-  if(x<=670||x>=724||z<=629||z>=660)return y;
+  if(!withinMoonBanks(x,z))return y;
+  const b=qichunMoon;
   const smooth=a=>{const t=Math.max(0,Math.min(1,a));return t*t*(3-2*t)};
-  const dx=x-qichunMoon.x, dz=z-qichunMoon.z;
-  const arc=dz+.012*dx*dx;
-  const d=Math.hypot(arc,Math.max(0,dx-17));
-  const shoulder=smooth((10-d)/4.5)*smooth((x-670)/9);
+  const dx=x-b.x,dz=z-b.z;
+  // 入西湾处放宽南缘，东端绕回坡脚。只在河床内压低标高，坡面逐渐接回原地形。
+  const arc=dz+.012*Math.min(dx,17)**2;
+  const join=smooth((-dx-4)/10);
+  const d=Math.hypot(arc/(1+join*(arc>0 ? .58 : .21)),Math.max(0,dx-17));
+  const blend=smooth((x-b.west)/8)*smooth((z-b.north)/5)*smooth((b.south-z)/6);
+  const shoulder=smooth((18-d)/12.4);
   const ramp=smooth((10-Math.abs(dx))/6)*smooth((14-Math.abs(dz))/5);
   const bank=y+(Math.min(y,.018)-y)*Math.max(shoulder,ramp);
   const bed=-1.72+1.75*smooth((d-2.48)/3.36);
-  return bank+(Math.min(bank,bed)-bank)*smooth((x-670)/8);
+  const surface=d<5.84?Math.min(bank,bed):bank;
+  return y+(surface-y)*blend;
 }
 function qichunMoonGround(grid){
-  for(let z=629;z<=660;z++)for(let x=670;x<=724;x++){
+  const b=qichunMoon;
+  for(let z=b.north;z<=b.south;z++)for(let x=b.west;x<=b.east;x++){
     const i=(z+1100)*2800+x+1400;
     grid[i]=Math.round(100*qichunCut(x,z,grid[i]/100));
   }
 }
 // Refine shared edges where the old hillside has too few vertices for the banks.
 function qichunMoonShape(T,mesh){
-  const sphere=mesh.boundingSphere;
-  if(Math.abs(sphere.center.x-697)>sphere.radius+28||Math.abs(sphere.center.z-645)>sphere.radius+16)return;
+  const sphere=mesh.boundingSphere,bounds=qichunMoon;
+  if(sphere.center.x+sphere.radius<bounds.west||sphere.center.x-sphere.radius>bounds.east||
+     sphere.center.z+sphere.radius<bounds.north||sphere.center.z-sphere.radius>bounds.south)return;
   const xyz=Array.from(mesh.attributes.position.array),uv=Array.from(mesh.attributes.uv.array);
   const faces=[],cache=new Map(),indices=mesh.index.array;
   function length(a,b){
     const ax=xyz[3*a],az=xyz[3*a+2],bx=xyz[3*b],bz=xyz[3*b+2];
-    if(Math.min(ax,bx)>724||Math.max(ax,bx)<670||Math.min(az,bz)>660||Math.max(az,bz)<629)return 0;
+    if(Math.min(ax,bx)>bounds.east||Math.max(ax,bx)<bounds.west||
+       Math.min(az,bz)>bounds.south||Math.max(az,bz)<bounds.north)return 0;
     return (ax-bx)**2+(az-bz)**2;
   }
   function facet(a,b,c,depth=0){
@@ -67,7 +79,7 @@ function qichunMoonShape(T,mesh){
 function qichunMoonTrees(d,land){
   for(const kind of Object.keys(d))d[kind]=d[kind].filter(tree=>{
     const x=tree[0],z=-tree[1];
-    if(x<=670||x>=724||z<629||z>660)return true;
+    if(!withinMoonBanks(x,z))return true;
     const y=land(x,z);
     if(y<-.53||Math.abs(x-qichunMoon.x)<4.3)return false;
     tree[2]=y;return true;
