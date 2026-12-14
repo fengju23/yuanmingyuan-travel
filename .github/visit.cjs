@@ -38,6 +38,7 @@ const assert = require("node:assert/strict");
     const src = fs.readFileSync("dist/index.html","utf8");
     assert(src.includes("catchment={x:-34.36,y:1.79,z:0}"));
     assert(src.includes("fishMouth=path(half-.035,12.68,top+.62,s)"));
+    assert(src.includes("lionMouth=path(half-.055,8.33,top+.76,s)"));
     const mark = "queueMicrotask(() => a_()";
     assert.equal(src.split(mark).length,2);
     fs.writeFileSync("dist/qa.html",src.replace(mark,`
@@ -51,7 +52,7 @@ const assert = require("node:assert/strict");
     for(const [name,...coords] of [
       ["west",-56,7.8,0,-22,5.45,0],
       ["plan",-39,32,0,-31,0,0],
-      ["stairs",-36.2,8.1,-15.4,-18.2,4.8,-6.1],
+      ["outer",-30.8,6.4,-22.5,-20.2,3.6,-10.5],
       ["shell",-28.75,4.4,-1.74,-22,2.49,0]
     ]){
       const img=await page.evaluate(c=>window.viewCourt(...c),coords);
@@ -60,7 +61,7 @@ const assert = require("node:assert/strict");
     }
     await home();
     assert.deepEqual(errors,[]);
-    console.log("PASS: west, pool, shell and inner stair watercourse views, return to title");
+    console.log("PASS: west, pool, shell and outer stair watercourse views, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;
