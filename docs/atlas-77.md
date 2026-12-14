@@ -862,3 +862,11 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49396759933)通过。启动入园，从东西两端 Z=740.10、高度0.01分别按键走至院内 Z≈718.40，返回首页。查 frontal、screen、site 和两侧低机位。
 
+### 绮春园 · 东西朝房
+
+嘉庆十四年后、咸丰十年前。[园方](https://www.yuanmingyuanpark.cn/cgll/zyjd/qcy/201101/t20110105_231486.html)记新宫门、朝房遗存，[央广转载资料](https://travel.cnr.cn/list/20151015/t20151015_520158062.shtml)及[《皇家御苑》](https://szzy.7lue.cn/read/2c11c79ad281e8a627163939dc91e489/Text-chapter14.xhtml)均指向门外东西两侧，后者称各五间。大宫门自身有三、五间异说。[北京市文物部门报告门15](https://wwj.beijing.gov.cn/bjww/resource/cms/article/bjww_362762/10869859/2020092815400122305.pdf#page=82)所述五间悬山与园方卷棚歇山说亦有差异。0/27现为五间，屋面中部收圆，端部有山花与下坡，暂不改门顶。
+
+对比[原门外空地](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49396759933)，在X=678.11、720.61，Z=732.10试排两座相向朝房。借7号五间模型，单列三档实例和台阶、廊柱、墙体碰撞，保留内院7/107–109。位置、尺度、立面和顶式为游戏推定，未取得道光三十年原图或确切台基尺寸。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49398220127)通过。启动入园，按键分别登西、东前廊（高度约0.507），退回后各穿对应侧门并返回首页。查 site、high、office、porch，台阶下仍有草缝，西南、东南树冠遮挡部分斜视机位。
+

@@ -255,6 +255,8 @@ function openYingCorners(T,scene,unit){
 }
 // 大宫门外，东西相向。以现有门墙和散水为界试排，未占用门内原配殿。
 const waitingHalls={offset:21.25,z:732.10,scale:.68,base:.044};
+const officePorch=waitingHalls.offset-4.685*waitingHalls.scale;
+const officeHalf=10.49*waitingHalls.scale;
 function buildWaitingHalls(T,scene,units){
   // 借用五间配殿的三档几何，单列实例，保持原有房屋编号、矩阵和交互。
   const model=units[7],h=waitingHalls,ms=new Float32Array(32),ctr=[];
@@ -320,6 +322,7 @@ function qichunEntryHeight(x,z){
     if(dx<=moonSouth.half&&z>=entryWalk.hall&&z<entryWalk.steps)return .061;
   }
   if(dz>=6.92&&dz<=12.08&&dx<=16.2)return .061;
+  if(dx>=gate.side+1.8&&dx<=officePorch&&Math.abs(z-waitingHalls.z)<=officeHalf)return .061;
   if(dz>12.08&&dz<=17.32&&Math.abs(dx-gate.side)<=1.8)return .061;
   if(dz>1.255&&dz<6.92&&Math.abs(dx-gate.side)<=1.8)return .061;
   return null;
@@ -435,6 +438,20 @@ function buildQichunEntry(T,scene){
   // 影壁外侧散水接两端转道，南缘与整平后的坡脚交接。
   flagstones(0,11.50,32.4,1.16,36,2);
   for(const s of [-1,1]){
+    // 从朝房台明向内铺到门道，踏跺处收窄。中间留整块上阶石。
+    const start=waitingHalls.z-gate.z-officeHalf,end=start+2*officeHalf;
+    const stair=2.28*waitingHalls.scale,landing=waitingHalls.offset-6.09*waitingHalls.scale;
+    const center=waitingHalls.z-gate.z;
+    for(const [a,b,edge] of [[start,6.92,gate.side+1.8],[6.92,center-stair,16.2],
+      [center+stair,12.08,16.2],[12.08,end,gate.side+1.8]]){
+      const width=officePorch-edge;
+      flagstones(s*(edge+width/2),(a+b)/2,width,b-a,3,Math.ceil((b-a)/.68));
+      path.box(0x91897b,s*(officePorch-.079),.059,(a+b)/2,.158,.022,b-a-.012);
+    }
+    path.box(0xbeb6a6,s*(landing+16.2)/2,.038,center,landing-16.2,.046,stair*2);
+    for(const f of [-1,1]){
+      path.box(0x928a7b,s*(landing+16.2)/2,.061,center+f*(stair-.088),landing-16.2,.018,.176);
+    }
     flagstones(s*gate.side,14.70,3.6,5.24,4,8);
     for(const f of [-1,1])for(let j=0;j<4;j++){
       path.box(0x968f84,s*gate.side+f*1.72,.058,12.08+1.31*(j+.5),.16,.02,1.294);
