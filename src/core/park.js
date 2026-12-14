@@ -17,7 +17,7 @@ const qichunMoon={x:696.54,z:645.2,span:7.5,width:2.56,west:670,east:734,north:6
 // 既有两院轴线相差2.82。两头各留直段，在中间缓收，保留7/107原位置。
 const moonSouth={start:qichunMoon.z+qichunMoon.span,end:692.16,half:2.53};
 // 94/0 院坪。暂保留挡在中路的 7/107，依两侧净空布置绕行路。
-const entryWalk={half:1.6,turn:696.48};
+const entryWalk={half:1.6,turn:696.48,cross:710.60,depth:1.8,hall:707.19,steps:715.54};
 function moonRoadX(z){
   const t=Math.min(1,Math.max(0,(z-moonSouth.start-4)/(moonSouth.end-moonSouth.start-8)));
   return qichunMoon.x+(qichunEntry.x-qichunMoon.x)*t*t*(3-2*t);
@@ -258,6 +258,8 @@ function qichunEntryHeight(x,z){
   if(z>=moonSouth.end&&dz< -1.255){
     if(z<entryWalk.turn&&dx<=gate.side+entryWalk.half)return .061;
     if(Math.abs(dx-gate.side)<=entryWalk.half)return .061;
+    if(dx<gate.side&&Math.abs(z-entryWalk.cross)<=entryWalk.depth)return .061;
+    if(dx<=moonSouth.half&&z>=entryWalk.hall&&z<entryWalk.steps)return .061;
   }
   if(dz>=6.92&&dz<=10.92&&dx<=16.2)return .061;
   if(dz>1.255&&dz<6.92&&Math.abs(dx-gate.side)<=1.8)return .061;
@@ -340,12 +342,28 @@ function buildQichunEntry(T,scene){
   const top=moonSouth.end-gate.z,turn=entryWalk.turn-gate.z;
   const run=-1.255-turn,middle=(turn+top)/2;
   flagstones(0,middle,2*outer,turn-top,44,6);
+  // 0/27 北踏跺和 7/107 南踏跺之间，横向留出转入夹道的两处路口。
+  const {cross,depth,hall,steps}=entryWalk;
+  const north=cross-depth,south=cross+depth,axis=moonSouth.half;
+  const branch=gate.side-half-axis;
+  flagstones(0,(steps+hall)/2-gate.z,2*axis,steps-hall,6,13);
   for(const s of [-1,1]){
+    flagstones(s*(axis+branch/2),cross-gate.z,branch,2*depth,14,5);
+    for(const [a,b] of [[hall,north],[south,steps]]){
+      path.box(0x968f84,s*(axis-.078),.058,(a+b)/2-gate.z,.156,.02,b-a);
+    }
+    for(const f of [-1,1]){
+      path.box(0x968f84,s*(axis+branch/2),.058,cross-gate.z+f*(depth-.078),branch,.02,.156);
+    }
     const x=s*gate.side;
     flagstones(x,turn+run/2,2*half,run,4,35);
     for(const f of [-1,1]){
-      for(let j=0;j<14;j++){
-        path.box(0x968f84,x+f*(half-.078),.058,turn+(j+.5)*run/14,.156,.02,run/14-.018);
+      const spans=s===f?[[turn,turn+run]]:[[turn,north-gate.z],[south-gate.z,turn+run]];
+      for(const [a,b] of spans){
+        const n=Math.ceil((b-a)/1.8),step=(b-a)/n;
+        for(let j=0;j<n;j++){
+          path.box(0x968f84,x+f*(half-.078),.058,a+(j+.5)*step,.156,.02,step-.018);
+        }
       }
     }
     const len=outer-moonSouth.half;

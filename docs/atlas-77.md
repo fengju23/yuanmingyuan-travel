@@ -836,3 +836,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49389520883)通过。首测定位参数错误，修正脚本后重测。启动入园，按键从宫门院北缘沿中路疾跑过桥到北岸，返回首页。实测 X=697.95，依次经过 Z=693.30、652.79、636.65。对照轴线斜视、北岸回望、南路、院坪和俯视。
 
+### 绮春园 · 新宫门内两侧夹道
+
+嘉庆十四年后。[园方《迎晖殿》](https://www.yuanmingyuanpark.cn/cgll/zyjd/qcy/201101/t20110105_231486.html)记大宫门分设左右门、各有通行用途。对照[前版院坪和北端](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49389520883)，将两门踏石向北接入7/107与7/108、109之间的空地，至北侧横接月河南路。沿路分缝、收边，同步脚下高度。保留三座原建筑。夹道与横路按现有净空推定，未从图档确认具体走法或朝房位置。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49391874084)通过。启动入园，分别从 X=685.12、713.60，Z=726 按键穿门、绕行至 Z≈694.49，再转中路至 Z≈689.04，返回首页。核对两侧、俯视、横路与回望。
+

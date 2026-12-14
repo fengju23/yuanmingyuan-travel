@@ -63,33 +63,37 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    for(const side of [-1,1]){
-      const x=699.36+side*14.24;
-      await place(x,726);
-      const turn=await walk("w",695.1);
-      assert(Math.abs(turn[0]-x)<.3&&turn[2]>692.16);
-      await walk(side>0?"a":"d",699.36+side*.72);
-      const end=await walk("w",689.8);
-      await page.keyboard.up("Shift");
-      assert(Math.abs(end[0]-699.36)<2.45&&end[2]<690);
-    }
-    console.log("PASS Windows Chrome: both side gates round the hall to the river approach");
+    await place(699.36,729.7);
+    const inside=await walk("w",711.3);
+    assert(inside[2]>708.8&&Math.abs(inside[0]-699.36)<.25);
+    const east=await walk("d",712.92);
+    assert(east[0]<715.2);
+    const north=await walk("w",695.1);
+    assert(north[2]>692.16);
+    const mid=await walk("a",698.67);
+    assert(mid[0]>696.9);
+    const bank=await walk("w",636.9);
+    await page.keyboard.up("Shift");
+    assert(Math.abs(bank[0]-696.54)<2.4&&bank[2]<637);
+    console.log("PASS Windows Chrome: main gate via east passage and stone bridge to the north bank");
     for(const [name,...coords] of [
       ["site",699.36,116,747.08,699.36,0,682.08],
-      ["outer",699.36,15,681,699.36,2,708],
       ["top",699.36,51,713,699.36,0,709],
-      ["west",685.12,2.1,723.6,685.12,1,701],
-      ["east",713.6,3,714,713.6,1,699],
-      ["turn",683.7,3,694.32,702,1,694.32],
-      ["front",699.36,9,739,699.36,2,720],
-      ["gate",699.36,2,727,699.36,1,709]
+      ["court",699.36,2.6,718.3,699.36,0,709],
+      ["cross",685.12,2.3,710.6,711,1,710.6],
+      ["side",712,5,705,699,0,712],
+      ["gate",699.36,2,727,699.36,1,709],
+      ["screen",698,4.4,748,699.36,2,731],
+      ["end",716,4,736,706,2.6,732.1],
+      ["high",699.36,26,747,699,0,730],
+      ["roof",718,11,732,699,5,722]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: both side gates round the hall to the river approach, return to title");
+    console.log("PASS: main gate via east passage and stone bridge to the north bank, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;
