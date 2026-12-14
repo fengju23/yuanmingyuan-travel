@@ -88,6 +88,36 @@ function qichunMoonTrees(d,land){
 function moonBridgeLevel(z){
   return .065+.54*Math.max(0,1-(z/qichunMoon.span)**2);
 }
+// 0/29 南踏跺外沿约 Z=629.15，宽 6.58。束窄到桥面，桥头不另起台阶。
+const moonApron={start:629.14,end:qichunMoon.z-qichunMoon.span};
+function apronHalf(z){
+  const t=Math.min(1,Math.max(0,(z-moonApron.start)/3.15));
+  return 3.29-(3.29-qichunMoon.width)*t*t*(3-2*t);
+}
+function buildMoonApron(T,scene){
+  const root=new T.Group(),b=qichunMoon;
+  root.name='绮春园 · 月河北桥头';root.position.set(b.x,0,moonApron.start);scene.add(root);
+  const {box,finish}=courtBuilder(T,root);
+  const n=12,d=(moonApron.end-moonApron.start)/n;
+  const tones=[0xbdb4a6,0xc6bcac,0xc3b9aa,0xb8afa3];
+  for(let j=0;j<n;j++){
+    const z=d*(j+.5),w=apronHalf(z+moonApron.start);
+    const run=(w-.238)/2;
+    box(0x80796f,0,.006,z,w*2,.082,d);
+    for(let i=0;i<4;i++){
+      const x=(i-1.5)*run;
+      box(tones[(i*3+j+i*j)%4],x,.054,z,run-.014,.022,d-.013);
+    }
+    for(const s of [-1,1]){
+      const taper=apronHalf(moonApron.start+(j+1)*d)-apronHalf(moonApron.start+j*d);
+      box(0x9e968b,s*(w-.114),.023,z,.229,.11,Math.hypot(d,taper)+.008,0,s*Math.atan2(taper,d));
+    }
+  }
+  for(const s of [-1,1]){
+    box(0xafa597,s*(b.width-.102),.074,moonApron.end-moonApron.start-.263,.31,.17,.526);
+  }
+  finish();
+}
 function buildMoonBridge(T,scene){
   const root=new T.Group(),b=qichunMoon;
   root.name='绮春园 · 月河石桥';root.position.set(b.x,0,b.z);scene.add(root);
@@ -108,6 +138,7 @@ function buildMoonBridge(T,scene){
 }
 function qichunEntryHeight(x,z){
   const b=qichunMoon;
+  if(z>=moonApron.start&&z<moonApron.end&&Math.abs(x-b.x)<=apronHalf(z))return .065;
   if(Math.abs(z-b.z)<=b.span&&Math.abs(x-b.x)<b.width+.12){
     return moonBridgeLevel(z-b.z)+(Math.abs(x-b.x)>b.width-.13 ? .21 : 0);
   }
@@ -808,6 +839,7 @@ function re(j,W,me,le,xe){let Me=(me-6)*i/24,Se=Math.sin(Me),G=o(-.17,.15,Se),oe
       clearGardenBanks(d);
       qichunMoonTrees(d,c);
       buildMoonBridge(Mr,s);
+      buildMoonApron(Mr,s);
       // 门前中线留出望向影壁的空隙，保留原松并按东坡地面重新落根。
       for(const tree of d.pine||[]){
         if(Math.abs(tree[0]-qichunEntry.x)<.05&&Math.abs(tree[1]+741.66)<.05){
