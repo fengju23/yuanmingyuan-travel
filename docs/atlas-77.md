@@ -684,3 +684,11 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49357575832)通过。进入海晏堂、开合水钟、起停游览并返回。另查两端、楼间、台基、俯视及东西正面。代码采样检查南北环路、两侧东阶各上行和下行36级及下层通道。
 
+### 十一间楼中段屋面和两翼屋脊
+
+乾隆时期[图50西面](https://commons.wikimedia.org/wiki/File:圆明园铜版画册-8.jpg)、图51北面与图53南面并看，结合[水法研究图3、4与相邻说明](https://www.thepaper.cn/newsDetail_forward_25106980)，十一间楼两层，屋顶中间三段作两坡，两端作四坡。去掉现有两翼多出的一层小窗和叠顶，让中段屋脊接入两端四坡，补瓦垄、垂脊与短脊翻尾轮廓。保留中部女儿墙。
+
+屋面起坡、交接、釉色及脊饰细部为比例推定，未据现代复原图认定历史色值。两翼阳台和端面壁心另核。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49358831163)通过。进入海晏堂、操作水钟、起停登阶、返回首页。另查西面、南北端面、屋脊近景、俯视与背面。
+
