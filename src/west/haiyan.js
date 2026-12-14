@@ -255,7 +255,7 @@ function buildHaiyan(T,root){
       return v(-20.58,4.88+r*sin(a),s*(2.01-r*cos(a)));
     },.049,white);
     for(let j=0;j<3;j++){
-      bead(-20.54,4.94+j*.126,s*(1.56-j*.13),.089,.105,.25,s*(.37+j*.16));
+      bead(-20.54,4.94+j*.126,s*(1.56-j*.13),.089,.105,.25,stone,s*(.37+j*.16));
     }
   }
   const {mouth,spill,basin}=haiyanSpring;
