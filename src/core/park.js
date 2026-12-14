@@ -247,6 +247,36 @@ function addMoonVault(T,root){
       panel(l,h,top(h),top(l),0x91897e);
     }
   }
+  // 券肩石逐层交错，内缘随券背收分。上沿贴桥面侧石，不侵入水口。
+  const outer=radius+thickness,foot=outer*Math.sin(angle);
+  for(const side of [-1,1])for(const end of [-1,1]){
+    const level=z=>moonBridgeLevel(z)-.102;
+    const low=z=>z<foot?center+Math.sqrt(outer*outer-z*z):spring;
+    const xyz=(x,y,z)=>[side*x,y,end*z];
+    for(let i=0;i<32;i++){
+      const l=i*.234,r=l+.234;
+      panel(xyz(2.625,low(l)-.05,l),xyz(2.625,level(l),l),
+        xyz(2.625,level(r),r),xyz(2.625,low(r)-.05,r),0x726d64);
+    }
+    for(let row=0;row<6;row++){
+      const y=.468-row*.235;
+      for(let col=0;col<9;col++){
+        const start=(col-(row%2)*.5)*.956;
+        const left=Math.max(0,start+.008),right=Math.min(7.47,start+.948);
+        if(left>=right)continue;
+        // 近平分点切片使灰缝在弧线上连续。
+        const color=[0xada598,0xa69e90,0xb3aa9d,0xaba396][(row*3+col)%4];
+        for(let n=0;n<8;n++){
+          const a=left+(right-left)*n/8,b=a+(right-left)/8;
+          const high=z=>Math.min(y,level(z));
+          const bottom=z=>Math.min(high(z),Math.max(low(z)-.012,y-.219));
+          if(bottom(a)>=high(a)&&bottom(b)>=high(b))continue;
+          panel(xyz(2.637,bottom(a),a),xyz(2.637,high(a),a),
+            xyz(2.637,high(b),b),xyz(2.637,bottom(b),b),color);
+        }
+      }
+    }
+  }
   const geometry=new T.BufferGeometry();
   geometry.setAttribute('position',new T.Float32BufferAttribute(positions,3));
   geometry.setAttribute('color',new T.Float32BufferAttribute(colors,3));
@@ -268,7 +298,16 @@ function buildMoonBridge(T,scene){
     for(const s of [-1,1])box(0xada696,s*b.width,y+.041,z,.247,.332,step+.011,tilt);
   }
   for(const s of [-1,1]){
-    box(0x908b83,0,-.865,s*5.62,5.32,1.81,3.46);
+    box(0x908b83,0,-.865,s*5.62,5.22,1.81,3.46);
+    // 台脚向岸坡斜收，顶面保持低于桥面。
+    for(const side of [-1,1]){
+      for(let j=0;j<6;j++){
+        const len=1.91+.108*j;
+        box(j%2?0x989085:0xa69e92,side*(2.94+.014*j),-.142-j*.243,
+          s*(4.47+len*.47),.46+.026*j,.235,len,0,side*s*.397);
+      }
+      box(0xbab2a4,side*2.94,.004,s*5.37,.503,.078,1.96,0,side*s*.397);
+    }
     for(let j=0;j<4;j++)box(j%2?0x9e978b:0xb3ab9c,0,-.762-.25*j,s*3.89,5.4,.245,.31);
   }
   addMoonVault(T,root);

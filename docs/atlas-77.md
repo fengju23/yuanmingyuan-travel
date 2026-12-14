@@ -890,3 +890,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49403532886)通过。启动入园，按键从南岸 Z=654.60 过桥顶（高度约0.605）至北岸 Z≈636.17，返回首页。复核 east、west、low、bank、deck，券腹可见，桥台与两岸交界仍需收口。
 
+### 绮春园 · 石桥券肩与台脚
+
+沿用嘉庆十四年以后门区的[一孔石券桥推定](https://www.sohu.com/a/205841450_717218)。[前版 west、bank](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49403532886)可见方台突出、券肩平直。以券背弧线和桥面下缘裁切两侧石层，错开竖缝，四角台脚斜入岸坡。分层、缝宽及斜收做法为游戏拟合，目录没有提供砌筑详图。保留水口和行走高度。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49404668373)通过。启动入园，X=698.41 沿桥东侧从北岸 Z=635.60 按键过桥到南岸 Z≈654.57，返回首页。对照 east、west、abut、low、bank。另查迎晖殿后 hill、outer，现院墙与北坡之间缺乏可据以定位中和堂的原图。
+
