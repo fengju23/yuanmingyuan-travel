@@ -63,30 +63,30 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(473.76,671.5);
-    const hall=await walk("w",662.6);
-    assert(Math.abs(hall[1]-.8)<.15);
-    const end=await walk("w",651.9);
+    await place(473.76,651);
+    const hall=await walk("w",639.2);
+    assert(Math.abs(hall[1]-1.12)<.12);
+    const end=await walk("s",650.2);
     await page.keyboard.up("Shift");
-    assert(end[2]<652&&Math.abs(end[0]-473.76)<.25&&end[1]<.19);
-    console.log("PASS Windows Chrome: five bay Tianwang Hall steps and central passage");
+    assert(end[1]<.15);
+    console.log("PASS Windows Chrome: seven bay Sansheng Hall stair and return");
     for(const [name,...coords] of [
-      ["axis",473.76,3.1,682,473.76,2,661],
-      ["side",456,6.8,674,474,3,661],
-      ["rear",478,3,645,474,3,661],
-      ["window",471,2.6,669,466,3,665],
-      ["inside",473.76,2.8,666,473.76,2.6,655],
-      ["front",473.76,36,699,473.76,0,677],
-      ["court",473.76,48,680,473.76,0,653],
+      ["axis",473.76,4,654,473.76,4,637],
       ["map",473.76,108,651,473.76,0,637],
-      ["tower",456,7,657,473,4,683]
+      ["court",473.76,48,680,473.76,0,653],
+      ["face",464,7.8,655,473,4,638],
+      ["side",454,9,651,474,4,637],
+      ["rear",470,4,613,474,3.5,637],
+      ["over",466,36,620,474,0,636],
+      ["through",473.76,3.4,644,473.76,3,626],
+      ["north",459,5,629,475,3,597]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: five bay Tianwang Hall steps and central passage, return to title");
+    console.log("PASS: seven bay Sansheng Hall stair and return, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;
