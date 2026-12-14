@@ -220,11 +220,42 @@ function buildHaiyan(T,root){
     const r=t*(1+.036*rib*t);
     return v(basin[0]+1.66*r*back,spill[1]-.34+(.34+height)*t*t,2.81*r*sin(a));
   }
+  // Impact rings and a faster tongue of water run to the same low lip as the spill jets.
+  const shellWater=new T.ShaderMaterial({
+    side:T.DoubleSide,
+    uniforms:{impact:{value:v(...basin)},outlet:{value:v(...spill)},time:{value:0},night:{value:0}},
+    vertexShader:`
+      uniform vec3 impact;
+      varying vec2 offset;
+      void main(){
+        offset=position.xz-impact.xz;
+        gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
+      }`,
+    fragmentShader:`
+      uniform vec3 impact,outlet;
+      uniform float time,night;
+      varying vec2 offset;
+      void main(){
+        vec2 axis=outlet.xz-impact.xz;
+        float u=dot(offset,axis)/dot(axis,axis);
+        float z=offset.y, d=length(offset);
+        float eddy=sin(z*23.+time*2.)*sin(offset.x*16.-time*3.);
+        float wave=cos(29.*d-6.*time+.64*eddy+sin(7.*z+time));
+        float glint=pow(max(0.,wave),7.)*(.2+.8*exp(-1.8*d));
+        float current=smoothstep(.05,.94,u)*(1.-smoothstep(.15,.47,abs(z+.026*eddy)));
+        float foam=(1.-smoothstep(.09,.36,d+.038*eddy))*(.82+.16*eddy);
+        vec3 water=mix(vec3(.036,.19,.21),vec3(.17,.49,.47),.52+.18*wave+.27*eddy+.21*u);
+        water=mix(water,vec3(.79,.96,1.),clamp(foam+.63*glint+current*(.58+.25*eddy),0.,1.));
+        gl_FragColor=vec4(water*mix(vec3(1.),vec3(.23,.36,.54),night),1.);
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment>
+      }`
+  });
   // Outer and inner faces share one scalloped rim. The lowest flute is the outlet.
   for(let i=0;i<108;i++){
     const a=turn*i/108,b=turn*(i+1)/108;
     const center=v(...basin);
-    quad(center,shellPoint(b),shellPoint((a+b)/2),shellPoint(a),0x68aaac,frost);
+    quad(center,shellPoint(b),shellPoint((a+b)/2),shellPoint(a),0,shellWater);
     for(let k=0;k<8;k++){
       const t=k/8,u=(k+1)/8;
       const A=shellPoint(a,t),B=shellPoint(a,u),C=shellPoint(b,u),D=shellPoint(b,t);
@@ -236,13 +267,29 @@ function buildHaiyan(T,root){
       if(k===7)quad(B,C,shellPoint(b,u),shellPoint(a,u),edge);
     }
   }
-  for(let row=0;row<3;row++){
-    for(let j=-4;j<=4;j++){
-      const a=1.82*j+row*2.24,k=abs(j)/4;
-      const x=-21.73-row*1.34+.26*sin(a)+k*.34;
-      const y=1.25-.28*row+.12*cos(a);
-      bead(x,y,j*.78+.092*sin(a),1.04+.17*cos(a),.66+.14*sin(a)+k*.27,
-        .64+.12*cos(a),[ash,0xb9ad9a,0x918880,shade][(row+j+4)%4],a*.43);
+  // 图50。壳下石群两肩斜收，近水处露出错列的小峰，中央留跌水口。
+  function crag(x,z,h,w,phase){
+    const ring=(k,rise,scale)=>{
+      const a=turn*k/7+phase, r=w*scale*(1+.19*sin(3*a+phase));
+      return v(x+r*cos(a)+rise*w*.32*sin(phase),
+        .48+h*rise*(1+.13*cos(2*a+phase)),z+.81*r*sin(a)+rise*w*.25*cos(phase));
+    };
+    const peak=v(x+.29*w*sin(phase),.48+h,z+.31*w*cos(phase));
+    for(let k=0;k<7;k++){
+      const a=ring(k,0,1.18),b=ring(k+1,0,1.18),c=ring(k,.59,.92),d=ring(k+1,.59,.92);
+      const e=ring(k,.86,.49),f=ring(k+1,.86,.49);
+      quad(a,c,d,b,0x797970);
+      quad(c,e,f,d,sin(phase+k)>.2?0xbab3a2:0x9e9889);
+      quad(e,peak,peak,f,cos(phase)>.1?0xd6cbb1:0xbdb59f);
+    }
+  }
+  for(let row=0;row<5;row++){
+    for(let j=-6;j<=6;j++){
+      const phase=1.82*j+row*2.24+sin(4*j-row),z=j*.596+.13*sin(phase);
+      const shoulder=abs(z)/3.7,front=row/4;
+      const x=-21.33-3.66*front+.18*cos(phase)+.45*shoulder;
+      const h=.43+1.14*(1-front*.85)*(1-shoulder**2)+.19*sin(phase);
+      crag(x,z,abs(z)<.74&&row>=3?.43:h,.62+.11*cos(phase),phase);
     }
   }
   rail(v(-20.07,top,-4.96),v(-20.07,top,4.96),21);
@@ -606,6 +653,8 @@ function buildHaiyan(T,root){
   }
   let last=-1;
   function update(t=0,season=0,night=0){
+    shellWater.uniforms.time.value=t;
+    shellWater.uniforms.night.value=night;
     const winter=season===3;
     if(last!==season){
       const colors=[[0xffc3be,0xcd644a,0xffecd2],[0xf9974d,0xcb4264,0xffd979],[0xfab844,0xdda03e,0xf06525],[0xf1efeb,0xf2f0e8,0xfcfafa]][season];
