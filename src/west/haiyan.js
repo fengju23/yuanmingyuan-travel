@@ -546,11 +546,49 @@ function buildHaiyan(T,root){
       shell(front-.792,11.114,u,.483);
     }
   }
+  // 图50：两翼与中央三间之间，各有两扇方格窗。双弧窗眉独立于窗框。
+  function pairedWindow(z){
+    const at=(u,y,d)=>v(front-d,y,z+u);
+    box(front-.104,8.951,z,.251,4.51,2.116,white);
+    box(front-.251,8.951,z,.086,4.184,1.794,blue);
+    for(let i=-2;i<=2;i++)box(front-.325,8.951,z+.301*i,.053,4.2,.039,brass);
+    for(let j=-6;j<=6;j++)box(front-.328,8.951+j*.302,z,.06,.041,1.818,amber);
+    for(const y of [6.816,11.143])box(front-.229,y,z,.448,.145,2.275,stone);
+    const scrollEnd=(u,h,k,dir)=>curve(14,t=>{
+      const a=turn*t*1.18,r=.182*(1-.81*t);
+      return at(u+k*r*cos(a),h+dir*r*sin(a),.456);
+    },.051,white);
+    for(const k of sides){
+      curve(20,t=>at(k*(.221+1.243*sin(t*half)),11.20+1.037*cos(t*half)**1.55,.437),.105,white);
+      curve(20,t=>at(k*(.223+1.226*sin(t*half)),11.20+1.045*cos(t*half)**1.55,.537),.023,shade);
+      scrollEnd(.217*k,12.056,k,1);
+      scrollEnd(1.282*k,11.207,k,-1);
+      curve(20,t=>at(k*(.821*t+.098*sin(3*PI*t)),11.878-.59*t,.268),.046,stone);
+      for(let j=0;j<3;j++){
+        const q=at(k*(.269+j*.235),11.84-.202*j,.267);
+        bead(q.x,q.y,q.z,.057,.123,.069,white,-k*.48);
+      }
+    }
+    bead(front-.32,11.581,z,.136,.24,.105,brass);
+  }
+  function westPier(z,plane){
+    box(plane-.19,9.225,z,.381,6.14,.514,stone);
+    for(let j=0;j<4;j++){
+      const y=6.24+j*1.51;
+      box(plane-.326,y,z,.488,.176,.71,white);
+      for(const k of [-1,0,1])box(plane-.401,y+.694,z+.139*k,.117,1.079,.073,edge);
+      curve(10,t=>v(plane-.45,y+1.177+.173*sin(PI*t),z+.195*cos(PI*t)),.046,white);
+    }
+    for(const k of sides)curve(12,t=>{
+      const r=.164-.115*t;
+      return v(plane-.48,12.083+r*sin(turn*t),z+k*(.156+r*cos(turn*t)));
+    },.048,stone);
+  }
   for(const s of sides){
     wing(s);
     for(let i=0;i<2;i++){
       let z=s*(8.61+i*4.06);
-      windowBay(-12.01,6.769,z,2.24,4.26);
+      pairedWindow(z);
       windowBay(-12.01,1.12,z,1.82,2.975,false);
       box(-12.224,6.31,z,.165,.482,3.13,teal);
       facing(-12.314,6.308,z,3.08,.45,scroll);
@@ -560,7 +598,19 @@ function buildHaiyan(T,root){
       if(i===3){
         for(const f of sides)curve(22,t=>v(front-.709,7.46+3.41*t,z+f*.48*sin(turn*t)),.073,white);
         for(const y of [7.46,9.165,10.87])bead(front-.731,y,z,.159,.224,.171,brass);
-      }else col(i>1?front-.772:front-.348,z,5.641,6.738,i>1?.271:.375);
+      }else if(i===1){
+        box(front-.22,9.12,z,.408,5.84,.58,stone);
+        for(const y of [6.34,10.894,11.201])box(front-.31,y,z,.569,.192,1.048,white);
+        for(const k of sides)curve(16,t=>{
+          const r=.224-.16*t;
+          return v(front-.56,10.57+r*sin(turn*t),z+k*(.318+r*cos(turn*t)));
+        },.062,white);
+        peg(front-.282,11.82,z,.219,.915,edge,'base');
+      }else{
+        const projection=i===0?.132:.463;
+        box(front-projection/2,9.214,z,projection,6.236,1.264,edge);
+        for(const k of sides)westPier(z+.344*k,front-projection);
+      }
       box(-12.25,2.835,z,.869,4.916,.9,stone);
       for(let k=1;k<8;k++)box(-12.32,.397+k*.547,z,.807,.036,.903,shade);
       box(-12.429,4.723,z,.822,.189,1.27,white);

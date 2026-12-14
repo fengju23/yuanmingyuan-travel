@@ -708,3 +708,11 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49361934619)通过。进入海晏堂、操控水钟、起停登阶并返回首页。核对西面、柱廊、栏杆与门扇近景、端面、阶旁俯视及两翼斜视。
 
+### 图50 西面中央三间
+
+乾隆时期[西面铜版画](https://commons.wikimedia.org/wiki/File:圆明园铜版画册-8.jpg)中央方口双扇门旁为两扇格窗，门楣上方有束腰轮廓。参考[水法研究图3、4](https://www.thepaper.cn/newsDetail_forward_25106980)，改门框、花饰门扇、两侧圆柱、格窗及檐上贝壳与卷草。图中部位以图50的西面视向为准。
+
+[发掘简报印刷页88](https://wwj.beijing.gov.cn/bjww/resource/cms/article/362762/659344/2018100814164098875.pdf#page=94)提到乾隆四十六年悬匾。未找到将原模型大横匾定位于图50门楣正中的依据，故撤去该处横匾，不推断历史上未悬匾。游戏景名与交互保留。门扇材质、雕饰深度、花纹与釉色为推定。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49362940913)通过。进入海晏堂、操作水钟、起停登阶、返回首页。另查门口、门楣、侧面檐线、中轴与西面整体。
+

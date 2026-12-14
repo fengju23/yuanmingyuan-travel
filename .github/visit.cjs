@@ -52,11 +52,11 @@ const assert = require("node:assert/strict");
     await visit("qa.html");
     for(const [name,...coords] of [
       ["west",-56,7.8,0,-22,5.45,0],
-      ["door",-21.7,8.6,0,-13,8.75,0],
-      ["crest",-22.3,14.5,0,-13,14.7,0],
+      ["northpair",-20,9.7,-10.64,-12,9.45,-10.64],
+      ["southpair",-20,10,10.64,-12,9.45,10.64],
       ["balcony",-23,9.5,18.76,-12,8.66,18.76],
       ["axis",-37,8,0,-13,9,0],
-      ["cornice",-19,15.8,-11,-13,13,0],
+      ["trim",-17,12.4,-11,-12,11.51,-10.64],
       ["wing",-24,5.5,26,-12,6.8,18.7]
     ]){
       const img=await page.evaluate(c=>window.viewCourt(...c),coords);
@@ -65,7 +65,7 @@ const assert = require("node:assert/strict");
     }
     await home();
     assert.deepEqual(errors,[]);
-    console.log("PASS: west, door, crest, balcony, axis, cornice and wing, return to title");
+    console.log("PASS: west, paired windows, balcony, axis, mouldings and wing, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;
