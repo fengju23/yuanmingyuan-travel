@@ -901,3 +901,30 @@ function fitEastTerrace39(T,units,scene){
   scene.add(deck);
   t.ready=true;
 }
+
+// 第 118 页右侧，坊亭间疏松、亭东高树、入水处短石岸。
+// 各植点使用游戏原地形高程。石台、东西通道和六角听荷亭都在种植范围之外。
+function plantEastBank39(forest,land){
+  if(!eastTerrace39.ready)return;
+  const clusters=[
+    ['pine',-309.8,-50.2,1.8,.76,.85],
+    ['pine',-307.3,-62.4,4.3,.92,1.04],
+    ['pine',-313.1,-45.3,.3,.59,.67],
+    ['elm',-277.8,-56.3,2.2,1.14,1.26],
+    ['elm',-272.6,-52.1,.7,.94,1.03],
+    ['elm',-277.2,-46.8,5.2,.82,.91],
+    ['rock',-312.7,-41.2,1.2,.59,.55],
+    ['rock',-311.3,-42.1,.4,.83,.69],
+    ['rock',-309.6,-42.8,2.8,.57,.41],
+    ['rock',-305.6,-43.6,4.4,.68,.52],
+    ['rock',-304.5,-43.4,5.7,.46,.38],
+    ['rock',-287.1,-45.4,2.4,.51,.44],
+    ['rock',-286.5,-44.2,3.1,.76,.61],
+    ['rock',-285.1,-43,1.7,.49,.38]
+  ];
+  for(const [kind,x,z,angle,width,height] of clusters){
+    const y=land(x,z);
+    if(y<=-.65||!forest[kind])continue;
+    forest[kind].push([x,-z,y-.11,angle,width,height]);
+  }
+}

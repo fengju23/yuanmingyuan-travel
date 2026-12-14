@@ -1,0 +1,30 @@
+name: Windows garden check
+on:
+  push:
+    branches: [ci/windows-quyuan]
+permissions:
+  contents: read
+concurrency:
+  group: windows-quyuan
+  cancel-in-progress: false
+jobs:
+  visit:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build existing game
+        run: python tools/offline.py
+      - name: Install browser test library
+        run: npm install --no-save --ignore-scripts --no-audit --no-fund playwright-core@1.56.1
+      - name: Visit Quyuan in Chrome
+        run: node .github/visit.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: windows-views
+          path: dist/qa-*.jpg
+          retention-days: 5
+          if-no-files-found: warn
