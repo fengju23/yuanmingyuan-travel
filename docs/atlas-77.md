@@ -848,3 +848,11 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49393284675)通过。启动入园，从正门外 (699.36,729.70) 连续按键穿正门，Z≈710.73向东，转北绕过7/107，再折回中路越桥至北岸 (698.27,636.51)，返回首页。查 top、court、cross，斜视 side 被近檐遮挡。
 
+### 绮春园 · 新宫门影壁的比例与歇山顶
+
+以嘉庆十四年以后的门区为目标，参照[故宫刊文第36页第2项](https://www.dpm.org.cn/Uploads/File/pdf/d8/5a/79/d85a79b098696a8d82315eb2f77cbbed.pdf)所引同治粘修尺寸（长、厚、通高之比为91.5∶5.5∶13.4）和样100-2-2图注。保留原基座总长23.30游戏单位，据此收低墙身，重分须弥座层次，以灰瓦歇山、山花和四条斜脊替换[前版两坡顶](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49393284675)。同步调整碰撞范围。
+
+引文所附图18、21是圆明园大影壁复原，未套用其尺寸。厚按基座宽理解，分层、色彩、坡度、退距为推定。同治修缮数据不能直接证明嘉庆原状。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49395516212)通过。启动入园，按键分别通过东西两端，正中向北在Z≈732.99止步，返回首页。查 screen、end、gable、frontal，南侧旧土坡和树木仍有遮挡。
+
