@@ -692,3 +692,66 @@ function bankLevel39(x,u){
   return bank-(bank+3)*Math.max(0,(Math.abs(u)-.67)/.33)**1.45
     -10*Math.max(0,1-Math.min(x-512,944-x)/20)
 }
+
+// 图三十九。以原桥模型为基准，保留原有桥面、桥洞和通行判定。
+function fitQuyuanBridge39(T,units,scene,trees){
+  const bridge=units[56];
+  if(!bridge?.lods[2]?.name.includes('九孔青石券体'))return;
+  const group=new T.Group();
+  group.name='曲院风荷｜金鳌玉蝀桥';
+  group.position.fromArray(bridge.ms,12);
+  scene.add(group);
+
+  // 原植点按东西、北向记录。只退让挤入两座坊侧檐的松树。
+  for(const pine of trees.pine||[]){
+    const x=Math.abs(pine[0]-group.position.x), north=pine[1]+group.position.z;
+    const offset=Math.abs(north);
+    if((Math.abs(x-45)<.1 && Math.abs(offset-6)<.1)||
+       (Math.abs(x-51)<.1 && Math.abs(offset-8)<.1))pine[1]+=Math.sign(north)*4;
+  }
+  const board=new T.BoxGeometry(.08,1.65,2.89);
+  const edge=new T.MeshLambertMaterial({color:0x704422});
+  const face=new T.PlaneGeometry(2.86,1.62);
+  for(const [x,title] of [[-45.84,'金鰲'],[45.84,'玉蝀']]){
+    const ink=new T.MeshBasicMaterial({map:bridgePlaque39(T,title),toneMapped:false});
+    for(const side of [-1,1]){
+      const frame=new T.Mesh(board,edge), panel=new T.Mesh(face,ink);
+      frame.position.set(x+side*.275,6.109,0);
+      panel.position.set(x+side*.32,6.109,0);
+      panel.rotation.y=side*Math.PI/2;
+      panel.name=title;
+      group.add(frame,panel);
+    }
+  }
+}
+
+function bridgePlaque39(T,title){
+  const canvas=document.createElement('canvas');
+  canvas.width=1024; canvas.height=576;
+  const ctx=canvas.getContext('2d');
+  const lacquer=ctx.createRadialGradient(490,210,60,512,288,560);
+  lacquer.addColorStop(0,'#19454b'); lacquer.addColorStop(1,'#081f2b');
+  ctx.fillStyle=lacquer; ctx.fillRect(0,0,1024,576);
+  ctx.strokeStyle='#af803c';
+  for(const [margin,width] of [[10,18],[34,4],[49,3]]){
+    ctx.lineWidth=width;
+    ctx.strokeRect(margin,margin,1024-2*margin,576-2*margin);
+  }
+  for(const sx of [-1,1])for(const sy of [-1,1]){
+    ctx.save(); ctx.translate(sx<0?1024:0,sy<0?576:0); ctx.scale(sx,sy);
+    ctx.lineWidth=6; ctx.beginPath();
+    ctx.moveTo(48,151); ctx.lineTo(91,151); ctx.lineTo(91,91);
+    ctx.lineTo(151,91); ctx.lineTo(151,48); ctx.stroke();
+    ctx.strokeRect(66,66,50,50); ctx.restore();
+  }
+  const gold=ctx.createLinearGradient(0,95,0,472);
+  gold.addColorStop(0,'#ffeaa1'); gold.addColorStop(.65,'#edc56b'); gold.addColorStop(1,'#c48c39');
+  ctx.font='bold 350px KaiTi, STKaiti, SimSun, "Microsoft YaHei", serif';
+  ctx.textAlign='center'; ctx.textBaseline='middle';
+  ctx.fillStyle=gold; ctx.shadowColor='#040e10'; ctx.shadowOffsetY=8; ctx.shadowBlur=6;
+  // 两面均从观者右手起读。
+  [...title].forEach((ch,i)=>ctx.fillText(ch,705-i*386,295,350));
+  const texture=new T.CanvasTexture(canvas);
+  texture.colorSpace=T.SRGBColorSpace; texture.anisotropy=4;
+  return texture;
+}
