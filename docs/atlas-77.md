@@ -820,3 +820,11 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49386717420)通过。进入游园，分别在东、西角门外按键穿入院内后回首页。对照原 gate、inner、site 机位，另查侧门内外与屋檐。
 
+### 绮春园 · 角门与月河北桥头的接路
+
+嘉庆十四年以后的[二宫门及两侧角门](https://www.yuanmingyuanpark.cn/cgll/zyjd/qcy/201101/t20110105_231486.html)沿用上轮定位。对照[上轮实景](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49386717420)中门内外露草的路段，补门内至原院坪南缘（Z≈621.12）的两段短路。门外沿墙横接中路，随桥头铺面收分。东侧路基与草坡过渡同步调整，保留西湾水岸。
+
+两段接路用于衔接已经核实的门与桥，走向、材质和宽度按现有游园空间推定，未据此认定清代路面遗存。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49387875874)通过。启动、入园，从门外铺地分别穿过两门到原院坪后返回首页。核对门外、门内、正面及俯视机位。
+
