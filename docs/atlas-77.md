@@ -636,3 +636,11 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49345713351)通过。进入海晏堂、开合水钟、起步与停步、返回首页。另查东面正视、斜视、门前、俯视和西面。东阶上下行按代码采样，未用键盘逐级实走。
 
+### 图51、53 四角八角喷泉池
+
+[发掘简报图四下文](https://wwj.beijing.gov.cn/bjww/resource/cms/article/362762/659344/2018100814164098875.pdf#page=94)记载东西两条南北向水道分别连通四池，[遗址资料](https://collection.sina.com.cn/dfz/henan/yj/2016-10-12/doc-ifxwrhpm3018624.shtml)记为八角形。按乾隆时期[北面](https://commons.wikimedia.org/wiki/File:圆明园铜版画册-9.jpg)和[南面](https://commons.wikimedia.org/wiki/File:圆明园铜版画册-10.jpg)视向，东北、西南取双坐像夹树形，西北、东南取单坐像上方伞形水帘。坐像身份及材质未定，形体只作轮廓表达。
+
+池心在局部 X = 23.15、46.85 与 Z = ±14.9 的四处交点。池宽、喷流数和高度为近景推算，未将水道发掘长度当作池距。池沿、水面及通行边界共用八角轮廓。移开原有花坛与盆树，保留西面生肖水钟的开合逻辑。尚需核对南北中轴的圆形围栏、树阵和道路。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49347129492)通过。进入海晏堂、操控水钟、起停、返回首页。另查南北庭院、两式池心、俯视及西面。
+
