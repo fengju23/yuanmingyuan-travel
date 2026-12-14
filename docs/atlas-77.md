@@ -950,3 +950,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49416832010)通过。启动入园，沿轴从 Z653.30 上中阶至殿内 Z642.50、高1.12，核 axis、side、tile、map、plan、rear，返回首页。
 
+### 绮春园 · 三圣殿后抱厦与东西踏跺
+
+乾隆三十八年建寺后至咸丰十年前。据[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)殿后相连三间、[园方论文印刷页20](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=22)抱厦供观音的记述，补[前版 rear](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49416832010)北立面缺失的出厦。同一图上约宽49、进深20像素，游戏台明宽11.34、北缘 Z627.96。三间对齐正殿中三间，北面中间留实墙。屋顶交接与瓦色推定，未据此复制造像。两侧开口和七级踏跺供游园行走。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49417589000)通过。启动入园，沿 Z630.50 从 X464.10 登西阶，经抱厦高1.12，下东阶至 X483.07、高0.02，核 west、east、rear、over、tie、inside，返回首页。
+
