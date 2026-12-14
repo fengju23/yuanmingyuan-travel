@@ -169,11 +169,15 @@ function buildHaiyan(T,root){
   const path=(a,r,y,s)=>v(-17.5-cos(a)*r,y,s*(17.5-sin(a)*r));
   // 图51、53。西楼以东另起工字形蓄水楼。坐标仅适用于现有近景。
   const tankX=35,bay=2,blocks=[[-5,3,6.2],[0,7,4.7],[5,3,6.2]];
+  // 图51、53。角池沿两条南北向水道配对，池址为近景中的相对位置。
+  const cornerX=11.85,cornerZ=14.9,inner=1.84,outer=2.23;
   // 图52。每侧四跑，前两跑和后两跑各共用一处外平台。
   const flights=[1.55,6.55,2.95,6.55,1.55],runWidth=1.4,runEdge=i=>53.8-runWidth*i;
   const rise=.175,steps=9,runY=i=>floorY+i*steps*rise;
   function height(x,z,y=floorY){
     const b=abs(z);
+    const dx=abs(abs(x-tankX)-cornerX),dz=abs(b-cornerZ),limit=outer+.37;
+    if(dx<limit&&dz<limit&&dx+dz<limit*Math.SQRT2)return 30;
     // The top landing bridges the lower doorway. Keep the two walking levels separate.
     if(x>47.72&&x<49.26&&b<1.55&&y>5)return runY(4);
     if(x>=48.2&&x<=54.12&&b<8.28){
@@ -791,9 +795,70 @@ function buildHaiyan(T,root){
     }
   }
   eastStairs();
+  const pools=[],jets=[];
+  function cornerPool(x,z,s,tree){
+    // A common apothem fixes the joint between the eight coping stones and the water.
+    const point=(j,d,h)=>{
+      const a=(j+.5)*PI/4,r=d/cos(PI/8);
+      return v(x+r*cos(a),h,z+r*sin(a));
+    };
+    const rim=[];
+    for(let j=0;j<8;j++){
+      const p=point(j,inner+.015,.675);
+      rim.push([p.x,p.z]);
+      for(const [a,b,lo,hi,c] of [[inner,outer,.12,.27,shade],[inner,outer-.12,.27,.66,edge],
+        [inner,outer-.045,.66,.735,stone],[inner-.035,outer-.01,.735,.805,white]]){
+        const A=point(j,a,hi),B=point(j+1,a,hi),C=point(j+1,b,hi),D=point(j,b,hi);
+        quad(D,C,B,A,c);
+        quad(A,B,point(j+1,a,lo),point(j,a,lo),c);
+        quad(C,D,point(j,b,lo),point(j+1,b,lo),c);
+        if(hi===.805)line(A,D,.012,shade);
+      }
+    }
+    pools.push([x,z,1,1,rim]);
+    const bronze=0x537568,light=0x82a28a;
+    const pt=(u,y,d)=>v(x+u,y,z+s*d);
+    const limb=(a,b,r,c=bronze)=>line(pt(...a),pt(...b),r,c);
+    peg(x,.765,z,.52,.19,stone);
+    part('urn',bronze,x,.84,z,.6,.49,.6);
+    for(const f of sides){
+      curve(13,t=>pt(f*(.36+.18*cos(t*PI*1.5)),1.22+.22*sin(t*PI*1.5),.07),.056,light);
+    }
+    // Only the silhouettes are legible: two seats beside a tree, or one under a fan of water.
+    for(const u of tree?[-.41,.41]:[0]){
+      bead(x+u,1.55,z,.16,.265,.133,bronze);
+      bead(x+u,1.87,z,.135,.154,.142,light);
+      bead(x+u,1.84,z+s*.108,.098,.073,.078,bronze);
+      for(const f of sides){
+        const hand=u+f*.124,knee=u+f*.135;
+        limb([u,1.42,0],[knee,1.53,.19],.078);
+        limb([knee,1.53,.19],[knee,1.26,.22],.055);
+        limb([hand,1.68,0],[u+f*.25,1.61,.08],.049);
+        limb([u+f*.25,1.61,.08],[hand,1.87,.09],.042,light);
+      }
+    }
+    if(tree){
+      peg(x,2.09,z,.051,1.31,bronze);
+      for(let j=0;j<17;j++){
+        const a=j*2.4,h=2.07+j*.044,r=.47-.018*j;
+        const q=pt(r*cos(a),h+.21,r*sin(a));
+        line(pt(0,h,0),q,.024,light);
+        bead(q.x,q.y,q.z,.105,.174,.099,j%2?bronze:light,.7*sin(a));
+      }
+    }else{
+      peg(x,1.96,z-.13*s,.038,1.11,bronze);
+      bead(x,2.52,z-.13*s,.082,.12,.082,brass);
+    }
+    for(let j=0;j<8;j++){
+      const a=j*PI/4;
+      jets.push({kind:'corner',from:[x,tree?2.77:2.57,z-(tree?0:.13*s)],
+        to:[x+1.04*cos(a),.675,z+1.04*sin(a)],arc:tree?.73:.25,r:.024});
+    }
+  }
+  for(const s of sides)for(const f of sides)cornerPool(tankX+f*cornerX,s*cornerZ,s,s!==f);
   // Paired sunken parterres leave the water clock clear on the west side.
   const beds=[];
-  for(let s of sides)for(let [x,z,w,d]of [[-25,29,26,5.6],[2.5,29,20,5.6],[32,16,14,8],[32,29,14,5.6]]){
+  for(let s of sides)for(let [x,z,w,d]of [[-25,29,26,5.6],[2.5,29,20,5.6],[35,16,12,8],[32,29,14,5.6]]){
     z*=s;
     box(x,.165,z,w,.113,d,stone);
     box(x,.236,z,w-.39,.068,d-.39,0x514630);
@@ -841,6 +906,6 @@ function buildHaiyan(T,root){
     glass.emissiveIntensity=.056+night*(.922+.036*sin(t*1.57));
     sign.emissiveIntensity=.099+night*.922;fan.emissiveIntensity=.133+night*.891;scroll.emissiveIntensity=.073+night*.581;
   }
-  glass.emissiveMap=null;update();return {update,height};
+  glass.emissiveMap=null;update();return {update,height,pools,jets};
 }
 

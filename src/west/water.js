@@ -107,7 +107,7 @@ function imperialJets(T,root,jets,pools){
       // 保留圆形 UV 的波纹衰减，将三角扇的外围顶点贴合池壁内侧。
       for(let j=0;j<=rim.length;j++){
         const [u,v]=rim[j%rim.length];
-        surface.attributes.position.setXYZ(j+1,u-x,v,0);
+        surface.attributes.position.setXYZ(j+1,u-x,v-z,0);
       }
       surface.computeBoundingSphere();
     }
@@ -183,7 +183,8 @@ function fountainWorld(T){
     const light=new T.PointLight(0xffcb83,0,27,1.35);root.add(fill,light);
     const yard=westernTerrace(T,root,id===1);
     if(id===1){
-      const house=buildHaiyan(T,root),animals=zodiacCourt(T,root),water=imperialJets(T,root,animals.jets,[[-32,0,1,1,haiyanPool.rim]]);
+      const house=buildHaiyan(T,root),animals=zodiacCourt(T,root);
+      const water=imperialJets(T,root,animals.jets.concat(house.jets),[[-32,0,1,1,haiyanPool.rim],...house.pools]);
       hai={root,fill,light,yard,house,animals,water};
     }else{
       const falls=buildDashuifa(T,root),house=buildYuanying(T,root),water=imperialJets(T,root,falls.jets,[[0,5,11.13,8.12],[-16,10,4.45,4.45],[16,10,4.45,4.45]]);
@@ -245,7 +246,7 @@ function fountainWorld(T){
     if(id===1){
       w.light.position.set(-33,5,0);w.light.intensity=9+65*n;
       w.house.update(Kt,k,n);w.animals.highlight(sign,Kt,all);
-      w.water(Kt,dt,n,j=>+(j.kind==='shell'||all||j.id===sign),all?.32:0);
+      w.water(Kt,dt,n,j=>+(j.kind==='shell'||j.kind==='corner'||all||j.id===sign),all?.32:0);
       volume=Math.max(0,1-dist(x+34,z)/32)*(all?1:.66);
     }else{
       const indoor=covered(we.x,we.z);

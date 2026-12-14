@@ -628,3 +628,11 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49344106185)通过。进入海晏堂、开合水钟、起步登阶并停步、返回首页。另查南北立面、俯视、东面和西面机位。
 
+### 图52东面门与盘旋楼梯
+
+乾隆时期[东面铜版画](https://commons.wikimedia.org/wiki/File:圆明园铜版画册-18.jpg)表现出中间门道、两侧反复折返的石阶与上层入口。前引[发掘简报（印刷页89）](https://wwj.beijing.gov.cn/bjww/resource/cms/article/362762/659344/2018100814164098875.pdf#page=94)记楼梯通往水车房，门外路向东通大水法。这里仅做近景门前一段铺地，未推演整条道路。
+
+两侧各做四跑，上方平台跨过下层门前通道。每跑九级、级高 0.175 游戏单位及各平台宽度为配合现有楼高的推算，非遗址测值。门扇均关闭。行走高度与踏步共用参数，按人物高度区分平台上下。逐点检查两侧上下行各 36 级和底层通路。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49345713351)通过。进入海晏堂、开合水钟、起步与停步、返回首页。另查东面正视、斜视、门前、俯视和西面。东阶上下行按代码采样，未用键盘逐级实走。
+
