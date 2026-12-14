@@ -652,3 +652,11 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49348285284)通过。进入海晏堂、操控水钟、起停、返回首页。另查北面、南面、环栏近景、中轴、俯视及西面。
 
+### 图51、53 十一间楼东立面
+
+乾隆时期[北面](https://commons.wikimedia.org/wiki/File:圆明园铜版画册-9.jpg)右侧和[南面](https://commons.wikimedia.org/wiki/File:圆明园铜版画册-10.jpg)左侧斜见十一间楼背面。两侧都能辨认下层窄窗、上层长窗与弧形窗冠、成组的分节壁柱和高出檐线的三段弧形饰面。沿既有西面开间轴线整理背墙，调整墙脚通行边界，保留西面水钟与双阶。
+
+斜视图受树冠与连廊遮挡。下层遮挡处窗位、上层中门尺度、柱距与色彩为推定。既有楼体进深、两端山面与连廊仍须比对测绘，未据斜视图缩放整座楼。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49350685633)通过。进入海晏堂、开合水钟、起停、返回首页。首版实机近景见青色檐线穿过弧形饰面，外移收边后复测。另查背立面两端、檐上近景、南北庭院与西面。
+

@@ -206,7 +206,7 @@ function buildHaiyan(T,root){
       if(dx<count*bay/2+.46 && b<depth+.49)return 30;
       if(dx<1.08 && b<depth+1.02)return 30;
     }
-    if(x>=18 && x<22 && b<2.3)return 30;
+    if(x>=18&&((x<22&&b<2.55)||(x<20.47&&b<7.05)))return 30;
     if(x> -12.66 && x<18.68 && b<23.46)return 30;
     if(x>=-14.14&&x< -11.7&&b<6.67)return 30;
     if(x>=-14.32&&x<=-12&&b>6.31&&b<9.05)return 30;
@@ -794,14 +794,59 @@ function buildHaiyan(T,root){
         box(mid,6.448,0,width-.6,.022,7.91,0x568e92);
       }
     }
-    // Short link between the two buildings, clear of the west water-clock route.
-    box(20,1.87,0,4,3.5,3.84,edge);
-    box(20,3.69,0,4.2,.21,4.16,white);
+    // 图51、53。十一间楼背面平台两翼折回，栏杆随连廊向蓄水楼升高。
+    const landing=6.18,depth=6.54,neck=2.04;
+    box(19,(landing+floorY)/2,0,2,landing-floorY,depth*2,edge);
+    box(21,(landing+floorY)/2,0,2,landing-floorY,neck*2,stone);
+    for(const [y,h,out,c] of [[.37,.48,.1,shade],[.68,.16,.12,white],
+      [5.61,.17,.11,stone],[5.85,.22,.16,white],[6.061,.23,.1,stone]]){
+      box(19,y,0,2+out*2,h,2*(depth+out),c);
+      box(21,y,0,2,h,2*(neck+out),c);
+    }
+    for(let k=0;k<3;k++)box(20.27+k*.62,landing+.03*(k+1),0,.62,.06*(k+1),2*neck,white);
     for(const s of sides){
-      rail(v(18.21,3.8,s*1.9),v(21.84,3.8,s*1.9),8,false);
-      for(const x of [19.12,20.88]){
-        box(x,1.37,2*s,1.24,2.27,.17,teal);
-        curve(12,t=>v(x+.66*cos(PI*t),2.5+.66*sin(PI*t),2.08*s),.08,white);
+      rail(v(18.22,landing,s*depth),v(20,landing,s*depth),4,false);
+      rail(v(20,landing,s*depth),v(20,landing,s*neck),10);
+      rail(v(20,landing,s*neck),v(21.93,landing+.18,s*neck),4,false);
+      // Blind arcades on the return walls, a doorway on each side of the short link.
+      for(const [x,z,along,door] of [[20,3.165,true,false],[20,5.415,true,false],
+        [19,depth,false,false],[21,neck,false,true]]){
+        const at=(u,y,d)=>along?v(x+d,y,s*(z+u)):v(x+u,y,s*(z+d));
+        const tile=(u,y,d,w,h,t,c)=>{
+          const p=at(u,y,d);
+          box(p.x,y,p.z,along?t:w,h,along?w:t,c);
+        };
+        tile(0,2.47,.024,1.76,3.47,.08,shade);
+        tile(0,2.47,.072,1.59,3.47,.047,stone);
+        for(const f of sides){
+          tile(f*.876,2.418,.104,.16,3.63,.218,white);
+          for(const y of [.87,4.09])tile(f*.876,y,.138,.268,.203,.277,stone);
+        }
+        curve(20,t=>at(.873*cos(PI*t),4.2+.973*sin(PI*t),.105),.113,white);
+        curve(16,t=>at(.716*cos(PI*t),4.2+.807*sin(PI*t),.109),.041,brass);
+        tile(0,5.067,.196,.27,.423,.15,stone);
+        if(door){
+          tile(0,2.036,.109,1.39,3.77,.091,teal);
+          for(const f of sides){
+            for(const y of [1.176,2.928]){
+              tile(f*.344,y,.165,.553,1.54,.056,brass);
+              tile(f*.344,y,.198,.464,1.45,.038,teal);
+            }
+            line(at(0,4.42,.213),at(f*.77,3.946,.213),.077,white);
+          }
+          tile(0,3.956,.178,1.59,.104,.173,white);
+        }else{
+          const p=at(0,3.197,.146);
+          part('urn',white,p.x,p.y,p.z,.392,.463,.392);
+          for(const f of sides){
+            curve(22,t=>at(f*.377*sin(turn*t),1.11+2.13*t,.166),.056,white);
+            curve(16,t=>at(f*.52*sin(PI*t),3.78+.593*t,.158),.049,brass);
+          }
+          for(const y of [1.136,2.195,3.16]){
+            const q=at(0,y,.191);
+            bead(q.x,q.y,q.z,.133,.181,.133,brass);
+          }
+        }
       }
     }
   }
