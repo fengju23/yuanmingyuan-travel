@@ -140,6 +140,50 @@ function buildMoonSouth(T,scene){
   }
   finish();
 }
+// 96/0 中路原宽3.50，北接7/114南阶，南接0/29北阶。
+const yingWalk={start:599.50,end:621.46};
+function yingWalkHalf(z){
+  const flare=d=>{const t=Math.max(0,1-d/3.45);return t*t*(3-2*t)};
+  return 1.75+.52*flare(z-yingWalk.start)+1.54*flare(yingWalk.end-z);
+}
+function buildYingWalk(T,scene){
+  const root=new T.Group(),walk=yingWalk;
+  root.name='绮春园 · 二宫门内至迎晖殿';
+  root.position.x=qichunMoon.x;scene.add(root);
+  const {box,finish}=courtBuilder(T,root);
+  const rows=32,step=(walk.end-walk.start)/rows;
+  const palette=[0xbab3a4,0xb4ac9b,0xc1b9a9,0xb9b0a1,0xb6ae9e];
+  // 两肩按同一断面铺梯形板，斜边在相邻石缝处连续。
+  const positions=[],colors=[];
+  function strip(color,side,y,z0,z1,left0,right0,left1,right1){
+    const a=[side*left0,y,z0],b=[side*right0,y,z0];
+    const c=[side*left1,y,z1],d=[side*right1,y,z1];
+    positions.push(...a,...c,...b,...b,...c,...d);
+    const tint=new T.Color(color);
+    for(let i=0;i<6;i++)colors.push(tint.r,tint.g,tint.b);
+  }
+  for(let j=0;j<rows;j++){
+    const z0=walk.start+step*j,z1=z0+step,z=(z0+z1)/2;
+    const a=yingWalkHalf(z0),b=yingWalkHalf(z1);
+    box(palette[(3*j+1)%5],0,.057,z,1.164,.022,step-.014);
+    for(const side of [-1,1]){
+      strip(0x8f877a,side,.049,z0,z1,0,a,0,b);
+      const w0=(a-.77)/2,w1=(b-.77)/2;
+      for(let i=0;i<2;i++){
+        strip(palette[(2*j+i+3+side)%5],side,.068,z0+.007,z1-.007,
+          .596+i*w0,.584+(i+1)*w0,.596+i*w1,.584+(i+1)*w1);
+      }
+      box(0x9c9588,side*((a+b)/2-.09),.04,z,.18,.08,Math.hypot(step,b-a)+.016,0,side*Math.atan2(b-a,step));
+    }
+  }
+  const geo=new T.BufferGeometry();
+  geo.setAttribute('position',new T.Float32BufferAttribute(positions,3));
+  geo.setAttribute('color',new T.Float32BufferAttribute(colors,3));
+  geo.computeVertexNormals();
+  const slabs=new T.Mesh(geo,new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,roughness:.91}));
+  slabs.receiveShadow=true;root.add(slabs);
+  finish();
+}
 function moonBridgeLevel(z){
   return .065+.54*Math.max(0,1-(z/qichunMoon.span)**2);
 }
@@ -292,6 +336,7 @@ function waitingHallHeight(dx,z){
 }
 function qichunEntryHeight(x,z){
   const b=qichunMoon;
+  if(z>=yingWalk.start&&z<yingWalk.end&&Math.abs(x-b.x)<=yingWalkHalf(z))return .068;
   if(z>=moonSouth.start&&z<=moonSouth.end&&Math.abs(x-moonRoadX(z))<moonSouth.half)return .065;
   const gap=Math.abs(Math.abs(x-b.x)-yingCorner.offset),dzGate=z-yingCorner.z;
   if(gap<1.53&&Math.abs(dzGate)<1.19){
@@ -1109,6 +1154,7 @@ function re(j,W,me,le,xe){let Me=(me-6)*i/24,Se=Math.sin(Me),G=o(-.17,.15,Se),oe
       buildMoonBridge(Mr,s);
       buildMoonApron(Mr,s);
       buildMoonSouth(Mr,s);
+      buildYingWalk(Mr,s);
       openYingCorners(Mr,s,v[96]);
       // 避开影壁及两端进路。坡脚改动范围内的树重新贴地。
       for(const kind of Object.keys(d))for(const tree of d[kind]){

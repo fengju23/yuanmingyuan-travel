@@ -63,34 +63,30 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    for(const side of [-1,1]){
-      await place(699.36+side*14.24,732.10);
-      const p=await walk(side>0?"d":"a",699.36+side*17.92);
-      await page.keyboard.up("Shift");
-      assert(p[1]>.35&&p[1]<.72);
-      const down=await walk(side>0?"a":"d",699.36+side*16.75);
-      assert(down[1]>.04&&down[1]<.15);
-      const end=await walk("w",726.4);
-      assert(end[2]<727&&end[1]<.14);
-    }
-    console.log("PASS Windows Chrome: step stones, both porches and return to gate approach");
+    await place(696.54,634.4);
+    const middle=await walk("w",619.2);
+    assert(Math.abs(middle[0]-696.54)<.18&&middle[2]<620);
+    const north=await walk("w",600.84);
+    await page.keyboard.up("Shift");
+    assert(north[2]<601&&north[2]>598&&north[1]>=.05);
+    console.log("PASS Windows Chrome: north bank through second gate to the foot of Yinghui Hall");
     for(const [name,...coords] of [
-      ["high",699.36,26,747,699,0,730],
-      ["west",685.12,2.3,740.3,685.12,1.8,722],
-      ["east",713.6,2.3,740.3,713.6,1.8,722],
-      ["office",689,4.7,737,677,2.7,732],
-      ["porch",713.6,2.2,732.1,721,1.5,732.1],
-      ["landing",685.12,4,735,682,0,732.1],
-      ["eaves",724,16,744,721,3,734],
-      ["tree",677,14,744,678,2,735],
-      ["gate",699.36,13,747,699.36,3,722]
+      ["eaves",730,11,740,722,3,733],
+      ["tree",726,18,749,720,2,730],
+      ["inner",696.54,9,609,696.54,1.5,625],
+      ["site",696.54,51,628,696.54,0,606],
+      ["top",696.54,27,611.1,696.54,0,610],
+      ["door",696.54,2.6,623,696.54,2,596],
+      ["stairs",696.54,3,605,696.54,0,599],
+      ["axis",696.54,7,640,696.54,2,605],
+      ["hall",684,10,615,696.54,2,596]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: step stones, both porches and return to gate approach, return to title");
+    console.log("PASS: north bank through second gate to the foot of Yinghui Hall, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;

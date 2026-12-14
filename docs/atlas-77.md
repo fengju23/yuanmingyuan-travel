@@ -870,3 +870,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49398220127)通过。启动入园，按键分别登西、东前廊（高度约0.507），退回后各穿对应侧门并返回首页。查 site、high、office、porch，台阶下仍有草缝，西南、东南树冠遮挡部分斜视机位。
 
+### 绮春园 · 东西朝房阶下
+
+沿用嘉庆十四年后[门外东西朝房](https://travel.cnr.cn/list/20151015/t20151015_520158062.shtml)的试排。对比[前版 east、west、porch](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49398220127)，朝房踏跺落在草里。按两处台明各自进深接入门前铺地，阶下设整块踏石，两旁窄条分缝收口，保留原廊柱和阶面高度。石缝、材料、铺面范围依模型推定，不能据此确定朝房原址。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49399909948)通过。启动入园，按键从两侧登廊、下阶，走回门前并返回首页。廊面高度约0.507，下阶后均为0.061。查 landing、porch、east、west。西南屋檐可见，东南 eaves 截图不完整，另换机位复核。
+
