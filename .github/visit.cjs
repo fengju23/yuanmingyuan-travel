@@ -17,12 +17,9 @@ const assert = require("node:assert/strict");
     const click = id=>page.locator("#"+id).click();
     const visible = id=>page.locator("#"+id).waitFor({state:"visible"});
     const key = k=>page.keyboard.press(k);
-    const visit = async file=>{
+    const start = async file=>{
       await page.goto(pathToFileURL(path.resolve("dist",file)).href);
-      await visible("openGuide");await click("openGuide");await click("guideTab3");
-      await page.locator('#guideList [data-launch="westGo"]').click();
-      await visible("westUI");await visible("westAct");
-      assert.equal(await page.locator("#westTitle").textContent(),"海晏堂");
+      await visible("start");await click("start");await visible("help");
     };
     const home = async ()=>{
       for(let i=0;i<3&&!await page.locator("#help").isVisible();i++){
@@ -30,55 +27,47 @@ const assert = require("node:assert/strict");
       }
       await visible("help");await click("exit");await visible("splash");
     };
-    await visit("index.html");
-    await click("westAct");await visible("westPuzzle");await click("closeWater");
-    await visible("westNext");await click("westNext");
-    await page.waitForFunction(()=>document.querySelector("#westAct").textContent==="停下脚步");
-    await page.waitForTimeout(1500);await click("westAct");await home();
-    console.log("PASS Windows Chrome: enter Haiyan, open water clock, start and stop stair walk, return");
-    const src = fs.readFileSync("dist/index.html","utf8");
-    assert(src.includes("catchment={x:-34.36,y:1.79,z:0}"));
-    assert(src.includes("fishMouth=path(half-.035,12.68,top+.62,s)"));
-    assert(src.includes("lionMouth=path(half-.055,8.33,top+.76,s)"));
-    const mark = "queueMicrotask(() => a_()";
+    await start("index.html");
+    await key("w");await home();
+    const src=fs.readFileSync("dist/index.html","utf8");
+    const mark="queueMicrotask(() => a_()";
     assert.equal(src.split(mark).length,2);
     fs.writeFileSync("dist/qa.html",src.replace(mark,`
-      window.viewCourt=(x,y,z,u,v,w,px=-46,pz=0,old=false)=>{
-        const saved=we.clone();
-        we.set(738.84+px,.12,-733.2+pz);
-        Kn.position.set(738.84+x,y,-733.2+z);Kn.lookAt(738.84+u,v,-733.2+w);Kn.updateMatrixWorld();
-        mt.update(Kn,Kt,0,Fn);
-        const hall=an.getObjectByName("海晏堂 · 十二时泉");
-        const legacy=()=>an.children.some(m=>m.name==="海晏堂 · 庭园与花坛"&&m.visible);
-        if(old){hall.visible=false;if(!legacy())throw Error("missing legacy hall");}
-        else {
-          west.frame(.03);
-          if(!hall.visible||legacy())throw Error("missing or duplicate hall");
-          if(west.near()!==1&&west.where()===1)throw Error("clock outside court");
-        }
-        di.render(an,Kn);
-        we.copy(saved);
+      window.place=()=>df(713.6,735,0);
+      window.stateGate=()=>[we.x,we.z,mt.building(699.36,732.1),mt.ground(713.6,732.1),mt.ground(685.12,732.1)];
+      window.viewGate=(x,y,z,u,v,w,prior=false)=>{
+        const entry=an.getObjectByName("绮春园 · 新宫门前影壁");
+        entry.visible=!prior;
+        Kn.position.set(699.36+x,y,722.08+z);Kn.lookAt(699.36+u,v,722.08+w);Kn.updateMatrixWorld();
+        mt.update(Kn,Kt,0,Fn);di.render(an,Kn);
+        entry.visible=true;
         return di.domElement.toDataURL('image/jpeg',.94);
       };
     `+mark));
-    await visit("qa.html");
+    await start("qa.html");await page.evaluate(()=>window.place());
+    await page.keyboard.down("w");
+    try {await page.waitForFunction(()=>window.stateGate()[1]<731,{},{timeout:30000})}
+    finally {await page.keyboard.up("w")}
+    const check=await page.evaluate(()=>window.stateGate());
+    console.log("Entry probes",check);
+    assert(check[2]>4&&check[3]<.4&&check[4]<.4);
+    console.log("PASS Windows Chrome: enter, walk north past east end of screen, check both bypasses");
     for(const [name,...coords] of [
-      ["west",-56,7.8,0,-22,5.45,0],
-      ["old",-90,27,0,0,5,0,-84,0,true],
-      ["far",-90,27,0,0,5,0,-84],
-      ["near",-90,27,0,0,5,0,-82],
-      ["prior",0,62,-94,0,1,0,0,-84,true],
-      ["north",0,62,-94,0,1,0,0,-84],
-      ["east",64,22,-7,0,5,0,61],
-      ["back",-30,6.4,0,-20,5.3,0]
+      ["old",21,14,22,0,1,3,true],
+      ["gate",21,14,22,0,1,3],
+      ["south",0,4.3,18,0,3.4,6],
+      ["east",15,1.7,13,10,2,6],
+      ["north",0,2.1,5,0,2,10],
+      ["site",0,116,25,0,0,-40],
+      ["river",0,102,-23,0,0,-63],
+      ["axis",-35,22,-51,0,0,-53]
     ]){
-      const img=await page.evaluate(c=>window.viewCourt(...c),coords);
+      const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
-    await home();
-    assert.deepEqual(errors,[]);
-    console.log("PASS: old and revised west and north, east boundary, return to near, return to title");
+    await home();assert.deepEqual(errors,[]);
+    console.log("PASS: Qichun gate and axial views, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;
