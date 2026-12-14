@@ -63,29 +63,29 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(473.76,624.2);
-    const hall=await walk("w",616.8);
-    assert(Math.abs(hall[1]-.68)<.11);
-    const exit=await walk("s",622.8);
+    await place(473.76,608.4);
+    const hall=await walk("w",601.9);
+    assert(Math.abs(hall[1]-.83)<.12);
+    const exit=await walk("s",607.4);
     await page.keyboard.up("Shift");
     assert(exit[1]<.15);
-    console.log("PASS Windows Chrome: Wenshu octagon and south stair");
+    console.log("PASS Windows Chrome: Zuishang Lou ground floor and return");
     for(const [name,...coords] of [
-      ["map",473.76,108,651,473.76,0,637],
-      ["pavilion",482,4.2,626,473.76,4.8,615.45],
-      ["front",473.76,2.6,627,473.76,4.1,615.45],
-      ["inside",473.76,2.2,617.6,474,4,612.13],
-      ["rear",462,5,605,473,4.6,615],
-      ["tiers",481,10,621,474,6.8,615],
+      ["front",473.76,3,610.88,473.76,4.56,599.7],
+      ["rear",476,4,586.8,474,4,599],
+      ["oblique",458,9,613,471,4,601],
+      ["roof",482,15,610,474,8,600],
       ["plan",473.76,53,615.55,473.76,0,615.45],
-      ["court",490,17,596,474,3,617]
+      ["court",490,17,596,474,3,617],
+      ["map",473.76,108,651,473.76,0,637],
+      ["back",466,8,590,449,3,601]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: Wenshu octagon and south stair, return to title");
+    console.log("PASS: Zuishang Lou ground floor and return, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;
