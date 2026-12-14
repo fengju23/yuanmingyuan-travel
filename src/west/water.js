@@ -196,7 +196,7 @@ function fountainWorld(T){
       let x=a-738.84,z=b+733.2;
       if(Math.abs(x)>55||Math.abs(z)>38)return null;
       if(haiyanPool.contains(x,z,.56))return .78;
-      return hai?.house.height(x,z)??.12;
+      return hai?.house.height(x,z,we.y)??.12;
     }
     let x=Math.abs(a-854.46),z=b+736.02;
     if(x>36||Math.abs(z)>45)return null;
@@ -220,7 +220,8 @@ function fountainWorld(T){
       const x=a-738.84,z=b+733.2;
       if(Math.abs(z)>38)return false;
       if(haiyanPool.contains(x,z,.79))return true;
-      return hai?.house.height(x,z)>17||Nt&&hai?.house.height(x,z)>.18;
+      const level=hai?.house.height(x,z,we.y);
+      return level>17||Nt&&level>.18;
     }
     let x=Math.abs(a-854.46),z=b+736.02;
     if((x/11.83)**2+((z-5)/8.78)**2<1||dist(x-16,z-10)<5.02)return true;
