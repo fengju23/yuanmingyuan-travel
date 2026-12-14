@@ -1199,12 +1199,74 @@ function rearPathHeight(x,z){
   if(z<h.cross)return x<=h.half ? .072:null;
   return x>=h.side-h.half||z>=h.end-2*h.half&&x>=2.12 ? .072:null;
 }
+// 《成府村志》稿记白石雕栏。沿台明实边分段，下阶处断开，不横穿抱厦。
+const sanRails=[];
+function layoutSanRails(){
+  const h=sanHall,a=sanAnnex,edge=h.half*h.scaleX-.15;
+  const back=h.z-h.depth+.15,front=h.z+h.depth-.15;
+  const terrace=9.9*h.scaleX-.15,lip=h.z+9.28-.15;
+  const end=a.back+.15,wing=a.half-.15;
+  const run=(x,z,u,v,n)=>sanRails.push({x,z,u,v,n});
+  for(const s of [-1,1]){
+    run(3.26*s,lip,terrace*s,lip,3);
+    run(terrace*s,lip,terrace*s,front,1);
+    run(terrace*s,front,edge*s,front,2);
+    run(edge*s,front,edge*s,back,8);
+    run(edge*s,back,wing*s,back,4);
+    run(wing*s,back,wing*s,a.door+1.16,1);
+    run(wing*s,a.door-1.16,wing*s,end,1);
+  }
+  run(-wing,end,wing,end,6);
+}
+function buildSanRails(T,scene){
+  if(!sanRails.length)layoutSanRails();
+  const root=new T.Group(),used=new Set();
+  root.name='三圣殿 · 台明白石栏';root.position.x=zhengTemple.x;scene.add(root);
+  const {box,add,ball,pivot,finish}=courtBuilder(T,root);
+  const white=0xe3dfd2,tone=0xc7c2b6,lip=0xf1ecdf;
+  for(const {x,z,u,v,n} of sanRails){
+    const pitch=Math.hypot(u-x,v-z)/n;
+    pivot(x,sanHall.top,z,Math.atan2(z-v,u-x));
+    for(let j=0;j<=n;j++){
+      const pos=j*pitch,key=[x+(u-x)*j/n,z+(v-z)*j/n].map(k=>k.toFixed(3)).join(',');
+      if(!used.has(key)){
+        used.add(key);
+        box(tone,pos,.11,0,.29,.22,.29);
+        box(white,pos,.54,0,.202,.87,.202);
+        box(lip,pos,.955,0,.247,.065,.247);
+        add('oct',tone,pos,1.024,0,.109,.094,.109);
+        ball(white,pos,1.115,0,.127,.115,.127);
+      }
+      if(j===n)break;
+      const cx=pos+pitch/2;
+      box(tone,cx,.065,0,pitch-.2,.13,.21);
+      box(white,cx,.374,0,pitch-.2,.39,.116);
+      box(lip,cx,.584,0,pitch-.2,.064,.164);
+      box(white,cx,.791,0,pitch-.2,.106,.156);
+      if(pitch<1)continue;
+      for(const s of [-1,1]){
+        box(white,cx+s*pitch*.31,.67,0,.103,.17,.106);
+        box(tone,cx,.374,.06*s,pitch-.44,.237,.012);
+        box(white,cx,.374,.069*s,pitch-.5,.186,.016);
+        for(const k of [-1,1])
+          ball(lip,cx+.129*k,.374,.079*s,.176,.052,.024,0,0,k*.21);
+      }
+    }
+  }
+  finish();
+}
+function atSanRail(x,z){
+  if(Math.abs(x)>13||z<627.7||z>649)return false;
+  return sanRails.some(r=>x>=Math.min(r.x,r.u)-.16&&x<=Math.max(r.x,r.u)+.16&&
+    z>=Math.min(r.z,r.v)-.16&&z<=Math.max(r.z,r.v)+.16);
+}
 function qichunEntryHeight(x,z){
   const rear=Math.abs(z-zhengTemple.north),offset=Math.abs(x-zhengTemple.x);
   const rearWalk=rearPathHeight(offset,z);if(rearWalk!==null)return rearWalk;
   const wing=wingHeight(offset,z);if(wing!==null)return wing;
   const summit=summitHeight(offset,z);if(summit!==null)return summit;
   const pavilion=wenshuHeight(offset,z);if(pavilion!==null)return pavilion;
+  if(atSanRail(x-zhengTemple.x,z))return sanHall.top+1;
   const annex=annexHeight(offset,z);if(annex!==null)return annex;
   const san=sanHeight(offset,z);if(san!==null)return san;
   const ky=Math.abs(z-kingHall.z);
@@ -2109,6 +2171,7 @@ function re(j,W,me,le,xe){let Me=(me-6)*i/24,Se=Math.sin(Me),G=o(-.17,.15,Se),oe
       buildKingHall(Mr,s,v);
       buildSanHall(Mr,s,v);
       buildSanAnnex(Mr,s);
+      buildSanRails(Mr,s);
       buildWenshu(Mr,s);
       buildSummitHall(Mr,s);
       buildSummitWings(Mr,s,v[15].plantings);

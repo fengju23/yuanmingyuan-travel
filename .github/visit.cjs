@@ -63,26 +63,31 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(473.76,587.2);
-    const end=await walk("w",565.5);
+    await place(473.76,652.6);
+    const middle=await walk("w",638.8);
+    assert(middle[1]>.9&&middle[1]<1.4);
     await page.keyboard.up("Shift");
-    assert(end[2]<566&&Math.abs(end[0]-473.76)<.25);
-    console.log("PASS Windows Chrome: temple north hills");
+    await place(473.76,630.5);
+    const side=await walk("d",483);
+    await page.keyboard.up("Shift");
+    assert(side[0]>483&&side[1]<.4);
+    console.log("PASS Windows Chrome: San hall white stone balustrade");
     for(const [name,...coords] of [
-      ["gate",473.76,2.1,589,473.76,1,575],
-      ["north",473.76,78,584,473.76,0,568],
-      ["river",473.76,14,588,473.76,0,552],
-      ["bank",481,4,539,479,1,573],
-      ["west",445,9,567,473,1.5,568],
-      ["pass",474,2,578,483,1,558],
-      ["map",483,115,569,483,0,545]
+      ["front",473.76,2.15,652.6,473.76,2,647],
+      ["over",485,24,653,473.76,1.4,638],
+      ["plate",483,2.1,652,480,1.5,648],
+      ["west",456,3,644,461,1.7,641],
+      ["back",482,3.5,624,477,1,630],
+      ["pass",475,2.8,630.5,485,1,630.5],
+      ["map",473.76,93,660,473.76,0,637],
+      ["south",473.76,49,697,473.76,0,670]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: temple north hills, return to title");
+    console.log("PASS: San hall white stone balustrade, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;
