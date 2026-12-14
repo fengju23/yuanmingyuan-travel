@@ -19,7 +19,7 @@ jobs:
         run: python tools/offline.py
       - name: Install browser test library
         run: npm install --no-save --ignore-scripts --no-audit --no-fund playwright-core@1.56.1
-      - name: Visit Quyuan in Chrome
+      - name: Visit Haiyan in Chrome
         run: node .github/visit.cjs
       - uses: actions/upload-artifact@v4
         if: always()

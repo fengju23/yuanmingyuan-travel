@@ -18,60 +18,47 @@ const assert = require("node:assert/strict");
     const key = k=>page.keyboard.press(k);
     const visit = async file=>{
       await page.goto(pathToFileURL(path.resolve("dist",file)).href);
-      await visible("openGuide");
-      await click("openGuide"); await click("guideTab1");
-      await click("guideNext"); await click("guideNext");
-      await page.locator('#guideList [data-launch="lakeGo"]').click();
-      await visible("pondUI");
-      await click("pondBack");
-      await page.locator("#pondUI").waitFor({state:"hidden"});
+      await visible("openGuide");await click("openGuide");await click("guideTab3");
+      await page.locator('#guideList [data-launch="westGo"]').click();
+      await visible("westUI");await visible("westAct");
+      assert.equal(await page.locator("#westTitle").textContent(),"海晏堂");
     };
     const home = async ()=>{
-      await key("Escape"); await visible("help"); await click("exit"); await visible("splash");
+      for(let i=0;i<3&&!await page.locator("#help").isVisible();i++){
+        await key("Escape");await page.waitForTimeout(400);
+      }
+      await visible("help");await click("exit");await visible("splash");
     };
     await visit("index.html");
-    await key("m"); await key("m"); await home();
-    console.log("PASS Windows Chrome: start, enter Quyuan, map, return");
-    // Test-only camera and spawn. No edit to the release file or saved player data.
+    await click("westAct");await visible("westPuzzle");await click("closeWater");
+    await visible("westNext");await click("westNext");
+    await page.waitForFunction(()=>document.querySelector("#westAct").textContent==="停下脚步");
+    await page.waitForTimeout(1500);await click("westAct");await home();
+    console.log("PASS Windows Chrome: enter Haiyan, open water clock, start and stop stair walk, return");
     const src = fs.readFileSync("dist/index.html","utf8");
     const mark = "queueMicrotask(() => a_()";
     assert.equal(src.split(mark).length,2);
     fs.writeFileSync("dist/qa.html",src.replace(mark,`
-      window.setBank=()=>{df(-420,-56.4,Math.PI/2);wn=.12;Ho=4.1};
-      window.bankPos=()=>[we.x,we.y,we.z];
-      window.viewBank=(x,y,z,u,v,w)=>{
-        Kn.position.set(x,y,z);Kn.lookAt(u,v,w);Kn.updateMatrixWorld();
+      window.viewCourt=(x,y,z,u,v,w)=>{
+        Kn.position.set(738.84+x,y,-733.2+z);Kn.lookAt(738.84+u,v,-733.2+w);Kn.updateMatrixWorld();
         mt.update(Kn,Kt,0,Fn);di.render(an,Kn);
-        return di.domElement.toDataURL('image/jpeg',.92);
+        return di.domElement.toDataURL('image/jpeg',.94);
       };
     `+mark));
     await visit("qa.html");
-    await page.evaluate(()=>window.setBank());
-    await page.keyboard.down("Shift");
-    try {
-      for (const key of ["w","s"]) {
-        await page.keyboard.down(key);
-        try {
-          await page.waitForFunction(k=>k==="w"?window.bankPos()[0]>-402.9:window.bankPos()[0]<-419,key,{timeout:110000});
-        } finally { await page.keyboard.up(key); }
-        const [x,y,z]=await page.evaluate(()=>window.bankPos());
-        assert(Math.abs(z+56.4)<.5 && y>-.4);
-        console.log(key,x,y,z);
-      }
-    } finally { await page.keyboard.up("Shift"); }
     for(const [name,...coords] of [
-      ["terrace",-424,3.4,-55,-412.44,4.8,-56.4],
-      ["south",-419,4.4,-24,-415,2.9,-55],
-      ["bank",-390,3.6,-34,-421,1.9,-54],
-      ["roof",-408,26,-30,-415,0,-56.4]
+      ["west",-56,7.8,0,-22,5.45,0],
+      ["plan",-39,32,0,-31,0,0],
+      ["stone",-35,4.9,3,-20.5,3,0],
+      ["animals",-36,4.2,-.7,-27,2,-8]
     ]){
-      const img=await page.evaluate(c=>window.viewBank(...c),coords);
+      const img=await page.evaluate(c=>window.viewCourt(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();
     assert.deepEqual(errors,[]);
-    console.log("PASS Windows Chrome: walk both ways through the west gate, return to title");
+    console.log("PASS: west, pool, shell and zodiac views, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;

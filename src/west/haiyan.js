@@ -1,3 +1,35 @@
+// 图50。右半边从壁泉到前弧，负 Z 为北。游戏尺寸，供水面、石沿、兽座和行走共用。
+const haiyanPool=(()=>{
+  const east=[-22.8,3.8],west=[-33.9,11.6];
+  const dx=west[0]-east[0],dz=west[1]-east[1],pitch=Math.hypot(dx,dz)/6;
+  const half=[[-21,0],east,west,[-35.4,11.6]];
+  for(let i=1;i<=12;i++){
+    const a=i*Math.PI/24;
+    half.push([-35.4-2.2*Math.sin(a),9.4+2.2*Math.cos(a)]);
+  }
+  for(let i=0;i<=32;i++){
+    const a=i*Math.PI/64;
+    half.push([-37.6-4.8*Math.sin(a),8.2*Math.cos(a)]);
+  }
+  const rim=half.concat(half.slice(1,-1).reverse().map(([x,z])=>[x,-z]));
+  function seat(i){
+    const side=i%2?-1:1,t=(Math.floor(i/2)+.5)/6;
+    return {x:east[0]+dx*t,z:side*(east[1]+dz*t),yaw:Math.atan2(-dz,dx*side),pitch};
+  }
+  function contains(x,z,pad){
+    if(x< -42.4-pad||x> -21+pad||Math.abs(z)>11.6+pad)return false;
+    const b=Math.abs(z);
+    for(let i=1;i<half.length;i++){
+      const [u,v]=half[i-1],[a,c]=half[i];
+      const f=Math.max(0,Math.min(1,((x-u)*(a-u)+(b-v)*(c-v))/((a-u)**2+(c-v)**2)));
+      if((x-u-f*(a-u))**2+(b-v-f*(c-v))**2<=(i===2?pad+.53:pad)**2)return true;
+      if(x<=u&&x>a&&b<v+(c-v)*(x-u)/(a-u))return true;
+    }
+    return false;
+  }
+  return {rim,seat,contains};
+})();
+
 // Haiyan Hall. Local west is -X. Architecture and access are a game interpretation.
 function buildHaiyan(T,root){
   const {PI,sin,cos,hypot,abs,atan2,floor,min,max}=Math,turn=PI*2,sides=[-1,1];
@@ -230,15 +262,18 @@ function buildHaiyan(T,root){
       }
     }
   }
-  // Pool coping. The amber outer edge and radial stone joints are open toward the water.
-  const lip=(t,k,y)=>v(-34+(8+k)*cos(t),y,(11+k)*sin(t));
-  for(let j=0;j<108;j++){
-    let a=j*turn/108,b=(j+1)*turn/108;
+  // 折角与前弧连成一圈，后侧两列石座另设连续压顶。
+  const rim=haiyanPool.rim;
+  function lip(j,k,y){
+    const [x,z]=rim[j%rim.length],d=hypot(x+32,z);
+    return v(x+k*(x+32)/d,y,z+k*z/d);
+  }
+  for(let j=0;j<rim.length;j++){
     for(const [r,h,R,H,c]of [
-      [-.386,.17,-.386,.78,edge],[-.386,.78,.421,.78,j%3?white:stone],[.421,.78,.421,.64,stone],
-      [.421,.64,.317,.593,amber],[.317,.593,.317,.291,shade],[.317,.291,.521,.201,stone],[.521,.201,.521,.107,ash]
-    ])quad(lip(a,r,h),lip(b,r,h),lip(b,R,H),lip(a,R,H),c);
-    if(j%2===0)line(lip(a,-.382,.783),lip(a,.414,.783),.01,shade);
+      [-.36,.14,-.36,.78,edge],[-.36,.78,.42,.78,white],[.42,.78,.42,.64,stone],
+      [.42,.64,.32,.59,edge],[.32,.59,.32,.29,shade],[.32,.29,.52,.2,stone],[.52,.2,.52,.107,ash]
+    ])quad(lip(j,r,h),lip(j+1,r,h),lip(j+1,R,H),lip(j,R,H),c);
+    if(j%2===0)line(lip(j,-.36,.783),lip(j,.42,.783),.01,shade);
   }
   // Classical windows with sculpted voussoirs, seam joints, fanlights and gilded sills.
   function arch(x,y,z,r,rise,t,c,depth=.134,n=16){

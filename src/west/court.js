@@ -39,24 +39,30 @@ function zodiacCourt(T,root){
   const canvas=document.createElement('canvas');canvas.width=2048;canvas.height=256;const ctx=canvas.getContext('2d');
   const stamp=new T.Group();root.add(stamp);
   for(let i=0;i<12;i++){
-    const s=i<6?-1:1,a=(7+14.5*(i%6))*Math.PI/180;
-    const x=-34+8*Math.cos(a),z=11*Math.sin(a)*s,yaw=Math.atan2(-34.5-x,-z);
+    // 北为牛兔蛇羊鸡猪，南为鼠虎龙马猴狗。保留时辰索引与兽口的对应。
+    const {x,z,yaw,pitch}=haiyanPool.seat(i);
+    const s=Math.sign(z),a=(7+14.5*Math.floor(i/2))*Math.PI/180;
     pivot(x,.76,z,yaw);
     const c=i%3===0?0x997044:i%3===1?0x624b36:0x805736;
-    box(0xa1845d,0,.08,0,1.35,.16,1.22);
-    box(cream,0,.19,0,1.26,.12,1.14);
-    box(0xc1aa7e,0,.6,0,1.11,.72,1.03);
-    box(0xf1dda9,0,.995,0,1.34,.15,1.24);
-    box(0x947045,0,1.106,0,1.22,.08,1.12);
-    box(jade,0,.61,.525,.91,.57,.045);
-    for(let k of [-1,1]){
-      box(brass,0,.61+k*.269,.554,.91,.024,.025);box(brass,.44*k,.61,.554,.023,.55,.025);
-    }
+    box(0xb8a07c,0,-.14,0,pitch,.98,1.48);
+    box(cream,0,.07,0,pitch,.13,1.72);
+    box(0xd2bb97,0,.54,0,pitch,.82,1.49);
+    box(0xa78c69,0,.91,0,pitch,.08,1.56);
+    box(0xf5e5c6,0,1,0,pitch,.12,1.72);
+    box(0xc6ab85,0,1.1,0,1.41,.1,1.26);
+    // 切角开光与兽座题签。题签保留为辨时玩法提示。
+    box(jade,0,.54,.75,.96,.54,.025);
+    const panel=[[-.48,.34],[.48,.34],[.69,.17],[.69,-.17],[.48,-.34],[-.48,-.34],[-.69,-.17],[-.69,.17]];
+    panel.forEach(([u,v],j)=>{
+      const [a,b]=panel[(j+1)%8];
+      bar(cream,.035,[u,.54+v,.786],[a,.54+b,.786]);
+    });
+    for(const k of [-1,1])box(cream,k*(pitch/2-.07),.53,.774,.085,.81,.1);
     const off=i*166;ctx.fillStyle='#ffdf98';ctx.font='bold 82px KaiTi, serif';ctx.textAlign='center';ctx.textBaseline='middle';
     ctx.fillText(keys[i]+names[i],off+83,133,154);
     const tag=new T.PlaneGeometry(.83,.76),uv=tag.attributes.uv;
     for(let j=0;j<4;j++)uv.setX(j,(uv.getX(j)*166+off)/2048);
-    const glyph=new T.Mesh(tag);glyph.position.set(0,.61,.572);glyph.applyMatrix4(group.matrix);stamp.add(glyph);
+    const glyph=new T.Mesh(tag);glyph.position.set(0,.54,.797);glyph.applyMatrix4(group.matrix);stamp.add(glyph);
     // Robed seated figures with cast-bronze animal heads.
     box(jade,0,1.31,-.146,.8,.35,.64);
     metal(0,1.67,-.11,.445,.59,.354,c);
