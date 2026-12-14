@@ -164,9 +164,11 @@ function westernTerrace(T,root,hall){
   const step=2;
   for(let i=-W+1;i<W;i+=step)for(let j=-D+1;j<D;j+=step){
     if(!hall&&Math.abs(i)<20&&j< -8)continue;
-    if(hall&&i> -12&&i<12&&Math.abs(j)<23)continue;
+    // Fill the former footprint without shifting the seeded garden planting.
+    const infill=hall&&i> -12&&i<12&&Math.abs(j)<23;
     let tile=hall?Math.abs(j)<=7:Math.abs(i)<=10;
-    box(new T.Color(tile?0xe1d0b1:0xc6bda8).multiplyScalar(.87+rng()*.148),i,.11,j,1.983,.023,1.984);
+    const tone=infill?.5+.46*Math.sin(i*17+j*53):rng();
+    box(new T.Color(tile?0xe1d0b1:0xc6bda8).multiplyScalar(.87+tone*.148),i,.11,j,1.983,.023,1.984);
   }
   const blooms=[];
   function garden(x,z,w,d){

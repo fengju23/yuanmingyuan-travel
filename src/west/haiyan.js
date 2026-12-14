@@ -168,7 +168,10 @@ function buildHaiyan(T,root){
   const floorY=.12,top=5.72,N=32,half=PI*.5;
   const path=(a,r,y,s)=>v(-17.5-cos(a)*r,y,s*(17.5-sin(a)*r));
   // 图51、53。西楼以东另起工字形蓄水楼。坐标仅适用于现有近景。
-  const tankX=35,bay=2,blocks=[[-5,3,6.2],[0,7,4.7],[5,3,6.2]];
+  // 组合示意图3只用于比例推定。固定西正面，让背墙、连廊、蓄水楼与东阶共用定位。
+  const front=-12,bodyDepth=9,back=front+bodyDepth,hallMid=(front+back)/2;
+  const bay=2,tankWest=back+8,tankX=tankWest+6.5*bay,tankEast=tankX+6.5*bay;
+  const blocks=[[-5,3,6.2],[0,7,4.7],[5,3,6.2]];
   // 图51、53。角池沿两条南北向水道配对，池址为近景中的相对位置。
   const cornerX=11.85,cornerZ=14.9,inner=1.84,outer=2.23;
   const courtTrees=[];
@@ -177,7 +180,7 @@ function buildHaiyan(T,root){
     for(const b of [12.1,17.7])courtTrees.push([tankX+f*5.91,b]);
   }
   // 图52。每侧四跑，前两跑和后两跑各共用一处外平台。
-  const flights=[1.55,6.55,2.95,6.55,1.55],runWidth=1.4,runEdge=i=>53.8-runWidth*i;
+  const flights=[1.55,6.55,2.95,6.55,1.55],runWidth=1.4,runEdge=i=>tankEast+5.8-runWidth*i;
   const rise=.175,steps=9,runY=i=>floorY+i*steps*rise;
   function height(x,z,y=floorY){
     const b=abs(z);
@@ -188,15 +191,16 @@ function buildHaiyan(T,root){
       for(const [u,w] of courtTrees)if((u-x)**2+(w-b)**2<.52)return 30;
     }
     // The top landing bridges the lower doorway. Keep the two walking levels separate.
-    if(x>47.72&&x<49.26&&b<1.55&&y>5)return runY(4);
-    if(x>=48.2&&x<=54.12&&b<8.28){
+    const east=x-tankEast;
+    if(east>-.28&&east<1.26&&b<1.55&&y>5)return runY(4);
+    if(east>=.2&&east<=6.12&&b<8.28){
       if(b<1.55){
-        if(y>5||b>1.24&&abs(x-53.1)>.37)return 30;
+        if(y>5||b>1.24&&abs(east-5.1)>.37)return 30;
       }else{
-        if(b>7.66||x>53.48||x<48.52)return 30;
-        const i=floor((53.8-x)/runWidth),u=(b-flights[i])/(flights[i+1]-flights[i]);
-        if(b>6.83&&abs(x-51)>.32)return runY(i<2?1:3);
-        if(b>1.86&&b<2.69&&abs(x-51)<1.06)return runY(2);
+        if(b>7.66||east>5.48||east<.52)return 30;
+        const i=floor((5.8-east)/runWidth),u=(b-flights[i])/(flights[i+1]-flights[i]);
+        if(b>6.83&&abs(east-3)>.32)return runY(i<2?1:3);
+        if(b>1.86&&b<2.69&&abs(east-3)<1.06)return runY(2);
         if(abs(x-runEdge(i)+runWidth/2)>.37)return 30;
         return runY(i)+rise*(u<0?0:min(steps,1+floor(u*steps)));
       }
@@ -206,8 +210,8 @@ function buildHaiyan(T,root){
       if(dx<count*bay/2+.46 && b<depth+.49)return 30;
       if(dx<1.08 && b<depth+1.02)return 30;
     }
-    if(x>=18&&((x<22&&b<2.55)||(x<20.47&&b<7.05)))return 30;
-    if(x> -12.66 && x<18.68 && b<23.46)return 30;
+    if(x>=back&&((x<tankWest&&b<2.55)||(x<back+2.47&&b<7.05)))return 30;
+    if(x>front-.66&&x<back+.68&&b<23.46)return 30;
     if(x>=-14.14&&x< -11.7&&b<6.67)return 30;
     if(x>=-14.32&&x<=-12&&b>6.31&&b<9.05)return 30;
     if(x>=-17.5&&x< -12&&b<=9.6){
@@ -500,10 +504,10 @@ function buildHaiyan(T,root){
     }
   }
   // Main mass and coupled engaged columns. A projecting central portal crowns the west stairs.
-  box(3,6.891,0,30,13.552,46,edge);
+  box(hallMid,6.891,0,bodyDepth,13.552,46,edge);
   for(let y of [.34,.75,4.85,5.12,5.47,5.66,6.1,12.49,12.83,13.22,13.53]){
-    let width=y===5.47||y===13.22?31.62:31.13;
-    box(3,y,0,width,y===5.66?.088:.216,width+16,y===5.66?amber:y===13.22?white:stone);
+    const over=y===5.47||y===13.22?1.62:1.13;
+    box(hallMid,y,0,bodyDepth+over,y===5.66?.088:.216,46+over,y===5.66?amber:y===13.22?white:stone);
   }
   for(const s of sides){
     for(let i=0;i<4;i++){
@@ -520,17 +524,23 @@ function buildHaiyan(T,root){
       for(let k=1;k<8;k++)box(-12.32,.397+k*.547,z,.807,.036,.903,shade);
       box(-12.429,4.723,z,.822,.189,1.27,white);
     }
-    for(let i=0;i<7;i++){
-      let x=-9.926+i*4.289;
-      for(let [h,dh]of [[3.02,2.749],[8.764,3.928]]){
-        box(x,h,s*23.057,2.694,dh+.53,.16,white);
-        box(x,h,s*23.172,2.344,dh,.174,blue);
-        for(let i of [-1,0,1]){
-          box(x,h+dh*.25*i,s*23.27,2.39,.075,.048,amber);
-          box(x+.57*i,h,s*23.277,.062,dh,.05,amber);
-        }
+    // 图51、53端墙上下两层均为实壁，中央留折角壁心。
+    for(let j=0;j<9;j++)box(hallMid,.904+j*.458,s*23.042,bodyDepth,.428,.13,stone);
+    for(const [y,h,w] of [[2.81,3.86,2.32],[9.29,5.08,3.19]]){
+      box(hallMid,y,s*23.141,w+.29,h+.24,.124,white);
+      box(hallMid,y,s*23.218,w,h,.066,edge);
+      const pts=[];
+      for(const f of sides)for(const k of sides){
+        pts.push(v(hallMid+f*(w/2-.32),y+k*h/2,s*23.275),
+          v(hallMid+f*w/2,y+k*(h/2-.32),s*23.275));
       }
-      box(x+2.029,9.002,s*23.239,.527,6.655,.538,stone);
+      pts.sort((a,b)=>atan2(a.y-y,a.x-hallMid)-atan2(b.y-y,b.x-hallMid));
+      pts.forEach((p,j)=>line(p,pts[(j+1)%pts.length],.062,white));
+    }
+    for(const f of sides)for(const d of [2.39,3.63]){
+      const x=hallMid+f*d;
+      box(x,9.25,s*23.12,.516,6.16,.312,stone);
+      for(let j=0;j<5;j++)box(x,6.381+1.448*j,s*23.211,.702,.218,.464,white);
     }
   }
   for(const s of sides){
@@ -632,7 +642,7 @@ function buildHaiyan(T,root){
     }
     line(v(x,y+h+.12,z-R),v(x,y+h+.12,z+R),.243,amber);
   }
-  roof(3,0,13.768,32.347,48,4.052,14.56,0x175a64);
+  roof(hallMid,0,13.768,bodyDepth+2.347,48,2.86,18.15,0x175a64);
   for(let s of sides){
     // Paired ochre dormers and ridge vases.
     let z=18.025*s;
@@ -654,18 +664,18 @@ function buildHaiyan(T,root){
   // 图51、53中斜见的十一间楼东墙。沿用西侧的开间轴线。
   function rearHall(){
     function light(z,y,w,h,arched=false){
-      box(18.087,y,z,.19,h+.34,w+.31,stone);
-      box(18.193,y,z,.08,h,w,blue);
-      for(let k=-1;k<=1;k++)box(18.259,y,z+k*w/4,.045,h,.038,amber);
+      box(back+0.087,y,z,.19,h+.34,w+.31,stone);
+      box(back+0.193,y,z,.08,h,w,blue);
+      for(let k=-1;k<=1;k++)box(back+0.259,y,z+k*w/4,.045,h,.038,amber);
       const rows=h>3?10:7;
-      for(let j=1;j<rows;j++)box(18.258,y+h*(j/rows-.5),z,.045,.034,w,amber);
+      for(let j=1;j<rows;j++)box(back+0.258,y+h*(j/rows-.5),z,.045,.034,w,amber);
       for(const f of sides){
         const yy=y+f*(h/2+.158);
-        box(18.21,yy,z,.27,.155,w+.48,white);
-        curve(16,t=>v(18.28,yy+f*.354*sin(PI*t),z+.51*w*cos(PI*t)),.063,stone);
-        bead(18.298,yy+.216*f,z,.094,.196,.145,brass);
+        box(back+0.21,yy,z,.27,.155,w+.48,white);
+        curve(16,t=>v(back+0.28,yy+f*.354*sin(PI*t),z+.51*w*cos(PI*t)),.063,stone);
+        bead(back+0.298,yy+.216*f,z,.094,.196,.145,brass);
       }
-      if(arched)curve(18,t=>v(18.251,y+h/2+.23+.775*sin(PI*t),z+1.369*cos(PI*t)),.105,white);
+      if(arched)curve(18,t=>v(back+0.251,y+h/2+.23+.775*sin(PI*t),z+1.369*cos(PI*t)),.105,white);
     }
     for(const s of sides){
       for(let j=0;j<4;j++){
@@ -674,29 +684,29 @@ function buildHaiyan(T,root){
         light(z,8.822,1.57,3.91,j===1||j===2);
       }
       for(const z of [2.12,6.58,14.7,22.82]){
-        box(18.126,2.8,s*z,.26,4.06,.88,stone);
-        for(let k=1;k<8;k++)box(18.265,.43+k*.55,s*z,.038,.044,.89,shade);
+        box(back+0.126,2.8,s*z,.26,4.06,.88,stone);
+        for(let k=1;k<8;k++)box(back+0.265,.43+k*.55,s*z,.038,.044,.89,shade);
         for(const f of sides){
           const b=s*z+f*.293;
-          col(18.253,b,6.18,6.22,.164,false);
-          for(let k=0;k<4;k++)box(18.25,7.54+k*1.064,b,.45,.18,.446,edge);
+          col(back+0.253,b,6.18,6.22,.164,false);
+          for(let k=0;k<4;k++)box(back+0.25,7.54+k*1.064,b,.45,.18,.446,edge);
         }
       }
       light(s*4.35,8.822,1.72,3.91);
     }
     // Central upper doorway and the three curved panels visible above the cornice.
-    box(18.106,8.625,0,.216,4.84,2.57,stone);
+    box(back+0.106,8.625,0,.216,4.84,2.57,stone);
     for(const s of sides){
-      box(18.264,8.625,s*.555,.14,4.68,1.071,teal);
+      box(back+0.264,8.625,s*.555,.14,4.68,1.071,teal);
       for(const y of [7.534,9.72]){
-        box(18.356,y,s*.555,.072,1.87,.913,brass);
-        box(18.403,y,s*.555,.046,1.716,.78,teal);
+        box(back+0.356,y,s*.555,.072,1.87,.913,brass);
+        box(back+0.403,y,s*.555,.046,1.716,.78,teal);
       }
-      bead(18.482,8.54,s*.158,.092,.11,.09,amber);
+      bead(back+0.482,8.54,s*.158,.092,.11,.09,amber);
     }
-    // Keep the relief in front of the roof lip at 3 + 32.347/2 + .193.
-    const face=19.48;
-    box(18.82,13.35,0,1.45,.28,13.86,white);
+    // Keep the relief in front of the roof lip at the east eave.
+    const face=back+1.48;
+    box(back+0.82,13.35,0,1.45,.28,13.86,white);
     for(let k=-1;k<=1;k++){
       const z=4.35*k;
       box(face-.49,13.933,z,.98,1.18,4.35,stone);
@@ -704,8 +714,8 @@ function buildHaiyan(T,root){
       for(let i=0;i<18;i++){
         const a=i/18,b=(i+1)/18;
         quad(arc(a,0),arc(a,1.08),arc(b,1.08),arc(b,0),stone);
-        quad(arc(a,0,18.5),arc(b,0,18.5),arc(b,1.08,18.5),arc(a,1.08,18.5),edge);
-        quad(arc(a,1.08),arc(a,1.08,18.5),arc(b,1.08,18.5),arc(b,1.08),white);
+        quad(arc(a,0,back+0.5),arc(b,0,back+0.5),arc(b,1.08,back+0.5),arc(a,1.08,back+0.5),edge);
+        quad(arc(a,1.08),arc(a,1.08,back+0.5),arc(b,1.08,back+0.5),arc(b,1.08),white);
       }
       curve(18,t=>arc(t,1.08),.136,white);
       curve(18,t=>v(face+.048,14.46+.83*sin(t*PI),z+1.13*cos(t*PI)),.065,brass);
@@ -714,8 +724,8 @@ function buildHaiyan(T,root){
       bead(face,15.671,z,.132,.28,.277,amber);
     }
     for(const j of [-3,-1,1,3]){
-      box(19.12,13.986,j*2.175,.89,1.39,.52,white);
-      part('urn',stone,19.12,14.68,j*2.175,.465,.643,.465);
+      box(back+1.12,13.986,j*2.175,.89,1.39,.52,white);
+      part('urn',stone,back+1.12,14.68,j*2.175,.465,.643,.465);
     }
   }
   rearHall();
@@ -824,23 +834,24 @@ function buildHaiyan(T,root){
         box(mid,6.448,0,width-.6,.022,7.91,0x568e92);
       }
     }
-    // 图51、53。十一间楼背面平台两翼折回，栏杆随连廊向蓄水楼升高。
-    const landing=6.18,depth=6.54,neck=2.04;
-    box(19,(landing+floorY)/2,0,2,landing-floorY,depth*2,edge);
-    box(21,(landing+floorY)/2,0,2,landing-floorY,neck*2,stone);
+    // 图51、53。背面平台与蓄水楼之间三券，居中开门。
+    const landing=6.18,depth=6.54,neck=2.04,turnX=back+2;
+    const span=tankWest-turnX,mid=(tankWest+turnX)/2;
+    box(back+1,(landing+floorY)/2,0,2,landing-floorY,depth*2,edge);
+    box(mid,(landing+floorY)/2,0,span,landing-floorY,neck*2,stone);
     for(const [y,h,out,c] of [[.37,.48,.1,shade],[.68,.16,.12,white],
       [5.61,.17,.11,stone],[5.85,.22,.16,white],[6.061,.23,.1,stone]]){
-      box(19,y,0,2+out*2,h,2*(depth+out),c);
-      box(21,y,0,2,h,2*(neck+out),c);
+      box(back+1,y,0,2+out*2,h,2*(depth+out),c);
+      box(mid,y,0,span,h,2*(neck+out),c);
     }
-    for(let k=0;k<3;k++)box(20.27+k*.62,landing+.03*(k+1),0,.62,.06*(k+1),2*neck,white);
+    for(let k=0;k<3;k++)box(turnX+(k+.5)*span/3,landing+.03*(k+1),0,span/3,.06*(k+1),2*neck,white);
     for(const s of sides){
-      rail(v(18.22,landing,s*depth),v(20,landing,s*depth),4,false);
-      rail(v(20,landing,s*depth),v(20,landing,s*neck),10);
-      rail(v(20,landing,s*neck),v(21.93,landing+.18,s*neck),4,false);
-      // Blind arcades on the return walls, a doorway on each side of the short link.
-      for(const [x,z,along,door] of [[20,3.165,true,false],[20,5.415,true,false],
-        [19,depth,false,false],[21,neck,false,true]]){
+      rail(v(back+.22,landing,s*depth),v(turnX,landing,s*depth),4,false);
+      rail(v(turnX,landing,s*depth),v(turnX,landing,s*neck),10);
+      rail(v(turnX,landing,s*neck),v(tankWest-.07,landing+.18,s*neck),12,false);
+      for(const [x,z,along,door] of [[turnX,3.165,true,false],[turnX,5.415,true,false],
+        [back+1,depth,false,false],[mid-span/3,neck,false,false],
+        [mid,neck,false,true],[mid+span/3,neck,false,false]]){
         const at=(u,y,d)=>along?v(x+d,y,s*(z+u)):v(x+u,y,s*(z+d));
         const tile=(u,y,d,w,h,t,c)=>{
           const p=at(u,y,d);
@@ -884,12 +895,12 @@ function buildHaiyan(T,root){
   function eastStairs(){
     const upper=runY(4);
     // Central landing and the paved approach beneath it.
-    box(48.42,upper-.115,0,2.38,.23,3.1,stone);
-    rail(v(49.6,upper,-1.55),v(49.6,upper,1.55),7);
-    box(51.56,.126,0,6.64,.022,3.1,stone);
-    for(let k=-2;k<=2;k++)box(51.56,.141,k*.62,6.64,.008,.019,shade);
-    for(let k=0;k<=10;k++)box(48.3+k*.65,.141,0,.016,.008,3.1,shade);
-    for(const [x,y,h] of [[48.17,.14,2.57],[47.32,upper,2.31]]){
+    box(tankEast+0.42,upper-.115,0,2.38,.23,3.1,stone);
+    rail(v(tankEast+1.6,upper,-1.55),v(tankEast+1.6,upper,1.55),7);
+    box(tankEast+3.56,.126,0,6.64,.022,3.1,stone);
+    for(let k=-2;k<=2;k++)box(tankEast+3.56,.141,k*.62,6.64,.008,.019,shade);
+    for(let k=0;k<=10;k++)box(tankEast+0.3+k*.65,.141,0,.016,.008,3.1,shade);
+    for(const [x,y,h] of [[tankEast+0.17,.14,2.57],[tankEast-0.68,upper,2.31]]){
       box(x,y+h/2,0,.15,h,1.92,teal);
       for(const s of sides){
         box(x+.08,y+h/2,1.02*s,.27,h,.16,white);
@@ -908,11 +919,11 @@ function buildHaiyan(T,root){
       curve(20,arc,.116,white);
     }
     for(const s of sides){
-      for(const z of [1.57,3.91,5.09])col(47.43,s*z,upper,3.08,.12,false);
-      box(47.35,8.03,s*2.81,.17,2.24,1.51,white);
-      box(47.48,8.03,s*2.81,.1,1.98,1.28,blue);
-      for(let j=-2;j<=2;j++)box(47.55,8.03,s*2.81+.21*j,.043,2,.024,amber);
-      for(let j=-3;j<=3;j++)box(47.55,8.03+.25*j,s*2.81,.043,.024,1.29,amber);
+      for(const z of [1.57,3.91,5.09])col(tankEast-0.57,s*z,upper,3.08,.12,false);
+      box(tankEast-0.65,8.03,s*2.81,.17,2.24,1.51,white);
+      box(tankEast-0.52,8.03,s*2.81,.1,1.98,1.28,blue);
+      for(let j=-2;j<=2;j++)box(tankEast-0.45,8.03,s*2.81+.21*j,.043,2,.024,amber);
+      for(let j=-3;j<=3;j++)box(tankEast-0.45,8.03+.25*j,s*2.81,.043,.024,1.29,amber);
       // Stepped masonry, with continuous sloped copings on each exposed edge.
       for(let i=0;i<4;i++){
         const x=runEdge(i),a=flights[i],b=flights[i+1],dz=(b-a)/steps;
