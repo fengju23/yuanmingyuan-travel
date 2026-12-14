@@ -33,7 +33,7 @@ const assert = require("node:assert/strict");
     const mark="queueMicrotask(() => a_()";
     assert.equal(src.split(mark).length,2);
     fs.writeFileSync("dist/qa.html",src.replace(mark,`
-      window.place=s=>df(696.54+s*7.77,631.4,0);
+      window.place=s=>df(696.54+s*7.77,631.25,0);
       window.stateGate=()=>[we.x,we.y,we.z,mt.land(696.54,645.2),mt.ground(696.54,645.2),mt.land(696.54,653),mt.land(696.54,637.5)];
       window.viewGate=(x,y,z,u,v,w)=>{
         Kn.position.set(x,y,z);Kn.lookAt(u,v,w);Kn.updateMatrixWorld();
@@ -42,22 +42,22 @@ const assert = require("node:assert/strict");
       };
     `+mark));
     await start("qa.html");
-    await page.keyboard.down("Shift");
     for(const s of [1,-1]){
       await page.evaluate(f=>window.place(f),s);
+      await page.keyboard.down("Shift");
       const key="w";
       await page.keyboard.down(key);
-      try {await page.waitForFunction(()=>window.stateGate()[2]<623,undefined,{timeout:66000})}
+      try {await page.waitForFunction(()=>window.stateGate()[2]<620.4,undefined,{timeout:90000})}
       finally {
         await page.keyboard.up(key);
+        await page.keyboard.up("Shift");
         console.log("Crossing end",JSON.stringify(await page.evaluate(()=>window.stateGate())));
       }
       const pos=await page.evaluate(()=>window.stateGate());
       console.log("Crossing",JSON.stringify(pos));
       assert(Math.abs(pos[0]-696.54-s*7.77)<1.11);
     }
-    await page.keyboard.up("Shift");
-    console.log("PASS Windows Chrome: enter Qichun, enter both inner corner gates with Shift");
+    console.log("PASS Windows Chrome: cross the paving and both inner corner gates to the courtyard");
     for(const [name,...coords] of [
       ["gate",696.54,4.5,640,696.54,2,625],
       ["right",688.77,2.1,632.5,688.77,1.9,627],
@@ -65,7 +65,7 @@ const assert = require("node:assert/strict");
       ["rear",688.77,2.4,622.5,688.77,1.5,628],
       ["front",696.54,7.9,646,696.54,1.9,623],
       ["inner",696.54,12,610,696.54,2,628],
-      ["site",696.54,55,657,696.54,0,625],
+      ["site",696.54,24,629,696.54,0,626],
       ["roof",709,6.5,631,702,3.1,625]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);

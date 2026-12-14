@@ -36,7 +36,8 @@ function qichunCut(x,z,y){
   const height=y+(surface-y)*blend;
   // The eastern slope must stay below the landing even during the north-bank blend.
   const apron=smooth((6.2-Math.abs(dx))/1.8)*smooth((z-629)/1.4)*smooth((640-z)/1.6);
-  return height-Math.max(0,height-.014)*apron;
+  const shoulderPath=smooth((12-Math.abs(dx))/2.2)*smooth((z-629)/.84)*smooth((634-z)/1.95);
+  return height-Math.max(0,height-.014)*Math.max(apron,shoulderPath);
 }
 function qichunMoonGround(grid){
   const b=qichunMoon;
@@ -177,6 +178,27 @@ function openYingCorners(T,scene,unit){
     box(0x27544d,0,2.94,0,3.563,.154,1.117);
     for(let j=0;j<5;j++)box(0x884134,0,3.039+.072*j,0,3.227,.081,1.306-.256*j);
     box(cap,0,3.456,0,4.068,.142,.208);
+    // 内接旧坪，外折向桥头。横路以逐行变宽的石条与桥头收分相接。
+    const field=[0xa49d8e,0xb4ac9f,0xaca598,0xb6ac9b];
+    const innerLength=gate.z-1.185-621.1;
+    box(0x776e66,0,.006,-1.185-innerLength/2,2.5,.082,innerLength);
+    for(let j=0;j<9;j++){
+      const z=-1.185-(j+.5)*innerLength/9;
+      for(let k=-1;k<=1;k++){
+        box(field[(j*3+k+1)%4],k*.83,.055,z,.816,.022,innerLength/9-.013);
+      }
+      for(const f of [-1,1])box(0x918c83,f*1.285,.019,z,.105,.102,innerLength/9-.006);
+    }
+    for(let j=0;j<5;j++){
+      const z=1.51+(j+.5)*.492;
+      const inner=apronHalf(gate.z+z)-gate.offset;
+      const dx=(1.36-inner)/8;
+      box(0x807b71,s*(inner+1.36)/2,.012,z,dx*8,.092,.492);
+      for(let i=0;i<8;i++){
+        box(field[(i+3*j)%4],s*(inner+dx*(i+.5)),.069,z,dx-.013,.022,.482);
+      }
+      box(0xa09686,s*1.441,.023,z,.162,.117,.488);
+    }
   }
   finish();
 }
@@ -187,6 +209,9 @@ function qichunEntryHeight(x,z){
     if(gap>=yingCorner.clear&&dzGate<.55&&dzGate> -1.03)return 2.65;
     if(gap<yingCorner.clear)return .134;
   }
+  if(gap<1.34&&z>=621.1&&dzGate<=-1.185)return .066;
+  if(gap<1.45&&dzGate>=1.185&&dzGate<1.51)return .146;
+  if(dzGate>=1.51&&dzGate<3.97&&Math.abs(x-b.x)>=apronHalf(z)&&Math.abs(x-b.x)<=yingCorner.offset+1.52)return .08;
   if(z>=moonApron.start&&z<moonApron.end&&Math.abs(x-b.x)<=apronHalf(z))return .065;
   if(Math.abs(z-b.z)<=b.span&&Math.abs(x-b.x)<b.width+.12){
     return moonBridgeLevel(z-b.z)+(Math.abs(x-b.x)>b.width-.13 ? .21 : 0);
