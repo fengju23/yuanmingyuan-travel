@@ -56,7 +56,9 @@ function buildHaiyan(T,root){
     if(!buf.has(id))buf.set(id,{key,m,instances:[]});
     dummy.position.set(x,y,z);dummy.scale.set(w,h,d);
     if(typeof q==='number')dummy.rotation.set(0,q,0);else dummy.quaternion.copy(q);
-    dummy.updateMatrix();buf.get(id).instances.push([dummy.matrix.clone(),new T.Color(c)]);
+    // Keep large forms first so distant views can omit thin mouldings and beadwork.
+    const major=key==='rod'?w>=.105&&h>=.45:max(w,h,d)>=.51&&min(w+h,w+d,h+d)>=.31;
+    dummy.updateMatrix();buf.get(id).instances.push([dummy.matrix.clone(),new T.Color(c),major]);
   }
   const box=(x,y,z,w,h,d,c,a=0)=>part('block',c,x,y,z,w,h,d,a);
   const gold=(c)=>c===amber||c===brass||c===pale;
@@ -1381,10 +1383,18 @@ function buildHaiyan(T,root){
     if(rgb.length)g.setAttribute('color',new T.Float32BufferAttribute(rgb,3));
     const mesh=new T.Mesh(g,m);mesh.castShadow=m===relief||m===frost;mesh.receiveShadow=true;root.add(mesh);
   }
+  const ranges=[];
   for(const {key,m,instances}of buf.values()){
     const mesh=new T.InstancedMesh(forms[key],m,instances.length);
+    instances.sort((a,b)=>Number(b[2])-Number(a[2]));
     instances.forEach(([a,c],i)=>{mesh.setMatrixAt(i,a);mesh.setColorAt(i,c)});
+    mesh.computeBoundingSphere();
+    ranges.push([mesh,instances.length,instances.filter(row=>row[2]).length]);
     mesh.castShadow=key==='block'||key==='pill';mesh.receiveShadow=true;root.add(mesh);
+  }
+  function detail(close){
+    for(const [mesh,full,large] of ranges)mesh.count=close?full:large;
+    florets.visible=close;
   }
   let last=-1;
   function update(t=0,season=0,night=0){
@@ -1403,6 +1413,6 @@ function buildHaiyan(T,root){
     glass.emissiveIntensity=.056+night*(.922+.036*sin(t*1.57));
     scroll.emissiveIntensity=.073+night*.581;
   }
-  glass.emissiveMap=null;update();return {update,height,pools,jets};
+  glass.emissiveMap=null;update();return {update,height,pools,jets,detail};
 }
 
