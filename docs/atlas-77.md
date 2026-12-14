@@ -922,3 +922,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49410604747)通过。启动入园，沿 X=473.76 从 Z=679 按键北行至 666.02，返回首页。查 west、east、bell、front、entry、map。
 
+### 绮春园 · 正觉寺楼前旗杆与石路
+
+乾隆三十八年后。[园方景点说明](https://www.yuanmingyuanpark.cn/cgll/zyjd/qcy/201101/t20110105_231479.html)和[园方论文印刷页5](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=7)均记楼前旗杆一对。与[前版 west、east](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49410604747)比对，将两株遮挡楼门的松树挪到南墙内，保留树高和朝向。双杆在中路两侧各退 10.8，Z=675.55。杆高、夹杆石、绳件、树位和从中路至楼前的横向石路均为游戏推定，旗幅纹样从缺。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49412246272)通过。启动入园，Z=672.6 从中路分别向西、东按键走至 X≈454.79、492.73，返回首页。查 west、east、weststep、eaststep、pole、south，两处踏跺均露出。
+
