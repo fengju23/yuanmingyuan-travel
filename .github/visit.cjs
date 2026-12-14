@@ -13,6 +13,7 @@ const assert = require("node:assert/strict");
   try {
     page.setDefaultTimeout(90000);
     page.on("pageerror", err=>{ errors.push(err.message); console.error(err.message.slice(0,300)) });
+    page.on("console", msg=>{if(/Shader Error|VALIDATE_STATUS|shader failed/i.test(msg.text())) errors.push(msg.text().slice(0,500))});
     const click = id=>page.locator("#"+id).click();
     const visible = id=>page.locator("#"+id).waitFor({state:"visible"});
     const key = k=>page.keyboard.press(k);
@@ -52,7 +53,7 @@ const assert = require("node:assert/strict");
     for(const [name,...coords] of [
       ["west",-56,7.8,0,-22,5.45,0],
       ["plan",-39,32,0,-31,0,0],
-      ["outer",-30.8,6.4,-22.5,-20.2,3.6,-10.5],
+      ["rocks",-29,2.16,3.9,-22.5,1.82,0],
       ["shell",-28.75,4.4,-1.74,-22,2.49,0]
     ]){
       const img=await page.evaluate(c=>window.viewCourt(...c),coords);
@@ -61,7 +62,7 @@ const assert = require("node:assert/strict");
     }
     await home();
     assert.deepEqual(errors,[]);
-    console.log("PASS: west, pool, shell and outer stair watercourse views, return to title");
+    console.log("PASS: west, pool, shell and rockwork views, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;
