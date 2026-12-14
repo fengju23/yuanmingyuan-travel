@@ -12,7 +12,93 @@ async function openParkStream(element) {
 
 // 嘉庆十四年后绮春园宫门区。依现有大宫门 0/27 定中线，尺寸为游戏推定。
 const qichunEntry={x:699.36,z:722.08,screen:10.02,halfWidth:11.4,side:14.24,clear:1.35};
+// 园方记二宫门前有月河。沿迎晖殿院中线过水，河弯和石桥尺寸为拟合。
+const qichunMoon={x:696.54,z:645.2,span:7.5,width:2.56};
+function qichunCut(x,z,y){
+  if(x<=670||x>=724||z<=629||z>=660)return y;
+  const smooth=a=>{const t=Math.max(0,Math.min(1,a));return t*t*(3-2*t)};
+  const dx=x-qichunMoon.x, dz=z-qichunMoon.z;
+  const arc=dz+.012*dx*dx;
+  const d=Math.hypot(arc,Math.max(0,dx-17));
+  const shoulder=smooth((10-d)/4.5)*smooth((x-670)/9);
+  const ramp=smooth((10-Math.abs(dx))/6)*smooth((14-Math.abs(dz))/5);
+  const bank=y+(Math.min(y,.018)-y)*Math.max(shoulder,ramp);
+  const bed=-1.72+1.75*smooth((d-2.48)/3.36);
+  return bank+(Math.min(bank,bed)-bank)*smooth((x-670)/8);
+}
+function qichunMoonGround(grid){
+  for(let z=629;z<=660;z++)for(let x=670;x<=724;x++){
+    const i=(z+1100)*2800+x+1400;
+    grid[i]=Math.round(100*qichunCut(x,z,grid[i]/100));
+  }
+}
+// Refine shared edges where the old hillside has too few vertices for the banks.
+function qichunMoonShape(T,mesh){
+  const sphere=mesh.boundingSphere;
+  if(Math.abs(sphere.center.x-697)>sphere.radius+28||Math.abs(sphere.center.z-645)>sphere.radius+16)return;
+  const xyz=Array.from(mesh.attributes.position.array),uv=Array.from(mesh.attributes.uv.array);
+  const faces=[],cache=new Map(),indices=mesh.index.array;
+  function length(a,b){
+    const ax=xyz[3*a],az=xyz[3*a+2],bx=xyz[3*b],bz=xyz[3*b+2];
+    if(Math.min(ax,bx)>724||Math.max(ax,bx)<670||Math.min(az,bz)>660||Math.max(az,bz)<629)return 0;
+    return (ax-bx)**2+(az-bz)**2;
+  }
+  function facet(a,b,c,depth=0){
+    const ab=length(a,b),bc=length(b,c),ca=length(c,a);
+    if(depth>=18||Math.max(ab,bc,ca)<1.44){faces.push(a,b,c);return}
+    if(bc>ab&&bc>=ca)[a,b,c]=[b,c,a];
+    else if(ca>ab&&ca>bc)[a,b,c]=[c,a,b];
+    const key=Math.min(a,b)+':'+Math.max(a,b);
+    let m=cache.get(key);
+    if(m===undefined){
+      m=xyz.length/3;cache.set(key,m);
+      for(let k=0;k<3;k++)xyz.push((xyz[a*3+k]+xyz[b*3+k])/2);
+      for(let k=0;k<2;k++)uv.push((uv[a*2+k]+uv[b*2+k])/2);
+    }
+    facet(a,m,c,depth+1);facet(m,b,c,depth+1);
+  }
+  for(let i=0;i<indices.length;i+=3)facet(indices[i],indices[i+1],indices[i+2]);
+  if(!cache.size)return;
+  for(let i=0;i<xyz.length;i+=3)xyz[i+1]=qichunCut(xyz[i],xyz[i+2],xyz[i+1]);
+  mesh.setAttribute('position',new T.Float32BufferAttribute(xyz,3));
+  mesh.setAttribute('uv',new T.Float32BufferAttribute(uv,2));
+  mesh.setIndex(faces);mesh.deleteAttribute('normal');mesh.computeVertexNormals();mesh.computeBoundingSphere();
+}
+function qichunMoonTrees(d,land){
+  for(const kind of Object.keys(d))d[kind]=d[kind].filter(tree=>{
+    const x=tree[0],z=-tree[1];
+    if(x<=670||x>=724||z<629||z>660)return true;
+    const y=land(x,z);
+    if(y<-.53||Math.abs(x-qichunMoon.x)<4.3)return false;
+    tree[2]=y;return true;
+  });
+}
+function moonBridgeLevel(z){
+  return .065+.54*Math.max(0,1-(z/qichunMoon.span)**2);
+}
+function buildMoonBridge(T,scene){
+  const root=new T.Group(),b=qichunMoon;
+  root.name='绮春园 · 月河石桥';root.position.set(b.x,0,b.z);scene.add(root);
+  const {box,finish}=courtBuilder(T,root);
+  const n=24,step=b.span*2/n;
+  for(let j=0;j<n;j++){
+    const z=-b.span+(j+.5)*step,y=moonBridgeLevel(z);
+    const tilt=-Math.atan2(moonBridgeLevel(z+step/2)-moonBridgeLevel(z-step/2),step);
+    box(0x978f83,0,y-.226,z,b.width*2,.334,step+.022,tilt);
+    for(const x of [-1,0,1])box([0xc8c2b5,0xc2baac,0xc9bfb2][(j+x+1)%3],x*1.69,y-.064,z,1.68,.128,step-.008,tilt);
+    for(const s of [-1,1])box(0xada696,s*b.width,y+.041,z,.247,.332,step+.011,tilt);
+  }
+  for(const s of [-1,1]){
+    box(0x908b83,0,-.865,s*5.62,5.32,1.81,3.46);
+    for(let j=0;j<5;j++)box(j%2?0x9e978b:0xb3ab9c,0,.083-.294*j,s*3.89,5.4,.277,.31);
+  }
+  finish();
+}
 function qichunEntryHeight(x,z){
+  const b=qichunMoon;
+  if(Math.abs(z-b.z)<=b.span&&Math.abs(x-b.x)<b.width+.12){
+    return moonBridgeLevel(z-b.z)+(Math.abs(x-b.x)>b.width-.13 ? .21 : 0);
+  }
   const gate=qichunEntry;
   if(Math.abs(z-gate.z-gate.screen)<=.67&&Math.abs(x-gate.x)<=gate.halfWidth+.25)return 4.5;
   const dx=Math.abs(x-gate.x),dz=z-gate.z;
@@ -613,7 +699,7 @@ float pool9=1.-smoothstep(3.4,6.1,length((vLake.xz-vec2(-10.,-129.))*vec2(.92,1.
       }
     }
 function re(j,W,me,le,xe){let Me=(me-6)*i/24,Se=Math.sin(Me),G=o(-.17,.15,Se),oe=1-o(.02,.75,Se),Ce=Se<-.04?-1:1,Ee=o(.006,.105,Math.abs(Se+.04)),ge=f.uLight.value.set(Math.cos(Me)*Ce,.04+.73*Math.abs(Se)+.13*Ee,.49*Math.abs(Se)).normalize();f.uSail.value=cruise.active||moon.active?1:0;if(moon.active&&G<.36)ge.set(...(moon.wishing?[.92,.66,-.76]:[1.,.49,.22])).normalize();else if(cruise.active&&G<.36)ge.set(.18,.273,-1).normalize();f.uTime.value=W,f.uDay.value=G,f.uGold.value=oe,f.uVisibility.value=Ee,pe(f.uHaze.value,4413051,12771817,16761748,G,oe),pe(f.uZenith.value,463149,3637191,6847657,G,oe),pe(f.uCloud.value,3492211,16776432,16768949,G,oe),paintAir(G,oe),s.fog.color.copy(f.uHaze.value),s.fog.density=.0041*f.skyRain.value+(.00312+oe*47e-5)/(1+Math.max(0,le.position.y-38)*.0036),pe(y.color,10799103,16774364,16760441,G,oe),pe(v.color,9547761,14282495,16769737,G,oe),pe(v.groundColor,7892122,14138791,13934720,G,oe),v.intensity=.73+G*(1.02-.15*oe)+.4*(1-Ee),y.intensity=(.75+G*(1.93-.38*oe))*Ee,y.intensity*=1-.54*f.skyRain.value,v.intensity*=1+.074*f.skyRain.value,y.target.position.copy(xe),y.position.copy(xe).addScaledVector(ge,100),g.position.copy(le.position),E.visible=G>.18,$.distanceToSquared(xe)>160*160?$.copy(xe):$.lerp(xe,1-Math.exp(-.11*j)),E.visible&&w(W,$)}return{update:re,water:S,sun:y}}async function V8(s,e,t,n){const stream = await openParkStream(e);
-  let r=await new Response(stream.pipeThrough(new DecompressionStream("gzip"))).arrayBuffer(),o=new Int16Array(r,t.ground,2800*2200),a=new Int32Array(110*140);qianhuGround(o);wulingGround(o);gaoGround(o);a.fill(-1),t.tiles[0].forEach((C,O)=>a[C]=O*1e4);let l=new Uint8Array(r,t.tiles[1],t.tiles[0].length*1e4);function c(C,O){C+=1400,O+=1100;let H=Math.floor(C),$=Math.floor(O),pe=$*2800+H;return H<0||$<0||H>=2799||$>=2199?-9:(C-=H,O-=$,((o[pe]*(1-C)+o[pe+1]*C)*(1-O)+(o[pe+2800]*(1-C)+o[pe+2801]*C)*O)*.01)}function h(C,O){const boarding=cruise.deck(C,O);if(boarding!==null)return boarding;const gardenWest=west.height(C,O);if(gardenWest!==null)return gardenWest;const street=market.height(C,O);if(street!==null)return street;const deck=lake.height(C,O);if(deck!==null)return deck;const teaFloor=tea13.floor(C,O);if(teaFloor!==null)return teaFloor;
+  let r=await new Response(stream.pipeThrough(new DecompressionStream("gzip"))).arrayBuffer(),o=new Int16Array(r,t.ground,2800*2200),a=new Int32Array(110*140);qianhuGround(o);wulingGround(o);gaoGround(o);qichunMoonGround(o);a.fill(-1),t.tiles[0].forEach((C,O)=>a[C]=O*1e4);let l=new Uint8Array(r,t.tiles[1],t.tiles[0].length*1e4);function c(C,O){C+=1400,O+=1100;let H=Math.floor(C),$=Math.floor(O),pe=$*2800+H;return H<0||$<0||H>=2799||$>=2199?-9:(C-=H,O-=$,((o[pe]*(1-C)+o[pe+1]*C)*(1-O)+(o[pe+2800]*(1-C)+o[pe+2801]*C)*O)*.01)}function h(C,O){const boarding=cruise.deck(C,O);if(boarding!==null)return boarding;const gardenWest=west.height(C,O);if(gardenWest!==null)return gardenWest;const street=market.height(C,O);if(street!==null)return street;const deck=lake.height(C,O);if(deck!==null)return deck;const teaFloor=tea13.floor(C,O);if(teaFloor!==null)return teaFloor;
       const studioFloor=atelier.height(C,O);if(studioFloor!==null)return studioFloor;
       const entry=qichunEntryHeight(C,O);if(entry!==null)return entry;
       const interior=palace.height(C,O);if(interior!==null)return interior;let H=Math.round(C*5)+7e3,$=Math.round(O*5)+5500,pe=a[Math.floor($/100)*140+Math.floor(H/100)];if(pe>=0){let re=l[pe+H%100+$%100*100];if(re)return re*.05-1.8}return-5}function u(C,O){return Math.max(c(C,O),h(C,O))}let d={};for(let C of Object.keys(t.forest)){let[O,H]=t.forest[C],$=new Float32Array(r,H,O*6);d[C]=Array.from({length:O},(pe,re)=>$.subarray(re*6,re*6+6))}let f=new bo().load(document.getElementById("grass").src);f.colorSpace=Yt,f.anisotropy=4;let m=new qi({map:f,side:$t});m.onBeforeCompile=C=>{C.uniforms.woodlandShade=woodlandShade;C.uniforms.terrainFibres=terrainFibres;C.uniforms.moisture=rainLevel;C.uniforms.gardenSeason=garden.season;C.fragmentShader="uniform sampler2D terrainFibres,woodlandShade;uniform float moisture,gardenSeason;\n"+C.fragmentShader;C.fragmentShader=C.fragmentShader.replace("#include <map_fragment>",`
@@ -656,7 +742,7 @@ function re(j,W,me,le,xe){let Me=(me-6)*i/24,Se=Math.sin(Me),G=o(-.17,.15,Se),oe
       float n=fract((grainHash.x+grainHash.y)*grainHash.z);
       n=mix(.51,n,1.-.64*step(2.5,gardenSeason));
   diffuseColor.rgb*=mix(.87+n*.21,1.0,smoothstep(4.,24.,length(vViewPosition)));
-  `)};function x(C,O,H,$){let pe=new Uint16Array(r,O,3*C),re=new Float32Array(C*3);for(let j=0;j<re.length;j++)re[j]=H[j%3]+pe[j]*$[j%3];return re}let g=[];for(let[C,O,H,$,pe,re,j]of t.terrain){let W=x(C,pe,H,$),me=new Float32Array(C*2);for(let Me=0;Me<C;Me++)me[Me*2]=(W[Me*3]/2.82+495)/1e3,me[Me*2+1]=1-(W[Me*3+2]/2.82+368)/759;let le=new Ye;le.setAttribute("position",new et(W,3)),le.setAttribute("uv",new et(me,2)),le.setAttribute("normal",new et(new Int8Array(r,re,C*3),3,!0)),le.setIndex(new et(new Uint16Array(r,j,O),1)),le.computeBoundingSphere();qianhuShape(le,W);wulingShape(le,W);gaoShape(le,W);let xe=new st(le,m);xe.receiveShadow=!0,s.add(xe),g.push(xe)}n(56),await new Promise(C=>setTimeout(C,5));let p={value:0},S={value:0},y=new ar({vertexColors:!0,side:$t,flatShading:!0,specular:1118481,shininess:15});y.shadowSide=$t,y.onBeforeCompile=C=>{C.uniforms.gardenSeason=garden.season,C.uniforms.night=S,C.uniforms.riverTime=p,C.vertexShader=gardenLeafShader+`attribute float tag; varying float vTag; varying vec3 vLocal;
+  `)};function x(C,O,H,$){let pe=new Uint16Array(r,O,3*C),re=new Float32Array(C*3);for(let j=0;j<re.length;j++)re[j]=H[j%3]+pe[j]*$[j%3];return re}let g=[];for(let[C,O,H,$,pe,re,j]of t.terrain){let W=x(C,pe,H,$),me=new Float32Array(C*2);for(let Me=0;Me<C;Me++)me[Me*2]=(W[Me*3]/2.82+495)/1e3,me[Me*2+1]=1-(W[Me*3+2]/2.82+368)/759;let le=new Ye;le.setAttribute("position",new et(W,3)),le.setAttribute("uv",new et(me,2)),le.setAttribute("normal",new et(new Int8Array(r,re,C*3),3,!0)),le.setIndex(new et(new Uint16Array(r,j,O),1)),le.computeBoundingSphere();qianhuShape(le,W);wulingShape(le,W);gaoShape(le,W);qichunMoonShape(Mr,le);let xe=new st(le,m);xe.receiveShadow=!0,s.add(xe),g.push(xe)}n(56),await new Promise(C=>setTimeout(C,5));let p={value:0},S={value:0},y=new ar({vertexColors:!0,side:$t,flatShading:!0,specular:1118481,shininess:15});y.shadowSide=$t,y.onBeforeCompile=C=>{C.uniforms.gardenSeason=garden.season,C.uniforms.night=S,C.uniforms.riverTime=p,C.vertexShader=gardenLeafShader+`attribute float tag; varying float vTag; varying vec3 vLocal;
 `+C.vertexShader.replace("#include <begin_vertex>",`
     #include <begin_vertex>
     vTag=tag;vLocal=position;
@@ -708,6 +794,8 @@ function re(j,W,me,le,xe){let Me=(me-6)*i/24,Se=Math.sin(Me),G=o(-.17,.15,Se),oe
       tianTrees(d,c);
       huayueTrees(d);
       clearGardenBanks(d);
+      qichunMoonTrees(d,c);
+      buildMoonBridge(Mr,s);
       // 门前中线留出望向影壁的空隙，保留原松并按东坡地面重新落根。
       for(const tree of d.pine||[]){
         if(Math.abs(tree[0]-qichunEntry.x)<.05&&Math.abs(tree[1]+741.66)<.05){
