@@ -41,6 +41,15 @@ const assert = require("node:assert/strict");
         return di.domElement.toDataURL('image/jpeg',.94);
       };
     `+mark));
+    const prior=fs.readFileSync("dist/qa.html","utf8");
+    if(prior.includes("openZhengNorth(Mr,s,v[97]);")){
+      fs.writeFileSync("dist/prior.html",prior.replace("openZhengNorth(Mr,s,v[97]);",""));
+      await start("prior.html");
+      await page.evaluate(()=>window.place([473.76,592.4]));
+      const old=await page.evaluate(()=>window.viewGate(473.76,3.4,574,473.76,1.6,586));
+      fs.writeFileSync("dist/qa-old.jpg",Buffer.from(old.split(",")[1],"base64"));
+      await home();
+    }
     await start("qa.html");
     const state=()=>page.evaluate(()=>window.stateGate().slice(0,3));
     const place=async(x,z)=>{
@@ -63,29 +72,29 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(698.41,635.6);
-    const top=await walk("s",644.45);
-    const bank=await walk("s",654);
+    await place(473.76,592.4);
+    const outside=await walk("w",580.6);
     await page.keyboard.up("Shift");
-    assert(top[1]>.43&&bank[2]>653&&bank[1]<.17&&Math.abs(bank[0]-698.41)<.22);
-    console.log("PASS Windows Chrome: bridge east edge north to south and check both abutments");
+    const inside=await walk("s",589.7);
+    assert(outside[2]<581&&inside[2]>589&&Math.abs(inside[0]-473.76)<.23);
+    console.log("PASS Windows Chrome: temple rear gate out and back");
     for(const [name,...coords] of [
-      ["west",685,0.39,644,696.54,0.01,645.2],
-      ["east",708,0.43,643.7,696.54,0,645.2],
-      ["low",690,-0.09,645.2,696.54,0.03,645.2],
-      ["bank",682,2.4,641.6,696.54,0,645.2],
-      ["deck",696.54,2.1,653.4,696.54,1.5,627],
-      ["abut",701.7,0.55,646.3,699.1,-0.02,649.6],
-      ["inner",696.54,13,585.5,696.54,1.5,595],
-      ["hill",688,22,551,696.54,0,587],
-      ["outer",697,19,595,696.54,0,568]
+      ["map",473.76,108,651,473.76,0,637],
+      ["rear",473.76,3.4,574,473.76,1.6,586],
+      ["inside",475,3.8,596,473.76,1.5,585],
+      ["above",487,23,575,473.76,1,588],
+      ["gate",473.76,5,705,473.76,2,687],
+      ["front",473.76,36,699,473.76,0,677],
+      ["main",473.76,4.5,677,473.76,3,629],
+      ["north",474,45,562,474,0,611],
+      ["axis",497,37,639,473.76,0,623]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: bridge east edge north to south and check both abutments, return to title");
+    console.log("PASS: temple rear gate out and back, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;

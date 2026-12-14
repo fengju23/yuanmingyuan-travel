@@ -412,7 +412,54 @@ function waitingHallHeight(dx,z){
   const step=Math.max(1,4-Math.floor((front-4.685)/.341));
   return h.base+step*.17*h.scale;
 }
+// 乾隆三十八年后正觉寺。97/0 院墙前七段为贯通的北墙身、下碱与瓦顶。
+const zhengTemple={x:473.76,north:585.345,rearClear:1.32};
+function openZhengNorth(T,scene,unit){
+  const gate=zhengTemple,source=unit.lods[0],geo=source.geometry;
+  const a=geo.attributes.position,scale=unit.ms[0],half=a.getX(1)*scale;
+  if(Math.abs(half-38.89)>.02||Math.abs(a.getZ(0)*unit.ms[10]+unit.ms[14]-585.75)>.02)return;
+  const cut=gate.rearClear+.38;
+  for(let i=0;i<7*8;i++)if(a.getX(i)>0)a.setX(i,-cut/scale);
+  a.needsUpdate=true;
+  // 原墙收至西门框；仅复制这七段的绘制范围，东半墙仍用原顶色和墙身。
+  const wing=new T.BufferGeometry();
+  wing.setIndex(geo.index);
+  for(const [key,value] of Object.entries(geo.attributes))wing.setAttribute(key,value);
+  wing.setDrawRange(0,7*36);
+  const wall=new T.InstancedMesh(wing,source.material,1);
+  const m=new T.Matrix4().fromArray(unit.ms);
+  m.elements[12]+=half+cut;wall.setMatrixAt(0,m);
+  wall.name='正觉寺 · 后门东墙';wall.castShadow=wall.receiveShadow=true;scene.add(wall);
+  const root=new T.Group();root.name='正觉寺 · 北院园门';
+  root.position.set(gate.x,0,gate.north);scene.add(root);
+  const {box,bar,finish}=courtBuilder(T,root);
+  const tile=0x42494a,stone=0xb6ae9e,red=0x88362a,wood=0x673126;
+  box(stone,0,.048,0,3.76,.105,2.58);
+  box(wood,0,2.994,0,3.68,.315,1.08);
+  box(0x2e5751,0,3.229,0,4.22,.155,1.36);
+  for(const side of [-1,1]){
+    const x=side*(gate.rearClear+.205);
+    box(stone,x,.315,0,.52,.53,1.22);
+    box(red,x,1.755,0,.42,2.64,1.12);
+    box(wood,x,2.775,0,.53,.18,1.34);
+    box(red,side*1.261,1.47,.611,.116,2.68,1.29);
+    for(const y of [.4,1.42,2.54])box(wood,side*1.189,y,.611,.056,.098,1.26);
+    box(tile,0,3.521,side*.522,4.58,.138,1.195,side*.475);
+    for(let j=-10;j<=10;j++){
+      const u=j*.216;
+      bar(0x606768,.052,[u,3.854,0],[u,3.322,side*1.084]);
+    }
+  }
+  for(let j=0;j<5;j++)box(wood,0,3.351+j*.093,0,3.87,.094,1.62-j*.324);
+  box(tile,0,3.876,0,4.76,.161,.25);
+  finish();
+}
 function qichunEntryHeight(x,z){
+  const rear=Math.abs(z-zhengTemple.north),offset=Math.abs(x-zhengTemple.x);
+  if(rear<1.29&&offset<1.88){
+    if(offset<1.19)return .101;
+    if(rear<.62||z>zhengTemple.north&&offset<1.34)return 2.85;
+  }
   const b=qichunMoon;
   if(z>=yingWalk.start&&z<yingWalk.end&&Math.abs(x-b.x)<=yingWalkHalf(z))return .068;
   if(z>=moonSouth.start&&z<=moonSouth.end&&Math.abs(x-moonRoadX(z))<moonSouth.half)return .065;
@@ -1234,6 +1281,7 @@ function re(j,W,me,le,xe){let Me=(me-6)*i/24,Se=Math.sin(Me),G=o(-.17,.15,Se),oe
       buildMoonSouth(Mr,s);
       buildYingWalk(Mr,s);
       openYingCorners(Mr,s,v[96]);
+      openZhengNorth(Mr,s,v[97]);
       // 避开影壁及两端进路。坡脚改动范围内的树重新贴地。
       for(const kind of Object.keys(d))for(const tree of d[kind]){
         const x=tree[0],z=-tree[1],b=gateForecourt;
