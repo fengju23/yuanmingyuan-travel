@@ -998,3 +998,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49422901859)通过。启动入园，沿横路分别向东、西登两楼台明，均到高度0.48，查 south、east、west、mast、path，返回首页。
 
+### 绮春园 · 按南北门距收窄天王殿台明、调整前后院纵深
+
+乾隆三十八年建寺后至咸丰十年前。据[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)，图上天王殿中心距北门约367格，台明宽约65格，南北门间约447格。对照[前版 south、map](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49422901859)，五间天王殿由 Z661.30 调至668.97，台明宽约20.38改为14.88，前后踏跺、柱网、屋顶和行走范围同步缩排。与三圣殿之间留出院深。平面按图比拟，进深沿原比例，高度仍按游戏设定，单檐歇山参考复建，未定为清代原貌。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49423632068)通过。启动入园，从钟鼓楼间 Z679.40 按键向北上阶穿明间，到殿后院地 Z660.97，查 south、map、court、axis、side、steps、rear，返回首页。
+
