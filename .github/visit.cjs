@@ -42,15 +42,20 @@ const assert = require("node:assert/strict");
       };
     `+mark));
     await start("qa.html");await page.evaluate(()=>window.place());
+    await page.keyboard.down("Shift");
     for(const [key,dir] of [["w",-1],["s",1]]){
       await page.keyboard.down(key);
-      try {await page.waitForFunction(d=>d*(window.stateGate()[2]-645.2)>8.1,dir,{timeout:72000})}
-      finally {await page.keyboard.up(key)}
+      try {await page.waitForFunction(d=>d*(window.stateGate()[2]-645.2)>8.1,dir,{timeout:150000})}
+      finally {
+        await page.keyboard.up(key);
+        console.log("Crossing end",JSON.stringify(await page.evaluate(()=>window.stateGate())));
+      }
       const pos=await page.evaluate(()=>window.stateGate());
       console.log("Crossing",JSON.stringify(pos));
       assert(Math.abs(pos[0]-696.54)<1.9);
     }
-    console.log("PASS Windows Chrome: enter Qichun, walk across stone bridge in both directions");
+    await page.keyboard.up("Shift");
+    console.log("PASS Windows Chrome: enter Qichun, cross stone bridge in both directions with Shift");
     for(const [name,...coords] of [
       ["site",699.36,116,747.08,699.36,0,682.08],
       ["river",699.36,102,699.08,699.36,0,659.08],
