@@ -101,8 +101,17 @@ function imperialJets(T,root,jets,pools){
       gl_FragColor=vec4(base,1.);
     `+finish});
   const water=[];
-  pools.forEach(([x,z,a,b])=>{
-    const disk=new T.Mesh(new T.CircleGeometry(1,112),waterMat);
+  pools.forEach(([x,z,a,b,rim])=>{
+    const surface=new T.CircleGeometry(1,rim?rim.length:112);
+    if(rim){
+      // 保留圆形 UV 的波纹衰减，将三角扇的外围顶点贴合池壁内侧。
+      for(let j=0;j<=rim.length;j++){
+        const [u,v]=rim[j%rim.length];
+        surface.attributes.position.setXYZ(j+1,u-x,v,0);
+      }
+      surface.computeBoundingSphere();
+    }
+    const disk=new T.Mesh(surface,waterMat);
     disk.rotation.x=-Math.PI/2;disk.scale.set(a,b,1);disk.position.set(x,.675,z);
     root.add(disk);water.push(disk);
   });
@@ -174,7 +183,7 @@ function fountainWorld(T){
     const light=new T.PointLight(0xffcb83,0,27,1.35);root.add(fill,light);
     const yard=westernTerrace(T,root,id===1);
     if(id===1){
-      const house=buildHaiyan(T,root),animals=zodiacCourt(T,root),water=imperialJets(T,root,animals.jets,[[-34,0,8.12,11.14]]);
+      const house=buildHaiyan(T,root),animals=zodiacCourt(T,root),water=imperialJets(T,root,animals.jets,[[-32,0,1,1,haiyanPool.rim]]);
       hai={root,fill,light,yard,house,animals,water};
     }else{
       const falls=buildDashuifa(T,root),house=buildYuanying(T,root),water=imperialJets(T,root,falls.jets,[[0,5,11.13,8.12],[-16,10,4.45,4.45],[16,10,4.45,4.45]]);
@@ -186,7 +195,7 @@ function fountainWorld(T){
     if(a<794){
       let x=a-738.84,z=b+733.2;
       if(Math.abs(x)>55||Math.abs(z)>38)return null;
-      if(((x+34)/8.6)**2+(z/11.63)**2<1)return .78;
+      if(haiyanPool.contains(x,z,.56))return .78;
       return hai?.house.height(x,z)??.12;
     }
     let x=Math.abs(a-854.46),z=b+736.02;
@@ -210,7 +219,7 @@ function fountainWorld(T){
     if(a<794){
       const x=a-738.84,z=b+733.2;
       if(Math.abs(z)>38)return false;
-      if(((x+34)/8.82)**2+(z/11.82)**2<1)return true;
+      if(haiyanPool.contains(x,z,.79))return true;
       return hai?.house.height(x,z)>17||Nt&&hai?.house.height(x,z)>.18;
     }
     let x=Math.abs(a-854.46),z=b+736.02;
