@@ -316,6 +316,40 @@ function buildHaiyan(T,root){
     bead(fishMouth.x-.08,fishMouth.y+.11,fishMouth.z+.16*s,.037,.041,.037,ink);
     const first=path(half-.11,12.65,top-.09,s);
     curve(12,t=>fishMouth.clone().lerp(first,t).add(v(0,.17*sin(PI*t),0)),.055,0x62a7aa,frost);
+
+    // 外侧由石狮经水槽、承水盆跌入阶脚小池，和内侧石鱼水路分开。
+    for(let i=0;i<N;i++){
+      const a=half*i/N,b=half*(i+1)/N,y=floorY+(i+1)*.175+.035;
+      quad(path(a,8.22,y,s),path(a,8.51,y,s),path(b,8.51,y,s),path(b,8.22,y,s),0x62a7aa,frost);
+      line(path(a,8.17,y+.035,s),path(b,8.17,y+.035,s),.045,white);
+      line(path(a,8.56,y+.035,s),path(b,8.56,y+.035,s),.045,white);
+    }
+    for(let i=2;i<N;i+=4){
+      const a=half*(i+.5)/N,y=floorY+(i+1)*.175,p=path(a,8.35,y+.135,s);
+      part('pill',stone,p.x,p.y,p.z,.48,.17,.48);
+      part('pill',0x62a7aa,p.x,p.y+.105,p.z,.37,.026,.37,0,shiny);
+      for(let j=0;j<12;j++){
+        const q=turn*j/12,u=turn*(j+1)/12;
+        line(v(p.x+.47*cos(q),p.y+.25,p.z+.47*sin(q)),v(p.x+.47*cos(u),p.y+.25,p.z+.47*sin(u)),.048,j%2?white:edge);
+      }
+    }
+    const lion=path(half-.03,8.26,top+.43,s),lionMouth=path(half-.055,8.33,top+.76,s);
+    bead(lion.x,lion.y,lion.z,.44,.49,.53,stone);
+    bead(lionMouth.x,lionMouth.y,lionMouth.z,.31,.3,.34,white);
+    for(let j=0;j<8;j++){
+      const q=turn*j/8;
+      bead(lionMouth.x,lionMouth.y+.27*cos(q),lionMouth.z+.31*sin(q),.1,.12,.1,j%2?edge:shade);
+    }
+    for(const f of sides)bead(lion.x-.2,lion.y-.39,lion.z+f*.29,.13,.28,.14,edge);
+    const outerFirst=path(half-.12,8.35,top-.12,s);
+    curve(12,t=>lionMouth.clone().lerp(outerFirst,t).add(v(0,.16*sin(PI*t),0)),.055,0x62a7aa,frost);
+    const foot=path(.035,8.05,.19,s);
+    part('pill',stone,foot.x,foot.y,foot.z,1.08,.2,1.08);
+    part('pill',0x62a7aa,foot.x,foot.y+.125,foot.z,.86,.032,.86,0,shiny);
+    for(let j=0;j<16;j++){
+      const q=turn*j/16,u=turn*(j+1)/16;
+      line(v(foot.x+1.05*cos(q),foot.y+.22,foot.z+1.05*sin(q)),v(foot.x+1.05*cos(u),foot.y+.22,foot.z+1.05*sin(u)),.06,j%2?white:edge);
+    }
   }
   // 折角与前弧连成一圈，后侧两列石座另设连续压顶。
   const rim=haiyanPool.rim;

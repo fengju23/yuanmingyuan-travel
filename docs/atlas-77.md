@@ -604,3 +604,11 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收记录](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49335048472)。从首页进入海晏堂，开合水钟，开始及停止双阶游览后返回首页；测试机位另核西面、俯视、蚌壳和内阶水槽。
 
+### 双阶外侧石狮水路
+
+继续按[水法研究图6及相邻文字](https://www.thepaper.cn/newsDetail_forward_25106980)补外侧水路。两侧上端各设一只立石上的石狮，水从狮口进入与内侧分开的窄槽和承水盆，阶脚各设一处小池。外缘同样顺现有三十二级弧阶分段，每侧配置八只承水盆。
+
+石狮姿态、盆数、槽宽和阶脚小池尺寸均为按图50及游戏台阶比例作出的表现性推定。水槽采用静态水面，尚未逐盆模拟真实跌水；这部分与内侧石鱼水路在空间上分开。
+
+[Windows Chrome 验收记录](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49336661285)。从首页进入海晏堂，开合水钟，开始及停止双阶游览后返回首页；测试机位另核西面、俯视、蚌壳和外阶石狮水路。
+
