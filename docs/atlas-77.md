@@ -842,3 +842,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49391874084)通过。启动入园，分别从 X=685.12、713.60，Z=726 按键穿门、绕行至 Z≈694.49，再转中路至 Z≈689.04，返回首页。核对两侧、俯视、横路与回望。
 
+### 绮春园 · 新宫门中路入院
+
+取嘉庆十四年后的宫门格局。[三园河道图研究](https://www.dpm.org.cn/Uploads/pdf/1574/T00096_00.pdf)只据以核对大宫门、石桥、迎晖殿的先后关系，图上同治规划不能用来量嘉庆旧路。对比[前版 top、gate](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49391874084)，正门内原来只有一片素坪。在0/27北踏跺和7/107南踏跺之间铺中路（Z≈715.54至707.19），两翼横接夹道，路缘在交口断开。中路未强穿建筑，横路和绕行位置按游戏内原台阶及空地推定。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49393284675)通过。启动入园，从正门外 (699.36,729.70) 连续按键穿正门，Z≈710.73向东，转北绕过7/107，再折回中路越桥至北岸 (698.27,636.51)，返回首页。查 top、court、cross，斜视 side 被近檐遮挡。
+

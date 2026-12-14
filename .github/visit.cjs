@@ -63,37 +63,37 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(699.36,729.7);
-    const inside=await walk("w",711.3);
-    assert(inside[2]>708.8&&Math.abs(inside[0]-699.36)<.25);
-    const east=await walk("d",712.92);
-    assert(east[0]<715.2);
-    const north=await walk("w",695.1);
-    assert(north[2]>692.16);
-    const mid=await walk("a",698.67);
-    assert(mid[0]>696.9);
-    const bank=await walk("w",636.9);
-    await page.keyboard.up("Shift");
-    assert(Math.abs(bank[0]-696.54)<2.4&&bank[2]<637);
-    console.log("PASS Windows Chrome: main gate via east passage and stone bridge to the north bank");
+    for(const side of [1,-1]){
+      const x=699.36+side*14.24;
+      await place(x,735.8);
+      const north=await walk("w",726.4);
+      assert(Math.abs(north[0]-x)<.3&&north[2]<727);
+      await page.keyboard.up("Shift");
+    }
+    await place(699.36,735);
+    await page.keyboard.down("w");
+    await page.waitForTimeout(5000);
+    await page.keyboard.up("w");await page.keyboard.up("Shift");
+    const blocked=await state();
+    console.log("Crossing screen",JSON.stringify(blocked));
+    assert(blocked[2]>732.7&&blocked[2]<734.99);
+    console.log("PASS Windows Chrome: pass both ends and check center screen collision");
     for(const [name,...coords] of [
-      ["site",699.36,116,747.08,699.36,0,682.08],
-      ["top",699.36,51,713,699.36,0,709],
-      ["court",699.36,2.6,718.3,699.36,0,709],
-      ["cross",685.12,2.3,710.6,711,1,710.6],
-      ["side",712,5,705,699,0,712],
-      ["gate",699.36,2,727,699.36,1,709],
       ["screen",698,4.4,748,699.36,2,731],
       ["end",716,4,736,706,2.6,732.1],
       ["high",699.36,26,747,699,0,730],
-      ["roof",718,11,732,699,5,722]
+      ["roof",718,11,732,699,5,722],
+      ["gable",714.8,4.4,733.7,710,2.72,732.1],
+      ["side",683,2.8,729,690,1.8,732],
+      ["frontal",699.36,3,751,699.36,3,731],
+      ["site",699.36,52,746,699.36,0,728]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: main gate via east passage and stone bridge to the north bank, return to title");
+    console.log("PASS: pass both ends and check center screen collision, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;

@@ -12,6 +12,9 @@ async function openParkStream(element) {
 
 // 嘉庆十四年后绮春园宫门区。依现有大宫门 0/27 定中线，尺寸为游戏推定。
 const qichunEntry={x:699.36,z:722.08,screen:10.02,halfWidth:11.4,side:14.24,clear:1.35};
+// 同治粘修记录（尺）。沿用当前基座总长，厚、通高只取其比例。
+const screenLength=qichunEntry.halfWidth*2+.5;
+const screenDepth=screenLength*5.5/91.5,screenHeight=screenLength*13.4/91.5;
 // 园方记二宫门前有月河。沿迎晖殿院中线过水，河弯和石桥尺寸为拟合。
 const qichunMoon={x:696.54,z:645.2,span:7.5,width:2.56,west:670,east:734,north:629,south:695};
 // 既有两院轴线相差2.82。两头各留直段，在中间缓收，保留7/107原位置。
@@ -250,7 +253,7 @@ function qichunEntryHeight(x,z){
     return moonBridgeLevel(z-b.z)+(Math.abs(x-b.x)>b.width-.13 ? .21 : 0);
   }
   const gate=qichunEntry;
-  if(Math.abs(z-gate.z-gate.screen)<=.67&&Math.abs(x-gate.x)<=gate.halfWidth+.25)return 4.5;
+  if(Math.abs(z-gate.z-gate.screen)<=screenDepth/2&&Math.abs(x-gate.x)<=screenLength/2)return screenHeight;
   const dx=Math.abs(x-gate.x),dz=z-gate.z;
   if(dx>8.3&&dx<24.5&&Math.abs(dz)<.47&&Math.abs(dx-gate.side)>=gate.clear)return 3.42;
   if(dz>-.74&&dz<.34&&Math.abs(Math.abs(dx-gate.side)-1.53)<.21)return 3.86;
@@ -273,22 +276,59 @@ function buildQichunEntry(T,scene){
   const w=gate.halfWidth*2,stone=0xb6aca0,grey=0x686463,red=0x923e31,
     ochre=0xb36146,tile=0x444949,ridge=0x616461;
   pivot(0,0,gate.screen);
-  for(const [y,h,over,d,c] of [[.14,.32,.5,1.34,stone],[.36,.14,.32,1.18,grey],
-    [.53,.23,.06,.98,stone],[.734,.18,.38,1.21,stone],[2.11,2.6,0,.69,red],
-    [3.46,.14,.18,.89,ochre],[3.605,.15,.41,1.06,grey],[3.746,.14,.63,1.24,stone]]){
+  for(const [y,h,over,d,c] of [
+    [.093,.23,.50,screenDepth,stone],[.232,.048,.44,screenDepth-.04,grey],
+    [.29,.068,.36,screenDepth-.10,stone],[.412,.176,.12,screenDepth-.24,0xa39989],
+    [.54,.08,.30,screenDepth-.13,stone],[.602,.044,.39,screenDepth-.06,grey],
+    [.661,.074,.46,screenDepth-.02,stone],[1.61,1.824,0,.99,red],
+    [2.558,.072,.09,1.06,ochre],[2.626,.064,.21,1.14,grey],
+    [2.704,.092,.37,1.30,stone],[2.774,.048,.46,1.48,grey]]){
     box(c,0,y,0,w+over,h,d);
   }
   for(const s of [-1,1]){
-    box(ochre,s*(w/2-.203),2.11,0,.406,2.59,.795);
-    for(const y of [1.034,3.183])box(ochre,0,y,s*.36,w-.76,.069,.056);
-    for(const f of [-1,1])box(ochre,f*(w/2-.675),2.11,s*.36,.072,2.16,.056);
-    box(tile,0,4.043,.416*s,w+.78,.14,.992,.535*s);
-    for(let i=-53;i<=53;i++){
-      const x=i*.219;
-      bar(ridge,.051,[x,4.372,0],[x,3.86,.855*s]);
-    }
+    box(ochre,s*(w/2-.158),1.61,0,.316,1.824,1.06);
+    for(const y of [.864,2.356])box(ochre,0,y,s*.506,w-.8,.052,.052);
+    for(const f of [-1,1])box(ochre,f*(w/2-.43),1.61,s*.506,.052,1.49,.052);
   }
-  box(ridge,0,4.389,0,w+.86,.184,.257);
+  // 样100-2-2图注为歇山。长坡在山花下折向两端，四角以戗脊相接。
+  const peak=screenHeight-.072,knee=peak-.316,eave=peak-.559;
+  const gable=w/2-.13,lip=gable+.57;
+  const roof=new T.Group();roof.position.z=gate.screen;root.add(roof);
+  const faces=[],ends=[];
+  function panel(a,b,c,d){
+    faces.push(...a,...b,...c,...a,...c,...d);
+  }
+  for(const s of [-1,1]){
+    const z=.39*s,t=.96*s;
+    panel([-gable,peak,0],[gable,peak,0],[gable,knee,z],[-gable,knee,z]);
+    panel([-gable,knee,z],[gable,knee,z],[lip,eave,t],[-lip,eave,t]);
+    panel([s*gable,knee,-.39],[s*gable,knee,.39],[s*lip,eave,.96],[s*lip,eave,-.96]);
+    ends.push(s*gable,peak,0,s*gable,knee,-.39,s*gable,knee,.39);
+    for(let i=-51;i<=51;i++){
+      const x=i*gable/51;
+      bar(ridge,.039,[x,peak,0],[x,knee,z]);
+      bar(ridge,.039,[x,knee,z],[x,eave,t]);
+    }
+    for(let i=-4;i<=4;i++){
+      const u=i*.206,v=Math.max(-.39,Math.min(.39,u));
+      bar(ridge,.039,[s*(gable+Math.abs(u-v)),knee-Math.abs(u-v)*(knee-eave)/.57,u],[s*lip,eave,u]);
+    }
+    for(const f of [-1,1]){
+      bar(grey,.06,[s*gable,peak,0],[s*gable,knee,.39*f]);
+      bar(grey,.06,[s*gable,knee,.39*f],[s*lip,eave,.96*f]);
+    }
+    box(tile,0,eave-.037,t,2*lip,.084,.074);
+    box(tile,s*lip,eave-.037,0,.074,.084,1.92);
+    box(ochre,s*gable,knee-.036,0,.072,.08,.77);
+  }
+  for(const [points,color] of [[faces,tile],[ends,red]]){
+    const g=new T.BufferGeometry();
+    g.setAttribute('position',new T.Float32BufferAttribute(points,3));
+    g.computeVertexNormals();
+    const mesh=new T.Mesh(g,new T.MeshStandardMaterial({color,roughness:.84,side:T.DoubleSide}));
+    mesh.castShadow=mesh.receiveShadow=true;roof.add(mesh);
+  }
+  bar(ridge,.072,[-gable-.074,peak,0],[gable+.074,peak,0]);
   finish();
   // 园方记大宫门东西各设一门。两门敞开，门扇内收，避开影壁两端的来路。
   const portals=new T.Group();
