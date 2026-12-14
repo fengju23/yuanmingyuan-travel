@@ -616,7 +616,8 @@ function openZhengNorth(T,scene,unit){
   finish();
 }
 // 山门内东西各一楼。楼位、层高、屋面曲线暂按现院宽度试排。
-const templeTower={offset:24.5,z:672.6,base:4.12,wall:3.2};
+// 盛时图南北门间447格，双楼距山门约36格，各离轴约101格。
+const templeTower={offset:23.02,z:678.9,base:4.12,wall:3.2};
 function buildTempleTowers(T,scene){
   const b=templeTower,root=new T.Group();
   root.name='正觉寺 · 钟鼓楼';
@@ -697,8 +698,8 @@ function buildTempleTowers(T,scene){
   }
   finish();
 }
-// 园方仅记楼前一对旗杆，杆位靠中路试排，旗幅和纹样从缺。
-const templeMast={offset:10.8,z:675.55};
+// 图上双杆各在楼南。略让出檐口与杆座的间隙，不常挂节日用幡。
+const templeMast={offset:templeTower.offset,z:templeTower.z+5.54};
 function buildTempleForecourt(T,scene,pines){
   const b=templeTower,m=templeMast,root=new T.Group();
   root.name='正觉寺 · 楼前旗杆与石路';
@@ -706,9 +707,9 @@ function buildTempleForecourt(T,scene,pines){
   const {pivot,box,bar,ball,add,finish}=courtBuilder(T,root);
   const stone=0xc2b9a7,iron=0x494642,wood=0x87432a;
   for(const s of [-1,1]){
-    // 只动原阵列中正对两处踏跺的松树，保留原树高、朝向和其余树列。
+    // 两株松退到横路以北，避开两楼南檐与旗杆。
     const pine=pines.find(t=>Math.abs(t[0]-zhengTemple.x-s*17.85)<.03&&Math.abs(t[1]+674.07)<.03);
-    if(pine){pine[0]=zhengTemple.x+s*20.4;pine[1]=-682.84}
+    if(pine){pine[0]=zhengTemple.x+s*16.4;pine[1]=-(b.z-7.85)}
     const start=3.57,end=b.offset-b.base-1.01,step=(end-start)/12;
     for(let i=0;i<12;i++){
       const x=s*(start+step*(i+.5));
