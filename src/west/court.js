@@ -205,10 +205,7 @@ function westernTerrace(T,root,hall){
       garden(-46,s*30,9.8,5.6);
       for(let x of [-49,-37,-22,-8])finial(x,.12,s*21.5,1.11);
       for(let x of [-49,-46])garden(x,s*13.87,2.18,9.66);
-      {
-        for(let j=0;j<2;j++)box(j?bronze:cream,-37,.126,s*(7.36+.19*j),33,.012,.13);
-        topiary(42.15,s*14.9,4.26);
-      }
+      for(let j=0;j<2;j++)box(j?bronze:cream,-37,.126,s*(7.36+.19*j),33,.012,.13);
       garden(46,s*29,7.87,5.6);
     }else{
       for(let z of [-35,-22,-9,4,17,30,41]){topiary(s*31,z,4.7);finial(s*27,.12,z,1.16)}

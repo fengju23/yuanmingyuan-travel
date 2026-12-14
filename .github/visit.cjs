@@ -54,9 +54,9 @@ const assert = require("node:assert/strict");
       ["west",-56,7.8,0,-22,5.45,0],
       ["north",35,7,-28,35,4.2,0],
       ["south",35,6.2,28,35,4.2,0],
-      ["tree",21,3.6,20,23.15,1.47,14.9],
-      ["fan",47,3.8,20.5,46.85,1.36,14.9],
-      ["plan",35,37,1,35,0,0]
+      ["ring",37,2.85,20.3,35,1,14.9],
+      ["axis",35,1.8,-7.5,35,1,-14.9],
+      ["plan",35,29,15,35,0,14.9]
     ]){
       const img=await page.evaluate(c=>window.viewCourt(...c),coords);
       assert(img.length>15000);
@@ -64,7 +64,7 @@ const assert = require("node:assert/strict");
     }
     await home();
     assert.deepEqual(errors,[]);
-    console.log("PASS: west, north and south courts, tree, fan and overhead views, return to title");
+    console.log("PASS: west, north and south courts, openwork rail, axis and overhead views, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;
