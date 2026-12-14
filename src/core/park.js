@@ -661,10 +661,50 @@ function buildTempleTowers(T,scene){
   }
   finish();
 }
+// 园方仅记楼前一对旗杆，杆位靠中路试排，旗幅和纹样从缺。
+const templeMast={offset:10.8,z:675.55};
+function buildTempleForecourt(T,scene,pines){
+  const b=templeTower,m=templeMast,root=new T.Group();
+  root.name='正觉寺 · 楼前旗杆与石路';
+  root.position.set(zhengTemple.x,0,b.z);scene.add(root);
+  const {pivot,box,bar,ball,add,finish}=courtBuilder(T,root);
+  const stone=0xc2b9a7,iron=0x494642,wood=0x87432a;
+  for(const s of [-1,1]){
+    // 只动原阵列中正对两处踏跺的松树，保留原树高、朝向和其余树列。
+    const pine=pines.find(t=>Math.abs(t[0]-zhengTemple.x-s*17.85)<.03&&Math.abs(t[1]+674.07)<.03);
+    if(pine){pine[0]=zhengTemple.x+s*20.4;pine[1]=-682.84}
+    const start=3.57,end=b.offset-b.base-1.01,step=(end-start)/12;
+    for(let i=0;i<12;i++){
+      const x=s*(start+step*(i+.5));
+      box(i%3===1?0xc9bfae:0xd0c7b6,x,.04,0,step-.009,.046,2.56);
+      for(const dir of [-1,1])box(0xa49b8c,x,.039,dir*1.36,step-.007,.04,.16);
+    }
+    pivot(s*m.offset,0,m.z-b.z);
+    box(0x9c9487,0,.15,0,1.48,.26,1.48);
+    box(stone,0,.36,0,1.3,.16,1.3);
+    for(const k of [-1,1]){
+      box(stone,k*.315,1.09,0,.285,1.34,.59);
+      add('rod',stone,k*.315,1.76,0,.295,.285,.295,0,0,Math.PI/2);
+    }
+    bar(iron,.065,[-.51,1.46,0],[.51,1.46,0]);
+    add('tapered',wood,0,6.34,0,.18,11.8,.18);
+    for(const y of [2.2,6.2,10.1,11.9]){
+      const r=.2-.006*y;
+      add('rod',iron,0,y,0,r,.115,r);
+    }
+    bar(wood,.064,[-.42,11.54,0],[.42,11.54,0]);
+    bar(0x887655,.018,[.32,11.54,0],[.17,2.24,0]);
+    ball(0xa88955,0,12.34,0,.168,.24,.168);
+    pivot();
+  }
+  finish();
+}
 function qichunEntryHeight(x,z){
   const rear=Math.abs(z-zhengTemple.north),offset=Math.abs(x-zhengTemple.x);
   const fromGate=z-zhengTemple.south;
   const bx=templeTower.offset-offset,bz=Math.abs(z-templeTower.z);
+  if(Math.abs(offset-templeMast.offset)<.77&&Math.abs(z-templeMast.z)<.77)return 2.05;
+  if(bz<1.44&&offset>3.57&&bx>templeTower.base+1.015)return .063;
   if(bz<templeTower.wall&&Math.abs(bx)<templeTower.wall)return 4.16;
   if(bz<templeTower.base&&Math.abs(bx)<templeTower.base)return .48;
   if(bz<1.38&&bx>=templeTower.base&&bx<templeTower.base+1.015)
@@ -1513,6 +1553,7 @@ function re(j,W,me,le,xe){let Me=(me-6)*i/24,Se=Math.sin(Me),G=o(-.17,.15,Se),oe
       openZhengNorth(Mr,s,v[97]);
       buildTempleWings(Mr,s,v[97]);
       buildTempleTowers(Mr,s);
+      buildTempleForecourt(Mr,s,v[15].plantings);
       for(const tree of d.pine||[]){
         if(Math.abs(tree[0]-473.76)<.05&&Math.abs(tree[1]+700.30)<.05){
           tree[0]=465.3;tree[1]=-705.6;tree[2]=c(tree[0],-tree[1]);

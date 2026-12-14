@@ -63,11 +63,13 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(473.76,679);
-    const end=await walk("w",666.5);
-    await page.keyboard.up("Shift");
-    assert(end[2]<667&&Math.abs(end[0]-473.76)<.25);
-    console.log("PASS Windows Chrome: temple twin towers and central walk");
+    for(const [key,goal] of [["a",455.5],["d",492]]){
+      await place(473.76,672.6);
+      const end=await walk(key,goal);
+      await page.keyboard.up("Shift");
+      assert(Math.abs(end[2]-672.6)<.25&&Math.abs(end[0]-goal)<2.5);
+    }
+    console.log("PASS Windows Chrome: temple masts and both tower approaches");
     for(const [name,...coords] of [
       ["front",473.76,36,699,473.76,0,677],
       ["court",460,9,664,473.76,2,680],
@@ -75,15 +77,17 @@ const assert = require("node:assert/strict");
       ["east",477,4,682,498.26,5,673],
       ["entry",473.76,3.1,682,473.76,2,661],
       ["above",473.76,48,680,473.76,0,653],
-      ["bell",487,7,667,498,6,673],
-      ["map",473.76,108,651,473.76,0,637]
+      ["pole",467,4,678,462.96,2,675.55],
+      ["weststep",461,2,672.6,449.26,2.2,672.6],
+      ["eaststep",486,2,672.6,498.26,2.2,672.6],
+      ["south",473.76,6,653,473.76,5,683]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: temple twin towers and central walk, return to title");
+    console.log("PASS: temple masts and both tower approaches, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;
