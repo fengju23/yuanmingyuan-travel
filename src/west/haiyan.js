@@ -238,19 +238,38 @@ function buildHaiyan(T,root){
   box(-20.242,2.853,0,.14,4.12,9.61,stone);
   box(-20.345,2.806,0,.115,3.86,8.84,shade);
   box(-20.425,2.81,0,.086,3.65,8.66,edge);
+  // 图50。壁面两端收作折角，压顶线脚顺着阶墙下转，正中留环形泉眼。
   for(const s of sides){
-    for(let z of [3.19,4.3]){
-      const p=z*s;
-      peg(-20.46,2.803,p,.262,4.125,white);
-      for(let y of [1,1.18,4.42,4.57])peg(-20.46,y,p,.336,.105,stone);
-      box(-20.394,.71,p,.87,.91,.87,stone);box(-20.48,4.712,p,.89,.197,.811,white);
+    const z=3.88*s;
+    box(-20.462,2.42,z,.31,3.34,.73,stone);
+    box(-20.543,2.43,3.57*s,.18,3.19,.085,white);
+    for(const [y,h,d,c] of [[.77,.52,1.02,stone],[1.08,.12,.94,white],[3.99,.19,.85,edge]]){
+      box(-20.49,y,z,.45,h,d,c);
+    }
+    for(const [dy,r,c] of [[-.19,.071,shade],[-.07,.094,stone],[.095,.054,white]]){
+      curve(20,t=>v(-20.564,4.63+dy-.99*(2*t-t*t),s*(2.34+2.05*t)),r,c);
+      line(v(-20.564,4.63+dy,s*.74),v(-20.564,4.63+dy,s*2.34),r,c);
+    }
+    curve(19,t=>{
+      const a=t*turn*.92,r=.31-.24*t;
+      return v(-20.58,4.88+r*sin(a),s*(2.01-r*cos(a)));
+    },.049,white);
+    for(let j=0;j<3;j++){
+      bead(-20.54,4.94+j*.126,s*(1.56-j*.13),.089,.105,.25,s*(.37+j*.16));
     }
   }
   const {mouth,spill,basin}=haiyanSpring;
-  for(const [r,w,tint] of [[.51,.093,stone],[.386,.068,white],[.214,.078,brass]]){
-    curve(32,t=>v(mouth[0]+.13,mouth[1]+r*cos(turn*t),r*sin(turn*t)),w,tint);
+  const [mx,my]=mouth;
+  bead(mx+.146,my,0,.14,.783,.783,shade);
+  for(const [r,w,tint] of [[.787,.059,stone],[.694,.052,white],[.576,.045,edge],[.198,.048,brass]]){
+    curve(40,t=>v(mx+.056,my+r*cos(turn*t),r*sin(turn*t)),w,tint);
   }
-  bead(mouth[0]+.06,mouth[1],0,.098,.183,.183,ink);
+  for(let i=0;i<10;i++){
+    const a=turn*i/10;
+    bead(mx+.037,my+.373*cos(a),.373*sin(a),.086,.187,.099,stone,a);
+    bead(mx-.04,my+.451*cos(a),.451*sin(a),.039,.046,.046,white);
+  }
+  bead(mx+.047,my,0,.079,.16,.16,ink);
   function shellPoint(a,t){
     const back=cos(a),rib=cos(18*a);
     const height=.86*(1+back)+.28*max(0,back)+.083*(rib-1)*(1+back);
