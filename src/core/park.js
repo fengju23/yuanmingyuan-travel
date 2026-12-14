@@ -15,6 +15,13 @@ const qichunEntry={x:699.36,z:722.08,screen:10.02,halfWidth:11.4,side:14.24,clea
 // 同治粘修记录（尺）。沿用当前基座总长，厚、通高只取其比例。
 const screenLength=qichunEntry.halfWidth*2+.5;
 const screenDepth=screenLength*5.5/91.5,screenHeight=screenLength*13.4/91.5;
+const gateForecourt={west:664,east:735,north:727,south:751};
+function trimForecourt(x,z,y){
+  const b=gateForecourt;
+  const edge=Math.min(x-b.west,b.east-x,(z-b.north)*3,b.south-z);
+  const t=Math.max(0,Math.min(1,edge/9));
+  return y-Math.max(0,y-.008)*t*t*(3-2*t);
+}
 // 园方记二宫门前有月河。沿迎晖殿院中线过水，河弯和石桥尺寸为拟合。
 const qichunMoon={x:696.54,z:645.2,span:7.5,width:2.56,west:670,east:734,north:629,south:695};
 // 既有两院轴线相差2.82。两头各留直段，在中间缓收，保留7/107原位置。
@@ -52,15 +59,20 @@ function qichunCut(x,z,y){
   return height-Math.max(0,height-.014)*Math.max(apron,shoulderPath,road);
 }
 function qichunMoonGround(grid){
-  const b=qichunMoon;
-  for(let z=b.north;z<=b.south;z++)for(let x=b.west;x<=b.east;x++){
-    const i=(z+1100)*2800+x+1400;
-    grid[i]=Math.round(100*qichunCut(x,z,grid[i]/100));
+  for(const [b,cut] of [[qichunMoon,qichunCut],[gateForecourt,trimForecourt]]){
+    for(let z=b.north;z<=b.south;z++)for(let x=b.west;x<=b.east;x++){
+      const i=(z+1100)*2800+x+1400;
+      grid[i]=Math.round(100*cut(x,z,grid[i]/100));
+    }
   }
 }
 // Refine shared edges where the old hillside has too few vertices for the banks.
 function qichunMoonShape(T,mesh){
-  const sphere=mesh.boundingSphere,bounds=qichunMoon;
+  refineQichunSlope(T,mesh,qichunMoon,qichunCut);
+  refineQichunSlope(T,mesh,gateForecourt,trimForecourt);
+}
+function refineQichunSlope(T,mesh,bounds,cut){
+  const sphere=mesh.boundingSphere;
   if(sphere.center.x+sphere.radius<bounds.west||sphere.center.x-sphere.radius>bounds.east||
      sphere.center.z+sphere.radius<bounds.north||sphere.center.z-sphere.radius>bounds.south)return;
   const xyz=Array.from(mesh.attributes.position.array),uv=Array.from(mesh.attributes.uv.array);
@@ -86,8 +98,12 @@ function qichunMoonShape(T,mesh){
     facet(a,m,c,depth+1);facet(m,b,c,depth+1);
   }
   for(let i=0;i<indices.length;i+=3)facet(indices[i],indices[i+1],indices[i+2]);
-  if(!cache.size)return;
-  for(let i=0;i<xyz.length;i+=3)xyz[i+1]=qichunCut(xyz[i],xyz[i+2],xyz[i+1]);
+  let changed=false;
+  for(let i=0;i<xyz.length;i+=3){
+    const y=cut(xyz[i],xyz[i+2],xyz[i+1]);
+    if(y!==xyz[i+1]){xyz[i+1]=y;changed=true}
+  }
+  if(!changed&&!cache.size)return;
   mesh.setAttribute('position',new T.Float32BufferAttribute(xyz,3));
   mesh.setAttribute('uv',new T.Float32BufferAttribute(uv,2));
   mesh.setIndex(faces);mesh.deleteAttribute('normal');mesh.computeVertexNormals();mesh.computeBoundingSphere();
@@ -264,7 +280,8 @@ function qichunEntryHeight(x,z){
     if(dx<gate.side&&Math.abs(z-entryWalk.cross)<=entryWalk.depth)return .061;
     if(dx<=moonSouth.half&&z>=entryWalk.hall&&z<entryWalk.steps)return .061;
   }
-  if(dz>=6.92&&dz<=10.92&&dx<=16.2)return .061;
+  if(dz>=6.92&&dz<=12.08&&dx<=16.2)return .061;
+  if(dz>12.08&&dz<=17.32&&Math.abs(dx-gate.side)<=1.8)return .061;
   if(dz>1.255&&dz<6.92&&Math.abs(dx-gate.side)<=1.8)return .061;
   return null;
 }
@@ -376,6 +393,14 @@ function buildQichunEntry(T,scene){
     }
   }
   flagstones(0,8.92,32.4,4,36,6);
+  // 影壁外侧散水接两端转道，南缘与整平后的坡脚交接。
+  flagstones(0,11.50,32.4,1.16,36,2);
+  for(const s of [-1,1]){
+    flagstones(s*gate.side,14.70,3.6,5.24,4,8);
+    for(const f of [-1,1])for(let j=0;j<4;j++){
+      path.box(0x968f84,s*gate.side+f*1.72,.058,12.08+1.31*(j+.5),.16,.02,1.294);
+    }
+  }
   for(const s of [-1,1])flagstones(s*gate.side,4.0875,3.6,5.665,4,9);
   // 院内夹道在北墙外横向收合，中央留口接月河南路。
   const half=entryWalk.half,outer=gate.side+half;
@@ -1029,11 +1054,14 @@ function re(j,W,me,le,xe){let Me=(me-6)*i/24,Se=Math.sin(Me),G=o(-.17,.15,Se),oe
       buildMoonApron(Mr,s);
       buildMoonSouth(Mr,s);
       openYingCorners(Mr,s,v[96]);
-      // 门前中线留出望向影壁的空隙，保留原松并按东坡地面重新落根。
-      for(const tree of d.pine||[]){
-        if(Math.abs(tree[0]-qichunEntry.x)<.05&&Math.abs(tree[1]+741.66)<.05){
-          tree[0]=719.4;tree[2]=c(tree[0],-tree[1]);
-        }
+      // 避开影壁及两端进路。坡脚改动范围内的树重新贴地。
+      for(const kind of Object.keys(d))for(const tree of d[kind]){
+        const x=tree[0],z=-tree[1],b=gateForecourt;
+        if(x<=b.west||x>=b.east||z<=b.north||z>=b.south)continue;
+        if(kind==='elm'&&Math.abs(x-705.94)<.05&&Math.abs(z-737.9)<.05)tree[0]=730;
+        if(kind==='pine'&&Math.abs(x-699.36)<.05&&Math.abs(z-741.66)<.05)tree[0]=727.6;
+        if(kind==='pine'&&Math.abs(x-677.74)<.05&&Math.abs(z-740.72)<.05)tree[0]=669.2;
+        tree[2]=c(tree[0],z);
       }
       west.trackHaiyan(v[84].lods);
       buildQichunEntry(Mr,s);
