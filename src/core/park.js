@@ -436,7 +436,7 @@ function buildTempleGate(T,scene,units){
     mesh.castShadow=part.castShadow;mesh.receiveShadow=true;scene.add(mesh);return mesh;
   });
   (unit.retired??=new Set()).add(slot);
-  units.push({lods,counts,ctr:[unit.ctr[slot]],ms:m.elements.slice(),num:1,tree:false});
+  units.push({lods,counts,ctr:[unit.ctr[slot]],ms:new Float32Array(m.elements),num:1,tree:false});
   const root=new T.Group();root.name='正觉寺 · 三间山门';
   root.position.set(zhengTemple.x,0,zhengTemple.south);scene.add(root);
   const {box,bar,finish}=courtBuilder(T,root);

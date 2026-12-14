@@ -12,7 +12,7 @@ const assert = require("node:assert/strict");
   const page = await browser.newPage({viewport:{width:1040,height:660}, offline:true, serviceWorkers:"block"});
   try {
     page.setDefaultTimeout(90000);
-    page.on("pageerror", err=>{ errors.push(err.message); console.error(err.message.slice(0,300)) });
+    page.on("pageerror", err=>{ errors.push(err.message); console.error("Error:",err.message.slice(0,300)) });
     page.on("console", msg=>{if(/Shader Error|VALIDATE_STATUS|shader failed/i.test(msg.text())) errors.push(msg.text().slice(0,500))});
     const click = id=>page.locator("#"+id).click();
     const visible = id=>page.locator("#"+id).waitFor({state:"visible"});
@@ -45,6 +45,7 @@ const assert = require("node:assert/strict");
     const state=()=>page.evaluate(()=>window.stateGate().slice(0,3));
     const place=async(x,z)=>{
       await page.evaluate(c=>window.place(c),[x,z]);
+      await page.waitForTimeout(3200);assert.deepEqual(errors,[]);
       console.log("Crossing start",JSON.stringify(await state()));
       await page.keyboard.down("Shift");
     };
