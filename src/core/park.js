@@ -13,7 +13,13 @@ async function openParkStream(element) {
 // 嘉庆十四年后绮春园宫门区。依现有大宫门 0/27 定中线，尺寸为游戏推定。
 const qichunEntry={x:699.36,z:722.08,screen:10.02,halfWidth:11.4,side:14.24,clear:1.35};
 // 园方记二宫门前有月河。沿迎晖殿院中线过水，河弯和石桥尺寸为拟合。
-const qichunMoon={x:696.54,z:645.2,span:7.5,width:2.56,west:670,east:734,north:629,south:666};
+const qichunMoon={x:696.54,z:645.2,span:7.5,width:2.56,west:670,east:734,north:629,south:695};
+// 既有两院轴线相差2.82。两头各留直段，在中间缓收，保留7/107原位置。
+const moonSouth={start:qichunMoon.z+qichunMoon.span,end:692.16,half:2.53};
+function moonRoadX(z){
+  const t=Math.min(1,Math.max(0,(z-moonSouth.start-4)/(moonSouth.end-moonSouth.start-8)));
+  return qichunMoon.x+(qichunEntry.x-qichunMoon.x)*t*t*(3-2*t);
+}
 function withinMoonBanks(x,z){
   const b=qichunMoon;
   return x>b.west&&x<b.east&&z>b.north&&z<b.south;
@@ -37,7 +43,8 @@ function qichunCut(x,z,y){
   // The eastern slope must stay below the landing even during the north-bank blend.
   const apron=smooth((6.2-Math.abs(dx))/1.8)*smooth((z-629)/1.4)*smooth((640-z)/1.6);
   const shoulderPath=smooth((12-Math.abs(dx))/2.2)*smooth((z-629)/.84)*smooth((634-z)/1.95);
-  return height-Math.max(0,height-.014)*Math.max(apron,shoulderPath);
+  const road=smooth((z-moonSouth.start+1.5)/1.5)*smooth((13-Math.abs(x-moonRoadX(z)))/8.6);
+  return height-Math.max(0,height-.014)*Math.max(apron,shoulderPath,road);
 }
 function qichunMoonGround(grid){
   const b=qichunMoon;
@@ -84,10 +91,33 @@ function qichunMoonTrees(d,land){
   for(const kind of Object.keys(d))d[kind]=d[kind].filter(tree=>{
     const x=tree[0],z=-tree[1];
     if(!withinMoonBanks(x,z))return true;
-    const y=land(x,z);
-    if(y<-.53||Math.abs(x-qichunMoon.x)<4.3)return false;
+    if(z>moonSouth.start&&Math.abs(x-moonRoadX(z))<4.3){
+      tree[0]=moonRoadX(z)+(x<moonRoadX(z)?-7.1:7.1);
+    }else if(z<=moonSouth.start&&Math.abs(x-qichunMoon.x)<4.3)return false;
+    const y=land(tree[0],z);
+    if(y<-.53)return false;
     tree[2]=y;return true;
   });
+}
+function buildMoonSouth(T,scene){
+  const root=new T.Group(),road=moonSouth;
+  root.name='绮春园 · 月河南岸中路';scene.add(root);
+  const {box,pivot,finish}=courtBuilder(T,root);
+  const rows=54,step=(road.end-road.start)/rows,pitch=(road.half*2-.42)/4;
+  const shades=[0xbab2a1,0xbdb5a6,0xb5ad9f,0xb9b09e,0xb3ad9f];
+  for(let j=0;j<rows;j++){
+    const z=road.start+(j+.5)*step;
+    const dx=moonRoadX(z+step/2)-moonRoadX(z-step/2);
+    const run=Math.hypot(dx,step);
+    pivot(moonRoadX(z),0,z,Math.atan2(dx,step));
+    box(0x8c857a,0,-.01,0,road.half*2,.106,run+.06);
+    for(let i=0;i<4;i++){
+      const len=run-.009+(i-1.5)*pitch*(moonRoadX(z+step)-2*moonRoadX(z)+moonRoadX(z-step))*(-1/step);
+      box(shades[(j*2+i*3+j*i)%5],(i-1.5)*pitch,.054,0,pitch-.011,.022,len);
+    }
+    for(const f of [-1,1])box(0xa1998b,f*(road.half-.104),.013,0,.21,.12,run+.043);
+  }
+  finish();
 }
 function moonBridgeLevel(z){
   return .065+.54*Math.max(0,1-(z/qichunMoon.span)**2);
@@ -204,6 +234,7 @@ function openYingCorners(T,scene,unit){
 }
 function qichunEntryHeight(x,z){
   const b=qichunMoon;
+  if(z>=moonSouth.start&&z<=moonSouth.end&&Math.abs(x-moonRoadX(z))<moonSouth.half)return .065;
   const gap=Math.abs(Math.abs(x-b.x)-yingCorner.offset),dzGate=z-yingCorner.z;
   if(gap<1.53&&Math.abs(dzGate)<1.19){
     if(gap>=yingCorner.clear&&dzGate<.55&&dzGate> -1.03)return 2.65;
@@ -914,6 +945,7 @@ function re(j,W,me,le,xe){let Me=(me-6)*i/24,Se=Math.sin(Me),G=o(-.17,.15,Se),oe
       qichunMoonTrees(d,c);
       buildMoonBridge(Mr,s);
       buildMoonApron(Mr,s);
+      buildMoonSouth(Mr,s);
       openYingCorners(Mr,s,v[96]);
       // 门前中线留出望向影壁的空隙，保留原松并按东坡地面重新落根。
       for(const tree of d.pine||[]){

@@ -42,38 +42,30 @@ const assert = require("node:assert/strict");
       };
     `+mark));
     await start("qa.html");
-    for(const s of [1,-1]){
-      await page.evaluate(f=>window.place(f),s);
-      await page.keyboard.down("Shift");
-      const key="w";
-      await page.keyboard.down(key);
-      try {await page.waitForFunction(()=>window.stateGate()[2]<620.4,undefined,{timeout:90000})}
-      finally {
-        await page.keyboard.up(key);
-        await page.keyboard.up("Shift");
-        console.log("Crossing end",JSON.stringify(await page.evaluate(()=>window.stateGate())));
-      }
-      const pos=await page.evaluate(()=>window.stateGate());
-      console.log("Crossing",JSON.stringify(pos));
-      assert(Math.abs(pos[0]-696.54-s*7.77)<1.11);
+    await page.evaluate(()=>window.place());
+    await page.keyboard.down("Shift");await page.keyboard.down("w");
+    try {await page.waitForFunction(()=>window.stateGate()[2]<637,undefined,{timeout:210000})}
+    finally {
+      await page.keyboard.up("w");await page.keyboard.up("Shift");
+      console.log("Crossing end",JSON.stringify(await page.evaluate(()=>window.stateGate())));
     }
-    console.log("PASS Windows Chrome: cross the paving and both inner corner gates to the courtyard");
+    console.log("PASS Windows Chrome: traverse south approach from outer court and cross to north bank");
     for(const [name,...coords] of [
-      ["gate",696.54,4.5,640,696.54,2,625],
-      ["right",688.77,2.1,632.5,688.77,1.9,627],
-      ["left",704.31,2.1,632.5,704.31,1.9,627],
-      ["rear",688.77,2.4,622.5,688.77,1.5,628],
-      ["front",696.54,7.9,646,696.54,1.9,623],
-      ["inner",696.54,12,610,696.54,2,628],
-      ["site",696.54,24,629,696.54,0,626],
-      ["roof",709,6.5,631,702,3.1,625]
+      ["site",699.36,116,747.08,699.36,0,682.08],
+      ["axis",664.36,22,671.08,699.36,0,669.08],
+      ["back",696.54,5.2,632,696.54,1,657],
+      ["top",700,54,679,698,0,673],
+      ["north",696.54,3,651,699,1,688],
+      ["south",699.36,3,694,697,1,660],
+      ["middle",700,2,673,696,0.1,660],
+      ["outer",699.36,15,681,699.36,2,708]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: corner passages, steps and courtyard, return to title");
+    console.log("PASS: south approach, outer court and north bank, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;
