@@ -724,3 +724,11 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49364214792)通过。进入海晏堂、开合水钟、起停登阶、返回首页。对比两组方窗、楣饰近景、西面中轴及露台。
 
+### 图50 西门前平台正中栏板
+
+对照乾隆时期[西面铜版画](https://commons.wikimedia.org/wiki/File:圆明园铜版画册-8.jpg)的中轴局部和[水法研究图5、6前后文字](https://www.thepaper.cn/newsDetail_forward_25106980)，将原直线透栏改作中间抬起、两肩回卷的实栏板，补扇状凤尾纹、卷草和分头交尾的石鱼。保留两侧转角及平台通行边界。
+
+原文同时提到栏板双鱼和内侧水槽的鱼口，具体输水路径未明。本轮按正视轮廓表现中央双鱼，沿用原阶槽的出水位置，不重复增加一组射流。现有槽首鱼是否和栏板双鱼为同一对仍待核定。鱼身比例、鱼鳞、线脚和纹饰深浅均为推定。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49367092575)通过。进入海晏堂、开合水钟、起停登阶并返回首页。另查西面、双鱼近景、栏板正反面、中轴和阶侧。
+

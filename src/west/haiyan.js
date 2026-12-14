@@ -330,7 +330,60 @@ function buildHaiyan(T,root){
       crag(x,z,abs(z)<.74&&row>=3?.43:h,.62+.11*cos(phase),phase);
     }
   }
-  rail(v(-20.07,top,-4.96),v(-20.07,top,4.96),21);
+  // 图50。平台正中为异形实栏板。翻尾鱼和后方的阶槽起点分开建模。
+  function fishScreen(){
+    const face=(z,h,d=0)=>v(-20.406-d,top+h,z);
+    const profile=[[0,1.39],[.72,1.432],[1.47,1.545],[1.68,1.55],[1.96,1.29],
+      [2.36,1.093],[2.88,1.018],[3.35,1.04],[3.51,.83],[3.91,.694],[4.59,.663],[4.96,.737]];
+    for(const s of sides){
+      for(let j=1;j<profile.length;j++){
+        const [z,h]=profile[j-1],[u,k]=profile[j];
+        const a=face(s*z,h),b=face(s*u,k);
+        pathBand(a,b,face(s*u,-.27),face(s*z,-.27),v(.476,0,0),stone,edge);
+        line(a,b,.091,white);
+        line(face(s*z,h-.123,.032),face(s*u,k-.123,.032),.039,shade);
+      }
+      // Scrolls at both shoulders, with a fan of alternating quills below the fish.
+      for(const [z,h,r] of [[3.08,.838,.279],[4.62,.449,.235]]){
+        curve(22,t=>face(s*(z+r*(1-.79*t)*cos(turn*t)),h+r*(1-.79*t)*sin(turn*t),.118),.064,white);
+        curve(16,t=>face(s*(z+r-.331*sin(t*PI)),h-.89*t,.094),.089,edge);
+      }
+      curve(22,t=>face(s*1.72*t,.086+1.058*t*t,.117),.076,white);
+      for(let i=0;i<5;i++){
+        const a=(i+.5)*.275;
+        const z=1.55*sin(a),h=1.113-.843*cos(a);
+        curve(9,t=>face(s*(z*t+.078*sin(PI*t)),1.152+(h-1.152)*t,.137),.057,white);
+        bead(-20.561,top+h,s*z,.079,.089,.089,edge);
+      }
+      // Elliptical body sections narrow and cross before opening into separate fins.
+      const center=t=>v(-20.17+s*.137*t,top+1.751+.151*sin(t*PI)+.44*t**5,s*(1.519-1.728*t));
+      const skin=(t,a)=>{
+        const r=.091+.27*sin(PI*(.153+.84*t))**.69;
+        return center(t).add(v(.83*r*cos(a),r*sin(a),0));
+      };
+      for(let i=0;i<20;i++)for(let j=0;j<16;j++){
+        const a=j*turn/16,b=(j+1)*turn/16,t=i/20,u=(i+1)/20;
+        quad(skin(t,a),skin(t,b),skin(u,b),skin(u,a),j%2?stone:0xe2cfaf);
+      }
+      for(let i=0;i<7;i++)for(let j=0;j<5;j++){
+        const t=.19+i*.087+.035*(j%2),a=PI+(j-2)*.43;
+        curve(5,u=>skin(t+.041*sin(u*PI),a+.209*(2*u-1)),.014,white);
+      }
+      const p=center(.073);
+      bead(p.x,p.y,p.z,.278,.317,.427,stone);
+      bead(p.x,p.y-.064,s*1.765,.178,.083,.104,shade);
+      for(const f of sides){
+        bead(p.x+f*.251,p.y+.077,s*1.485,.044,.083,.083,white);
+        bead(p.x+f*.287,p.y+.077,s*1.485,.028,.047,.047,seam);
+      }
+      const tail=center(1),tip=t=>tail.clone().add(v(0,.396*sin(PI*t)+.107*t,s*(.163-.632*t)));
+      for(let j=0;j<9;j++){
+        const a=tip(j/9),b=tip((j+1)/9);
+        quad(tail,a,b,tail,stone);line(tail,a,.025,white);line(a,b,.038,white);
+      }
+    }
+  }
+  fishScreen();
   for(const s of sides){
     rail(v(-20.01,top,4.96*s),v(-17.47,top,4.96*s),5,false);
     rail(v(-17.47,top,8.97*s),v(-12.44,top,8.97*s),10);
