@@ -167,8 +167,16 @@ function buildHaiyan(T,root){
 
   const floorY=.12,top=5.72,N=32,half=PI*.5;
   const path=(a,r,y,s)=>v(-17.5-cos(a)*r,y,s*(17.5-sin(a)*r));
+  // 图51、53。西楼以东另起工字形蓄水楼。坐标仅适用于现有近景。
+  const tankX=35,bay=2,blocks=[[-5,3,6.2],[0,7,4.7],[5,3,6.2]];
   function height(x,z){
     const b=abs(z);
+    for(const [offset,count,depth] of blocks){
+      const dx=abs(x-tankX-offset*bay);
+      if(dx<count*bay/2+.46 && b<depth+.49)return 30;
+      if(dx<1.08 && b<depth+1.02)return 30;
+    }
+    if(x>=18 && x<22 && b<2.3)return 30;
     if(x> -12.66 && x<18.2 && b<23.46)return 30;
     if(x>=-14.14&&x< -11.7&&b<6.67)return 30;
     if(x>=-14.32&&x<=-12&&b>6.31&&b<9.05)return 30;
@@ -618,6 +626,92 @@ function buildHaiyan(T,root){
       finial(-12.306,14.967,p*s,.436);
     }
   }
+  // The two projecting wheel houses flank a recessed seven-bay range.
+  function waterHouse(){
+    for(const [offset,count,depth] of blocks){
+      const mid=tankX+offset*bay,width=count*bay;
+      box(mid,3.01,0,width,5.78,2*depth,edge);
+      for(const [y,h,over,c] of [[.32,.38,.17,shade],[.57,.12,.21,white],
+        [5.61,.15,.12,stone],[5.82,.21,.24,white],[6.01,.13,.19,shade],
+        [6.19,.14,.26,stone]])box(mid,y,0,width+over,h,2*depth+over,c);
+      for(const s of sides){
+        const face=(x,y,d=0)=>v(x,y,s*(depth+d));
+        const tile=(x,y,d,w,h,t,c)=>box(x,y,s*(depth+d),w,h,t,c);
+        tile(mid,6.64,0,width,.81,.22,stone);
+        tile(mid,7.05,0,width+.13,.117,.35,white);
+        for(let j=0;j<=count;j++){
+          const x=mid-width/2+j*bay;
+          tile(x,3.1,.082,.214,5,.21,stone);
+          for(const y of [.74,5.28,5.48,6.62])tile(x,y,.14,.32,y===6.62?.77:.16,.26,white);
+          part('urn',stone,x,7.1,s*depth,.285,.305,.285);
+        }
+        for(let j=0;j<count;j++){
+          const x=mid+(j-(count-1)/2)*bay;
+          tile(x,6.62,.118,1.51,.51,.045,shade);
+          for(const f of sides)curve(10,t=>face(x+.62*cos(t*PI),6.62+f*.202*sin(t*PI),.155),.036,white);
+          bead(x,6.62,s*(depth+.17),.118,.126,.07,amber);
+          if(x===mid){
+            // Closed double doors with fanlights. Only the west stair remains interactive.
+            tile(x,1.77,.045,1.39,2.36,.14,teal);
+            for(const f of sides){
+              tile(x+f*.75,1.77,.145,.136,2.44,.245,white);
+              for(const y of [1.17,2.19]){
+                tile(x+f*.34,y,.13,.574,.83,.062,brass);
+                tile(x+f*.34,y,.176,.485,.739,.042,teal);
+              }
+              bead(x+f*.098,1.66,s*(depth+.22),.062,.08,.057,amber);
+            }
+            for(let k=0;k<12;k++){
+              const fan=q=>face(x+.695*cos(q*PI/12),2.94+.695*sin(q*PI/12),.127);
+              const hub=face(x,2.94,.127);
+              quad(hub,fan(k),fan(k+1),hub,blue);
+              if(k%2===0)line(hub,fan(k),.027,amber);
+            }
+            curve(20,t=>face(x+.754*cos(PI*t),2.94+.754*sin(PI*t),.158),.091,white);
+            tile(x,2.949,.174,1.68,.125,.214,stone);
+            for(let k=0;k<3;k++)tile(x,.198+k*.15,.49-k*.128,1.83,.157,.96-k*.256,stone);
+            continue;
+          }
+          tile(x,2.24,.065,.99,2.65,.183,white);
+          tile(x,2.24,.174,.767,2.36,.065,blue);
+          for(let k=-1;k<=1;k++)tile(x+.192*k,2.24,.216,.025,2.37,.032,amber);
+          for(let k=-4;k<=4;k++)tile(x,2.24+k*.262,.216,.78,.028,.031,amber);
+          for(const y of [.926,3.57])tile(x,y,.176,1.17,.137,.25,stone);
+          tile(x,4.36,.08,1.44,1.05,.084,shade);
+          tile(x,4.36,.139,1.27,.91,.06,stone);
+          bead(x,4.36,s*(depth+.185),.297,.202,.075,teal);
+          curve(20,t=>face(x+.357*cos(turn*t),4.36+.24*sin(turn*t),.262),.05,white);
+        }
+      }
+      if(offset){
+        box(mid,7.96,0,4.52,3.32,10.8,stone);
+        for(const s of sides){
+          box(mid,8.29,s*5.46,3.72,2.24,.15,edge);
+          for(const f of sides)col(mid+1.94*f,s*5.51,6.39,3.13,.136,false);
+          for(let k=-2;k<=2;k++){
+            const x=mid+s*2.29,z=k*2.08;
+            box(x,8.17,z,.17,1.96,1.45,white);
+            box(x+s*.105,8.17,z,.088,1.73,1.2,blue);
+          }
+        }
+        roof(mid,0,9.68,5.42,11.64,1.56,3.81,teal);
+      }else{
+        box(mid,6.35,0,width-.32,.18,8.24,ash);
+        box(mid,6.448,0,width-.6,.022,7.91,0x568e92);
+      }
+    }
+    // Short link between the two buildings, clear of the west water-clock route.
+    box(20,1.87,0,4,3.5,3.84,edge);
+    box(20,3.69,0,4.2,.21,4.16,white);
+    for(const s of sides){
+      rail(v(18.21,3.8,s*1.9),v(21.84,3.8,s*1.9),8,false);
+      for(const x of [19.12,20.88]){
+        box(x,1.37,2*s,1.24,2.27,.17,teal);
+        curve(12,t=>v(x+.66*cos(PI*t),2.5+.66*sin(PI*t),2.08*s),.08,white);
+      }
+    }
+  }
+  waterHouse();
   // Paired sunken parterres leave the water clock clear on the west side.
   const beds=[];
   for(let s of sides)for(let [x,z,w,d]of [[-25,29,26,5.6],[2.5,29,20,5.6],[32,16,14,8],[32,29,14,5.6]]){

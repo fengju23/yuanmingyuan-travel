@@ -612,3 +612,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收记录](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49336661285)。从首页进入海晏堂，开合水钟，开始及停止双阶游览后返回首页；测试机位另核西面、俯视、蚌壳和外阶石狮水路。
 
+### 蚌壳落水与前缘石群
+
+乾隆时期图50的壁泉下，石群在壳底密集隆起，向两肩和水际降低。对照[研究图5](https://www.thepaper.cn/newsDetail_forward_25106980)，保留环口、承水面标高和西侧低唇。沿用原来的落点计算扩散波纹与溢流方向，将三排圆石换成错落的棱面石群。石数、石色、波速和高光均为视觉推定，未模拟蓄水深度。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49343060860)通过。由首页进入海晏堂，开合水钟，开始并中止登阶后回到首页。复核同机位蚌壳图和水面侧视图。
+
