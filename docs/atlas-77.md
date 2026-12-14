@@ -692,3 +692,11 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49358831163)通过。进入海晏堂、操作水钟、起停登阶、返回首页。另查西面、南北端面、屋脊近景、俯视与背面。
 
+### 十一间楼南北端墙
+
+核对乾隆时期[图51北面右端](https://commons.wikimedia.org/wiki/File:圆明园铜版画册-9.jpg)与[图53南面左端](https://commons.wikimedia.org/wiki/File:圆明园铜版画册-10.jpg)。下层为素面，上层为内收双线框，框内花心上下有交叉卷草。按图中可见的五段划分处理左右两组并列壁柱，补凹槽、拱形小饰与檐下托饰。
+
+采用折角和弧形线脚表现边框，南北共用纹样。花瓣、线脚断面、石材色差及雕刻起伏为近景推定，未把装饰面作为门洞。西面原有水钟交互保持不变。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49360709944)通过。进入海晏堂、开合水钟、起停登阶、返回首页。对比端面前后同机位、上层细部、南端斜视和西面。
+
