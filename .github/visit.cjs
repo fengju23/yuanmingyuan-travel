@@ -63,28 +63,29 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(473.76,653.3);
-    const hall=await walk("w",643.1);
-    await page.keyboard.up("Shift");
+    await place(464.1,630.5);
+    const hall=await walk("d",472.5);
     assert(Math.abs(hall[1]-1.12)<.11);
-    console.log("PASS Windows Chrome: Sansheng site and golden roof");
+    const exit=await walk("d",482.8);
+    await page.keyboard.up("Shift");
+    assert(exit[1]<.15);
+    console.log("PASS Windows Chrome: rear annex west stair to east stair");
     for(const [name,...coords] of [
-      ["axis",473.76,4,654,473.76,4,637],
-      ["map",473.76,108,651,473.76,0,637],
-      ["court",473.76,48,680,473.76,0,653],
-      ["face",464,7.8,655,473,4,638],
-      ["side",454,9,651,474,4,637],
       ["rear",470,4,613,474,3.5,637],
       ["over",466,36,620,474,0,636],
-      ["tile",483,13,652,475,9,640],
-      ["plan",473.76,81,639.7,473.76,0,639.5]
+      ["map",473.76,108,651,473.76,0,637],
+      ["east",487,4,625,476,3,631],
+      ["west",462,3.5,627,469,2.5,630.5],
+      ["inside",473.76,3,636,473.76,3,629],
+      ["pass",466,2.8,630.5,480,2.8,630.5],
+      ["tie",482,9,625,475,7,631]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: Sansheng site and golden roof, return to title");
+    console.log("PASS: rear annex west stair to east stair, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;

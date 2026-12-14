@@ -944,3 +944,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49416092176)通过。启动入园，按键登阶入殿 Z640.54、高1.12，另从 Z621 穿过原台基至610.20，高0.04。核对 map、rear、over、axis。旧殿及其高台均已消失，返回首页。
 
+### 绮春园 · 按盛时图校正三圣殿殿位、月台与黄瓦庑殿顶
+
+乾隆三十八年建寺后至咸丰十年前。取得[园方盛时平面图与盛时图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)原页，参看[庑殿顶记述](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=23)。以同一放大画面量得北院门至南山门约447像素，三圣殿中心距北门约238像素，殿基宽约110，前月台宽约75。保持游戏门线 Z585.345–687.195，按上述比例试排 Z639.5，殿基宽25.37、月台宽17.03。图纸略斜，未当作实测尺图。对照[前版](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49416092176)改黄瓦、缩脊、补脊端，暖黄色按画面取意，脊饰未定。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49416832010)通过。启动入园，沿轴从 Z653.30 上中阶至殿内 Z642.50、高1.12，核 axis、side、tile、map、plan、rear，返回首页。
+
