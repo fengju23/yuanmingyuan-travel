@@ -63,30 +63,31 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    for(const [k,target] of [["a",446.9],["d",500.6]]){
-      await place(k==="a"?458:489.5,605.05);
-      const end=await walk(k,target);
-      await page.keyboard.up("Shift");
-      assert(end[1]<.12&&Math.abs(end[2]-605.05)<.3);
-    }
-    console.log("PASS Windows Chrome: both Shunshan Hall side approaches");
+    await place(501.22,605.2);
+    const edge=await walk("w",593.8);
+    assert(Math.abs(edge[1]-.072)<.02);
+    await page.keyboard.up("Shift");
+    await place(473.76,593.2);
+    const exit=await walk("w",581.3);
+    await page.keyboard.up("Shift");
+    assert(exit[2]<581.5);
+    console.log("PASS Windows Chrome: rear court lane and north gate");
     for(const [name,...coords] of [
-      ["west",458,4.3,611,455,3,599],
-      ["east",485,5,613,493,3,598],
+      ["gate",473.76,2.1,593.4,473.76,1,585],
+      ["lane",458,3.5,593,489,1,593],
+      ["path",501.22,3,606,501.22,1,591],
+      ["top",473.76,43,596.2,473.76,0,596],
       ["corner",502,6,604,491,4,599],
-      ["join",485,8,603,487,3,598],
-      ["rear",473.76,10,581,473.76,4,600],
-      ["plan",473.76,53,615.55,473.76,0,615.45],
-      ["court",490,17,596,474,3,617],
-      ["map",473.76,108,651,473.76,0,637],
-      ["back",466,8,590,449,3,601]
+      ["north",473.76,78,584,473.76,0,568],
+      ["river",473.76,14,588,473.76,0,552],
+      ["map",473.76,108,651,473.76,0,637]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: both Shunshan Hall side approaches, return to title");
+    console.log("PASS: rear court lane and north gate, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;
