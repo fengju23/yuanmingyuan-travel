@@ -256,6 +256,8 @@ function makeLotusTrip(T){
     return ((a+19)/5.64)**2+((b+27)/3.59)**2<1||((a+16)/1.76)**2+((b+17.12)/2.28)**2<1;
   }
   function height(X,Z){
+    const terrace=terraceFloor39(X,Z);
+    if(terrace!==null)return terrace;
     const ground=northIsland?.floor(X,Z);
     if(ground!=null)return ground;
     if(X<ox-26||X>ox+5||Z<oz-33||Z>oz+3)return null;
@@ -267,6 +269,7 @@ function makeLotusTrip(T){
     return .6;
   }
   function blocked(X,Z){
+    if(terraceEdge39(X,Z))return true;
     if(northIsland && northIsland.floor(X,Z)>=2)return true;
     if(X<ox-26||X>ox+5||Z<oz-33||Z>oz+3)return false;
     const a=X-ox,b=Z-oz;

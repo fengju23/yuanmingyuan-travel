@@ -835,3 +835,69 @@ function bridgeBlocks39(T){
   texture.colorSpace=T.SRGBColorSpace; texture.anisotropy=4;
   return texture;
 }
+
+// 图三十九东岸。仅围合原八角亭的石座，保留亭内地面与南北各四级台阶。
+const eastTerrace39={x:-296.1,z:-56.4,w:6,d:8.4,top:.14,ready:false};
+function terraceFloor39(X,Z){
+  const t=eastTerrace39,x=Math.abs(X-t.x),z=Math.abs(Z-t.z);
+  if(!t.ready||x>t.w||z>t.d)return null;
+  if((Math.max(x,z)<4.14 && x+z<5.85)||(x<1.71 && z<5.71))return null;
+  return t.top;
+}
+function terraceEdge39(X,Z){
+  const t=eastTerrace39,x=Math.abs(X-t.x),z=Math.abs(Z-t.z);
+  return t.ready && x<t.w+.15 && z>t.d-.54 && z<t.d+.15;
+}
+
+function fitEastTerrace39(T,units,scene){
+  const t=eastTerrace39, unit=units[4], base=39*16;
+  t.ready=false;
+  if(!unit?.lods[2]?.name.includes('八角石座') || unit.ms.length<base+16 ||
+     Math.abs(unit.ms[base+12]-t.x)>.02 || Math.abs(unit.ms[base+14]-t.z)>.02 ||
+     Math.abs(unit.ms[base]-1.2)>.01)return;
+  const parts=[], mat=new T.Matrix4(), shade=new T.Color();
+  function slab(x,y,z,w,h,d,color,k=1){
+    parts.push([mat.makeScale(w,h,d).setPosition(x,y,z).clone(),shade.set(color).multiplyScalar(k).clone()]);
+  }
+  const {w,d,top}=t;
+  const pale=0xd4cbb3, ash=0xb2ad9e, damp=0x797d6f;
+  // 水下压脚、两皮条石与压顶。墙身退进，露出石沿的阴影线。
+  slab(0,-1.02,0,2*w-.12,1.7,2*d-.24,damp);
+  slab(0,-.065,0,2*w-.06,.22,2*d-.06,0x847e6d);
+  for(const sign of [-1,1]){
+    for(let row=0;row<2;row++){
+      const n=8+row, width=(2*w-.12)/n;
+      for(let i=0;i<n;i++){
+        slab((i-(n-1)/2)*width,-.55+row*.321,sign*(d-.22),
+          width-.014,.309,.31,row?ash:damp,.92+.065*Math.sin(4*i+row));
+      }
+    }
+    for(let i=0;i<8;i++){
+      const x=(i-3.5)*1.5;
+      slab(x,top+.088,sign*(d-.18),1.493,.18,.34,pale,.97+.04*Math.sin(i));
+      slab(x,top+.204,sign*(d-.18),1.493,.056,.37,0xe2d9c3);
+    }
+  }
+  // 接缝在行走面以下，东西两侧留通路。
+  for(const sign of [-1,1])for(let i=0;i<12;i++){
+    slab(sign*(w-.29),top-.055,(i-5.5)*1.4,.57,.11,1.39,pale,.97+.028*Math.sin(i));
+  }
+  const span=w-.58, tile=span/5;
+  for(let j=0;j<21;j++){
+    const z=(j-10)*.8;
+    for(let i=0;i<=(j%2?10:9);i++){
+      const left=Math.max(-span,-span+(i-.5*(j%2))*tile),right=Math.min(span,left+(i===0 && j%2 ? .5 : 1)*tile);
+      const x=(left+right)/2;
+      if(Math.abs(x)<2.4&&Math.abs(z)<2.4)continue;
+      slab(x,top-.055,z,right-left-.009,.11,.791,
+        Math.abs(z)>7.5?pale:ash,.98+.045*Math.sin(i*16+j*7));
+    }
+  }
+  const deck=new T.InstancedMesh(new T.BoxGeometry(),new T.MeshLambertMaterial(),parts.length);
+  parts.forEach(([matrix,color],i)=>{deck.setMatrixAt(i,matrix);deck.setColorAt(i,color)});
+  deck.name='曲院风荷｜东亭临水石台';
+  deck.position.set(t.x,0,t.z);
+  deck.receiveShadow=true;
+  scene.add(deck);
+  t.ready=true;
+}

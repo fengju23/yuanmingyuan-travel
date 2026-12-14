@@ -620,6 +620,7 @@ function re(j,W,me,le,xe){let Me=(me-6)*i/24,Se=Math.sin(Me),G=o(-.17,.15,Se),oe
       huayueTrees(d);
       clearGardenBanks(d);
       fitQuyuanBridge39(Mr,v,s,d);
+      fitEastTerrace39(Mr,v,s);
       fitBitong(Mr,v);
       fitXing(Mr,v);
       fitTan(Mr,v);
