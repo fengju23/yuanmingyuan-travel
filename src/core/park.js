@@ -445,11 +445,12 @@ function waitingHallHeight(dx,z){
 }
 // 乾隆三十八年后正觉寺。97/0 院墙前七段为贯通的北墙身、下碱与瓦顶。
 const zhengTemple={x:473.76,north:585.345,rearClear:1.32,south:687.195};
-// 仅取0/30的台阶、台基及歇山檐顶。山门收窄檐顶，天王殿留原宽。
-function templeShell(T,scene,units,z,width,name){
+// 仅取0/30的台阶、台基及歇山檐顶。width 单独收檐，plan 缩放整座平面。
+function templeShell(T,scene,units,z,width,name,plan=1){
   const unit=units[0],slot=30,m=new T.Matrix4().fromArray(unit.ms,slot*16);
   const bounds=unit.ctr[slot].clone();
   bounds.center.z+=z-m.elements[14];m.elements[14]=z;
+  if(plan!==1)m.scale(new T.Vector3(plan,1,plan));
   const source=unit.lods[2].geometry,xyz=source.attributes.position,index=source.index;
   const verts=xyz.clone(),indices=[],counts=[];
   const roof=i=>xyz.getY(i)*m.elements[5]+m.elements[13]>=5.03;
@@ -737,11 +738,13 @@ function buildTempleForecourt(T,scene,pines){
   finish();
 }
 // 天王殿按五间插在双楼北侧，暂用单檐歇山。敞开明间供中路通行。
-const kingHall={z:661.3,columns:[1.98,5.62,8.93],front:4.21};
+// 北门至天王殿约367格，图宽约65格，依现有南北门距校正台明宽度。
+const kingHall={z:668.97,plan:.73,columns:[1.98,5.62,8.93],front:4.21};
 function buildKingHall(T,scene,units){
   const h=kingHall,root=new T.Group();
-  templeShell(T,scene,units,h.z,1,'正觉寺 · 天王殿台基与单檐');
+  templeShell(T,scene,units,h.z,1,'正觉寺 · 天王殿台基与单檐',h.plan);
   root.name='正觉寺 · 五间天王殿';
+  root.scale.set(h.plan,1,h.plan);
   root.position.set(zhengTemple.x,0,h.z);scene.add(root);
   const {box,bar,finish}=courtBuilder(T,root);
   const red=0x923426,stile=0x783023,stone=0xb8afa1,green=0x225451;
@@ -1270,14 +1273,14 @@ function qichunEntryHeight(x,z){
   if(atSanRail(x-zhengTemple.x,z))return sanHall.top+1;
   const annex=annexHeight(offset,z);if(annex!==null)return annex;
   const san=sanHeight(offset,z);if(san!==null)return san;
-  const ky=Math.abs(z-kingHall.z);
-  if(offset<10.19&&ky<5.355){
-    if(Math.abs(offset-8.93)<.35&&ky<4.42)return 5.19;
-    if(offset>1.51&&offset<9.16&&Math.abs(ky-kingHall.front)<.33)return 5.19;
-    if(Math.abs(offset-1.73)<.19&&ky>2.46&&ky<4.21)return 4.32;
+  const ky=Math.abs(z-kingHall.z)/kingHall.plan,kx=offset/kingHall.plan;
+  if(kx<10.19&&ky<5.355){
+    if(Math.abs(kx-8.93)<.35&&ky<4.42)return 5.19;
+    if(kx>1.51&&kx<9.16&&Math.abs(ky-kingHall.front)<.33)return 5.19;
+    if(Math.abs(kx-1.73)<.19&&ky>2.46&&ky<4.21)return 4.32;
     return .80;
   }
-  if(offset<5.73&&ky>=5.355&&ky<7.025)return .78-.145*Math.floor((ky-5.355)/.334);
+  if(kx<5.73&&ky>=5.355&&ky<7.025)return .78-.145*Math.floor((ky-5.355)/.334);
   const fromGate=z-zhengTemple.south;
   const bx=templeTower.offset-offset,bz=Math.abs(z-templeTower.z);
   if(Math.abs(offset-templeMast.offset)<.77&&Math.abs(z-templeMast.z)<.77)return 2.05;

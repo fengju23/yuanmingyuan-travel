@@ -992,3 +992,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49422022309)通过。启动入园，自正阶按键向北穿明间，另自后抱厦向东下阶至院地，核 plate、west、back、pass，返回首页。
 
+### 绮春园 · 按盛时图调整正觉寺钟鼓楼、双杆与横路
+
+乾隆三十八年建寺后至咸丰十年前。据[园方盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)与[楼前挂幡记载](https://www.yuanmingyuanpark.cn/ymyyj/yj005/201012/t20101223_229313.html)，对照[前版 south](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49422022309)。南北门图距约447，山门至双楼约36，双楼各离中线约101。改两楼中心为 X473.76±23.02、Z678.9，各杆从中路两旁改到对应楼南，横路随阶移位，移松避檐。杆位为避开出檐和石座比图上纵距约21格略南移。坐标、楼身尺寸、杆高和铺装属推定。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49422901859)通过。启动入园，沿横路分别向东、西登两楼台明，均到高度0.48，查 south、east、west、mast、path，返回首页。
+
