@@ -694,10 +694,13 @@ function buildHaiyan(T,root){
       }
       bead(18.482,8.54,s*.158,.092,.11,.09,amber);
     }
+    // Keep the relief in front of the roof lip at 3 + 32.347/2 + .193.
+    const face=19.48;
+    box(18.82,13.35,0,1.45,.28,13.86,white);
     for(let k=-1;k<=1;k++){
       const z=4.35*k;
-      box(18.86,13.933,z,.83,1.18,4.36,stone);
-      const arc=(t,d,x=19.302)=>v(x,14.5+d*sin(t*PI),z+1.41*cos(t*PI));
+      box(face-.49,13.933,z,.98,1.18,4.35,stone);
+      const arc=(t,d,x=face)=>v(x,14.5+d*sin(t*PI),z+1.41*cos(t*PI));
       for(let i=0;i<18;i++){
         const a=i/18,b=(i+1)/18;
         quad(arc(a,0),arc(a,1.08),arc(b,1.08),arc(b,0),stone);
@@ -705,14 +708,14 @@ function buildHaiyan(T,root){
         quad(arc(a,1.08),arc(a,1.08,18.5),arc(b,1.08,18.5),arc(b,1.08),white);
       }
       curve(18,t=>arc(t,1.08),.136,white);
-      curve(18,t=>v(19.339,14.46+.83*sin(t*PI),z+1.13*cos(t*PI)),.065,brass);
-      for(const f of sides)box(19.341,14.114,z+f*1.13,.111,.717,.115,brass);
-      box(19.341,13.785,z,.12,.109,2.34,brass);
-      bead(19.317,15.671,z,.132,.28,.277,amber);
+      curve(18,t=>v(face+.048,14.46+.83*sin(t*PI),z+1.13*cos(t*PI)),.065,brass);
+      for(const f of sides)box(face+.048,14.114,z+f*1.13,.111,.717,.115,brass);
+      box(face+.048,13.785,z,.12,.109,2.34,brass);
+      bead(face,15.671,z,.132,.28,.277,amber);
     }
     for(const j of [-3,-1,1,3]){
-      box(19.01,13.986,j*2.175,.72,1.39,.52,white);
-      part('urn',stone,19.01,14.68,j*2.175,.465,.643,.465);
+      box(19.12,13.986,j*2.175,.89,1.39,.52,white);
+      part('urn',stone,19.12,14.68,j*2.175,.465,.643,.465);
     }
   }
   rearHall();
