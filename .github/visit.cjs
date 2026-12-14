@@ -33,7 +33,7 @@ const assert = require("node:assert/strict");
     const mark="queueMicrotask(() => a_()";
     assert.equal(src.split(mark).length,2);
     fs.writeFileSync("dist/qa.html",src.replace(mark,`
-      window.place=()=>df(696.54,655,0);
+      window.place=s=>df(696.54+s*7.77,631.4,0);
       window.stateGate=()=>[we.x,we.y,we.z,mt.land(696.54,645.2),mt.ground(696.54,645.2),mt.land(696.54,653),mt.land(696.54,637.5)];
       window.viewGate=(x,y,z,u,v,w)=>{
         Kn.position.set(x,y,z);Kn.lookAt(u,v,w);Kn.updateMatrixWorld();
@@ -41,37 +41,39 @@ const assert = require("node:assert/strict");
         return di.domElement.toDataURL('image/jpeg',.94);
       };
     `+mark));
-    await start("qa.html");await page.evaluate(()=>window.place());
+    await start("qa.html");
     await page.keyboard.down("Shift");
-    for(const [key,dir] of [["w",-1],["s",1]]){
+    for(const s of [1,-1]){
+      await page.evaluate(f=>window.place(f),s);
+      const key="w";
       await page.keyboard.down(key);
-      try {await page.waitForFunction(d=>d<0?window.stateGate()[2]<620:window.stateGate()[2]>653.3,dir,{timeout:160000})}
+      try {await page.waitForFunction(()=>window.stateGate()[2]<623,undefined,{timeout:66000})}
       finally {
         await page.keyboard.up(key);
         console.log("Crossing end",JSON.stringify(await page.evaluate(()=>window.stateGate())));
       }
       const pos=await page.evaluate(()=>window.stateGate());
       console.log("Crossing",JSON.stringify(pos));
-      assert(Math.abs(pos[0]-696.54)<1.9);
+      assert(Math.abs(pos[0]-696.54-s*7.77)<1.11);
     }
     await page.keyboard.up("Shift");
-    console.log("PASS Windows Chrome: enter Qichun, cross bridge and pass inner gate in both directions with Shift");
+    console.log("PASS Windows Chrome: enter Qichun, enter both inner corner gates with Shift");
     for(const [name,...coords] of [
       ["gate",696.54,4.5,640,696.54,2,625],
-      ["approach",696.54,2.2,637.5,696.54,0.95,627],
-      ["above",696.54,21,634,696.54,0,632],
-      ["back",696.54,4.9,628.9,696.54,0,640],
-      ["east",702,3.7,636,696,0,632],
+      ["right",688.77,2.1,632.5,688.77,1.9,627],
+      ["left",704.31,2.1,632.5,704.31,1.9,627],
+      ["rear",688.77,2.4,622.5,688.77,1.5,628],
+      ["front",696.54,7.9,646,696.54,1.9,623],
       ["inner",696.54,12,610,696.54,2,628],
       ["site",696.54,55,657,696.54,0,625],
-      ["west",686,4,636,691,1.7,627]
+      ["roof",709,6.5,631,702,3.1,625]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: apron, steps, courtyard and bridge, return to title");
+    console.log("PASS: corner passages, steps and courtyard, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;

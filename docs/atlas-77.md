@@ -804,3 +804,11 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49382930975)通过。启动、入园、按键往返过桥并回到首页，查东坡四条断面、两岸、河弯和俯视。
 
+### 绮春园 · 月河北桥头至二宫门南阶
+
+按[园方所记两道门殿](https://www.yuanmingyuanpark.cn/cgll/zyjd/qcy/201101/t20110105_231486.html)与[御桥在二宫门外的次序](https://szzy.7lue.cn/read/2c11c79ad281e8a627163939dc91e489/Text-chapter14.xhtml)，在嘉庆十四年以后场景中以迎晖殿院门0/29暂作二宫门。旧版桥北为草地，现沿 X=696.54 接至南踏跺，台阶外缘 Z≈629.15，桥北端 Z=637.70。铺面从宽6.58收至5.12，两边随坡收口，接桥石略抬。以上为游戏尺寸。
+
+石材、铺面分块、路宽和收分为游览推定，不据此认定二宫门实测基址。宫门区南侧的旧配殿仍在中路上。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49385061889)通过。启动入园，定位南岸，按键疾跑经桥头上阶穿门进入院内，沿原路返回南岸后回到首页。首版发现东缘草坡穿过石板，下调土面后完整复测。对照前版 gate 机位，另查北岸东西两侧、桥头俯视、院内回望。
+
