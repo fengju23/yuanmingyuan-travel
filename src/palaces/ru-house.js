@@ -15,29 +15,52 @@ function buildRuHouse(T,root,image){
     rooms.push([g,furnishTianHalls(T,g,h.small?i-2:0,h.d/h.w,i===0?paper:null)]);
   }
   const {post,lantern,fence,path}=gardenJoinery(T,craft,structure,light,detail);
-  // Slight crown, paired posts and a continuous walking line from the south bank.
-  for(let j=0;j<60;j++){
-    const z=39+.35*(j+.5),y=ruBridge(z);
-    box([0x945839,0x965332,0x995f41][j%3],0,y-.09,z,3.77,.18,.346);
-    for(const s of [-1,1]){
-      box(red,s*1.71,y-.22,z,.201,.308,.36);
-      box(gold,s*1.71,y-.229,z,.215,.036,.36);
-    }
-  }
-  for(const s of [-1,1]){
-    const x=1.78*s;
-    for(let j=0;j<=15;j++){
-      const z=39+j*1.4,y=ruBridge(z);
-      box(red,x,y+.43,z,.139,1.18,.139);
-      box(gold,x,y+.998,z,.196,.074,.196);add(ball,stone,x,y+1.098,z,.099,.127,.099);
-      if(j%3===0)add(tube,wood,x,y/2-1.22,z,.154,2.55+y,.154);
-      if(j===15)continue;
-      for(const h of [.215,.664,.901]){
-        rod(h===.664?green:red,V(x,y+h,z),V(x,ruBridge(z+1.4)+h,z+1.4),h===.901?.068:.043);
+  root.userData.bankMirror=true;
+  function crossing(){
+    const bridge=batch(),{box,add,rod}=bridge;
+    // Slight crown, paired posts and a continuous walking line from the south bank.
+    for(let j=0;j<60;j++){
+      const z=39+.35*(j+.5),y=ruBridge(z);
+      box([0x945839,0x965332,0x995f41][j%3],0,y-.09,z,3.77,.18,.346);
+      for(const s of [-1,1]){
+        box(red,s*1.71,y-.22,z,.201,.308,.36);
+        box(0xb57d40,s*1.71,y-.229,z,.215,.026,.36);
+        add(tube,0x593426,s*1.52,y+.002,z,.026,.006,.026);
       }
-      for(const t of [.36,.7,1.04])box(wood,x,ruBridge(z+t)+.437,z+t,.059,.469,.061);
     }
+    for(const s of [-1,1]){
+      const x=1.78*s;
+      for(let j=0;j<=15;j++){
+        const z=39+j*1.4,y=ruBridge(z);
+        box(red,x,y+.43,z,.139,1.18,.139);
+        box(gold,x,y+.998,z,.196,.074,.196);add(ball,stone,x,y+1.098,z,.099,.127,.099);
+        if(j%3===0)add(tube,wood,x,y/2-1.22,z,.154,2.55+y,.154);
+        if(j===15)continue;
+        for(const h of [.215,.664,.901]){
+          rod(h===.664?green:red,V(x,y+h,z),V(x,ruBridge(z+1.4)+h,z+1.4),h===.901?.068:.043);
+        }
+        for(const t of [.36,.7,1.04])box(wood,x,ruBridge(z+t)+.437,z+t,.059,.469,.061);
+      }
+    }
+    // Dark water marks, caps, transverse bearers and short timber knee braces.
+    for(let i=0;i<=5;i++){
+      const z=39+i*4.2,y=ruBridge(z);
+      box(0x543025,0,y-.362,z,4.21,.212,.271);
+      for(const s of [-1,1]){
+        const x=s*1.78;
+        add(tube,0x3d3528,x,-.652,z,.17,.49,.17);
+        box(0x724830,x,y-.5,z,.42,.11,.384);
+        for(const dir of [-1,1]){
+          if(i+dir<0||i+dir>5)continue;
+          const v=z+dir*.87;
+          rod(wood,V(x,y-1.12,z),V(x,ruBridge(v)-.271,v),.088);
+        }
+      }
+    }
+    const span=bridge.finish(root);span.userData.riverside=true;span.castShadow=true;
+    span.name='朱桥 · 梁枋与排桩';
   }
+  crossing();
   path(0,33.78,3.34,10.5,13,.131);
   path(0,15.96,3.28,6.19,8,.089);path(0,5.56,3.28,11.98,15,.089);
   path(0,-4.79,3.28,5.32,7,.089);

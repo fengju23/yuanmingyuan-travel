@@ -15,7 +15,8 @@ function tanWorld(x,z){
 function fitTan(T,units){
   tanRocks.forEach(([x,z],i)=>{
     const u=units[9],slot=69+i,m=new T.Matrix4().fromArray(u.ms,slot*16);
-    const [a,b]=tanWorld(x,z);m.setPosition(a,-.0623,b);m.toArray(u.ms,slot*16);
+    const [a,b]=tanWorld(x,z);m.setPosition(a,-5,b); // Replaced by the two stratified peaks at the same coordinates.
+    m.toArray(u.ms,slot*16);
     u.ctr[slot]=u.lods[2].geometry.boundingSphere.clone().applyMatrix4(m);
   });
   tanHomes.forEach(({d},i)=>{
@@ -89,7 +90,7 @@ function createTanRoute(T){
     if(abs(Xw-X)>29||abs(Zw-Z)>23)return null;
     const [x,z]=local(Xw,Zw),ax=abs(x),dz=abs(z-8.9);
     if((z>11||z< -17)&&tanGrove.some(([u,v])=>hypot(x-u,z-v)<.26))return 4;
-    if(z>13&&tanRocks.some(([u,v])=>hypot(x-u,z-v)<1.25))return 4;
+    if(z>13&&tanRocks.some(([u,v])=>hypot(x-u,z-v)<.61))return 4;
     if(dz<2.42&&x> -15.1&&x<13.32){
       if(abs(x-.297)<.993)return dz<1.75?.383:dz<2.09?.266:.153;
       if(abs(dz-1.198)<.145)return 4;

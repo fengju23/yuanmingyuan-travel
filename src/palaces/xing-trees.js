@@ -1,14 +1,14 @@
 // Seeded apricot boughs. Branches carry the same buds, leaves or fruit across seasons.
-function xingOrchard(T,root,craft,trees=xingSite.trees){
+function xingOrchard(T,root,craft,trees=xingSite.trees,land=()=>0){
   const {V,batch}=craft,{sin,cos,PI}=Math;
-  const trunks=batch(),tips=batch(),bud=[],fallen=[];
+  const trunks=batch(),tips=batch(),bud=[],fallen=[],levels=[];
   let state=284;
   function rand(){state=(Math.imul(state,1664525)+1013904223)>>>0;return state/4294967296}
   const dir=(a,r,y)=>V(cos(a)*r,y,sin(a)*r);
   const branch=(mesh,a,b,r,color)=>mesh.rod(color,a,b,r);
-  for(const [x,z] of trees){
-    const a=rand()*6.28,k=.82+rand()*.29;
-    const base=V(x,-.076,z),knee=base.clone().add(dir(a,.129,.756*k));
+  for(const [x,z,scale=1] of trees){
+    const a=rand()*6.28,k=(.82+rand()*.29)*scale,y=land(x,z);
+    const base=V(x,y-.076,z),knee=base.clone().add(dir(a,.129,.756*k));
     const neck=knee.clone().add(dir(a-.54,.215,.746*k));
     branch(trunks,base,knee,.189,0x5a3c31);
     branch(trunks,knee,neck,.141,0x54392f);
@@ -32,10 +32,28 @@ function xingOrchard(T,root,craft,trees=xingSite.trees){
         }
       }
     }
-    for(let i=0;i<21;i++)fallen.push(x+(rand()-.5)*4,rand()*4,z+(rand()-.5)*3.76);
+    for(let i=0;i<21;i++){
+      const u=x+(rand()-.5)*4,v=rand()*4,w=z+(rand()-.5)*3.76;
+      fallen.push(u,v,w);levels.push(land(u,w));
+    }
   }
   const bark=trunks.finish(root),fine=tips.finish(root);bark.castShadow=true;
+  // The same bloom is instanced along all the twigs. Five cupped lobes
+  // surround an ochre centre, with a darker throat on the underside.
   const shape=new T.IcosahedronGeometry(1,0);
+  const blossom=new T.BufferGeometry(),verts=[],tints=[];
+  for(let j=0;j<5;j++){
+    const a=j*PI*.4;
+    for(const [r,b,h,c] of [[0,0,-.26,.64],[.75,-.57,.23,.92],[1.16,0,.49,1.18],
+        [0,0,-.26,.64],[1.16,0,.49,1.18],[.75,.57,.23,1]]){
+      verts.push(r*cos(a+b),h,r*sin(a+b));tints.push(c,c*c,c*c);
+    }
+  }
+  verts.push(-.24,.11,-.21,.23,.11,-.17,0,.13,.26);
+  tints.push(1,.51,.09,1,.64,.11,1,.73,.23);
+  blossom.setAttribute('position',new T.Float32BufferAttribute(verts,3));
+  blossom.setAttribute('color',new T.Float32BufferAttribute(tints,3));blossom.computeVertexNormals();
+  const petalMat=new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide});
   const mat=new T.MeshLambertMaterial(),obj=new T.Object3D(),tone=new T.Color();
   const sprigs=new T.InstancedMesh(shape,mat,bud.length*3);
   sprigs.name='文杏 · 花叶果实';sprigs.frustumCulled=false;root.add(sprigs);
@@ -57,21 +75,24 @@ function xingOrchard(T,root,craft,trees=xingSite.trees){
       const pos=petals.attributes.position;
       for(let i=0;i<fallen.length;i+=3){
         const y=4-((fallen[i+1]+time*.414)%4);
-        pos.setXYZ(i/3,fallen[i]+.23*sin(i+time*1.2)+.135*(4-y),y,fallen[i+2]+.247*cos(i+time));
+        pos.setXYZ(i/3,fallen[i]+.23*sin(i+time*1.2)+.135*(4-y),y+levels[i/3],fallen[i+2]+.247*cos(i+time));
       }
       pos.needsUpdate=true;
     }
     sprigs.visible=distance<84;
     if(last===season||!sprigs.visible)return;
     last=season;sprigs.count=0;
+    sprigs.geometry=season===0?blossom:shape;
+    sprigs.material=season===0?petalMat:mat;
+    sprigs.boundingSphere=null;
     const palette=colors[season];
     for(const [o,a,r,k] of bud){
       const col=palette[Math.floor(k*4)];
       if(season===3){
         if(k<.35)leaf(o,a,r*1.1,.033,r*.9,col,.01);
       }else if(!season){
-        leaf(o,a,r*1.2,r*.74,r*1.04,col,a);
-        leaf(o,a+.93,r*.86,r*.59,r*1.3,palette[(1+Math.floor(k*4))%4],.6);
+        leaf(o,a,r*1.16,r,r*1.16,col,a);
+        if(k<.39)leaf(o.clone().add(dir(a,.104,.061)),a+.93,r*.73,r*.88,r*.79,palette[1],1.35);
       }else{
         leaf(o,a,r*2.9,r*.525,r*1.31,col,.52);
         leaf(o,a+1.467,r*1.44,r*.39,r*2.47,col,-.57);

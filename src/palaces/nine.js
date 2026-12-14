@@ -1,6 +1,7 @@
 // Hooks into the same three-garden world as the original twelve seal destinations.
 function createLakeWalk(T){
   const $=id=>document.getElementById(id);
+  const west=westGardens(T);
   const gao=createGaoRoute(T),wuling=createWulingRoute(T),wan=createWanRoute(),chang=createChangRoute(T),ru=createRuRoute(T),tan=createTanRoute(T),xing=createXingRoute(T),sky=createSkyRoute(T),atlas=createNineAtlas(),axis=createAxisRoute(T),peony=createPeonyRoute(T),tian=createTianRoute(T),bitong=createBitongRoute(T),ciyun=createCiyunRoute(T),forecourt=createForecourt(T),qianhu=createQianhu(T),qin=createQinzheng(T);
   const X=-851,Z=-197,Y=.52,bar=$('nineWalk');
   const stops=[
@@ -30,6 +31,7 @@ function createLakeWalk(T){
     return Y+.084;
   }
   function height(x,z){
+    if(west.blocked(x,z))return 5;
     const tower=gao.height(x,z);if(tower!==null)return tower;
     const gorge=wuling.height(x,z);if(gorge!==null)return gorge;
     const pavilion=wan.height(x,z);if(pavilion!==null)return pavilion;
@@ -177,6 +179,7 @@ function createLakeWalk(T){
     pt.root.visible=false;return true;
   }
   function frame(){
+    west.frame();
     const dist=Math.hypot(we.x-X,we.z-Z);
     if(dist<180)setup();
     if(root){

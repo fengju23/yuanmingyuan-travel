@@ -1,4 +1,6 @@
-function buildSkyWalkways(T,root,ways,craft,b,f,roof,lamp,post){
+function buildSkyWalkways(T,root,ways,craft,f,roof,lamp,post){
+  root.userData.bankMirror=true;
+  const b=craft.batch();
   const {V,red,green,wood,stone,dark,gold,ball}=craft,{base}=skySite;
   const vertices=[],rgb=[],color=new T.Color();
   function face(a,b,c,d,col){
@@ -30,7 +32,11 @@ function buildSkyWalkways(T,root,ways,craft,b,f,roof,lamp,post){
             b.rod(col,raise(p,y),raise(q,y),t);
           }
           if(j%2===0){
-            post(p.x,p.z,-2.07,p.y+1.93,.113,wood);
+            b.add(craft.tube,wood,p.x,(p.y-2.21)/2,p.z,.113,p.y+1.93,.113);
+            b.add(craft.tube,0x473327,p.x,-.62,p.z,.122,.55,.122);
+            b.rod(wood,raise(p,-.87),raise(mix(p,q,.51),-.207),.066);
+            const opposite=point(path.start(-side*1.18)),other=point(path.end(-side*1.18));
+            if(side===1)b.rod(dark,raise(p,-.319),raise(at(opposite,other,j/count),-.319),.098);
             post(p.x,p.z,p.y-.53,.09,.149,stone);
           }
           for(let k=0;k<4;k++){
@@ -77,5 +83,7 @@ function buildSkyWalkways(T,root,ways,craft,b,f,roof,lamp,post){
   deck.setAttribute('position',new T.Float32BufferAttribute(vertices,3));
   deck.setAttribute('color',new T.Float32BufferAttribute(rgb,3));deck.computeVertexNormals();
   const planks=new T.Mesh(deck,new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide}));
-  planks.receiveShadow=true;root.add(planks);
+  planks.receiveShadow=true;planks.userData.riverside=true;root.add(planks);
+  const stringers=b.finish(root);stringers.name='折廊 · 排桩与撑木';
+  stringers.userData.riverside=true;stringers.castShadow=true;
 }

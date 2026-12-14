@@ -1,6 +1,6 @@
 // The long axis looks through the hall and the moon gate to a roof over the water.
 function buildChangCourt(T,root,painting){
-  const {PI,sin,cos,sqrt,abs}=Math;
+  const {PI,sin,cos,abs}=Math;
   const craft=gardenCraft(T),{V,batch,axis,tube,ball,rock,wood,dark,red,gold,green,stone,grey,pale}=craft;
   const structure=batch(),light=batch(),detail=batch(),{box,add,rod}=structure;
   const {path,post,lantern,fence}=gardenJoinery(T,craft,structure,light,detail);
@@ -109,16 +109,13 @@ function buildChangCourt(T,root,painting){
   path(4.55,-78.75,12.54,3.5,14,.16);
   // The crown of the arch stays level under the open-sided pavilion.
   const mid=-63.5,top=changPath(mid);
+  root.userData.bankMirror=true;
+  changArch(T,root,mid,structure);
   for(let i=0;i<90;i++){
     const z=-50-(i+.5)*.3,h=changPath(z),delta=abs(z-mid);
-    const soffit=delta<6?-.446+2.45*sqrt(1-(delta/6)**2):-1.47;
     const w=delta<3.12?5.86:4.08;
     box([0xc4bba5,0xb6af9b,0xbdb6a7][i%3],0,h-.095,z,w,.19,.299);
-    box(grey,0,(h+soffit)/2-.101,z,w-.145,h-soffit-.19,.302);
-    for(const s of [-1,1]){
-      box(stone,s*(w/2-.089),h-.25,z,.181,.193,.303);
-      if(delta<6)box(pale,s*(w/2-.065),soffit+.172,z,.183,.353,.298);
-    }
+    for(const s of [-1,1])box(stone,s*(w/2-.089),h-.25,z,.181,.193,.303);
   }
   for(const s of [-1,1]){
     const x=s*1.885;
@@ -172,7 +169,7 @@ function buildChangCourt(T,root,painting){
     }
   }
   const reeds=marsh.finish(root,craft.material.clone());
-  const full=structure.finish(root);full.castShadow=true;
+  const full=structure.finish(root);full.castShadow=true;full.userData.riverside=true;
   const trim=detail.finish(root),glow=light.finish(root,craft.glow);
   const roof=buildGardenRoofs(T,root,roofs);roof.name='长春仙馆 · 两重折廊与湖心桥亭';
   return (distance,season,t,hour)=>{
@@ -189,4 +186,83 @@ function buildChangCourt(T,root,painting){
     if(distance<75)for(const item of bamboo)item.update(t,season);
     for(const [g,update] of rooms){g.visible=distance<67;if(g.visible)update(t,night)}
   };
+}
+
+// Rebuild the underside independently of the walking surface. Stones meet
+// along radial joints, with one key at the crown and darker submerged feet.
+function changArch(T,root,mid,structure){
+  const {V,C,batch}=riverWorkshop(T,1212),stone=batch();
+  const mortar=C(0x847f70),colours=[0xb9b09b,0xb5ae9c,0xc8bda8,0xbcb7a3,0xc5bba2].map(C);
+  function face(points,c,k=1){
+    const ids=points.map(p=>stone.point(p,c,k*(.66+.34*Math.min(1,Math.max(0,p.y+.63)))));
+    stone.quad(...ids);
+  }
+  function course(width,l,r,c,ends=false){
+    const [a,b]=l,[d,e]=r;
+    for(const s of [-1,1]){
+      const x=s*width;
+      face([V(x,...a),V(x,...d),V(x,...e),V(x,...b)],c);
+      if(ends){
+        const [low,high]=s<0?l:r;
+        face([V(x,...low),V(-x,...low),V(-x,...high),V(x,...high)],c,.81);
+      }
+    }
+    face([V(-width,...a),V(width,...a),V(width,...d),V(-width,...d)],c,.68);
+    if(ends)face([V(-width,...b),V(width,...b),V(width,...e),V(-width,...e)],c);
+  }
+  function edge(t,r=0){
+    const a=t*Math.PI;
+    return [-.54+(2.48+r)*Math.cos(a),mid+(6+r)*Math.sin(a)];
+  }
+  const cap=z=>[changPath(z)-.131,z];
+  function wall(t){
+    const p=edge(t);
+    return [p,cap(p[1])];
+  }
+  const count=37;
+  for(let i=0;i<count;i++){
+    const t=i/count-.5,v=(i+1)/count-.5,key=i===18;
+    course(1.938,wall(t),wall(v),mortar);
+    const rim=u=>[edge(u,-.021),edge(u,key?.45:.33)];
+    course(key?2.055:2.009,rim(t+.00056),rim(v-.00056),colours[i%5],true);
+  }
+  // The shoulders run underneath the two projecting seats, leaving the arch open.
+  for(let i=0;i<90;i++){
+    const z=mid-13.5+.3*i;
+    if(i<25||i>=65)course(1.938,[[-1.52,z],cap(z)],[[-1.52,z+.3],cap(z+.3)],mortar);
+  }
+  for(const s of [-1,1]){
+    for(let i=0;i<6;i++){
+      const z=mid+s*(6.49+i*1.24);
+      structure.box(0x888477,0,-.72,z,4.13,.89,1.23);
+    }
+    for(let j=-2;j<=2;j++){
+      const z=mid+j*1.35;
+      for(let k=0;k<3;k++)structure.box(k===2?0xc5bca4:0xaaa28f,s*(2.01+.136*k),2.069+k*.123,z,.41+.28*k,.13,.316+.046*k);
+    }
+    for(let row=0;row<7;row++){
+      const y=-.47+row*.406;
+      for(let i=-15;i<15;i++){
+        const z=mid+i*.98+(row%2)*.49;
+        const l=Math.max(mid-13.486,z-.48),r=Math.min(mid+13.486,z+.48);
+        if(l>=r)continue;
+        // Trim the individual blocks to the arch and deck. A block may
+        // finish in a triangle where its bed meets the curve.
+        const outer=u=>-.54+2.81*Math.sqrt(Math.max(0,1-((u-mid)/6.33)**2));
+        const top=u=>changPath(u)-.187;
+        const left=Math.max(y,outer(l)),right=Math.max(y,outer(r));
+        const a=Math.min(y+.393,top(l)),b=Math.min(y+.393,top(r));
+        if(left>=a&&right>=b)continue;
+        const c=colours[(i+15+row*3)%5],x=s*1.947;
+        if(left>=a||right>=b){
+          const t=(a-left)/(a-left+right-b);
+          const point=(h,u)=>stone.point(V(x,h,u),c,.87);
+          const tip=point(left+(right-left)*t,l+(r-l)*t);
+          if(left<a)stone.triangle(point(left,l),point(a,l),tip);
+          else stone.triangle(tip,point(b,r),point(right,r));
+        }else face([V(x,left,l),V(x,right,r),V(x,b,r),V(x,a,l)],c,.87);
+      }
+    }
+  }
+  const ring=stone.finish(root,'桥亭 · 拱券与雁翅');ring.castShadow=true;
 }

@@ -235,7 +235,7 @@ function buildSkyHall(T,root,ways,image){
   if(image.complete&&image.naturalWidth)map.needsUpdate=true;
   else image.addEventListener('load',()=>map.needsUpdate=true,{once:true});
   plane(map,-6,upper+1.214,40.399,2.68,1.34,true);
-  buildSkyWalkways(T,root,ways,craft,b,f,roof,lamp,post);
+  buildSkyWalkways(T,root,ways,craft,f,roof,lamp,post);
   const structure=b.finish(root);structure.castShadow=true;
   const details=f.finish(root),lit=lantern.finish(root,glow);
   const covering=buildGardenRoofs(T,root,roof);covering.name='上下天光 · 灰瓦歇山';
