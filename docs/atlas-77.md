@@ -732,3 +732,11 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49367092575)通过。进入海晏堂、开合水钟、起停登阶并返回首页。另查西面、双鱼近景、栏板正反面、中轴和阶侧。
 
+### 图50 西面壁泉与折角阶墙
+
+乾隆时期[海晏堂西面铜版画](https://commons.wikimedia.org/wiki/File:圆明园铜版画册-8.jpg)中，环口位于双鱼栏板下方、壳形承水石上方，墙两肩线脚转向双阶。结合[水法研究图5前文](https://www.thepaper.cn/newsDetail_forward_25106980)，原两对圆柱改为折角壁柱，补下转的线脚、环口与瓣形浮雕。沿用壁泉中心、射流和壳内承水点。
+
+环口的瓣数、凹凸深度和折角宽度按图拟合。画中环口下方弧沿与壳背的关系待核，暂未另设水盆。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49369899746)通过。进入海晏堂、操作水钟、起停登阶并返回首页。首次近景发现一侧叶饰误用角度作颜色，修复后复测。比对西面、栏板、环口正侧面和承水石。
+

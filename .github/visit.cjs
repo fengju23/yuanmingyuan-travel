@@ -53,8 +53,8 @@ const assert = require("node:assert/strict");
     for(const [name,...coords] of [
       ["west",-56,7.8,0,-22,5.45,0],
       ["panel",-30,6.4,0,-20,5.3,0],
-      ["mouth",-24,4.35,0,-20,4.33,0],
-      ["angle",-24.6,4.7,3.8,-20.7,4,0],
+      ["front",-27,1.9,0,-22.8,1.96,0],
+      ["angle",-25.5,2.07,3.1,-23.1,2.12,0],
       ["shell",-28,3.6,0,-22,2.8,0],
       ["lip",-26,5.4,2.7,-22.7,2.4,0]
     ]){
@@ -64,7 +64,7 @@ const assert = require("node:assert/strict");
     }
     await home();
     assert.deepEqual(errors,[]);
-    console.log("PASS: west, screen, wall fountain, angle, shell and lip, return to title");
+    console.log("PASS: west, screen, lower flutes, shell relief, bowl and lip, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;
