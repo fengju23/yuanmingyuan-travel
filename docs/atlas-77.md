@@ -916,3 +916,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49409028296)通过。启动入园，分别从 X=460.56、486.96 按键穿过左右角门，返回首页。查 east、west、tile、wing、front。
 
+### 绮春园 · 正觉寺山门内钟鼓楼
+
+乾隆三十八年后。按[园方正觉寺条](https://www.yuanmingyuanpark.cn/cgll/zyjd/qcy/201101/t20110105_231479.html)、[园方论文印刷页5](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=7)所记两楼与山门的关系，参照[许艳峰文图一的图注和建筑标识](https://wwj.beijing.gov.cn/bjww/resource/cms/article/bjww_362762/436174432/2023080311135385699.pdf#page=107)。未取得可量读的原图。[前版 front](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49409028296)中山门内两侧只有松树。两楼暂沿中路东西各退 24.5，Z=672.6，在廊前留空。台基、踏跺、朱墙、上层外栏、四角攒尖双檐及东钟西鼓均为游戏推定，不能套用殊像寺的楼制。两株松冠遮挡楼门，待核楼前旗杆一起处理。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49410604747)通过。启动入园，沿 X=473.76 从 Z=679 按键北行至 666.02，返回首页。查 west、east、bell、front、entry、map。
+
