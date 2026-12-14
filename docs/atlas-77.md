@@ -644,3 +644,11 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49347129492)通过。进入海晏堂、操控水钟、起停、返回首页。另查南北庭院、两式池心、俯视及西面。
 
+### 图51、53 中门前庭院
+
+乾隆时期[图51北面](https://commons.wikimedia.org/wiki/File:圆明园铜版画册-9.jpg)和[图53南面](https://commons.wikimedia.org/wiki/File:圆明园铜版画册-10.jpg)均可见中门前的环形石座、卷草透栏、放射状铺地、横向通路及分层修剪的树列。移除近景南北两处冲突的长方花坛和横路上的盆树，沿中轴安排石座，门前与角池之间铺路，并按石座与树干范围限制穿行。
+
+内圈用途、金属种类和树种未定，不增设水井或喷泉。栏柱数量、纹样、树列株距、石座半径与两侧对称关系按现有场地推定。逐点检查环路、横路及各门前通路。外缘花坛与远处林木未核定。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49348285284)通过。进入海晏堂、操控水钟、起停、返回首页。另查北面、南面、环栏近景、中轴、俯视及西面。
+

@@ -171,6 +171,11 @@ function buildHaiyan(T,root){
   const tankX=35,bay=2,blocks=[[-5,3,6.2],[0,7,4.7],[5,3,6.2]];
   // 图51、53。角池沿两条南北向水道配对，池址为近景中的相对位置。
   const cornerX=11.85,cornerZ=14.9,inner=1.84,outer=2.23;
+  const courtTrees=[];
+  for(const f of sides){
+    for(const b of [8.6,21.2])for(const a of [2.35,7.52])courtTrees.push([tankX+f*a,b]);
+    for(const b of [12.1,17.7])courtTrees.push([tankX+f*5.91,b]);
+  }
   // 图52。每侧四跑，前两跑和后两跑各共用一处外平台。
   const flights=[1.55,6.55,2.95,6.55,1.55],runWidth=1.4,runEdge=i=>53.8-runWidth*i;
   const rise=.175,steps=9,runY=i=>floorY+i*steps*rise;
@@ -178,6 +183,10 @@ function buildHaiyan(T,root){
     const b=abs(z);
     const dx=abs(abs(x-tankX)-cornerX),dz=abs(b-cornerZ),limit=outer+.37;
     if(dx<limit&&dz<limit&&dx+dz<limit*Math.SQRT2)return 30;
+    if(b>7.6&&b<22.1&&abs(x-tankX)<9){
+      if(hypot(x-tankX,b-cornerZ)<2.48)return 30;
+      for(const [u,w] of courtTrees)if((u-x)**2+(w-b)**2<.52)return 30;
+    }
     // The top landing bridges the lower doorway. Keep the two walking levels separate.
     if(x>47.72&&x<49.26&&b<1.55&&y>5)return runY(4);
     if(x>=48.2&&x<=54.12&&b<8.28){
@@ -856,9 +865,72 @@ function buildHaiyan(T,root){
     }
   }
   for(const s of sides)for(const f of sides)cornerPool(tankX+f*cornerX,s*cornerZ,s,s!==f);
+  // 图51、53。南北中门外的环形石座与透空栏板。图中未见足以判断用途的内部结构。
+  function roundCourt(s){
+    const z=cornerZ*s,patina=0x44635a;
+    const at=(a,r,y)=>v(tankX+r*cos(a),y,z+r*sin(a));
+    function ring(r,d,y,h,n,c){
+      for(let j=0;j<n;j++){
+        const a=turn*(j+.5)/n,p=at(a,r,y);
+        box(p.x,p.y,p.z,d,h,2*(r+d/2)*Math.tan(PI/n),c,-a);
+      }
+    }
+    // Radial paving meets the three door approaches and the two cross paths.
+    for(const f of [-1,0,1]){
+      const start=f?7.13:5.61,end=f?cornerZ-inner:cornerZ-3.47;
+      const point=(t,u)=>v(tankX+f*(10+(cornerX-10)*t)+u,.143,s*(start+(end-start)*t));
+      for(let j=0;j<12;j++){
+        const a=j/12,b=(j+1)/12;
+        quad(point(a,-.93),point(a,.93),point(b,.93),point(b,-.93),j%2?0xd9c8a8:0xe3d2b3);
+        line(point(a,-.93),point(a,.93),.009,shade);
+      }
+      for(const u of [-.92,-.62,.62,.92])line(point(0,u),point(1,u),.013,shade);
+    }
+    for(const f of sides){
+      const distance=cornerX-inner;
+      for(let j=0;j<13;j++){
+        const length=(distance-3.52)/13;
+        box(tankX+f*(3.52+(j+.5)*length),.135,z,length-.012,.027,1.86,j%2?0xe3d2b3:0xd9c8a8);
+      }
+    }
+    for(let j=0;j<56;j++){
+      const a=turn*j/56,b=a+turn/56-.004,p=(t,r)=>at(t,r,.155);
+      quad(p(a,1.95),p(a,3.78),p(b,3.78),p(b,1.95),j%2?0xd8c5a7:0xe6d6b8);
+    }
+    ring(3.77,.08,.16,.03,56,shade);
+    ring(1.91,.38,.47,.63,48,edge);
+    ring(1.91,.46,.217,.11,48,stone);
+    ring(1.91,.47,.79,.103,48,white);
+    for(const y of [.91,1.58])curve(64,t=>at(turn*t,1.91,y),.047,patina);
+    for(let j=0;j<10;j++){
+      const a=turn*j/10,p=at(a,1.91,.83);
+      part('pier',patina,p.x,p.y,p.z,.71,.83,.71);
+      part('urn',brass,p.x,1.58,p.z,.157,.206,.157);
+      const mid=a+PI/10;
+      line(at(mid,1.91,.91),at(mid,1.91,1.58),.023,patina);
+      for(const f of sides){
+        line(at(mid,1.91,1.246),at(mid+f*.274,1.91,1.246),.023,patina);
+        curve(18,t=>{
+          const angle=turn*t*1.24,r=.277-.218*t;
+          return at(mid+f*(.144+.47*r*cos(angle)),1.91,1.246+r*sin(angle));
+        },.026,patina);
+      }
+      const q=at(mid,1.91,1.246);
+      bead(q.x,q.y,q.z,.083,.147,.083,brass);
+    }
+    for(const [x,b] of courtTrees){
+      const h=1+.1*cos(7*x+b);
+      peg(x,.68,s*b,.092,1.14,0x604735);
+      for(let j=0;j<3;j++){
+        const r=.83-j*.106;
+        bead(x,.92+h*j*.61,s*b,r,h*(j===2?.84:.53),r,[0x365e40,0x42744c,0x578049][j]);
+      }
+    }
+  }
+  for(const s of sides)roundCourt(s);
   // Paired sunken parterres leave the water clock clear on the west side.
   const beds=[];
-  for(let s of sides)for(let [x,z,w,d]of [[-25,29,26,5.6],[2.5,29,20,5.6],[35,16,12,8],[32,29,14,5.6]]){
+  for(let s of sides)for(let [x,z,w,d]of [[-25,29,26,5.6],[2.5,29,20,5.6],[32,29,14,5.6]]){
     z*=s;
     box(x,.165,z,w,.113,d,stone);
     box(x,.236,z,w-.39,.068,d-.39,0x514630);
