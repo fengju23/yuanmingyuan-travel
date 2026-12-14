@@ -272,7 +272,8 @@ function buildHaiyan(T,root){
   bead(mx+.047,my,0,.079,.16,.16,ink);
   function shellPoint(a,t){
     const back=cos(a),rib=cos(18*a);
-    const height=.86*(1+back)+.28*max(0,back)+.083*(rib-1)*(1+back);
+    const height=.86*(1+back)+.28*max(0,back)+.083*(rib-1)*(1+back)
+      +.26*max(0,-back)*min(1,12*sin(a)**2);
     if(t===undefined)t=Math.sqrt(.34/(.34+height));
     const r=t*(1+.036*rib*t);
     return v(basin[0]+1.66*r*back,spill[1]-.34+(.34+height)*t*t,2.81*r*sin(a));
@@ -308,7 +309,11 @@ function buildHaiyan(T,root){
         #include <colorspace_fragment>
       }`
   });
-  // Outer and inner faces share one scalloped rim. The lowest flute is the outlet.
+  // 图5遗存。壳腹自下向外鼓起，各瓣与内壁共用口沿，正中留溢水槽。
+  function shellOutside(a,t){
+    const rim=shellPoint(a,1), r=sin(t*half);
+    return v(basin[0]+(rim.x-basin[0])*r,1.03+(rim.y-.158-1.03)*(1-cos(t*half)),rim.z*r);
+  }
   for(let i=0;i<108;i++){
     const a=turn*i/108,b=turn*(i+1)/108;
     const center=v(...basin);
@@ -319,9 +324,30 @@ function buildHaiyan(T,root){
       const tint=[white,stone,edge,edge,stone,white][i%6];
       quad(A,D,C,B,tint);
       if(k===7)line(B,C,.053,white);
-      for(const p of [A,B,C,D])p.y-=.158;
-      quad(A,B,C,D,i%6===2?shade:stone);
-      if(k===7)quad(B,C,shellPoint(b,u),shellPoint(a,u),edge);
+      const P=shellOutside(a,t),Q=shellOutside(a,u),R=shellOutside(b,u),S=shellOutside(b,t);
+      quad(P,Q,R,S,[white,stone,edge,edge,stone,white][i%6]);
+      if(k===7)quad(Q,R,C,B,edge);
+      if(i%6===0&&k>1)line(P,Q,.038,stone);
+    }
+  }
+  // 内侧珠列随壳肋上行。前唇下的叠扇只作石雕，不另开水口。
+  for(let j=-2;j<=2;j++){
+    const a=j*turn/18;
+    for(let k=0;k<8;k++){
+      const p=shellPoint(a,.59+.053*k);
+      bead(p.x-.019,p.y+.012,p.z,.048,.056,.046,k%2?white:stone);
+    }
+  }
+  for(const [radius,x,c] of [[.77,-24.08,edge],[.578,-24.14,stone],[.374,-24.19,white],[.207,-24.241,stone]]){
+    const fan=(a,r)=>v(x+.115*(r/radius)**2*sin(a)**2,1.982-r*cos(a),1.132*r*sin(a));
+    for(let i=-5;i<=5;i++){
+      const a=i*.246,p=fan(a,radius);
+      line(fan(a,.02),p,.043*radius+.018,c);
+      quad(fan(a,0),fan(a-.123,radius*.937),p,fan(a+.123,radius*.937),c);
+      if(radius>.7){
+        const q=fan(a,.676);
+        bead(q.x-.045,q.y,q.z,.05,.05,.05,white);
+      }
     }
   }
   // 图50。壳下石群两肩斜收，近水处露出错列的小峰，中央留跌水口。
