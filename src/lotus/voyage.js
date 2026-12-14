@@ -243,7 +243,7 @@ function makeLotusTrip(T){
   const bookKey='YuanMing.lake.1';
   const journal=tripJournal();
   let firstShot=false,bestShot=false,northIsland;
-  let root,mirror,flowers,falls,pavilion,bridge,koi,birds,lights,atmosphere,lit;
+  let root,mirror,flowers,streamFlowers,falls,pavilion,bridge,koi,birds,lights,atmosphere,lit;
   let mode='',timer=0,mark=0,cut=0,entry=false,changed=false,skyState=0,rain=false,shower=0,ride,period=0,dropped=0,lastDrop=-5,memory='',auto=[],cycle=0;
   const x=()=>we.x-ox,z=()=>we.z-oz;
   const path=[[-4,0],[-4,-6],[-8,-6],[-8,-17.38]];
@@ -286,6 +286,11 @@ function makeLotusTrip(T){
       [-13.55,-13.52,1.82],[-11.15,-9.98,1.76],[-12.56,-3.11,2.23],
       [-7.14,1.32,1.63],[-17.2,-4.1,1.92]
     ].map(([x,z,r])=>({x,z,r})));
+    // Seasonal lotus groups sit inside the stream, away from the ferry and footings.
+    streamFlowers=makeLotus(T,root,[
+      [601,515,1.7],[626,513,1.35],[677,518,1.4],[705,520,1.2],
+      [815,520,1.35],[834,522,1.8],[863,524,1.6],[896,518,1.5]
+    ].map(([a,b,r])=>({x:-373+(a-820)*.139-ox,z:-133+(b-443)*.132/.45-oz,r})));
     koi=makeKoi(T,root);birds=makeEgrets(T,root);
     atmosphere=lakeMist(T,root);lights=riverLanterns(T,root,atmosphere.glow);
     lit=new T.PointLight(0xffb763,0,13,1.56);lit.position.set(-8,4.1,-17.38);root.add(lit);
@@ -488,7 +493,7 @@ function makeLotusTrip(T){
     shower+=((rain&&dist<56?1:0)-shower)*(1-Math.exp(-dt*1.5));
     const wind=.24+.12*Math.sin(Kt*.58)+shower*.61;
     lit.intensity=night*23;
-    bridge(Kt,k,wind,night);pavilion(Kt,k,wind,night);falls(Kt,k,wind);flowers(Kt,k,wind);
+    bridge(Kt,k,wind,night);pavilion(Kt,k,wind,night);falls(Kt,k,wind);flowers(Kt,k,wind);streamFlowers(Kt,k,wind);
     koi(Kt,k,mode==='feed'?timer:-1);
     birds(Kt,k,wind,mode==='bird'?timer:-1);
     atmosphere.update(Kt,k,wind,night,shower);lights.update(Kt);

@@ -222,29 +222,31 @@ function buildQuyuan39(T,live=false) {
     for(let run of [[[634,438],[730,399],[743,399]],[[977,405],[1003,415],[973,467]],[[778,476],[802,452]],[[886,452],[931,459]]]){
       for(let i=1;i<run.length;i++)wall(V(run[i-1][0],16,Z(run[i-1][1])),V(run[i][0],16,Z(run[i][1])),run[0][1]>450)
     }
-    bar(V(738,8,Z(549)),V(769,8,Z(485)),20,4,0xaa8246);
-    for(let s of [-1,1]){
-      const P=(t,h)=>V(738+s*10+t*31,h,Z(549-64*t));
-      for(let i=0;i<=14;i++)bar(P(i/14,9),P(i/14,18),1.5,1.5,0x516853);
-      bar(P(0,17),P(1,17),1.6,1.6,0x506953);
-      for(let i of [5,8])bar(P(i/14,9),P(i/14,40),2.5,2.5,0x325646)
-    }
-    // Timber decking follows the same sloping plan as the pavilion rails.
-    for(let j=0;j<42;j++){
-      const t=(j+.5)/42,x=738+31*t,z=Z(549-64*t);
-      bar(V(x-10,10,z),V(x+10,10,z),3.28,.32,j%2?0xac8650:0xb38e57)
-    }
-    for(let side of [-1,1]){
-      const pier=t=>V(738+10*side+t*31,38,Z(549-64*t));
-      bar(pier(5/14),pier(8/14),2.6,3,0x395948);
-      for(let j of [5,8]){
-        const p=pier(j/14);
+    // The walkable end lands on the path east of the west wing, clear of the steps.
+    const rail=(t,h,d=0)=>V(bridge39.x(t)+d,h,Z(bridge39.b(t)));
+    for(let d of [-9.5,9.5]){
+      bar(rail(0,8,d),rail(1,8,d),1.8,4,0x755235);
+      for(let i=0;i<=14;i++)bar(rail(i/14,9,d),rail(i/14,18,d),1.5,1.5,0x516853);
+      for(let h of [12,17])bar(rail(0,h,d),rail(1,h,d),1.6,1.4,0x506953);
+      for(let i of [5,8]){
+        const t=i/14,p=rail(t,38,d);
+        bar(rail(t,9,d),rail(t,40,d),2.5,2.5,0x325646);
         box(p.x,36,p.z,4.1,1.4,4.1,0x90683c);
-        box(p.x,38,p.z,5.2,1.1,5.2,0x3a6250)
+        box(p.x,38,p.z,5.2,1.1,5.2,0x3a6250);
       }
+      bar(rail(5/14,38,d),rail(8/14,38,d),2.6,3,0x395948);
     }
-    for(let j of [5,8]){const t=j/14;box(738+t*31,38,Z(549-64*t),24,3,2.3,0x37604b)}
-    roof(752,39,Z(519),37,35,21,.98,0x856139);
+    for(let j=0;j<42;j++){
+      const t=(j+.5)/42;
+      bar(rail(t,9.8,-10),rail(t,9.8,10),3.1,.72,j%2?0xac8650:0xb38e57)
+    }
+    for(let j of [5,8])bar(rail(j/14,38,-12),rail(j/14,38,12),2.3,3,0x37604b);
+    const cap=rail(6.5/14,39);
+    roof(cap.x,39,cap.z,42,39,21,.98,0x856139);
+    for(let end of [0,1])for(let step=0;step<3;step++){
+      const at=rail(end,9.6-step);
+      box(at.x,at.y,at.z+(end?-1:1)*(1.5+3*step),22,1.1,3.1,0xafa88f)
+    }
     if(onlyNorth)return;
     house(866,43,39,35,3,24);roof(866,46,43,39,38,16,.95);
     house(193,Z(656),56,28,3,23);house(88,Z(1080),280,113,7,75);
@@ -370,7 +372,51 @@ function buildQuyuan39(T,live=false) {
         quad(point(a,...inner),point(b,...inner),point(b,...outer),point(a,...outer),[0,0xa4a467,0x8a9050,0x787849,0x79745a][j],j===1?1:range(.9,1.1))
       }
       const p=point(a,1.003,1);
-      box(p.x,1,p.z,range(4,8),range(3,7),range(4,9),pick([0x706d5b,0x848475,0x989582]))
+      if(sin(a*7)+cos(a*11)>.12)stone(p.x,p.z,range(4,9),range(3,7));
+    }
+    // Irregular weathered stones with a smaller, off-centre crown.
+    function stone(x,z,w,h){
+      const start=r()*tau,col=pick([0x706d5b,0x848475,0x989582,0x70715e]);
+      const pt=(i,k,y)=>V(x+w*(cos(start+i*tau/7)*k+.14*y/h),y,z+w*.61*sin(start+i*tau/7)*k);
+      for(let i=0;i<7;i++){
+        const a=pt(i,.62,h*.68),b=pt(i+1,.62,h*.68);
+        quad(pt(i,1,-2),pt(i+1,1,-2),b,a,col,.84);
+        tri(a,b,V(x+.24*w,h,z-.16*w),col,1.12)
+      }
+    }
+    // Narrow planted bank separating the stream from the open pond in plate 39.
+    // The surface and collision model use the same cross sections.
+    let prev;
+    for(let i=0;i<=108;i++){
+      const x=512+i*4,{mid,width}=bank39(x),row=[];
+      for(let j=-12;j<=12;j++){
+        const u=j/12,B=mid+u*width,y=bankLevel39(x,u);
+        row.push(V(x,y,Z(B)));
+        if(!prev||j===-12)continue;
+        const k=j+12,edge=abs(j-.5);
+        const col=edge>10?0x8d8560:edge>8?0x9d9a61:y>14?0x738249:0x969950;
+        quad(prev[k-1],prev[k],row[k],row[k-1],col,range(.975,1.025));
+      }
+      if(i%3!==0){
+        const sign=i%2?1:-1;
+        stone(x,Z(mid+sign*width*.97),range(3,7),range(2,6));
+      }
+      prev=row
+    }
+    for(const [x,u,h,kind] of [[550,-.2,48,1],[599,.21,36,0],[632,-.29,47,1],[659,.56,35,2],
+        [689,-.36,31,0],[715,.38,27,2],[780,.21,37,0],[805,-.32,34,2],[839,.12,42,1],
+        [884,-.26,41,0],[919,.25,34,1]]){
+      const {mid,width}=bank39(x);
+      tree(x,mid+u*width,h,kind,bankLevel39(x,u)-1)
+    }
+    // Leave the approaches unobstructed and group sedges along the waterline.
+    for(let j=0;j<175;j++){
+      const x=range(538,927),{mid,width}=bank39(x),u=(r()<.5?1:-1)*range(.76,.94);
+      const y=bankLevel39(x,u),z=Z(mid+width*u);
+      for(let n=0;n<7;n++){
+        const a=x+range(-1.3,1.3),b=z+range(-1.6,1.6),h=range(1.8,5.2);
+        tri(V(a-.23,y-1,b),V(a+.23,y-1,b),V(a+range(-1,1),y+h,b+2*u),pick([0x667333,0x858843,0x99a34f]))
+      }
     }
     function path(x,z,X,B,w){
       bar(V(x,7.03,Z(z)),V(X,7.03,Z(B)),w,.18,0xc1af8b)
@@ -380,11 +426,10 @@ function buildQuyuan39(T,live=false) {
     path(948,485,946,476,11);path(750,427,928,427,10);
     path(748,428,763,409,10);path(705,458,750,427,10);
     for(let at of [[654,465,60,1],[693,446,40,2],[701,487,49,0],[729,449,46,0],
-       [780,504,31,2],[877,493,37,2],[908,475,44,2],[967,437,44,0],[1004,450,48,0],
+       [741,498,31,2],[877,493,37,2],[908,475,44,2],[967,437,44,0],[1004,450,48,0],
        [992,480,40,1],[724,412,36,2],[882,389,38,0],[785,390,40,0]])tree(...at);
-    // Narrow landing under the waterside pavilion.
-    box(740,2,Z(541),39,10,34,0x97937b);
-    for(let t of [.31,.51,.72,.92])for(let d of [-1,1])box(738+d*8+t*31,2,Z(549-64*t),2.6,13,2.6,0x664532);
+    path(793,485,797,494,15);
+    for(let t of [.31,.51,.72,.92])for(let d of [-1,1])box(bridge39.x(t)+d*8,2,Z(bridge39.b(t)),2.6,13,2.6,0x664532);
     court(true);
     // Handmade tiles across the main approach.
     for(let i=0;i<18;i++)for(let j=0;j<4;j++){
@@ -420,11 +465,19 @@ function buildQuyuan39(T,live=false) {
     dots.material.map=new T.CanvasTexture(pad);dots.material.alphaTest=.48;root.add(dots);
     an.add(root);
     function floor(x,z){
-      if(x< -407||x> -339||z< -154||z> -99)return null;
+      if(x< -417||x> -339||z< -156||z> -90)return null;
       const a=(x-root.position.x)/sx,b=(z-root.position.z)/sz,B=b*.45+720;
-      const at=(B-549)/-64,span=abs(a-(738+31*at));
-      if(at>=0&&at<1&&span<=10)return span>8.8?2:.81;
-      if(abs(a-740)<19.5&&abs(b-Z(541))<17)return .358;
+      const at=(549-B)/60,span=abs(a-bridge39.x(at));
+      if(at>=0&&at<=1&&span<=10)return span>8.2?2:.813;
+      for(const end of [0,1]){
+        const step=(b-Z(bridge39.b(end)))*(end?-1:1);
+        if(step>=0&&step<=9&&abs(a-bridge39.x(end))<=11)
+          return sy*(10.15-min(2,Math.floor(step/3)))-.65
+      }
+      if(B>514&&a>=512&&a<=944){
+        const {mid,width}=bank39(a),u=(B-mid)/width;
+        if(abs(u)<=1)return sy*bankLevel39(a,u)-.65;
+      }
       const X=(a-820)/218,Y=(b-Z(443))/144,F=q=>Math.sign(q)*pow(abs(q),1/.61);
       const f=Math.hypot(F(X),F(Y))**.61/coast(Math.atan2(F(Y),F(X)));
       if(f>=1.05)return null;
@@ -438,7 +491,6 @@ function buildQuyuan39(T,live=false) {
         if(abs(a-cx)<(cx===842?14:8)&&step>3&&step<9.2)return .37+.51*(9.2-step)/6.2;
         if(abs(a-cx)<w/2+3&&abs(b-cz)<d/2+3)return .88
       }
-      if(abs(a-769)<11&&B>=480&&B<=485)return .358+.452*(B-480)/5;
       for(let i=1;i<profile.length;i++){
         const [l,y]=profile[i-1],[h,t]=profile[i];
         if(f<=h)return sy*(y+(t-y)*(f-l)/(h-l))-.65
@@ -607,7 +659,15 @@ function quyuanMap39(paper){
     g.lineTo(218*.139*f*q(Math.cos(a)),144*.132*f*q(Math.sin(a)));
   }
   g.closePath();g.fillStyle='#baa875';g.fill();g.strokeStyle='#d2bf8c';g.lineWidth=1.6;g.stroke();
-  g.beginPath();g.moveTo(-7,14);g.lineTo(-11.4,31);g.strokeStyle='#946541';g.lineWidth=2.7;g.stroke();
+  g.beginPath();
+  for(const side of [1,-1])for(let i=0;i<=108;i++){
+    const x=side===1?512+i*4:944-i*4,{mid,width}=bank39(x);
+    g.lineTo((x-820)*.139,(mid+side*width*.96-443)*.132/.45)
+  }
+  g.closePath();g.fill();g.stroke();
+  g.beginPath();
+  for(let t of [0,1])g.lineTo((bridge39.x(t)-820)*.139,(bridge39.b(t)-443)*.132/.45);
+  g.strokeStyle='#946541';g.lineWidth=2.7;g.stroke();
   g.fillStyle='#735836';
   for(let [x,y,w,d] of [[842,458,91,37],[751,479,49,30],[949,465,41,26],[763,402,42,33],[885,414,185,28]]){
     g.fillRect((x-820-w/2)*.139,((y-443)/.45-d/2)*.132,w*.139,d*.132)
@@ -616,4 +676,19 @@ function quyuanMap39(paper){
 }
 function shoreQuyuan39(a){
   return 1+.024*Math.sin(5*a)+.021*Math.sin(9*a+.52)+.017*Math.cos(14*a)
+}
+
+// Image-plane units, inferred from plate 39 and constrained by the playable paths.
+const bridge39={x:t=>738+55*t,b:t=>549-60*t};
+function bank39(x){
+  const d=(x-738)/100;
+  return {mid:548+4*Math.sin(2*d)+3*Math.sin(5*d),
+    width:(14+4*Math.cos(4*d)+1.5*Math.sin(10*d))*Math.sqrt(Math.max(.001,1-((x-728)/216)**2))}
+}
+function bankLevel39(x,u){
+  const mound=(cx,w)=>Math.exp(-(((x-cx)/w)**2));
+  const ridge=12*mound(576,31)+8*mound(635,40)+15*mound(854,39)+6*mound(898,17);
+  const bank=7+ridge*Math.max(0,1-u*u)**2*(1+.11*Math.cos(.15*x+u*3));
+  return bank-(bank+3)*Math.max(0,(Math.abs(u)-.67)/.33)**1.45
+    -10*Math.max(0,1-Math.min(x-512,944-x)/20)
 }
