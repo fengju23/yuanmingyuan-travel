@@ -130,7 +130,13 @@ function zodiacCourt(T,root){
   const mat=new T.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false});
   stamp.children.forEach(mesh=>mesh.material=mat);
   finish();
-  jets.push({from:[-21.22,3.28,0],to:[-29,.675,0],arc:2.17,r:.153,kind:'shell'});
+  const {mouth,basin,spill}=haiyanSpring;
+  jets.push({from:mouth,to:basin,arc:.28,r:.126,kind:'shell'});
+  for(let i=-2;i<=2;i++){
+    const z=i*.146;
+    jets.push({from:[spill[0]+.55*z*z,spill[1],z],to:[-26.14+1.75*z*z,.675,z*3],
+      arc:.14,r:.116-.012*Math.abs(i),kind:'shell'});
+  }
   return {jets,mouths,highlight(i,t,all){marks.forEach((m,j)=>{m.visible=all||i===j;m.material.opacity=.38+.14*Math.cos(t*3.2)})}};
 }
 

@@ -30,6 +30,10 @@ const haiyanPool=(()=>{
   return {rim,seat,contains};
 })();
 
+const haiyanSpring={
+  mouth:[-20.68,4.44,0],basin:[-22.39,2.07,0],spill:[-24.11,2.07,0]
+};
+
 // Haiyan Hall. Local west is -X. Architecture and access are a game interpretation.
 function buildHaiyan(T,root){
   const {PI,sin,cos,hypot,abs,atan2,floor,min,max}=Math,turn=PI*2,sides=[-1,1];
@@ -192,30 +196,55 @@ function buildHaiyan(T,root){
       box(x,y,z,w+ext,h,d+ext,c);
     for(let i=0;i<d;i++)box(x,5.721,z+i+.45-d*.5,w,.008,.012,shade);
   }
-  // Under the balcony, a stone niche and gilded fountain lip.
+  // 图50。壁泉先入有起伏的贝壳，再从西侧低唇跌入池中。
   box(-20.242,2.853,0,.14,4.12,9.61,stone);
   box(-20.345,2.806,0,.115,3.86,8.84,shade);
-  box(-20.425,2.81,0,.086,3.65,8.66,teal);
+  box(-20.425,2.81,0,.086,3.65,8.66,edge);
   for(const s of sides){
-    for(let j=0;j<12;j++){
-      const a=j*PI/8,t=1.24-.086*j;
-      const u=2.52+t*cos(a),v=1.58+t*.49*sin(a);
-      bead(-20.58,v,u*s,.171,.248,.213,j%2?white:stone,a);
-    }
-    for(let z of [2.85,4.3]){
+    for(let z of [3.19,4.3]){
       const p=z*s;
       peg(-20.46,2.803,p,.262,4.125,white);
-      for(let y of [1,1.18,4.42,4.57])peg(-20.46,y,p,.336,.105,amber);
+      for(let y of [1,1.18,4.42,4.57])peg(-20.46,y,p,.336,.105,stone);
       box(-20.394,.71,p,.87,.91,.87,stone);box(-20.48,4.712,p,.89,.197,.811,white);
     }
   }
-  shell(-20.48,2.729,0,1.885);
-  bead(-20.756,2.342,0,.591,.491,.614,amber);
-  for(let j=0;j<9;j++){
-    const a=turn*j/9;
-    bead(-20.65,2.423+.543*cos(a),.561*sin(a),.177,.248,.106,pale,a);
+  const {mouth,spill,basin}=haiyanSpring;
+  for(const [r,w,tint] of [[.51,.093,stone],[.386,.068,white],[.214,.078,brass]]){
+    curve(32,t=>v(mouth[0]+.13,mouth[1]+r*cos(turn*t),r*sin(turn*t)),w,tint);
   }
-  bead(-20.952,3.194,0,.329,.24,.343,brass);bead(-21.189,3.27,0,.106,.132,.138,ink);
+  bead(mouth[0]+.06,mouth[1],0,.098,.183,.183,ink);
+  function shellPoint(a,t){
+    const back=cos(a),rib=cos(18*a);
+    const height=.86*(1+back)+.28*max(0,back)+.083*(rib-1)*(1+back);
+    if(t===undefined)t=Math.sqrt(.34/(.34+height));
+    const r=t*(1+.036*rib*t);
+    return v(basin[0]+1.66*r*back,spill[1]-.34+(.34+height)*t*t,2.81*r*sin(a));
+  }
+  // Outer and inner faces share one scalloped rim. The lowest flute is the outlet.
+  for(let i=0;i<108;i++){
+    const a=turn*i/108,b=turn*(i+1)/108;
+    const center=v(...basin);
+    quad(center,shellPoint(b),shellPoint((a+b)/2),shellPoint(a),0x68aaac,frost);
+    for(let k=0;k<8;k++){
+      const t=k/8,u=(k+1)/8;
+      const A=shellPoint(a,t),B=shellPoint(a,u),C=shellPoint(b,u),D=shellPoint(b,t);
+      const tint=[white,stone,edge,edge,stone,white][i%6];
+      quad(A,D,C,B,tint);
+      if(k===7)line(B,C,.053,white);
+      for(const p of [A,B,C,D])p.y-=.158;
+      quad(A,B,C,D,i%6===2?shade:stone);
+      if(k===7)quad(B,C,shellPoint(b,u),shellPoint(a,u),edge);
+    }
+  }
+  for(let row=0;row<3;row++){
+    for(let j=-4;j<=4;j++){
+      const a=1.82*j+row*2.24,k=abs(j)/4;
+      const x=-21.73-row*1.34+.26*sin(a)+k*.34;
+      const y=1.25-.28*row+.12*cos(a);
+      bead(x,y,j*.78+.092*sin(a),1.04+.17*cos(a),.66+.14*sin(a)+k*.27,
+        .64+.12*cos(a),[ash,0xb9ad9a,0x918880,shade][(row+j+4)%4],a*.43);
+    }
+  }
   rail(v(-20.07,top,-4.96),v(-20.07,top,4.96),21);
   for(const s of sides){
     rail(v(-20.01,top,4.96*s),v(-17.47,top,4.96*s),5,false);
