@@ -1,6 +1,6 @@
-function pondReflection(T,group){
+function pondReflection(T,group,island){
   const rig=new T.Scene(),sun=new T.DirectionalLight(),sky=new T.HemisphereLight();
-  rig.add(sun,sky);rig.children.push(group,Pi.root);
+  rig.add(sun,sky);rig.children.push(group,Pi.root,island);
   const cam=new T.PerspectiveCamera(64,1,.09,130),vp=new T.Matrix4();
   const rt=new T.WebGLRenderTarget(640,384,{depthBuffer:true,stencilBuffer:false});
   const uni=lake.optics;
@@ -242,7 +242,7 @@ function makeLotusTrip(T){
   const views=['朝晴','夕照','月夜'],hours=[9.3,17.38,20.7];
   const bookKey='YuanMing.lake.1';
   const journal=tripJournal();
-  let firstShot=false,bestShot=false;
+  let firstShot=false,bestShot=false,northIsland;
   let root,mirror,flowers,falls,pavilion,bridge,koi,birds,lights,atmosphere,lit;
   let mode='',timer=0,mark=0,cut=0,entry=false,changed=false,skyState=0,rain=false,shower=0,ride,period=0,dropped=0,lastDrop=-5,memory='',auto=[],cycle=0;
   const x=()=>we.x-ox,z=()=>we.z-oz;
@@ -256,6 +256,8 @@ function makeLotusTrip(T){
     return ((a+19)/5.64)**2+((b+27)/3.59)**2<1||((a+16)/1.76)**2+((b+17.12)/2.28)**2<1;
   }
   function height(X,Z){
+    const ground=northIsland?.floor(X,Z);
+    if(ground!=null)return ground;
     if(X<ox-26||X>ox+5||Z<oz-33||Z>oz+3)return null;
     const a=X-ox,b=Z-oz;
     if(rock(a,b))return 1.54;
@@ -265,6 +267,7 @@ function makeLotusTrip(T){
     return .6;
   }
   function blocked(X,Z){
+    if(northIsland && northIsland.floor(X,Z)>=2)return true;
     if(X<ox-26||X>ox+5||Z<oz-33||Z>oz+3)return false;
     const a=X-ox,b=Z-oz;
     return rock(a,b)||(walkway(a,b,1.21)&&(!walkway(a,b,.86)||Nt));
@@ -272,6 +275,7 @@ function makeLotusTrip(T){
   function build(){
     root=new T.Group();root.name='曲院风荷 · 听荷亭水岸';root.position.copy(world(0,0,0));
     an.add(root);
+    northIsland=buildQuyuan39(T,true);
     function anchor(x,z,yaw=0){const g=new T.Group();g.position.set(x,0,z);g.rotation.y=yaw;root.add(g);return g}
     bridge=buildJetty(T,root);streamBed(T,root);
     pavilion=makeTeaPavilion(T,anchor(-8,-17.38));
@@ -285,7 +289,7 @@ function makeLotusTrip(T){
     koi=makeKoi(T,root);birds=makeEgrets(T,root);
     atmosphere=lakeMist(T,root);lights=riverLanterns(T,root,atmosphere.glow);
     lit=new T.PointLight(0xffb763,0,13,1.56);lit.position.set(-8,4.1,-17.38);root.add(lit);
-    mirror=pondReflection(T,root);
+    mirror=pondReflection(T,root,northIsland.root);
     ride=new T.CatmullRomCurve3([[-13.2,-8.4],[-19,-8.4],[-26,-10],[-30.5,-16.8],[-29.1,-23.7],[-26.4,-22.2],[-23,-17.7],[-20.4,-13.2],[-16.7,-10.6],[-13.4,-8]].map(([x,z])=>world(x,0,z)),false,'catmullrom',.45);
   }
   function saveBit(b){
@@ -308,6 +312,12 @@ function makeLotusTrip(T){
     changeMode('');rain=false;skyState=0;
     if(mark===0)garden.change(1);
     gn=14.8;Wo.clear();$i();Xt.play('warp');
+  }
+  function north(){
+    if(!root)build();
+    changeMode('');entry=false;hide();
+    df(-369.94,-117.1,0);wn=.107;Ho=5.85;Wo.clear();Xt.play('warp');
+    mi()
   }
   function changeMode(next){
     if(mode==='boat'&&At)Hh(false);
@@ -456,6 +466,7 @@ function makeLotusTrip(T){
       $('pondRain').textContent=rain?(garden.season.value===3?'停雪':'收雨'):(garden.season.value===3?'落雪':'听雨');
       $('pondTime').hidden=mode==='boat';$('pondRain').hidden=mode==='boat';
       $('pondBack').hidden=!!mode;
+      $('pondCourt39').hidden=!!mode;
       $('pondAct').title='按 E 或点击';
     }
     $('pondAct').disabled=mode==='boat'&&timer-lastDrop<1.55;
@@ -464,7 +475,9 @@ function makeLotusTrip(T){
   function frame(dt){
     const dist=flat(x()+10,z()+12);
     if(dist>41||Pt>=0||ft||_t){entry=false;if(mode)changeMode('')}
-    if(dist<114&&!root)build();
+    if(dist<154&&!root)build();
+    if(northIsland)northIsland.root.visible=flat(we.x+373,we.z+133)<230;
+    $('northExit39').hidden=!northIsland||Ji||Xn||_t||ft||Pt>=0||!Zn||garden.active||Vo!=='play'||northIsland.floor(we.x,we.z)==null;
     if(root)root.visible=dist<126;
     if(!root?.visible){
       optics.uPond.value=0;optics.uShower.value=0;
@@ -484,6 +497,8 @@ function makeLotusTrip(T){
   function install(unlock){
     journal.install();
     try{mark=(Number(localStorage.getItem(bookKey))|0)&7}catch{}
+    $('northExit39').onclick=()=>{entry=false;xc(3);mi();$i()};
+    $('pondCourt39').onclick=north;
     $('lakeGo').hidden=false;$('lakeGo').onclick=()=>{unlock();enter()};
     $('lakeMap').onclick=()=>{if(mode)changeMode('');enter()};
     $('pondAct').onclick=primary;$('pondNext').onclick=secondary;
@@ -492,7 +507,7 @@ function makeLotusTrip(T){
     $('pondPhoto').onclick=()=>s_();
     $('pondBack').onclick=()=>{entry=false;xc(3);mi();$i()};
     addEventListener('keydown',e=>{
-      if(Xn||garden.active||Vo!=='play')return;
+      if(Xn||garden.active||Vo!=='play'||$('quyuan39').open)return;
       if(worldPoet.active)return;if(e.code==='KeyE'&&!$('pondUI').hidden){
         e.stopImmediatePropagation();if(!e.repeat)primary();return;
       }
@@ -503,7 +518,7 @@ function makeLotusTrip(T){
       if(!['KeyP','KeyK','KeyV'].includes(e.code))e.stopImmediatePropagation();
     },true);
   }
-  return {height,blocked,install,frame,camera,hide,updateMotion,optics,record,
+  return {north,height,blocked,install,frame,camera,hide,updateMotion,optics,record,
     cancel:()=>{if(mode==='boat')stand();else changeMode('');entry=false;hide()},
     get here(){return walkway(x(),z())},get moving(){return !!mode}};
 }
