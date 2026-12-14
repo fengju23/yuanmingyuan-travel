@@ -956,3 +956,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49417589000)通过。启动入园，沿 Z630.50 从 X464.10 登西阶，经抱厦高1.12，下东阶至 X483.07、高0.02，核 west、east、rear、over、tie、inside，返回首页。
 
+### 绮春园 · 依盛时平面图补文殊亭八角重檐
+
+乾隆三十八年建寺后至咸丰十年前。比对[抱厦完成后的 map](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49417589000)与[园方论文盛时平面图、盛时图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)，亭心距北门约为南北门间距的132/447，取 X473.76、Z615.45。按[印刷页21](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=23)重檐八角，依[印刷页27表及下页备注](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=29)所列正觉寺单边4.8米、室内高11米的比例安排柱距和通高。测量含遗址及复建建筑，不能直接换算为清代绝对高度。灰瓦、窗格、起翘、宝顶和南阶均按图意及游戏通行推定。室内暂空，未置造像。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49418346676)通过。启动入园，从 Z624.2 登阶入亭高0.68，再退回 Z623.55、高0.04，核 front、inside、tiers、pavilion、plan、map，返回首页。
+
