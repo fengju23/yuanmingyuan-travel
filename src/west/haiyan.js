@@ -529,18 +529,56 @@ function buildHaiyan(T,root){
     for(const [y,h,w] of [[2.81,3.86,2.32],[9.29,5.08,3.19]]){
       box(hallMid,y,s*23.141,w+.29,h+.24,.124,white);
       box(hallMid,y,s*23.218,w,h,.066,edge);
-      const pts=[];
-      for(const f of sides)for(const k of sides){
-        pts.push(v(hallMid+f*(w/2-.32),y+k*h/2,s*23.275),
-          v(hallMid+f*w/2,y+k*(h/2-.32),s*23.275));
-      }
-      pts.sort((a,b)=>atan2(a.y-y,a.x-hallMid)-atan2(b.y-y,b.x-hallMid));
-      pts.forEach((p,j)=>line(p,pts[(j+1)%pts.length],.062,white));
+      // The lower field is plain. The upper moulding steps inward at the waist.
+      const border=(a,b,r,c)=>{
+        const p=(u,h)=>v(hallMid+u,y+h,s*23.284);
+        for(const f of sides){
+          line(p(-a+r,f*b),p(a-r,f*b),.057,c);
+          for(const k of sides){
+            const waist=y>6?.128:0;
+            line(p(f*(a-waist),0),p(f*a,k*.38),.057,c);
+            line(p(f*a,k*.38),p(f*a,k*(b-r)),.057,c);
+            curve(7,t=>p(f*(a-r*cos(half*t)),k*(b-r*sin(half*t))),.057,c);
+          }
+        }
+      };
+      border(w/2,h/2,y>6?.505:.283,white);
+      if(y>6)border(w/2-.34,h/2-.36,.375,stone);
+    }
+    // 图51、53局部：花心上下各有一组交叉卷草，北南两侧按同一轮廓处理。
+    const motif=(u,h,d=.348)=>v(hallMid+u,9.29+h,s*(23+d));
+    curve(32,t=>motif(.51*cos(turn*t),.51*sin(turn*t)),.065,shade);
+    curve(48,t=>{
+      const r=.341+.076*cos(turn*t*8);
+      return motif(r*cos(turn*t),r*sin(turn*t),.396);
+    },.061,white);
+    bead(hallMid,9.29,s*23.429,.175,.175,.082,stone);
+    for(const f of sides)for(const k of sides){
+      curve(20,t=>motif(f*(.807*cos(PI*t)-.118),k*(1.074*t+.161*sin(PI*t))),.052,stone);
+      curve(20,t=>motif(f*(.511*sin(PI*t)),k*(.762+.91*t+.208*sin(turn*t)),.397),.058,white);
+      curve(16,t=>{
+        const r=.22-.16*t;
+        return motif(f*(.245+r*cos(turn*t)),k*(1.425+r*sin(turn*t)),.386);
+      },.046,stone);
+      bead(hallMid+f*.655,9.29+k*.765,s*23.357,.077,.196,.084,white);
     }
     for(const f of sides)for(const d of [2.39,3.63]){
       const x=hallMid+f*d;
       box(x,9.25,s*23.12,.516,6.16,.312,stone);
-      for(let j=0;j<5;j++)box(x,6.381+1.448*j,s*23.211,.702,.218,.464,white);
+      for(let j=0;j<6;j++){
+        const y=6.38+j*1.15;
+        box(x,y,s*23.211,.702,.197,.464,white);
+        if(j===5)break;
+        box(x,y+.514,s*23.285,.319,.711,.063,shade);
+        for(const k of [-1,0,1])box(x+.104*k,y+.517,s*23.325,.058,.662,.06,stone);
+        curve(10,t=>v(x+.161*cos(PI*t),y+.841+.156*sin(PI*t),s*23.335),.042,white);
+      }
+      for(const k of sides)curve(14,t=>{
+        const r=.156-.103*t;
+        return v(x+k*(.157+r*cos(turn*t)),11.953+r*sin(turn*t),s*23.419);
+      },.046,stone);
+      box(x,12.995,s*23.597,.402,.32,.17,stone);
+      curve(12,t=>v(x,12.992+.158*sin(turn*t),s*(23.69+.13*cos(turn*t))),.059,white);
     }
   }
   for(const s of sides){
