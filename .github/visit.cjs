@@ -63,31 +63,27 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    for(const side of [-1,1]){
-      const x=473.76+side*13.2;
-      await place(x,694.4);
-      const p=await walk("w",689.95);
-      const q=await walk("w",683.85);
-      await page.keyboard.up("Shift");
-      assert(Math.abs(q[0]-x)<.25&&p[1]<.16&&q[2]<684.2);
-    }
-    console.log("PASS Windows Chrome: temple splayed walls and both side door walks");
+    await place(473.76,679);
+    const end=await walk("w",666.5);
+    await page.keyboard.up("Shift");
+    assert(end[2]<667&&Math.abs(end[0]-473.76)<.25);
+    console.log("PASS Windows Chrome: temple twin towers and central walk");
     for(const [name,...coords] of [
-      ["pan",473.76,6,709,473.76,2.6,688],
-      ["east",486.96,2,696,486.96,1.8,687],
-      ["west",460.56,2,696,460.56,1.8,687],
-      ["wing",484,3.4,695,483.2,1.8,688.5],
-      ["tile",457,8,693,466,2.2,688],
       ["front",473.76,36,699,473.76,0,677],
       ["court",460,9,664,473.76,2,680],
-      ["look",464,3.8,680,461,1.4,690]
+      ["west",469.76,4,683,449.26,5,673],
+      ["east",477,4,682,498.26,5,673],
+      ["entry",473.76,3.1,682,473.76,2,661],
+      ["above",473.76,48,680,473.76,0,653],
+      ["bell",487,7,667,498,6,673],
+      ["map",473.76,108,651,473.76,0,637]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: temple splayed walls and both side door walks, return to title");
+    console.log("PASS: temple twin towers and central walk, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;

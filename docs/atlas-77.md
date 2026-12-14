@@ -910,3 +910,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [首测](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49407086736)实例矩阵缺少 subarray，改为浮点缓冲后[Windows Chrome 复测](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49408071601)通过。启动入园，从Z=698.20按键登南阶，经山门内高度0.80，穿至Z≈676.50，返回首页。核对 facade、inside、axis、side。两侧角门和八字墙待接。
 
+### 绮春园 · 正觉寺八字墙与角门
+
+乾隆三十八年后。[园方转录《成府村志》](https://www.yuanmingyuanpark.cn/ymyyj/yj005/201012/t20101223_229313.html)记八字明壁和两侧角门，[清史研究所资料](https://iqh.ruc.edu.cn/old/qdhjylyjzx/xszl/jzys/511328ca34b0491cb3b2fabb7ed22db3.htm)记红色扇面墙与小旁门。比对[前版 side、front](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49408071601)，收短97/0南墙两端，改斜出红墙、灰瓦压顶及两座敞开角门，铺地接内院。东西对称、角度、门罩、净宽按原墙柱和游戏通行推定，卷莲缠枝团花式样待核。门扇常开为游园处理。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49409028296)通过。启动入园，分别从 X=460.56、486.96 按键穿过左右角门，返回首页。查 east、west、tile、wing、front。
+
