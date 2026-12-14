@@ -293,7 +293,7 @@ function buildHaiyan(T,root){
     // 图50、研究图6。内侧栏边为逐级承水盆与窄水槽，二层石鱼为水源。
     for(let i=0;i<N;i++){
       const a=half*i/N,b=half*(i+1)/N,y=floorY+(i+1)*.175+.035;
-      quad(path(a,12.49,y,s),path(a,12.78,y,s),path(b,12.78,y,s),path(b,12.49,y,s),blue,frost);
+      quad(path(a,12.49,y,s),path(a,12.78,y,s),path(b,12.78,y,s),path(b,12.49,y,s),0x62a7aa,frost);
       line(path(a,12.44,y+.035,s),path(b,12.44,y+.035,s),.045,white);
       line(path(a,12.83,y+.035,s),path(b,12.83,y+.035,s),.045,white);
     }
@@ -301,7 +301,7 @@ function buildHaiyan(T,root){
       const a=half*(i+.5)/N,y=floorY+(i+1)*.175;
       const p=path(a,12.65,y+.135,s);
       part('pill',stone,p.x,p.y,p.z,.48,.17,.48);
-      part('pill',blue,p.x,p.y+.105,p.z,.37,.026,.37,0,frost);
+      part('pill',0x62a7aa,p.x,p.y+.105,p.z,.37,.026,.37,0,shiny);
       const r=path(a,12.65,y+.25,s);
       for(let j=0;j<12;j++){
         const q=turn*j/12,u=turn*(j+1)/12;
@@ -315,7 +315,7 @@ function buildHaiyan(T,root){
     for(const f of sides)line(fishTail,v(-16.31,top+.91+f*.23,5.12*s),.105,edge);
     bead(fishMouth.x-.08,fishMouth.y+.11,fishMouth.z+.16*s,.037,.041,.037,ink);
     const first=path(half-.11,12.65,top-.09,s);
-    curve(12,t=>fishMouth.clone().lerp(first,t).add(v(0,.17*sin(PI*t),0)),.055,blue,frost);
+    curve(12,t=>fishMouth.clone().lerp(first,t).add(v(0,.17*sin(PI*t),0)),.055,0x62a7aa,frost);
   }
   // 折角与前弧连成一圈，后侧两列石座另设连续压顶。
   const rim=haiyanPool.rim;
