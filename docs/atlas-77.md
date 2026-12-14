@@ -676,3 +676,11 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49354966204)通过。进入海晏堂、开合水钟、起停登阶、返回首页。另查南北庭院、青砖散水和两类门址。
 
+### 十一间楼与蓄水楼平面关系
+
+对照[水法研究图3组合示意图](https://www.thepaper.cn/newsDetail_forward_25106980)、图50–53、[图63](https://www.thepaper.cn/newsDetail_forward_9648060)和[考古发掘后全景](https://collection.sina.com.cn/dfz/henan/yj/2016-10-12/doc-ifxwrhpm3018624.shtml)。图3展示较薄的十一间楼、连接段和纵长的工字形蓄水楼。图63用于复查西正面，发掘全景用于核对蓄水楼基础。未取得包含两楼并带比例尺的总平面，简报图三及图十九原图仍待高清核验。
+
+以乾隆铜版画为时期基准，固定西侧入口、双阶与水钟。局部 X 方向十一间楼从 −12 至 18 调为 −12 至 −3，两楼主体间隔由 4 调为 8，蓄水楼移至 5 至 31。以上为游戏构图推定，未按透视图量取实长。端面改为实墙，连廊延长，东阶、角池、庭院铺地、树列及碰撞同步平移。复查首版俯视图后，取消按旧楼宽跳过地砖的条件，补齐楼间铺地。端墙纹饰、屋脊和东侧道路仍需细化。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49357575832)通过。进入海晏堂、开合水钟、起停游览并返回。另查两端、楼间、台基、俯视及东西正面。代码采样检查南北环路、两侧东阶各上行和下行36级及下层通道。
+

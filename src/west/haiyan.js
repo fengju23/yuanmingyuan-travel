@@ -642,25 +642,57 @@ function buildHaiyan(T,root){
     }
     line(v(x,y+h+.12,z-R),v(x,y+h+.12,z+R),.243,amber);
   }
-  roof(hallMid,0,13.768,bodyDepth+2.347,48,2.86,18.15,0x175a64);
-  for(let s of sides){
-    // Paired ochre dormers and ridge vases.
-    let z=18.025*s;
-    box(-8.55,14.831,z,7.44,2.58,8.563,stone);
-    for(let j of [-1,0,1]){
-      box(-12.33,14.927,z+j*2.457,.221,1.663,1.802,edge);
-      box(-12.502,14.939,z+j*2.457,.154,1.302,1.409,blue);
-      box(-12.614,14.939,z+j*2.457,.077,1.36,.079,amber);
-      box(-12.609,14.939,z+j*2.457,.077,.088,1.433,amber);
+  // 水法研究图3、4与图50–53。中三段两坡贯通，两翼为独立四坡顶。
+  function hallRoof(){
+    const eaves=13.76,ridge=eaves+2.26,hip=eaves+3.17;
+    const halfWidth=bodyDepth/2+1.16,end=24,join=14.34,centre=(end+join)/2;
+    const span=(end-join)/2,shoulder=halfWidth-span;
+    const tile=0x235764,rib=0x387474,glaze=0x256558;
+    // Taper tile courses towards the hips; the lower ridge dies inside each wing.
+    function slope(a,b,c,d){
+      const n=Math.ceil(a.distanceTo(b)/.27);
+      for(let j=0;j<n;j++){
+        const p=a.clone().lerp(b,j/n),q=a.clone().lerp(b,(j+1)/n);
+        const u=c.clone().lerp(d,j/n),w=c.clone().lerp(d,(j+1)/n);
+        quad(p,q,w,u,j%2?tile:0x245964,frost);
+        line(p,u,.044,rib);
+        bead(p.x,p.y-.041,p.z,.086,.077,.086,glaze);
+      }
     }
-    box(-8.593,16.113,z,8.374,.308,9.318,white);
-    roof(-8.593,z,16.299,8.887,9.97,2.933,1.99,teal);
-    for(let p of [7.331,10.192,12.701,23.141]){
-      box(-12.307,13.934,p*s,.798,.589,.798,stone);
-      part('urn',white,-12.306,14.215,p*s,.526,.513,.526);
-      finial(-12.306,14.967,p*s,.436);
+    const apex=z=>v(hallMid,ridge,z);
+    for(const f of sides){
+      const e=z=>v(hallMid+f*halfWidth,eaves,z);
+      slope(e(-centre),e(centre),apex(-centre),apex(centre));
+      line(e(-join),e(join),.132,glaze);
+    }
+    line(apex(-centre),apex(centre),.156,glaze);
+    for(const s of sides){
+      const corner=(f,k)=>v(hallMid+f*halfWidth,eaves,s*(centre+k*span));
+      const peak=f=>v(hallMid+f*shoulder,hip,s*centre);
+      for(const f of sides){
+        slope(corner(-1,f),corner(1,f),peak(-1),peak(1));
+        slope(corner(f,-1),corner(f,1),peak(f),peak(f));
+        line(corner(-1,f),corner(1,f),.145,glaze);
+        line(corner(f,-1),corner(f,1),.145,glaze);
+        for(const k of sides){
+          const a=corner(f,k),b=peak(f);
+          line(a,b,.141,glaze);
+          for(let j=0;j<4;j++){
+            const p=a.clone().lerp(b,.038+.049*j);
+            bead(p.x,p.y+.162,p.z,.117,.155,.117,glaze);
+          }
+        }
+        // Raised tail on the short ridge, an interpretation of the small silhouettes.
+        const p=peak(f);
+        bead(p.x,hip+.16,p.z,.32,.187,.179,glaze);
+        curve(12,t=>v(p.x+f*(.27+.21*sin(PI*t)),hip+.14+.62*t,p.z),.098,glaze);
+        for(const k of sides)line(v(p.x+f*.27,hip+.73,p.z),v(p.x+f*.15,hip+.91,p.z+.18*k),.074,glaze);
+      }
+      line(peak(-1),peak(1),.193,glaze);
+      part('urn',glaze,hallMid,hip+.12,s*centre,.43,.488,.43);
     }
   }
+  hallRoof();
   // 图51、53中斜见的十一间楼东墙。沿用西侧的开间轴线。
   function rearHall(){
     function light(z,y,w,h,arched=false){
