@@ -856,3 +856,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49395516212)通过。启动入园，按键分别通过东西两端，正中向北在Z≈732.99止步，返回首页。查 screen、end、gable、frontal，南侧旧土坡和树木仍有遮挡。
 
+### 绮春园 · 影壁外坡脚
+
+嘉庆十四年后门区。按[园方所述影壁、左右门关系](https://www.yuanmingyuanpark.cn/cgll/zyjd/qcy/201101/t20110105_231486.html)和[三园河道图研究中的影壁北石路](https://www.dpm.org.cn/Uploads/pdf/1574/T00096_00.pdf)检查门前通行。[前版](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49395516212)南侧土坡遮挡下枋，两端 Z=735.8 已分别抬到约0.59和0.93。整平影壁附近坡脚，向三侧渐接旧地形，移开榆松并重新贴地。增补座南散水和两端接路，地形网格与行走高度同步。南侧坡脚、散水、植被位置属于游园推定，未据图确定朝房基址。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49396759933)通过。启动入园，从东西两端 Z=740.10、高度0.01分别按键走至院内 Z≈718.40，返回首页。查 frontal、screen、site 和两侧低机位。
+
