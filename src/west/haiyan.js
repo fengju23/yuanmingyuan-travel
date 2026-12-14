@@ -90,18 +90,6 @@ function buildHaiyan(T,root){
   function facing(x,y,z,w,h,m){
     quad(v(x,y-h*.5,z-w*.5),v(x,y-h*.5,z+w*.5),v(x,y+h*.5,z+w*.5),v(x,y+h*.5,z-w*.5),0xffffff,m);
   }
-  const sign=paint(896,256,g=>{
-    g.fillStyle='#163738';g.fillRect(0,0,896,256);
-    for(let [a,w,c] of [[7,12,'#b87225'],[18,4,'#ffd590'],[28,2,'#e7ab43']]){
-      g.strokeStyle=c;g.lineWidth=w;g.strokeRect(a,a,896-2*a,256-2*a);
-    }
-    for(let x of [82,814]){
-      g.save();g.translate(x,128);
-      for(let i=0;i<10;i++){g.rotate(PI/5);g.beginPath();g.ellipse(0,23,5.5,19,0,0,turn);g.fillStyle='#ffc767';g.fill()}g.restore();
-    }
-    g.textAlign='center';g.textBaseline='middle';g.font='bold 174px brush, KaiTi, STKaiti, serif';
-    for(let [i,ch]of Array.from('海晏堂').entries())for(let [d,c] of [[5,'#542f12'],[2,'#d59937'],[0,'#ffe7ab']]){g.fillStyle=c;g.fillText(ch,236+i*212+d,136+d)}
-  },0xffdca1);
   const glass=paint(320,544,g=>{
     g.beginPath();g.arc(160,160,159,PI,turn);g.lineTo(319,544);g.lineTo(1,544);g.closePath();g.clip();
     let grad=g.createLinearGradient(0,0,94,520);
@@ -644,68 +632,85 @@ function buildHaiyan(T,root){
 
   box(-12.615,7.847,0,1.351,15.31,12.81,stone);
   box(-13.331,9.485,0,.147,7.512,12.269,edge);
-  const jamb=-13.566;
+  // 图50：二层中央方门，两扇各作上下花饰。匾额位置未定。
   for(const s of sides){
-    col(-13.591,s*2.881,top,7.752,.418);
-    col(-13.561,s*5.747,top,7.752,.443);
-    windowBay(-13.405,7.264,s*4.305,1.451,4.327);
-    box(-13.548,6.391,s*4.305,.339,.875,1.904,stone);
-    facing(-13.728,6.375,s*4.305,1.645,.582,scroll);
-    box(-13.525,8.113,s*1.029,.239,4.727,2.044,teal);
-    for(const d of sides){
-      const g=s*1.029+d*.902;
-      box(-13.692,8.123,g,.11,4.759,.075,amber);
-      box(-13.694,8.171,g-d*.139,.044,4.445,.037,brass);
+    col(-13.856,s*2.58,top,7.752,.414);
+    col(-13.561,s*5.747,top,7.752,.381);
+    const z=s*4.169;
+    box(-13.515,9.315,z,.242,4.937,1.977,white);
+    box(-13.654,9.315,z,.108,4.555,1.645,blue);
+    for(let i=-2;i<=2;i++)box(-13.723,9.315,z+i*.277,.057,4.555,.052,brass);
+    for(let i=-6;i<=6;i++)box(-13.724,9.315+i*.324,z,.057,.049,1.66,amber);
+    box(-13.663,6.881,z,.402,.162,2.084,stone);
+    arch(-13.699,11.811,z,.664,.566,.159,white,.281);
+    shell(-13.734,11.824,z,.438);
+    box(-13.681,6.395,z,.302,.61,1.719,teal);
+    facing(-13.844,6.395,z,1.671,.58,scroll);
+
+    const leaf=.86*s;
+    box(-13.524,8.52,leaf,.213,5.56,1.716,0x4f6b60);
+    for(const k of sides){
+      box(-13.67,8.524,leaf+k*.743,.133,5.53,.076,brass);
+      const cy=8.52+k*1.217;
+      curve(32,t=>{
+        const a=turn*t,r=1+.126*cos(6*a);
+        return v(-13.705,cy+.846*r*sin(a),leaf+.489*r*cos(a));
+      },.045,brass);
+      for(const f of sides)curve(16,t=>v(-13.735,cy+.636*(2*t-1),leaf+f*.313*sin(turn*t)),.032,amber);
+      bead(-13.76,cy,leaf,.046,.183,.134,brass);
     }
-    for(let k=0;k<9;k++){
-      const h=6.123+k*.471;
-      for(let j=0;j<3;j++)bead(-13.657,h,s*(.473+j*.555),.06,.063,.063,pale);
-    }
-    bead(-13.718,7.629,s*.266,.112,.202,.169,brass);
-    bead(-13.799,7.622,s*.267,.082,.073,.078,pale);
-    box(-13.535,8.053,s*2.275,.52,4.727,.464,white);
-    for(const y of [5.923,10.295])box(-13.58,y,s*2.275,.699,.365,.512,amber);
+    box(-13.633,8.55,s*1.886,.438,5.723,.287,white);
+    bead(-13.748,8.284,s*.189,.097,.147,.102,brass);
+    bead(-13.838,8.284,s*.189,.077,.089,.077,pale);
   }
-  const fan=paint(384,192,g=>{
-    g.beginPath();g.arc(192,192,192,PI,turn);g.fillStyle='#144256';g.fill();
-    for(let r of [186,173,56,42]){g.beginPath();g.arc(192,192,r,PI,turn);g.lineWidth=7;g.strokeStyle='#e1ac52';g.stroke()}
-    for(let i=1;i<16;i++){
-      const t=PI*i/16;g.fillStyle=i%2?'#65bdb0':'#ffd892';g.beginPath();g.ellipse(192+117*cos(t),192-117*sin(t),54,9,-t,0,turn);g.fill()
-    }
-  },0xffbc6a);
-  facing(-13.489,11.381,0,4.18,2.094,fan);
-  box(-13.624,10.323,0,.256,.186,4.92,amber);
-  arch(jamb-.21,10.391,0,2.071,2.071,.404,white,.443,21);
-  arch(jamb-.252,10.391,0,2.476,2.476,.086,amber,.458,21);
-  shell(-13.687,12.598,0,.705);
+  for(const [y,w,h,c] of [[11.291,3.56,.097,brass],[11.43,4.208,.195,stone],[11.565,4.38,.104,white]]){
+    box(-13.659,y,0,.458,h,w,c);
+  }
   for(let [h,w,t,c]of [[13.43,13.57,.214,edge],[13.592,13.981,.097,amber],[13.771,14.159,.258,white],[14.018,13.737,.245,shade]]){
     box(-13.15,h,0,2.023,t,w,c);
   }
-  // Broken curved pediment, carved scrolls, crest and name tablet.
-  for(let i=0;i<52;i++){
-    const at=t=>v(-13.844,14.089+3.439*(1-t*t)**2,6.74*t);
-    let a=at(i/26-1),b=at((i+1)/26-1);
-    pathBand(a,b,v(b.x,14.0,b.z),v(a.x,14.0,a.z),v(2.839,0,0),i%2?0xe4cba8:0xe6cfa9,stone);
-    for(let [dx,dy,r,c] of [[-.082,-.058,.194,edge],[-.212,.041,.13,white],[-.211,.219,.073,amber]]){
-      const o=v(dx,dy,0);line(a.clone().add(o),b.clone().add(o),r,c);
+  // The paired side panels sit behind a central shell and the pinched neck of the crest.
+  box(-13.015,15.253,0,1.76,2.367,13.41,stone);
+  for(const s of sides){
+    const z=s*4.262;
+    for(const b of [2.52,6.37]){
+      box(-13.784,15.265,s*b,.63,2.439,.624,white);
+      box(-13.831,16.492,s*b,.76,.155,.813,stone);
+      part('urn',stone,-13.831,16.569,s*b,.529,.696,.529);
+      finial(-13.831,17.573,s*b,.508);
     }
-  }
-  for(let s of sides){
-    for(let z of [5.816,6.462]){
-      finial(-13.252,14.11,s*z,z>6?.958:1.2);
+    box(-13.93,15.237,z,.165,1.646,1.914,edge);
+    for(const f of sides){
+      curve(12,t=>v(-14.053,15.24+f*(.534+.284*sin(PI*t)),z+.812*(2*t-1)),.088,white);
+      box(-14.057,15.24,z+f*.808,.156,1.116,.16,white);
     }
-    curve(20,t=>{
-      let a=t*turn*1.3,r=.848*(1-t*.86);
-      return v(-14.112,14.813+r*sin(a),s*(3.26+r*cos(a)))
-    },.102,white);
-    bead(-14.104,14.833,s*3.21,.147,.157,.157,amber);
+    curve(20,t=>v(-13.983,16.438+.438*sin(PI*t),z+1.674*cos(PI*t)),.119,white);
+    shell(-13.944,16.482,z,.588);
   }
-  box(-13.939,15.063,0,.38,1.637,4.99,brass);
-  facing(-14.142,15.063,0,4.863,1.498,sign);
-  shell(-13.893,15.997,0,1.081);
-  part('urn',white,-13.29,17.721,0,.906,.912,.906);
-  finial(-13.294,19.042,0,1.19);
-  // Turquoise tiled hipped roof. The two small flanking pavilions are raised above the ridge.
+  for(let j=0;j<40;j++){
+    const arc=t=>v(-14.093,16.37+1.625*(1-t*t)**3,2.573*t);
+    const a=arc(j/20-1),b=arc((j+1)/20-1);
+    pathBand(a,b,v(b.x,14.08,b.z),v(a.x,14.08,a.z),v(2.23,0,0),stone,edge);
+    line(a,b,.138,white);
+  }
+  const profile=[[11.61,1.24],[11.99,1.57],[12.48,1.61],[12.92,1.24],[13.37,.67],
+    [13.66,.83],[13.97,1.37],[14.48,1.647],[15.04,1.52],[15.58,1.116],[16.14,.611],[16.61,.504]];
+  for(let j=1;j<profile.length;j++){
+    const [y,r]=profile[j-1],[h,w]=profile[j];
+    const a=v(-14.31,y,r),b=v(-14.31,h,w),c=v(-14.31,h,-w),d=v(-14.31,y,-r);
+    pathBand(a,b,c,d,v(.931,0,0),j>5?edge:stone,shade);
+    line(a,b,.089,white);line(c,d,.089,white);
+  }
+  shell(-14.338,13.678,0,1.296);
+  for(const s of sides)curve(24,t=>{
+    const r=.59-.479*t;
+    return v(-14.427,12.435+r*sin(turn*t),s*(.615+r*cos(turn*t)));
+  },.077,brass);
+  for(const [y,w] of [[11.652,2.54],[13.464,1.585],[16.637,1.198]])box(-14.301,y,0,.221,.145,w,white);
+  part('urn',stone,-14.115,16.69,0,.48,.723,.48);
+  box(-13.861,18.077,0,.98,.245,1.46,white);
+  shell(-14.185,18.18,0,.606);
+  // Turquoise tiled roof over each wheel house.
   // The X-facing run uses depth as length. The end hips are compact ruled surfaces.
   function roof(x,z,y,w,d,h,R,tint){
     let at=(side,u,t)=>v(x+side*w*(1-t)*.5,y+h*t**1.558+(.731-.59*t)*abs(u)**7,z+u*(R*t+d*(1-t)/2));
@@ -1248,7 +1253,7 @@ function buildHaiyan(T,root){
 
     glass.emissive.setHex(night>.316?0xffae58:0x7ab3b8);
     glass.emissiveIntensity=.056+night*(.922+.036*sin(t*1.57));
-    sign.emissiveIntensity=.099+night*.922;fan.emissiveIntensity=.133+night*.891;scroll.emissiveIntensity=.073+night*.581;
+    scroll.emissiveIntensity=.073+night*.581;
   }
   glass.emissiveMap=null;update();return {update,height,pools,jets};
 }
