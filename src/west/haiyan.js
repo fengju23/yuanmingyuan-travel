@@ -207,7 +207,7 @@ function buildHaiyan(T,root){
       if(dx<1.08 && b<depth+1.02)return 30;
     }
     if(x>=18 && x<22 && b<2.3)return 30;
-    if(x> -12.66 && x<18.2 && b<23.46)return 30;
+    if(x> -12.66 && x<18.68 && b<23.46)return 30;
     if(x>=-14.14&&x< -11.7&&b<6.67)return 30;
     if(x>=-14.32&&x<=-12&&b>6.31&&b<9.05)return 30;
     if(x>=-17.5&&x< -12&&b<=9.6){
@@ -512,11 +512,6 @@ function buildHaiyan(T,root){
       windowBay(-12.01,1.12,z,1.82,2.975,false);
       box(-12.224,6.31,z,.165,.482,3.13,teal);
       facing(-12.314,6.308,z,3.08,.45,scroll);
-      for(let x of [18.08]){
-        box(x,8.72,z,.2,4.74,2.237,stone);box(x+.124,8.806,z,.16,4.24,1.91,blue);
-        for(let k of [-1,0,1])box(x+.219,8.81+k,z,.097,.064,1.98,amber);
-        box(x+.193,8.81,z,.132,4.19,.053,amber);
-      }
     }
     for(let i=0;i<=4;i++){
       let z=s*(6.58+i*4.06);
@@ -656,6 +651,74 @@ function buildHaiyan(T,root){
       finial(-12.306,14.967,p*s,.436);
     }
   }
+  // 图51、53中斜见的十一间楼东墙。沿用西侧的开间轴线。
+  function rearHall(){
+    function light(z,y,w,h,arched=false){
+      box(18.087,y,z,.19,h+.34,w+.31,stone);
+      box(18.193,y,z,.08,h,w,blue);
+      for(let k=-1;k<=1;k++)box(18.259,y,z+k*w/4,.045,h,.038,amber);
+      const rows=h>3?10:7;
+      for(let j=1;j<rows;j++)box(18.258,y+h*(j/rows-.5),z,.045,.034,w,amber);
+      for(const f of sides){
+        const yy=y+f*(h/2+.158);
+        box(18.21,yy,z,.27,.155,w+.48,white);
+        curve(16,t=>v(18.28,yy+f*.354*sin(PI*t),z+.51*w*cos(PI*t)),.063,stone);
+        bead(18.298,yy+.216*f,z,.094,.196,.145,brass);
+      }
+      if(arched)curve(18,t=>v(18.251,y+h/2+.23+.775*sin(PI*t),z+1.369*cos(PI*t)),.105,white);
+    }
+    for(const s of sides){
+      for(let j=0;j<4;j++){
+        const z=s*(8.61+j*4.06);
+        light(z,2.8,1.32,2.54);
+        light(z,8.822,1.57,3.91,j===1||j===2);
+      }
+      for(const z of [2.12,6.58,14.7,22.82]){
+        box(18.126,2.8,s*z,.26,4.06,.88,stone);
+        for(let k=1;k<8;k++)box(18.265,.43+k*.55,s*z,.038,.044,.89,shade);
+        for(const f of sides){
+          const b=s*z+f*.293;
+          col(18.253,b,6.18,6.22,.164,false);
+          for(let k=0;k<4;k++)box(18.25,7.54+k*1.064,b,.45,.18,.446,edge);
+        }
+      }
+      light(s*4.35,8.822,1.72,3.91);
+    }
+    // Central upper doorway and the three curved panels visible above the cornice.
+    box(18.106,8.625,0,.216,4.84,2.57,stone);
+    for(const s of sides){
+      box(18.264,8.625,s*.555,.14,4.68,1.071,teal);
+      for(const y of [7.534,9.72]){
+        box(18.356,y,s*.555,.072,1.87,.913,brass);
+        box(18.403,y,s*.555,.046,1.716,.78,teal);
+      }
+      bead(18.482,8.54,s*.158,.092,.11,.09,amber);
+    }
+    // Keep the relief in front of the roof lip at 3 + 32.347/2 + .193.
+    const face=19.48;
+    box(18.82,13.35,0,1.45,.28,13.86,white);
+    for(let k=-1;k<=1;k++){
+      const z=4.35*k;
+      box(face-.49,13.933,z,.98,1.18,4.35,stone);
+      const arc=(t,d,x=face)=>v(x,14.5+d*sin(t*PI),z+1.41*cos(t*PI));
+      for(let i=0;i<18;i++){
+        const a=i/18,b=(i+1)/18;
+        quad(arc(a,0),arc(a,1.08),arc(b,1.08),arc(b,0),stone);
+        quad(arc(a,0,18.5),arc(b,0,18.5),arc(b,1.08,18.5),arc(a,1.08,18.5),edge);
+        quad(arc(a,1.08),arc(a,1.08,18.5),arc(b,1.08,18.5),arc(b,1.08),white);
+      }
+      curve(18,t=>arc(t,1.08),.136,white);
+      curve(18,t=>v(face+.048,14.46+.83*sin(t*PI),z+1.13*cos(t*PI)),.065,brass);
+      for(const f of sides)box(face+.048,14.114,z+f*1.13,.111,.717,.115,brass);
+      box(face+.048,13.785,z,.12,.109,2.34,brass);
+      bead(face,15.671,z,.132,.28,.277,amber);
+    }
+    for(const j of [-3,-1,1,3]){
+      box(19.12,13.986,j*2.175,.89,1.39,.52,white);
+      part('urn',stone,19.12,14.68,j*2.175,.465,.643,.465);
+    }
+  }
+  rearHall();
   // The two projecting wheel houses flank a recessed seven-bay range.
   function waterHouse(){
     for(const [offset,count,depth] of blocks){
