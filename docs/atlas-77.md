@@ -876,3 +876,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49399909948)通过。启动入园，按键从两侧登廊、下阶，走回门前并返回首页。廊面高度约0.507，下阶后均为0.061。查 landing、porch、east、west。西南屋檐可见，东南 eaves 截图不完整，另换机位复核。
 
+### 绮春园 · 二宫门内至迎晖殿
+
+按[园方《迎晖殿》](https://www.yuanmingyuanpark.cn/cgll/zyjd/qcy/201101/t20110105_231486.html)所记嘉庆十四年后门殿关系和[三园河道图研究](https://www.dpm.org.cn/Uploads/pdf/1574/T00096_00.pdf)的中路次序，对照[原门内素面直带](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49387875874)。沿96/0原中线，保留中段宽3.50，在0/29北阶与7/114南阶之间（Z≈621.46至599.50）以两列梯形板逐侧放宽，分别接6.58和4.54宽的踏跺，侧缘随坡口转折。尺寸、色泽、铺法由现模型推定，未据清代地面实测。7/114暂作正殿，未确认殿后连廊和中和堂位置。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49401090208)通过。启动入园，从北岸 X=696.54、Z=634.40 按键穿二宫门，经 Z≈618.60 到正殿前 Z≈600.17，返回首页。查 site、inner、stairs、hall，door 机位被门梁挡住。另查上轮朝房 eaves、tree，可见东侧檐线，树冠远端仍遮住部分画面。
+
