@@ -962,3 +962,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49418346676)通过。启动入园，从 Z624.2 登阶入亭高0.68，再退回 Z623.55、高0.04，核 front、inside、tiers、pavilion、plan、map，返回首页。
 
+### 绮春园 · 文殊亭北重建七间最上楼
+
+乾隆三十八年建寺后至咸丰十年前。依[平面图及盛时图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)、[园方记述](https://www.yuanmingyuanpark.cn/cgll/zyjd/qcy/201101/t20110105_231479.html)及[论文印刷页21](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=23)取七间。论文区别正觉寺最上楼与承德殊像寺九间清凉楼。[清史研究所文章](https://iqh.ruc.edu.cn/old/qdhjylyjzx/xszl/jzys/511328ca34b0491cb3b2fabb7ed22db3.htm)另记九间，存异。对照[前版 plan、map](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49418346676)，按图楼中心距北门约63/447门距，置 Z599.70，宽26.64。双层朱楼、灰色两坡顶参照图意，山墙、窗格、楼高和南阶为推定。上层仅外观，未置供像。东西两松与顺山殿待协调。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49418972274)通过。启动入园，从 Z608.4 进下层至 Z601.42、高0.83，退回至 Z607.75、高0.04，核 front、oblique、roof、rear、plan、map，返回首页。
+
