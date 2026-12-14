@@ -217,6 +217,44 @@ function buildMoonApron(T,scene){
   }
   finish();
 }
+// 第十函第16项只著录一孔石券桥。圆弧、分块和起券水位据当前桥台净空拟合。
+function addMoonVault(T,root){
+  const half=3.735,spring=-.76,rise=.944,thickness=.245;
+  const radius=(half*half+rise*rise)/(2*rise),center=spring+rise-radius;
+  const angle=Math.asin(half/radius),positions=[],colors=[];
+  function point(x,t,depth=0){
+    return [x,center+(radius+depth)*Math.cos(t),(radius+depth)*Math.sin(t)];
+  }
+  function panel(a,b,c,d,tint){
+    const rgb=new T.Color(tint);
+    positions.push(...a,...b,...c,...a,...c,...d);
+    for(let k=0;k<6;k++)colors.push(rgb.r,rgb.g,rgb.b);
+  }
+  const count=21;
+  for(let i=0;i<count;i++){
+    const t=angle*(2*i/count-1),u=angle*(2*(i+1)/count-1);
+    // 连续暗底透出灰缝，迎水两面券石略凸出券肩。
+    panel(point(-2.64,t,.013),point(2.64,t,.013),point(2.64,u,.013),point(-2.64,u,.013),0x655f56);
+    const a=t+.00086,b=u-.00086;
+    panel(point(-2.69,a),point(2.69,a),point(2.69,b),point(-2.69,b),i%2?0x948e82:0x9e9586);
+    for(const side of [-1,1]){
+      const x=2.69*side,p=point(x,a),q=point(x,b);
+      const r=point(x,b,thickness),s=point(x,a,thickness);
+      panel(p,q,r,s,[0xbdb3a3,0xb3aa9b,0xc7bead,0xbab1a2][i%4]);
+      panel(s,r,point(2.55*side,b,thickness),point(2.55*side,a,thickness),0x8e8577);
+      const l=point(2.615*side,t,.012),h=point(2.615*side,u,.012);
+      const top=v=>[v[0],moonBridgeLevel(v[2])-.108,v[2]];
+      panel(l,h,top(h),top(l),0x91897e);
+    }
+  }
+  const geometry=new T.BufferGeometry();
+  geometry.setAttribute('position',new T.Float32BufferAttribute(positions,3));
+  geometry.setAttribute('color',new T.Float32BufferAttribute(colors,3));
+  geometry.computeVertexNormals();
+  const vault=new T.Mesh(geometry,new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,roughness:.9}));
+  vault.name='月河 · 单孔石券与券腹';
+  vault.castShadow=vault.receiveShadow=true;root.add(vault);
+}
 function buildMoonBridge(T,scene){
   const root=new T.Group(),b=qichunMoon;
   root.name='绮春园 · 月河石桥';root.position.set(b.x,0,b.z);scene.add(root);
@@ -231,8 +269,9 @@ function buildMoonBridge(T,scene){
   }
   for(const s of [-1,1]){
     box(0x908b83,0,-.865,s*5.62,5.32,1.81,3.46);
-    for(let j=0;j<5;j++)box(j%2?0x9e978b:0xb3ab9c,0,.083-.294*j,s*3.89,5.4,.277,.31);
+    for(let j=0;j<4;j++)box(j%2?0x9e978b:0xb3ab9c,0,-.762-.25*j,s*3.89,5.4,.245,.31);
   }
+  addMoonVault(T,root);
   finish();
 }
 // 96/0 的两段南墙各退到第二根壁柱，保留门侧原柱和原院坪。
