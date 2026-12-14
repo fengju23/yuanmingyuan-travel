@@ -41,15 +41,6 @@ const assert = require("node:assert/strict");
         return di.domElement.toDataURL('image/jpeg',.94);
       };
     `+mark));
-    const prior=fs.readFileSync("dist/qa.html","utf8");
-    if(prior.includes("openZhengNorth(Mr,s,v[97]);")){
-      fs.writeFileSync("dist/prior.html",prior.replace("openZhengNorth(Mr,s,v[97]);",""));
-      await start("prior.html");
-      await page.evaluate(()=>window.place([473.76,592.4]));
-      const old=await page.evaluate(()=>window.viewGate(473.76,3.4,574,473.76,1.6,586));
-      fs.writeFileSync("dist/qa-old.jpg",Buffer.from(old.split(",")[1],"base64"));
-      await home();
-    }
     await start("qa.html");
     const state=()=>page.evaluate(()=>window.stateGate().slice(0,3));
     const place=async(x,z)=>{
@@ -72,29 +63,28 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(473.76,592.4);
-    const outside=await walk("w",580.6);
+    await place(473.76,698.2);
+    const p=await walk("w",687.9);
+    const end=await walk("w",677);
     await page.keyboard.up("Shift");
-    const inside=await walk("s",589.7);
-    assert(outside[2]<581&&inside[2]>589&&Math.abs(inside[0]-473.76)<.23);
-    console.log("PASS Windows Chrome: temple rear gate out and back");
+    assert(p[1]>.66&&p[1]<1&&end[1]<.2&&end[2]<678);
+    console.log("PASS Windows Chrome: enter the three bay temple gate from outside and cross both arches");
     for(const [name,...coords] of [
-      ["map",473.76,108,651,473.76,0,637],
-      ["rear",473.76,3.4,574,473.76,1.6,586],
-      ["inside",475,3.8,596,473.76,1.5,585],
-      ["above",487,23,575,473.76,1,588],
-      ["gate",473.76,5,705,473.76,2,687],
+      ["facade",473.76,3.1,702.4,473.76,3.5,686],
+      ["inside",473.76,3.2,673,473.76,2,688],
+      ["side",488.5,5.2,695.7,474,3.7,687],
+      ["close",476.8,1.97,697,473.76,3.1,690.5],
       ["front",473.76,36,699,473.76,0,677],
-      ["main",473.76,4.5,677,473.76,3,629],
-      ["north",474,45,562,474,0,611],
-      ["axis",497,37,639,473.76,0,623]
+      ["court",460,9,664,473.76,2,680],
+      ["axis",473.76,3.2,691,473.76,1.6,678],
+      ["back",473.76,2.2,587,473.76,2,602]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: temple rear gate out and back, return to title");
+    console.log("PASS: enter the three bay temple gate from outside and cross both arches, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;

@@ -896,3 +896,11 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49404668373)通过。启动入园，X=698.41 沿桥东侧从北岸 Z=635.60 按键过桥到南岸 Z≈654.57，返回首页。对照 east、west、abut、low、bank。另查迎晖殿后 hill、outer，现院墙与北坡之间缺乏可据以定位中和堂的原图。
 
+### 绮春园 · 正觉寺北门
+
+取乾隆三十八年建寺后至咸丰十年前格局。[许艳峰《浅析圆明园正觉寺的保护与利用》图一及正文](https://wwj.beijing.gov.cn/bjww/resource/cms/article/bjww_362762/436174432/2023080311135385699.pdf#page=107)和[园方](https://www.yuanmingyuanpark.cn/ymyyj/yj005/201012/t20101223_229313.html)记寺另设南门、最上楼北院可通园内。[清史研究所资料](https://iqh.ruc.edu.cn/old/qdhjylyjzx/xszl/jzys/511328ca34b0491cb3b2fabb7ed22db3.htm)指北门居中。图一用于核对布局，未量取图上尺寸。
+
+97/0北墙原为连续七层墙体。保留两侧墙身和原壁柱，在 (473.76,585.345) 中线分开，接入门框、敞扇、踏石和灰瓦门罩。具体宽高、瓦作、门扇开启为游园推定。原6/6为通用大殿，不能据它的位置认定最上楼。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49405851118)通过。启动入园，按键从寺内 Z=592.40 北出至579.97，退回至589.98并返回首页。对比同机位 old（跳过开门几何）与 rear，查 inside、above、map，门内至院坪仍有草带。
+
