@@ -904,3 +904,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49405851118)通过。启动入园，按键从寺内 Z=592.40 北出至579.97，退回至589.98并返回首页。对比同机位 old（跳过开门几何）与 rear，查 inside、above、map，门内至院坪仍有草带。
 
+### 绮春园 · 正觉寺山门
+
+取乾隆三十八年建寺后格局。按[园方正觉寺说明](https://www.yuanmingyuanpark.cn/cgll/zyjd/qcy/201101/t20110105_231479.html)核三间和四体石额，参照[清史研究所资料](https://iqh.ruc.edu.cn/old/qdhjylyjzx/xszl/jzys/511328ca34b0491cb3b2fabb7ed22db3.htm)的红墙、白石券门、正脊歇山。对照[前版 front、gate](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49405851118)与0/30顶点，保留台基踏跺，单独收窄山门檐顶，重排为中间通券、两次间实墙，移开轴线上挡门的松树。其余30个共用门模型不变。进深、后券与柱线为推定。四体字未核真迹，暂留素石额。史料称山门平时关闭，敞开供游戏行走。
+
+[首测](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49407086736)实例矩阵缺少 subarray，改为浮点缓冲后[Windows Chrome 复测](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49408071601)通过。启动入园，从Z=698.20按键登南阶，经山门内高度0.80，穿至Z≈676.50，返回首页。核对 facade、inside、axis、side。两侧角门和八字墙待接。
+
