@@ -63,13 +63,15 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(473.76,651);
-    const hall=await walk("w",639.2);
-    assert(Math.abs(hall[1]-1.12)<.12);
-    const end=await walk("s",650.2);
+    await place(473.76,649.7);
+    const hall=await walk("w",641);
     await page.keyboard.up("Shift");
-    assert(end[1]<.15);
-    console.log("PASS Windows Chrome: seven bay Sansheng Hall stair and return");
+    assert(Math.abs(hall[1]-1.12)<.12);
+    await place(473.76,621);
+    const back=await walk("w",610.9);
+    await page.keyboard.up("Shift");
+    assert(back[1]<.11);
+    console.log("PASS Windows Chrome: Sansheng Hall stair and former platform clearance");
     for(const [name,...coords] of [
       ["axis",473.76,4,654,473.76,4,637],
       ["map",473.76,108,651,473.76,0,637],
@@ -86,7 +88,7 @@ const assert = require("node:assert/strict");
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: seven bay Sansheng Hall stair and return, return to title");
+    console.log("PASS: Sansheng Hall stair and former platform clearance, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;

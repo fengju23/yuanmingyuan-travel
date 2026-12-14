@@ -802,7 +802,12 @@ function buildSanHall(T,scene,units){
   const h=sanHall,root=new T.Group();
   root.name='正觉寺 · 三圣殿';root.position.set(zhengTemple.x,0,h.z);scene.add(root);
   // 只替换寺内通用殿，保留其余六座和两院配殿。
-  (units[6].retired??=new Set()).add(6);
+  // openHallGeometry 已把开门的四殿拆到另一组，旧编号 6 不再是当前下标。
+  const closed=units[6];
+  for(let i=0;i<closed.num;i++){
+    if(Math.abs(closed.ms[i*16+12]-zhengTemple.x)<.03&&Math.abs(closed.ms[i*16+14]-613.17)<.03)
+      (closed.retired??=new Set()).add(i);
+  }
   for(const tree of units[15].plantings){
     if(Math.abs(tree[1]+633.12)<.04&&Math.abs(Math.abs(tree[0]-zhengTemple.x)-17.85)<.04){
       tree[0]=zhengTemple.x+Math.sign(tree[0]-zhengTemple.x)*14.5;tree[1]=-623.4;
