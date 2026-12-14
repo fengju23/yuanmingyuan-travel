@@ -140,8 +140,8 @@ function zodiacCourt(T,root){
   add('oct',cream,0,1.055,0,1.43,.13,1.43);
   for(let j=0;j<12;j++){
     const q=j*Math.PI/6;
-    add('leaf',j%2?cream:0xe4cda8,.96*Math.cos(q),1.11,.96*Math.sin(q),
-      .54,.105,.33,0,-q,0);
+    add('leaf',j%2?cream:0xe4cda8,.96*Math.cos(q),.99,.96*Math.sin(q),
+      .54,.075,.33,0,-q,0);
   }
   add('oct',jade,0,1.105,0,1.13,.025,1.13,0,0,0,2);
   add('ring',brass,0,1.12,0,1.34,1.34,1.34,Math.PI/2,0,0,1);
@@ -155,7 +155,6 @@ function zodiacCourt(T,root){
   }
   return {jets,mouths,highlight(i,t,all){marks.forEach((m,j)=>{m.visible=all||i===j;m.material.opacity=.38+.14*Math.cos(t*3.2)})}};
 }
-
 function westernTerrace(T,root,hall){
   const {add,bar,ball,box,pivot,finish}=courtBuilder(T,root);
   const ivory=0xe3d7bf,sand=0xb4a583,cream=0xffe4b7,dark=0x696049,bronze=0x8c7143,green=0x37674f;
