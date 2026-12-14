@@ -986,3 +986,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49421250265)通过。启动入园，自后院按键穿北门上西坡至 Z565 附近，查 gate、west、pass、bank、river、map，返回首页。
 
+### 绮春园 · 三圣殿高台四周添白石栏，三处留阶口
+
+乾隆三十八年建寺后至咸丰十年前。[园方引金勋《成府村志》稿](https://www.yuanmingyuanpark.cn/ymyyj/yj005/201012/t20101223_229313.html)记石砌高台四周白石雕栏。参[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)与[前版 over、rear](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49417589000)，沿南月台折角和殿身向北围至后抱厦，正阶、抱厦两侧踏跺断栏，补相应碰撞。栏高、柱距、望柱头、简化浮雕与抱厦收口为推定，未见纹饰详图。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49422022309)通过。启动入园，自正阶按键向北穿明间，另自后抱厦向东下阶至院地，核 plate、west、back、pass，返回首页。
+
