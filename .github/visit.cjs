@@ -63,18 +63,19 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(473.76,608.4);
-    const hall=await walk("w",601.9);
-    assert(Math.abs(hall[1]-.83)<.12);
-    const exit=await walk("s",607.4);
-    await page.keyboard.up("Shift");
-    assert(exit[1]<.15);
-    console.log("PASS Windows Chrome: Zuishang Lou ground floor and return");
+    for(const [k,target] of [["a",446.9],["d",500.6]]){
+      await place(k==="a"?458:489.5,605.05);
+      const end=await walk(k,target);
+      await page.keyboard.up("Shift");
+      assert(end[1]<.12&&Math.abs(end[2]-605.05)<.3);
+    }
+    console.log("PASS Windows Chrome: both Shunshan Hall side approaches");
     for(const [name,...coords] of [
-      ["front",473.76,3,610.88,473.76,4.56,599.7],
-      ["rear",476,4,586.8,474,4,599],
-      ["oblique",458,9,613,471,4,601],
-      ["roof",482,15,610,474,8,600],
+      ["west",458,4.3,611,455,3,599],
+      ["east",485,5,613,493,3,598],
+      ["corner",502,6,604,491,4,599],
+      ["join",485,8,603,487,3,598],
+      ["rear",473.76,10,581,473.76,4,600],
       ["plan",473.76,53,615.55,473.76,0,615.45],
       ["court",490,17,596,474,3,617],
       ["map",473.76,108,651,473.76,0,637],
@@ -85,7 +86,7 @@ const assert = require("node:assert/strict");
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: Zuishang Lou ground floor and return, return to title");
+    console.log("PASS: both Shunshan Hall side approaches, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;
