@@ -928,3 +928,11 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49412246272)通过。启动入园，Z=672.6 从中路分别向西、东按键走至 X≈454.79、492.73，返回首页。查 west、east、weststep、eaststep、pole、south，两处踏跺均露出。
 
+### 绮春园 · 正觉寺天王殿
+
+取乾隆三十八年建寺后至咸丰十年前。按[园方景点说明](https://www.yuanmingyuanpark.cn/cgll/zyjd/qcy/201101/t20110105_231479.html)核五间，按[园方论文印刷页5](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=7)核天王殿在三圣殿之前。单檐歇山仅参考[2011年开放报道中的复建殿](https://news.sohu.com/20110706/n312628605.shtml)，没有用复建面积反推清代尺寸。
+
+对照[前版 entry、above](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49412246272)，在钟鼓楼以北、中路 X=473.76、Z=661.30 试排五间。与山门共用原台基、踏跺和屋面源几何，另做六柱、两侧槛窗和山墙。位置、柱距、装修为推定，明间前后敞开供玩家通行，未置造像。6/6 通用大殿仍待校准。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49413145444)通过。启动入园，沿中路从 Z=671.50 按键北上，殿内 Z≈661.79 高0.80，下阶至 Z≈651.44 高0.05，返回首页。核 axis、side、inside、rear、window、court、map。tower 机位受松冠遮挡。
+
