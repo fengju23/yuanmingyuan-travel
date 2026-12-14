@@ -29,11 +29,20 @@
 <link rel="stylesheet" href="styles/printing.css">
 <link rel="stylesheet" href="styles/free-halls.css">
 <link rel="stylesheet" href="styles/stroll.css">
+<link rel="stylesheet" href="styles/quyuan.css">
 <body>
+<dialog id="quyuan39" aria-label="曲院风荷图咏拟景">
+  <canvas id="q39Scene" aria-label="拖动旋转，滚轮或双指缩放"></canvas>
+  <img id="q39Plate" alt="乾隆九年《圆明园四十景图咏》曲院风荷原画" hidden>
+  <header><div><strong>曲院风荷</strong><small>乾隆九年 · 据图拟景</small></div><button id="q39Back">返回　×</button></header>
+  <div id="q39Zoom"><button id="q39In" aria-label="放大">＋</button><button id="q39Out" aria-label="缩小">−</button><button id="q39Save">留影</button></div>
+  <nav><div id="q39Views"><button>全景</button><button>九孔桥</button><button>北院</button><button>临水</button></div><div><button id="q39Compare">对照原图</button><button id="q39Court">步入北院</button></div></nav>
+</dialog>
 
 <canvas id="gl" tabindex="0"></canvas>
 <img id="grass" hidden src="assets/images/grass.jpg"><img id="paper" hidden src="assets/images/paper.jpg">
 <section id="hud" hidden>
+<button id="northExit39" hidden>回九孔桥　↗</button>
 <div id="objective"><div id="task"></div><h3 id="mission"></h3><p id="tip"></p></div>
 <div id="place"><b id="region"></b><div id="clock"></div></div>
 <div id="goal"><div id="distance"></div><i class="jewel"></i></div>
@@ -96,8 +105,8 @@
 </dialog>
 <section id="pondUI" hidden aria-label="曲院听荷">
  <div id="pondStory"><button id="openTrip" title="翻阅并保存荷塘小记"><span id="pondChapter"></span>　↗</button><h2 id="pondTitle"></h2><div id="pondTip"></div></div>
- <div id="pondTools"><button id="pondTime" title="切换日照时辰"></button><button id="pondRain"></button><button id="pondPhoto" title="保存当前风景">留影</button></div>
- <div id="pondRow"><button id="pondAct"></button><button id="pondNext"></button><button id="pondBack">回九孔桥</button></div>
+ <div id="pondTools"><button id="pondTime" title="切换日照时辰"></button><button id="pondRain"></button><button id="pondScroll">图咏</button><button id="pondPhoto" title="保存当前风景">留影</button></div>
+ <div id="pondRow"><button id="pondAct"></button><button id="pondNext"></button><button id="pondCourt39">步入北院</button><button id="pondBack">回九孔桥</button></div>
 </section>
 <dialog id="tripBook" aria-label="荷塘小记">
  <canvas id="tripPaper" width="1040" height="1740" aria-label="喂锦鲤、观白鹭与放莲灯的实景纪念册"></canvas>
@@ -575,6 +584,7 @@
 <script defer src="src/people/album.js"></script>
 <script defer src="src/core/art.js"></script>
 <script defer src="src/core/courtyard.js"></script>
+<script defer src="src/lotus/quyuan.js"></script>
 <script defer src="src/core/boot.js"></script></body></html>
 <!-- Copyright 2018 The MaShanZheng Project Authors (https://github.com/googlefonts/mashanzheng)
 
