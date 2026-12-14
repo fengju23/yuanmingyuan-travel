@@ -33,10 +33,10 @@ const assert = require("node:assert/strict");
     const mark="queueMicrotask(() => a_()";
     assert.equal(src.split(mark).length,2);
     fs.writeFileSync("dist/qa.html",src.replace(mark,`
-      window.place=()=>df(713.6,735,0);
+      window.place=s=>df(699.36+s*14.24,727,0);
       window.stateGate=()=>[we.x,we.z,mt.building(699.36,732.1),mt.ground(713.6,732.1),mt.ground(685.12,732.1)];
       window.viewGate=(x,y,z,u,v,w,prior=false)=>{
-        const entry=an.getObjectByName("绮春园 · 新宫门前影壁");
+        const entry=an.getObjectByName("绮春园 · 左右门");
         entry.visible=!prior;
         Kn.position.set(699.36+x,y,722.08+z);Kn.lookAt(699.36+u,v,722.08+w);Kn.updateMatrixWorld();
         mt.update(Kn,Kt,0,Fn);di.render(an,Kn);
@@ -44,23 +44,29 @@ const assert = require("node:assert/strict");
         return di.domElement.toDataURL('image/jpeg',.94);
       };
     `+mark));
-    await start("qa.html");await page.evaluate(()=>window.place());
-    await page.keyboard.down("w");
-    try {await page.waitForFunction(()=>window.stateGate()[1]<731,{},{timeout:30000})}
-    finally {await page.keyboard.up("w")}
+    await start("qa.html");
+    for(const s of [1,-1]){
+      await page.evaluate(s=>window.place(s),s);
+      await page.keyboard.down("w");
+      try {await page.waitForFunction(()=>window.stateGate()[1]<720,{},{timeout:36000})}
+      finally {await page.keyboard.up("w")}
+      const pos=await page.evaluate(()=>window.stateGate());
+      assert(Math.abs(pos[0]-699.36-s*14.24)<1.35);
+      console.log("Door",s,pos);
+    }
     const check=await page.evaluate(()=>window.stateGate());
     console.log("Entry probes",check);
     assert(check[2]>4&&check[3]<.4&&check[4]<.4);
-    console.log("PASS Windows Chrome: enter, walk north past east end of screen, check both bypasses");
+    console.log("PASS Windows Chrome: enter, walk through east and west gates");
     for(const [name,...coords] of [
       ["old",21,14,22,0,1,3,true],
       ["gate",21,14,22,0,1,3],
-      ["south",0,4.3,18,0,3.4,6],
+      ["south",0,7.6,24,0,2.6,0],
       ["east",15,1.7,13,10,2,6],
-      ["north",0,2.1,5,0,2,10],
+      ["north",-14.24,2,-8,-14.24,2.1,1],
       ["site",0,116,25,0,0,-40],
-      ["river",0,102,-23,0,0,-63],
-      ["axis",-35,22,-51,0,0,-53]
+      ["left",14.24,2.3,7,14.24,2.3,0],
+      ["right",-14.24,2.3,7,-14.24,2.3,0]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
