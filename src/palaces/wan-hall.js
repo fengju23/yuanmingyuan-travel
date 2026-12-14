@@ -271,8 +271,8 @@ const wanLane=wanPath.slice(1).map(([u,v],i)=>{
   return {x,z,dx:dx/d,dz:dz/d,d,h:.047+i*.001};
 });
 function wanShore(T,root,craft){
-  const {batch,V,rock}=craft,{sin,cos}=Math;
-  const edge=batch(),lane=batch();
+  const {batch,V}=craft,{sin,cos}=Math;
+  const lane=batch();root.userData.bankMirror=true;
   const path=wanPath;
   for(const [x,z] of path.slice(1,-1))lane.add(craft.tube,0x8c8a75,x,-.054,z,1.197,.193,1.197);
   for(let i=1;i<path.length;i++){
@@ -281,7 +281,7 @@ function wanShore(T,root,craft){
     for(let j=0;j<n;j++){
       const t=(j+.5)/n,h=wanLane[i-1].h;
       const a=x+t*dx,b=z+t*dz;
-      lane.box([0xb9ac99,0xc6baa2,0xc2b5a2,0xd1c7ad][(j*5+i)%4],a,h-.093,b,2.08,.186,d/n-.012,turn);
+      lane.box([0xb3ab98,0xbcb19d,0xb3aa98,0xbeb5a4][(j*5+i)%4],a,h-.093,b,2.08,.186,d/n-.012,turn);
       for(const side of [-1,1]){
         const w=side*1.127;
         lane.box(0x8c8a75,a+w*dz/d,h-.098,b-w*dx/d,.145,.222,d/n-.009,turn);
@@ -289,23 +289,27 @@ function wanShore(T,root,craft){
     }
   }
   const banks=[[31.7,2.48],[34.81,2.68],[37.5,2.65],[39.22,4.2],[39.86,8.31],[39.34,12.66],[38.26,16.07],[37.55,18.2],[35.1,21.5],[33.16,24.4]];
-  for(let i=1;i<banks.length;i++){
-    const [x,z]=banks[i-1],[a,b]=banks[i];
-    for(let j=0;j<8;j++){
-      const k=i*8+j,p=x+(a-x)*j/8+.166*sin(8*k),r=z+(b-z)*j/8+.181*cos(3*k);
-      const h=.395+.23*sin(3.41*k)**2;
-      edge.add(rock,[0x958d79,0x817f6e,0x716c60][k%3],p,-.414,r,.56,h,.53,
-        new T.Quaternion().setFromAxisAngle(V(.71,0,.71),k*.75));
-      for(let l=0;l<4;l++){
-        const tip=V(p-.43+.175*sin(l),h-.278+.25*sin(k+l),r+.184*cos(k*l));
-        edge.rod(0x81914c,V(p-.36,-.72,r),tip,.019);
-      }
-    }
-  }
-  const rocks=edge.finish(root,craft.material.clone()),paving=lane.finish(root,craft.material.clone());
-  const willow=new T.Group();willow.position.y=-1.24;root.add(willow);
-  buildWillows10(T,willow,wanGrove.map(([x,z],i)=>[x,z,.76+i*.065,.97,i===2?3.95:2.79]));
+  const waterline=gardenWaterline(T,root,1317);
+  waterline.along(banks,1);
+  waterline.along([[32.23,-1.81],[31.96,-.13],[31.7,2.48]],1);
+  waterline.group(39.52,4.45,1.578,.46);
+  waterline.group(37.68,17.93,1.49,.06);
+  waterline.group(34.77,22.92,.847,.67);
+  const refreshBank=waterline.finish();
+  const tendWillows=bankWillows(T,root,wanGrove.map(([x,z],i)=>[x,z,[.92,1.19,.87][i],[2.92,3.54,3.84][i]]),1307);
+  const paving=lane.finish(root,craft.material.clone());
   const orchard=xingOrchard(T,root,craft,wanApricots);
+  paving.material.customProgramCacheKey=()=>'eastBankSlabs';
+  paving.material.onBeforeCompile=s=>{
+    s.uniforms.pavingInk=terrainFibres;
+    s.vertexShader='varying vec3 slab;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n slab=position;');
+    s.fragmentShader='varying vec3 slab;uniform sampler2D pavingInk;\n'+s.fragmentShader.replace('#include <color_fragment>',`
+      #include <color_fragment>
+      vec3 grit=texture2D(pavingInk,slab.xz*.255).rgb;
+      vec3 stain=texture2D(pavingInk,slab.xz*.046).rgb;
+      diffuseColor.rgb*=.55+.41*stain.g+.239*grit.b+.16*grit.r;
+    `);
+  };
   const pond=new T.Group();root.add(pond);pond.position.y=-.65;
   const flowers=makeLotus(T,pond,[[9,-7.63,2.03],[-6,-6.36,1.15],[-8.2,8.8,1.89],[9.63,8.43,1.54],
     [23.76,2.82,1.68],[28.23,3.72,2.28],[32.61,5.49,1.57],[35.86,14.47,2.21],[35.74,9.43,1.64],
@@ -313,13 +317,10 @@ function wanShore(T,root,craft){
   let previous=-1;
   return (d,season,t)=>{
     const dist=Math.hypot(we.x-wanSite.X-39,we.z-wanSite.Z-10);
-    orchard(dist,season,t);
+    orchard(dist,season,t);refreshBank(dist,season,t);tendWillows(dist,season,t);
     pond.visible=d<77;if(pond.visible)flowers(t,season);
     if(previous===season)return;
     previous=season;
     paving.material.color.setHex(season===3?0xfffaff:0xffffff);
-    rocks.material.color.setHex([0xebf9de,0xffffff,0xffb971,0xc6b9b2][season]);
-    willow.children[1].visible=season!==3;
-    willow.children[1].material.color.setHex([0xcaff94,0xffffff,0xffa249,0xffffff][season]);
   };
 }

@@ -141,6 +141,13 @@ function createStillWater(T){
     for(const g of habitat)if(g.visible&&g.geometry.boundingSphere.center.distanceTo(p)<g.geometry.boundingSphere.radius+153)grp.children.push(g);
     if(trees)for(const g of trees.children)if(g.visible&&g.count&&(!g.material.map||g.name.endsWith('2')||g.name.startsWith('willow')))grp.children.push(g);
     for(const root of an.children)if(root.visible&&(root.name==='桃花汀'||root.name==='鹭汀'||root.name==='福海夜航'))grp.children.push(root);
+    // Only the river-facing parts need a second draw. Leave furnishing
+    // and distant hills out of the reflection pass.
+    for(const root of an.children){
+      if(!root.visible||!root.userData.bankMirror||root.position.distanceTo(p)>107)continue;
+      root.updateMatrixWorld();
+      for(const child of root.children)if(child.visible&&child.userData.riverside)grp.children.push(child);
+    }
     if(At)grp.children.push(Pi.root);
     const old=di.getRenderTarget(),shadow=di.shadowMap.autoUpdate,alpha=di.getClearAlpha();di.getClearColor(color);
     try{

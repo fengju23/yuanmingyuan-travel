@@ -11,45 +11,72 @@ function buildWuling(T,root,painting){
     g.scale.set(h.w,h.h,h.w);root.add(g);
     rooms.push([g,furnishTianHalls(T,g,h.small?i-2:0,h.d/h.w,i===0?painting:null)]);
   }
-  // Two crossings: open span over the original river and a shorter, higher
-  // curve over the new stream. Gilt caps and pierced panels follow the slope.
+  // Plate 14 shows a low crossing with red, open rails. Span and
+  // support spacing are fitted to the two channels of the game.
+  const spans=batch(),{box:beam,rod:brace}=spans;
   for(const b of wulingBridges){
-    const [start,end,lift,w]=b,len=end-start,n=len>15?18:9;
+    const [start,end,,w]=b,len=end-start,n=len>15?15:7;
     const top=z=>wulingPlanks(z,b);
-    for(let j=0;j<n*5;j++){
-      const z=start+len*(j+.5)/(n*5),y=top(z),dz=len/(n*5);
-      const turn=new T.Quaternion().setFromAxisAngle(V(1,0,0),-Math.atan((top(z+dz/2)-top(z-dz/2))/dz));
-      box([0x9d5837,0x945237,0xa96543,0x8f4f33][j%4],0,y-.078,z,w*2+.43,.156,dz-.006,turn);
+    const lacquer=0x8b3223,wear=0x9e3e26,cut=0x652819;
+    const tilt=(h,d)=>new T.Quaternion().setFromAxisAngle(V(1,0,0),-Math.atan(h/d));
+    for(let j=0;j<n*7;j++){
+      const dz=len/(n*7),z=start+(j+.5)*dz,y=top(z);
+      const turn=tilt(top(z+dz/2)-top(z-dz/2),dz);
+      beam([0xb88859,0xaf8051,0xad7746,0xbe8f5e,0xb07d51][j%5],0,y-.06,z,2*w+.322,.12,dz-.005,turn);
       for(const s of [-1,1]){
-        box(wood,s*w,y-.294,z,.292,.338,dz+.045,turn);
-        box(jade,s*(w+.15),y-.193,z,.024,.113,dz+.04,turn);
+        beam(wood,s*(w-.1),y-.251,z,.221,.262,dz+.012,turn);
+        beam(lacquer,s*(w+.102),y-.116,z,.126,.162,dz+.012,turn);
+        fine.add(tube,0x51352b,s*(w-.176),y+.002,z,.017,.007,.017,turn);
+        if(j%3===1)fine.box(0xb6885d,.52*s,y+.002,z,.57,.004,.007,turn);
       }
     }
-    for(const s of [-1,1]){
-      const x=s*(w+.033);
-      for(let i=0;i<=n;i++){
-        const z=start+len*i/n,y=top(z);
-        if(i===0||i===n||n>10&&(i===4||i===14)){
-          box(dark,x,(y-2.03)/2,z,.278,y+1.55,.282);
-          box(stone,x,-.41,z,.42,.84,.43);
-          box(wood,0,y-.463,z,2*w+.749,.185,.274);
+    for(let i=0;i<=n;i++){
+      const z=start+i*len/n,y=top(z);
+      beam(wood,0,y-.288,z,2*w+.555,.18,.202);
+      if(i===0||i===n){
+        beam(grey,0,-.523,z,2*w+.61,1.075,.574);
+        beam(stone,0,-.053,z,2*w+.689,.19,.629);
+      }
+      const pier=n===7?i===2||i===5:i===3||i===6||i===9||i===12;
+      if(pier)beam(dark,0,y-.477,z,2*w+.441,.228,.322);
+      for(const s of [-1,1]){
+        const x=s*(w+.037);
+        if(pier){
+          const a=s*(w-.206);
+          beam(wood,a,(y-2.58)*.5,z,.249,y+1.56,.247);
+          beam(0x44332b,a,-.797,z,.263,.588,.261);
+          for(const dir of [-1,1])
+            brace(wood,V(a,y-1.07,z),V(a,y-.306,z+dir*.748),.072);
         }
-        box(red,x,y+.466,z,.145,1.042,.145);
-        box(gold,x,y+.995,z,.187,.062,.187);
-        add(ball,0xe6ae48,x,y+1.083,z,.078,.093,.078);
+        const ht=i===0||i===n?1.068:.963;
+        beam(lacquer,x,y+ht/2-.113,z,.135,ht+.225,.135);
+        beam(cut,x,y+ht-.035,z,.165,.047,.167);
+        beam(wear,x,y+ht+.016,z,.141,.055,.142);
         if(i===n)continue;
-        const v=z+len/n,h=top(v);
-        for(const [offset,c,r] of [[.177,wood,.051],[.693,green,.037],[.903,red,.074]])
-          rod(c,V(x,y+offset,z),V(x,h+offset,v),r);
-        for(let k=1;k<=5;k++){
-          const a=k/6;
-          box(red,x,y+(h-y)*a+.438,z+len*a/n,.063,.494,.059);
-          if(k%2===0)fine.box(gold,x,y+(h-y)*a+.483,z+len*a/n,.079,.144,.144,
-            new T.Quaternion().setFromAxisAngle(V(1,0,0),PI/4));
+        const dz=len/n,h=top(z+dz),turn=tilt(h-y,dz);
+        for(const [rise,c,width,depth] of [[.138,cut,.132,.113],[.405,lacquer,.049,.054],[.8,wear,.121,.123]]){
+          beam(c,x,(y+h)*.5+rise,z+dz/2,width,depth,Math.hypot(h-y,dz)+.01,turn);
+        }
+        for(const t of [.25,.75]){
+          beam(lacquer,x,y+(h-y)*t+.464,z+dz*t,.058,.583,.057);
+          beam(cut,x,y+(h-y)*t+.738,z+dz*t,.093,.051,.112);
         }
       }
     }
   }
+  const bridges=spans.finish(root,craft.material.clone());bridges.name='桃溪 · 朱栏木桥';
+  bridges.castShadow=true;bridges.userData.riverside=true;
+  bridges.material.customProgramCacheKey=()=>'bridgeTimber';
+  bridges.material.onBeforeCompile=s=>{
+    s.uniforms.boards=terrainFibres;
+    s.vertexShader='varying vec3 plankP;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n plankP=position;');
+    s.fragmentShader='varying vec3 plankP;uniform sampler2D boards;\n'+s.fragmentShader.replace('#include <color_fragment>',`
+      #include <color_fragment>
+      vec2 grain=plankP.xz*vec2(.12,2.39)+plankP.y*.17;
+      vec3 rings=texture2D(boards,grain).rgb;
+      diffuseColor.rgb*=.64+.48*rings.g+.17*rings.r+.086*rings.b;
+    `);
+  };
   path(0,82.03,3.57,10.09,12,.14);path(0,39.77,3.7,16.54,20,.14);
   path(0,19.63,3.66,1.68,3,.105);path(0,1.09,3.74,9.39,12,.106);
   path(0,-3.82,32.52,2.62,32,.105);
@@ -210,13 +237,21 @@ function buildWuling(T,root,painting){
     fence(34.6+3.98*s,-42.91,34.6+1.84*s,-42.91,22.44,2);
   }
   const roof=buildGardenRoofs(T,root,roofs);roof.name='望溪亭和谷口游廊';
+  root.userData.bankMirror=true;
   const tips=[],bamboo=[];
   // Alternate detailed flowering boughs with lighter background plantings.
   const grove=xingOrchard(T,root,craft,wulingPeaches.filter(([x,z],i)=>{
-    if(![0,1,2,3,12,13,14,15,22,23].includes(i))return true;
+    if(![0,1,2,3,12,13,14,15,16,17,22,23].includes(i))return true;
     const g=new T.Group();g.position.set(x,-.03,z);g.rotation.y=2.32*i;
-    g.scale.setScalar(.81+.103*cos(i));root.add(g);
-    tips.push([g,plantPeach(T,g,702+i)]);return false;
+    const river=i>=12&&i<=17;
+    if(river){
+      // Long shoots grow out above the water. Leave the centre of the bridge clear.
+      g.rotation.y=(i<14?1.16:-1.48)+.29*cos(i*5);
+      g.userData.riverside=true;
+    }
+    const size=river?[1.05,.854,.935,1.09,.76,1.04][i-12]:.81+.103*cos(i);
+    g.scale.set(size,size*(.94+.159*sin(i*2.6)),size);root.add(g);
+    tips.push([g,plantPeach(T,g,702+i,river?i-11:0)]);return false;
   }));
   for(const s of [-1,1]){
     const g=new T.Group();root.add(g);g.position.set(s*32.55,.012,-5.35);
@@ -230,13 +265,19 @@ function buildWuling(T,root,painting){
     banks.add(rock,[0x7b8075,0x696c63,0x858a77,0x74756b][Math.floor(rnd()*4)],x,y,z,w,h,d,tilt);
     if(h>.8)banks.add(rock,0x718354,x,y+h*.64,z,w*.66,h*.39,d*.7,tilt);
   }
+  const waterline=gardenWaterline(T,root,1744);
   for(const s of [-1,1]){
-    for(let i=0;i<124;i++){
-      const x=(i-62)*.654+.11*rnd(),z=wulingCreek(x)+s*(3.21+.731*rnd());
-      if(abs(x)<2.36||abs(abs(x)-33.25)<1.64)continue;
-      outcrop(x,-.437,z,.52+.5*rnd(),.32+.62*rnd(),.37+.5*rnd());
-    }
-    for(const [x,z,r] of [[11.7,39,1.43],[19.6,38.23,2.28],[8.87,1.1,1.24],[19,-22,1.5],[7,-35.5,1.58]]){
+    const edge=[];
+    for(let x=-41;x<=40;x++)edge.push([x,wulingCreek(x)+s*wulingWidth(x,s)]);
+    waterline.along(edge,-s,x=>abs(x)<2.36||abs(abs(x)-33.25)<1.64);
+  }
+  for(const [x,z,h] of [[-10.8,4.74,1.79],[13.7,5.731,1.28],[11.08,18.91,1.624],[-15.82,18.93,1.11]]){
+    waterline.group(x,z,h,x*.19);
+  }
+  const refreshBank=waterline.finish();
+  const tendWillow=bankWillows(T,root,[[-12.35,4.225,.91,1.18]],142);
+  for(const s of [-1,1]){
+    for(const [x,z,r] of [[11.7,39,1.43],[19.6,38.23,2.28],[19,-22,1.5],[7,-35.5,1.58]]){
       for(let j=0;j<13;j++){
         const a=2.391*j,q=Math.sqrt(j)*r*.522;
         outcrop((x+q*cos(a))*s,-.354,z+q*sin(a),r*(.63+.66*rnd()),r*(2.13-.148*j),r);
@@ -288,8 +329,7 @@ function buildWuling(T,root,painting){
       [-44,8.8,5.11],[-53.6,15,6.4],[-49.3,10,4.8],[-36.47,-8.81,5.34],[38.1,2.11,5.618],
       [-14,40.37,5.8],[16.29,39.27,6.06]])pine(...row);
   const boughs=needles.finish(root,craft.material.clone());
-  const petals=new T.InstancedMesh(new T.SphereGeometry(1,5,3),new T.MeshBasicMaterial({color:0xffb4b5}),128);
-  const petal=new T.Object3D();root.add(petals);petals.frustumCulled=false;
+  const drift=peachDrift(T,root,tips);
   const structure=timber.finish(root);structure.castShadow=true;
   const trim=fine.finish(root),lamps=light.finish(root,craft.glow),rockery=banks.finish(root,craft.material.clone());
   return (d,season,t,hour)=>{
@@ -300,20 +340,12 @@ function buildWuling(T,root,painting){
     rockery.material.color.setHex(season===3?0xc7d2db:0xffffff);
     grove(Math.min(d,Math.abs(we.z-wulingSite.Z-60)+16),season,t);
     const eye=wulingEye();
+    refreshBank(d,season,t);tendWillow(d,season,t);
     for(const [g,f] of tips){
       g.visible=g.position.distanceTo(eye)<82;
       if(g.visible)f(t,season,night);
     }
-    petals.visible=season===0&&d<76;
-    if(petals.visible){
-      for(let j=0;j<128;j++){
-        const x=(j*19.43+t*.513)%58-29;
-        petal.position.set(x,-.586+.011*sin(t+j),wulingCreek(x)+1.876*cos(j*7.1+t*.157));
-        petal.rotation.set(.133*cos(t+j),j+t*.218,0);
-        petal.scale.set(.069,.017,.043);petal.updateMatrix();petals.setMatrixAt(j,petal.matrix);
-      }
-      petals.instanceMatrix.needsUpdate=true;
-    }
+    drift(d,season,t);
     if(d<84)for(const f of bamboo)f.update(t,season);
     for(const [g,f] of rooms){g.visible=d<105;if(g.visible)f(t,night)}
   };

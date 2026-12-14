@@ -9,7 +9,7 @@ const wulingHomes=wulingSizes.map(([x,z,w,h,d,base],i)=>{
 });
 const wulingPeaches=[[-5,79],[3.47,81],[-6.45,44],[4.49,43.21],[8.98,38.7],[-9.86,37],
   [-4.68,34.6],[5.71,32.69],[-14.69,21.28],[14.87,21.38],[-20.18,17.78],[19.65,18.34],
-  [-4.8,17.63],[6.11,18.59],[-8.81,6.99],[7.7,6.25],[-17.29,7.46],[16.11,6.8],
+  [-4.39,17.33],[7.72,19.16],[-7.37,6.99],[5.11,7.28],[-19.47,6.06],[16.11,6.8],
   [-32,18.8],[31,19.8],[31,7.1],[-30,5.82],[-6.6,-6.11],[6.77,-6.28],
   [15.69,-13.9],[-16.67,-12.12],[-18.64,-23.31],[19.26,-21.87],[-4.61,-32.2],[4.72,-33.63]];
 const wulingCos=Math.cos(wulingSite.a),wulingSin=Math.sin(wulingSite.a);
@@ -21,6 +21,10 @@ function wulingLocal(x,z){
   return [x*wulingCos-z*wulingSin,z*wulingCos+x*wulingSin];
 }
 function wulingCreek(x){return 12.29+.89*Math.sin(.154*x)+.46*Math.sin(.28*x)}
+function wulingWidth(x,s){
+  const taper=Math.max(0,Math.min(1,(Math.abs(x)-2.42)/6,(38-Math.abs(x))/6));
+  return 3.27+taper*(.58*Math.sin(.39*x+.9*s)+.31*Math.sin(.762*x-.53*s));
+}
 // Three short flights with level rests, then a turn south above the eaves.
 function wulingRidge(x,z){
   if(x<3.6)return 7.68;
@@ -54,7 +58,7 @@ function wulingBank(xx,zz,old){
     return old+max(0,cut)*(min(old,cap)-old);
   }
   if(z< -32||z>50)return old;
-  const distance=abs(z-wulingCreek(x));
+  const offset=z-wulingCreek(x),distance=abs(offset)+3.27-wulingWidth(x,Math.sign(offset));
   if(distance<5.04){
     const t=min(1,(5.04-distance)/2.67,max(0,(x+59)/12),max(0,(72-x)/5));
     return old+min(0,-1.76-old)*t*t*(3-2*t);
@@ -138,7 +142,7 @@ function fitWuling(T,units){
     unit.ctr[slot]=unit.lods[2].geometry.boundingSphere.clone().applyMatrix4(m);
   });
 }
-const wulingBridges=[[48,77,1.78,1.96],[5.75,18.8,1.065,1.62]];
+const wulingBridges=[[48,77,1.04,1.96],[5.75,18.8,.445,1.62]];
 function wulingPlanks(z,[start,end,lift]){
   const f=(z-start)/(end-start);
   return .14+4*lift*f*(1-f);
@@ -196,6 +200,8 @@ function createWulingRoute(T){
       return 7.68;
     }
     if(z<=-31.5&&z>=-47.7&&w<2.08)return w>1.73?11:wulingSteps(z);
+    if(hypot(x+12.35,z-4.225)<.406||hypot(x+10.8,z-4.74)<.77||hypot(x-13.7,z-5.731)<.58||
+       hypot(x-11.08,z-18.91)<.72||hypot(x+15.82,z-18.93)<.52)return 4;
     if(w>=38.82||z>32.12||z< -32.82)return null;
     for(const h of wulingHomes){
       if(abs(x-h.x)>14.04||abs(z-h.z)>12.3)continue;

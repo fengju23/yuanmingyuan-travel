@@ -66,6 +66,7 @@ function createWanRoute(){
   function height(xx,zz){
     let x=xx-X,z=zz-Z;
     if(x>32.15&&x<48&&z> -8&&z<28){
+      if(hypot(x-39.52,z-4.45)<.75||hypot(x-37.68,z-17.93)<.65||hypot(x-34.77,z-22.92)<.39)return 4;
       for(const row of [wanGrove,wanApricots])for(const [a,b] of row)
         if(hypot(x-a,z-b)<(row===wanGrove?.376:.169))return 4;
       for(const p of wanLane){

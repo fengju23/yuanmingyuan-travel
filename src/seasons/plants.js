@@ -296,7 +296,7 @@ function seasonsInAir(T){
 }
 
 // Split-trunk peach. The long, low flowering bough grows along local +X.
-function plantPeach(T,root,seed=121){
+function plantPeach(T,root,seed=121,bank=0){
   const rnd=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
   const vec=(x,y,z)=>new T.Vector3(x,y,z),rgb=c=>new T.Color(c);
   const {cos,sin,PI}=Math,turn=PI*2,up=vec(0,1,0);
@@ -352,7 +352,8 @@ function plantPeach(T,root,seed=121){
   }
   function blossom(p,d,r,detail){
     const [u,v]=basis(d),start=rnd()*turn;
-    const cream=rgb(0xffdee5).lerp(rgb(0xfff9ef),rnd()),blush=rgb(0xff819e).lerp(cream,rnd()*.73);
+    const cream=rgb(bank?0xffe4e2:0xffdee5).lerp(rgb(0xfff9ef),rnd());
+    const blush=rgb(bank?[0xdd6381,0xf48794,0xf9b0ba][bank%3]:0xff819e).lerp(cream,rnd()*.73);
     const fill=rgb(0xcc385d),calyx=rgb(0x843d3a),gold=rgb(0xffbd20),pollen=rgb(0xffed93);
     const o=p.clone().addScaledVector(d,r*.185),base=pink.point(p,calyx),axis=pink.point(o,fill);
     for(let k=0;k<5;k++){
@@ -401,6 +402,14 @@ function plantPeach(T,root,seed=121){
   // Paired long and short shoots keep gaps between the flower sprays.
   for(let [index,[from,knots]] of arms.entries()){
     const path=[trunk[from],...knots.map(a=>vec(...a))],east=index===0;
+    if(bank){
+      for(let j=1;j<path.length;j++){
+        const p=path[j],f=j/(path.length-1);
+        p.y+=f*(east?-.62+.23*sin(bank):.51*sin(bank*4+index*1.31));
+        p.x*=1+f*(east?.218:.158*cos(index+bank));
+        p.z+=.318*f*sin(bank*index+j*.328);
+      }
+    }
     const wide=from<7?.14:from<10?.11:.072;
     limb(path,path.map((_,i)=>wide*(1-.9*i/knots.length)),8);
     for(let j=1;j<path.length;j++){
@@ -420,7 +429,7 @@ function plantPeach(T,root,seed=121){
         const tip=add(anchor,offset(dir,len,dy));
         limb([anchor,half,tip],[.014,.01,.0036],4);
         const shootAt=k=>k<.5?anchor.clone().lerp(half,k*2):half.clone().lerp(tip,2*k-1);
-        const flowerCount=east?5:3+(rnd()<.83?1:0);
+        const flowerCount=bank?(east?6:2+Math.floor(rnd()*(bank%3+2))):east?5:3+(rnd()<.83?1:0);
         for(let f=0;f<flowerCount;f++){
           const t=(f+.15+rnd()*.77)/flowerCount;
           const a=dir+f*2.4+.43*rnd();
@@ -463,6 +472,26 @@ function plantPeach(T,root,seed=121){
     root.add(mesh);return mesh;
   }
   const trunkMesh=finish(wood,'桃干 · 卧枝');
+  // Keep the same branch sway as the blossoms. Give only the old wood
+  // shallow, broken bark ridges; fine scratches run across the shoots.
+  const rind=material.clone(),swaySource=material.onBeforeCompile;
+  rind.customProgramCacheKey=()=>'peachRind';
+  rind.onBeforeCompile=s=>{
+    swaySource(s);
+    s.uniforms.peachMap=terrainFibres;
+    s.vertexShader='varying vec3 barkP;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n barkP=position;');
+    s.fragmentShader='varying vec3 barkP;uniform sampler2D peachMap;\n'+s.fragmentShader.replace('#include <color_fragment>',`
+      #include <color_fragment>
+      vec2 trunkUV=vec2(barkP.x+.63*barkP.z-.214*barkP.y,barkP.y);
+      vec3 dark=texture2D(peachMap,trunkUV*vec2(.784,.13)).rgb;
+      vec3 fleck=texture2D(peachMap,trunkUV*vec2(.29,1.64)+dark.g*.022).rgb;
+      float aged=1.-smoothstep(.25,2.66,barkP.y);
+      float scar=smoothstep(.65,.84,fleck.g);
+      diffuseColor.rgb*=.64+.46*dark.r+.21*fleck.b+.16*dark.g;
+      diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.181,.155,.114),aged*.38+scar*.41);
+    `);
+  };
+  trunkMesh.material=rind;
   const flowers=finish(pink,'五瓣春桃'),tips=finish(shoot,'初生桃叶'),foliage=finish(leaf,'披针叶'),buds=finish(fruit,'桃花苞');
   const bark=trunkMesh.geometry.getAttribute('color'),barkOrig=bark.array.slice(),normals=trunkMesh.geometry.getAttribute('normal');
   const greens=foliage.geometry.getAttribute('color'),greenOrig=greens.array.slice();
