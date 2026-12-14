@@ -33,7 +33,10 @@ function qichunCut(x,z,y){
   const bank=y+(Math.min(y,.018)-y)*Math.max(shoulder,ramp);
   const bed=-1.72+1.75*smooth((d-2.48)/3.36);
   const surface=d<5.84?Math.min(bank,bed):bank;
-  return y+(surface-y)*blend;
+  const height=y+(surface-y)*blend;
+  // The eastern slope must stay below the landing even during the north-bank blend.
+  const apron=smooth((6.2-Math.abs(dx))/1.8)*smooth((z-629)/1.4)*smooth((640-z)/1.6);
+  return height-Math.max(0,height-.014)*apron;
 }
 function qichunMoonGround(grid){
   const b=qichunMoon;
