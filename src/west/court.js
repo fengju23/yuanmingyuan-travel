@@ -29,7 +29,7 @@ function courtBuilder(T,root){
 function zodiacCourt(T,root){
   const {add,box,ball,bar,pivot,finish,group}=courtBuilder(T,root);
   const brass=0xdbab58,jade=0x2b5652,patina=0x37665d,walnut=0x493929,ink=0x161f20,cream=0xf1d9a9;
-  const jets=[],marks=[],mouths=[];
+  const jets=[],marks=[],mouths=[],catchment={x:-34.36,y:1.79,z:0};
   const gold=(...args)=>bar(brass,...args,'rod',1);
   const metal=(x,y,z,a,b,d,c,r=0,t=0,u=0)=>ball(c,x,y,z,a,b,d,r,t,u,1);
   function line(c,r,arr){
@@ -121,7 +121,8 @@ function zodiacCourt(T,root){
     add('ring',brass,0,2.218,tip,.067,.066,.068,0,0,0,1);
     metal(0,2.218,tip-.012,.067,.061,.024,ink);
     const mark=new T.Vector3(0,2.218,tip).applyMatrix4(group.matrix);
-    jets.push({from:mark.toArray(),to:[-34.36+.92*Math.cos(a),.68,1.81*Math.sin(a)*s],arc:1.77+.51*Math.sin(a),r:.083,kind:'sign',id:i});
+    jets.push({from:mark.toArray(),to:[catchment.x+.49*Math.cos(a),catchment.y,.73*Math.sin(a)*s],
+      arc:1.49+.43*Math.sin(a),r:.083,kind:'sign',id:i});
     mouths.push({x,z,yaw});
     const light=new T.Sprite(new T.SpriteMaterial({map:TCanvasBloom(T),color:0xffbb55,transparent:true,depthWrite:false,blending:T.AdditiveBlending}));
     light.position.copy(mark).add(new T.Vector3(0,.46,0));light.scale.setScalar(2.43);root.add(light);marks.push(light);
@@ -129,6 +130,21 @@ function zodiacCourt(T,root){
   const tex=new T.CanvasTexture(canvas);tex.colorSpace=T.SRGBColorSpace;
   const mat=new T.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false});
   stamp.children.forEach(mesh=>mesh.material=mat);
+  // 图50池心花盆状集水盆。十二兽按时辰向同一盆内聚水。
+  pivot(catchment.x,.68,catchment.z);
+  add('oct',0xb79b78,0,.13,0,.81,.25,.81);
+  add('oct',cream,0,.32,0,.59,.18,.59);
+  add('tapered',cream,0,.65,0,.47,.58,.47,0,0,Math.PI);
+  add('ring',brass,0,.87,0,.51,.51,.51,Math.PI/2,0,0,1);
+  add('oct',0xb79b78,0,.96,0,1.27,.2,1.27);
+  add('oct',cream,0,1.055,0,1.43,.13,1.43);
+  for(let j=0;j<12;j++){
+    const q=j*Math.PI/6;
+    add('leaf',j%2?cream:0xe4cda8,.96*Math.cos(q),1.11,.96*Math.sin(q),
+      .54,.105,.33,0,-q,0);
+  }
+  add('oct',jade,0,1.105,0,1.13,.025,1.13,0,0,0,2);
+  add('ring',brass,0,1.12,0,1.34,1.34,1.34,Math.PI/2,0,0,1);
   finish();
   const {mouth,basin,spill}=haiyanSpring;
   jets.push({from:mouth,to:basin,arc:.28,r:.126,kind:'shell'});
@@ -270,3 +286,4 @@ function westernTerrace(T,root,hall){
     glow.instanceMatrix.needsUpdate=true;
   };
 }
+
