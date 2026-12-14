@@ -79,6 +79,8 @@ function buildQianhu(T,banks,boat,ridge){
   let seed=3317;
   const rand=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
   const banksMesh=batch(),lamps=batch(),lotus=batch();
+  // Local planting coordinates are relative to the north landing on BOTH axes.
+  const bankHeight=(x,z)=>mt.land(root.position.x+x,root.position.z+z);
   function beacon(x,y,z,k){
     const stonePart=(c,h,w,t)=>banksMesh.box(c,x,y+h*k,z,w*k,t*k,w*k);
     stonePart(grey,.064,.65,.128);stonePart(pale,.165,.56,.075);
@@ -121,7 +123,7 @@ function buildQianhu(T,banks,boat,ridge){
           banksMesh.box(pale,X+s*(w-.094),.112,z,.19,.146,.497);
         }else if(d<length-1.5){
           if(abs(d-9)<1.1||sin(.58*d+s*2.7)<-.53)continue;
-          const x=cx+s*(2.04+rand()*.52),y0=Math.max(mt.land(x,z+130),y-.36);
+          const x=cx+s*(2.04+rand()*.52),y0=Math.max(bankHeight(x,z),y-.36);
           banksMesh.add(rock,[0x817e6d,0x9a967c,0x999781,0x646b5d][j%4],x,y0-.07,z,
             .28+.27*rand(),.26+rand()*.46,.33+rand()*.21,turn(rand()*3,up));
           const tuft=rand()>.32?0x637333:0x465936;
@@ -136,7 +138,7 @@ function buildQianhu(T,banks,boat,ridge){
     for(const [dx,d,k] of [[3.62,12,1.43],[-3.82,16.8,1.31],[-4.01,6.68,.91],[4.45,21.83,.87]]){
       for(let j=0;j<8;j++){
         const x=X+dx+rand()-.5,z=Z(d)+rand()*2-1;
-        const y=mt.land(x,z+130),size=k*(.45+.55*rand());
+        const y=bankHeight(x,z),size=k*(.45+.55*rand());
         banksMesh.add(rock,[0x716f65,0x8e8a79,0x64665c,0x78786f][j%4],x,y+size*.16,z,.58*size,size*rand()+.34,.69*size,turn(rand()*3,up));
         banksMesh.add(rock,0x63703f,x+.29,y+size*.16,z+.31,.54*size,.28*size,.46*size);
       }
@@ -152,14 +154,9 @@ function buildQianhu(T,banks,boat,ridge){
         banksMesh.add(ball,stone,x,.991,z,.12,.137,.12);
       }
       for(const y of [.36,.698])banksMesh.box(pale,X+s*2.43,y,Z(2.725),.113,.096,4.98);
-      for(let j=0;j<28;j++){
-        const x=X+s*(3.1+rand()*10.6),z=Z(3.6+rand()*3.45);
-        const h=mt.land(x,z+130),k=.3+rand()*.63;
-        if(h>-.98)banksMesh.add(rock,j%2?0x8a887b:0x6d7463,x,h-.016,z,k,k*(.43+rand()),k*.84,turn(j,up));
-      }
       for(let j=0;j<41;j++){
         const x=X+s*(3.36+rand()*10),z=Z(1.8-rand()*6.1),w=.148+rand()*.273;
-        if(mt.land(x,z+130)>-.73)continue;
+        if(bankHeight(x,z)>-.73)continue;
         lotus.add(tube,[0x3e755a,0x5c8a51,0x66864f,0x789153][j%4],x,-.629+rand()*.032,z,w,.024,w*.84,turn(j,up));
         if(j%6)continue;
         const h=rand()*.24-.3;
@@ -173,7 +170,7 @@ function buildQianhu(T,banks,boat,ridge){
       }
     }
   }
-  banksMesh.finish(root);lamps.finish(root,glow);lotus.finish(flowers);
+  root.userData.bankMirror=true;banksMesh.finish(root).userData.riverside=true;lamps.finish(root,glow);lotus.finish(flowers);
   const wake=new T.Group();ferry.add(wake);
   const ripple=new T.MeshBasicMaterial({color:0xd1f7dd,transparent:true,depthWrite:false,side:T.DoubleSide});
   const ring=new T.RingGeometry(.978,1,52);

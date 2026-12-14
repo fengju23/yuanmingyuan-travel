@@ -37,7 +37,7 @@ function riverWorkshop(T,seed){
   return {V,C,rand,radial,batch};
 }
 
-function bankWillows(T,parent,locations,seed){
+function bankWillows(T,parent,locations,seed,land=()=>0){
   const {V,C,rand,radial,batch}=riverWorkshop(T,seed);
   const {PI,sin,cos,sqrt,max,min}=Math,tau=PI*2,wind={value:0};
   const bark=batch(),wands=batch(),leaves=batch();
@@ -95,8 +95,8 @@ function bankWillows(T,parent,locations,seed){
     }
   }
   for(const [x,z,size,face] of locations){
-    const lean=.86+rand()*.29;
-    const local=(a,y,b)=>V(x+size*(a*lean*cos(face)-b*sin(face)),size*y,z+size*(a*lean*sin(face)+b*cos(face)));
+    const lean=.86+rand()*.29,ground=land(x,z);
+    const local=(a,y,b)=>V(x+size*(a*lean*cos(face)-b*sin(face)),ground+size*y,z+size*(a*lean*sin(face)+b*cos(face)));
     const base=local(.03,.12,0),fork=local(.77,1.63,.12),elbow=local(1.46,2.33,-.05);
     limb([local(-.11,-.34,0),base,local(.17,.59,.09),local(.63,1.06,.08),fork,elbow,
       local(1.73,2.89,-.14),local(1.65,3.35,.14),local(2,3.91,.27)],.389*size,.139*size,15);

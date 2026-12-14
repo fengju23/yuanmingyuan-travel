@@ -323,7 +323,7 @@ function buildQinzheng(T,X,Z,image){
   }
   // Frame the successive doorways with alternating trees, low planting and
   // pierced weathered stones. No flat backdrops along the walking route.
-  const ring=new T.TorusGeometry(1,.347,7,15);
+  const stones=scholarStone(T,root);
   const peaches=[];
   function bed(x,z,k,scholar){
     const y=.062;
@@ -332,14 +332,7 @@ function buildQinzheng(T,X,Z,image){
     b.add(tube,pale,x,y+.277,z,2.68*k,.108,1.92*k);
     b.add(tube,0x596746,x,y+.343,z,2.43*k,.044,1.734*k);
     if(scholar){
-      const p=V(x,.35,z);
-      for(const [a,h,w,d,r] of [[-.23,1.08,.71,.95,-.26],[.41,2.25,.51,.76,.57],[-.49,3.03,.433,.542,-.733]]){
-        b.add(ring,0x747d74,x+a*k,p.y+h*k,z,w*k,d*k,.746*k,rot(r));
-      }
-      for(let i=0;i<27;i++){
-        const u=i/27;
-        b.add(rock,i%2?0x889086:0x67736f,x+(.451*sin(u*10)-.26)*k,p.y+u*3.8*k,z-.18*k,k*(.127+rand()*.248),k*.44,k*(.17+.18*rand()),rot(u*3));
-      }
+      stones.place(x,z,.345,k,.91*x+.27*z);
     }else{
       const g=new T.Group();g.position.set(x,.39,z);g.rotation.y=x*.12;
       g.scale.setScalar(.78*k);root.add(g);
@@ -363,6 +356,7 @@ function buildQinzheng(T,X,Z,image){
     bed(s*13.58,-51.22,.93,false);
     for(const t of both)lantern(1.87*s,2.774,55+3.356*t);
   }
+  stones.finish();
   b.finish(root);lit.finish(root,glow);leaves.finish(root,leafMat);petals.finish(blooms);
   const update=(x,z,season,night,state)=>{
     rooms.forEach(({g,mark},i)=>{

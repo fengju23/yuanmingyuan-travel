@@ -618,7 +618,7 @@ function re(j,W,me,le,xe){let Me=(me-6)*i/24,Se=Math.sin(Me),G=o(-.17,.15,Se),oe
       ruTrees(d,c);
       tianTrees(d,c);
       huayueTrees(d);
-      clearWestBanks(d);
+      clearGardenBanks(d);
       fitBitong(Mr,v);
       fitXing(Mr,v);
       fitTan(Mr,v);

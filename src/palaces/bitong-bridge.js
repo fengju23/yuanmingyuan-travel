@@ -1,12 +1,15 @@
 // The crossing keeps a clear central span in the existing channel.
 function tongBridgeLevel(z){
-  const i=Math.max(0,Math.min(59,Math.floor((z-30.5)/.4)));
-  return .175+1.76*Math.sin(Math.PI*i/59);
+  // A shallow rise at the landings and a long, level middle like the
+  // flat bridge mentioned in the verse. Both planks and feet use this level.
+  const u=Math.max(0,Math.min(1,(z-30.7)/4.8,(54.3-z)/4.8));
+  return .175+.265*u*u*(3-2*u);
 }
 function buildTongBridge(T,root){
   const {gate,edge,hall}=tongCourt,{PI,sin,cos}=Math;
   const {V,up,tube,ball,wood,red,dark,gold,stone,pale,grey,green,batch,glow}=gardenCraft(T);
-  const b=batch(),lamps=batch(),deck=batch(),ash=0x536166,tile=0x3b4849;
+  let b=batch();
+  const lamps=batch(),deck=batch(),ash=0x536166,tile=0x3b4849;
   const X=gate.x,Z=gate.z,amber=0xb97639,umber=0x874526;
   const post=(x,y,z,r,h,c)=>b.add(tube,c,x,y+h/2,z,r,h,r);
   function lantern(x,y,z){
@@ -42,16 +45,29 @@ function buildTongBridge(T,root){
       }
     }
   }
-  // Trestles and diagonal knees stay beside the banks.
+  // Paired longitudinal timbers between the supports. End grain on the
+  // projecting cross beams and a dark wet zone around each pile.
+  for(const s of [-1,1]){
+    b.box(0x5c3826,X+s*1.17,.095,42.5,.229,.14,14);
+    for(let j=0;j<12;j++){
+      const z=31.5+j*2,y=tongBridgeLevel(z);
+      b.box(0x66422a,X+s*1.509,y-.163,z,.38,.113,.173);
+    }
+  }
   for(const z of [31.5,35.5,38.5,46.5,49.5,53.5]){
     const y=tongBridgeLevel(z)-.284;
     b.box(dark,X,y-.099,z,3.19,.218,.252);
     for(const s of [-1,1]){
       const x=X+s*1.162;
       post(x,-2.2,z,.144,y+2.18,wood);
+      post(x,-.918,z,.153,.452,0x433529);
+      b.box(0x8a5931,x,y-.251,z,.433,.129,.362);
       for(const dir of [-1,1])b.rod(wood,V(x,y-.983,z),V(x,tongBridgeLevel(z+dir*1.21)-.258,z+dir*1.21),.088);
     }
   }
+  const beam=b.finish(root);beam.castShadow=true;beam.userData.riverside=true;
+  root.userData.bankMirror=true;
+  b=batch();
   function path(x,z,w,d,y=.087,along=true){
     b.box(grey,x,y-.128,z,w,.213,d);
     const count=Math.ceil((along?d:w)/.721),step=(along?d:w)/count;
@@ -135,6 +151,7 @@ function buildTongBridge(T,root){
   }
   b.finish(root).castShadow=true;lamps.finish(root,glow);
   const boards=deck.finish(root),paint=boards.geometry.attributes.color,tints=paint.array.slice();
+  boards.userData.riverside=true;
   let last=-1;
   return (season,night)=>{
     glow.emissiveIntensity=.127+night*.87;

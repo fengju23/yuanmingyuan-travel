@@ -31,7 +31,7 @@ function tianFrontHeight(x,z){
 }
 
 function buildTianFront(T,root){
-  const {V,up,ball,tube,rock,grey,pale,stone,batch}=gardenCraft(T);
+  const {V,up,ball,tube,grey,pale,stone,batch}=gardenCraft(T);
   const {PI,sin,cos}=Math,p=tianPool,b=batch(),leaves=batch(),blooms=batch();
   // Offset the side walk from the old willow and preserve the through-route.
   for(let i=0;i<28;i++){
@@ -55,6 +55,31 @@ function buildTianFront(T,root){
       }
     }
   }
+  // Cover the open joints below the stone treads, keep the bridge
+  // profile low and let water show between the two piers.
+  for(const s of [-1,1]){
+    for(let i=0;i<19;i++){
+      const z=21.37+i*.54,y=bridgeTop(z);
+      b.rod(0x8b897a,V(1.13*s,y-.19,z),V(1.13*s,bridgeTop(z+.54)-.19,z+.54),.092);
+    }
+    for(let i=2;i<=18;i+=4){
+      const z=21.37+i*.54,y=bridgeTop(z),x=1.167*s;
+      b.box(stone,x,y+.089,z,.236,.168,.224);
+      b.box(pale,x,y+.182,z,.254,.045,.24);
+      if(i===18)continue;
+      const next=bridgeTop(z+2.16);
+      for(const j of [1,2,3]){
+        const f=j*.25;
+        b.box(0xb9b39b,x,y*(1-f)+next*f+.524,z+2.16*f,.07,.392,.077);
+      }
+    }
+  }
+  for(const z of [24.61,28.39]){
+    const y=bridgeTop(z);
+    b.box(grey,0,.176,z,2.36,.35,.37);
+    b.box(stone,0,y-.214,z,2.52,.119,.49);
+  }
+  const rim=gardenWaterline(T,root,517),{rand}=riverWorkshop(T,1985);
   const v=[p.x,.173,p.z],ix=[],N=132;
   function edge(a){
     const r=tianRim(a);
@@ -67,8 +92,14 @@ function buildTianFront(T,root){
     const len=A.distanceTo(B);
     const rot=new T.Quaternion().setFromAxisAngle(up,Math.atan2(A.z-B.z,B.x-A.x));
     const x=(A.x+B.x)/2,z=(A.z+B.z)/2;
-    b.box(0x897e69,x,.085,z,len+.048,.262,.29,rot);
-    b.add(rock,i%4?0xa39d89:0x85887b,x,.198+.057*sin(i*3),z,len*.763+.088,.137+.055*cos(3*i),.26+.075*cos(i),rot);
+    b.box(0x736e56,x,.062,z,len+.048,.214,.32,rot);
+    const pocket=.5+.28*sin(t*5)+.22*sin(t*9+.72);
+    const azimuth=Math.atan2(B.z-A.z,B.x-A.x);
+    rim.ledge(x,z,-.082,len*.77+.11,.23+.19*rand(),.298+.21*pocket+.101*rand(),azimuth);
+    if(pocket>.61){
+      rim.ledge(x-.32*cos(t),z-.26*sin(t),-.026,.26+.41*rand(),.22,.244+.09*rand(),azimuth+.39);
+      if(rand()>.35)rim.sedge(x-.13*cos(t),z-.18*sin(t),.138,.31+.62*rand());
+    }
   }
   const surface=new T.BufferGeometry();surface.setAttribute('position',new T.Float32BufferAttribute(v,3));
   surface.setIndex(ix);surface.computeVertexNormals();
@@ -100,17 +131,16 @@ function buildTianFront(T,root){
   const island=new T.Group();island.position.set(-10.8,.376,26.43);
   island.scale.set(1.06,1.22,1.04);root.add(island);
   const pine=buildTianPine(T,island);
-  b.add(rock,0x747761,-10.8,.244,26.43,2.34,.34,1.08);
-  for(let i=0;i<15;i++){
-    const a=i*2*PI/15;
-    b.add(rock,i%3?0x858875:0x747867,-10.8+2.02*cos(a),.31+.059*sin(7*a),26.43+.807*sin(a),.53,.235,.395);
+  rim.ledge(-10.8,26.43,-.21,2.36,1.18,.714,-.08);
+  for(let i=0;i<19;i++){
+    const a=i*2*PI/19,x=-10.8+1.94*cos(a),z=26.43+.807*sin(a);
+    rim.ledge(x,z,-.08,.53,.39,.46+.26*rand(),a+.95);
+    if(i%4===1)rim.sedge(x,z,.19,.43+.37*rand());
   }
-  for(const [x,z,k] of [[-20.5,23.86,.92],[-5.61,28.77,.68],[3.18,25.56,.81],[-14.64,22.98,.54]]){
-    for(const [a,y,c,w,h,d] of [[0,.38,0,.64,.42,.42],[-.29,.69,0,.23,.613,.317],
-      [.207,.71,.048,.204,.52,.243],[.063,1.105,-.08,.512,.191,.241],[-.076,1.38,0,.24,.389,.237]]){
-      b.add(rock,y>1?0x898b82:0x6d7973,x+a*k,y*k+.13,z+c*k,w*k,h*k,d*k);
-    }
+  for(const [x,z,k] of [[-20.5,23.86,1.45],[-5.61,28.77,1.04],[3.18,25.56,1.33],[-14.64,22.98,.91]]){
+    rim.group(x,z,k,x*.38);
   }
+  const updateRim=rim.finish();
   for(let i=0;i<146;i++){
     const a=i*2.398,r=(.692+.164*cos(i*1.47)+.077*sin(i*3.21))*tianRim(a);
     const x=p.x+p.w*r*cos(a),z=p.z+p.d*r*sin(a);
@@ -134,6 +164,7 @@ function buildTianFront(T,root){
   let last=-1;
   return (time,season,night)=>{
     pine(time,season,night);flow.value=time;
+    updateRim(Math.hypot(we.x+533.32,we.z+68.83),season,time);
     if(last!==season){
       frozen.value=season===3?1:0;
       water.material.color.setHex([0x498783,0x397e76,0x658780,0xb4d3d9][season]);

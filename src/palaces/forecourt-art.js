@@ -331,6 +331,7 @@ function shapeMainGate(T,units,scene){
 // Follow the existing channel vertices instead of drawing a straight strip
 // across the bridge approaches. Bridge geometry still occludes the water.
 function forecourtWater(T,root,district){
+  forecourtStonework(T,root);
   const {position:p,color:c}=district.lods[0].geometry.attributes;
   const points=[],uv=[],faces=[];
   for(let i=0;i<p.count;i++){
@@ -366,4 +367,47 @@ function forecourtWater(T,root,district){
   return (time,night,season)=>{
     uniforms.t.value=time;uniforms.sun.value=1-night*.84;uniforms.ice.value=season===3?1:0;
   };
+}
+
+// The three bridge railings already exist in the district mesh. Follow the
+// original post lines and the slight offset between the middle and side spans.
+function forecourtStonework(T,root){
+  const {batch,V}=gardenCraft(T),mould=batch(),{box,rod}=mould;
+  const warm=0xcec5ae,edge=0xe1dac9,shadow=0xaba490;
+  // The two side bridges have different widths and are staggered along
+  // the channel. Values are the centres of the existing balustrade panels.
+  const rows=[[-7.4106,16.7837],[-5.21,16.7837],[-2.4092,16.5408],
+    [2.4092,16.5408],[5.161,16.213],[7.9895,16.213]];
+  for(const [x,start] of rows){
+    const step=1.4532;
+    for(let i=0;i<7;i++){
+      const z=start+i*step;
+      box(warm,x,.41,z,.245,.144,.251);
+      box(edge,x,.484,z,.268,.037,.267);
+      box(shadow,x,1.147,z,.214,.036,.216);
+      box(edge,x,1.17,z,.245,.034,.245);
+      box(warm,x,1.268,z,.224,.035,.223);
+      if(i===6)continue;
+      const v=z+step*.5;
+      box(shadow,x,.618,v,.151,.028,step-.18);
+      box(edge,x,.643,v,.172,.033,step-.195);
+      box(edge,x,.943,v,.176,.042,step-.192);
+      box(warm,x,1.069,v,.155,.066,step-.182);
+      for(const s of [-1,1]){
+        // Only shallow mouldings. No assumed insignia or inscriptions.
+        const a=x+s*.068;
+        for(const dir of [-1,1]){
+          const z0=v+.539*dir;
+          box(edge,a,.791,z0,.023,.15,.024);
+          box(edge,a,.791+.081*dir,v,.024,.021,1.068);
+          for(const sign of [-1,1]){
+            const y=.791+sign*.075;
+            rod(warm,V(a,y,z0-.062*dir),V(a,y-.06*sign,z0),.016);
+          }
+        }
+      }
+    }
+  }
+  const relief=mould.finish(root);relief.name='御河 · 栏板线脚';
+  relief.castShadow=true;
 }

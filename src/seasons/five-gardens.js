@@ -25,9 +25,11 @@ function westPlanting(){
   ];
 }
 
+function gardenPlanting(){return [...eastPlanting(),...westPlanting()]}
+
 // Replace only individually identified instances, in the original forest coordinate system.
-function clearWestBanks(forest){
-  for(const {site:{X,Z,a=0},remove} of westPlanting()){
+function clearGardenBanks(forest){
+  for(const {site:{X,Z,a=0},remove} of gardenPlanting()){
     const c=Math.cos(a),s=Math.sin(a);
     for(const [kind,spots] of Object.entries(remove)){
       const list=forest[kind];
@@ -39,11 +41,12 @@ function clearWestBanks(forest){
   }
 }
 
-function westGardens(T){
-  const sites=westPlanting().map(plan=>{
+function gardenBanks(T){
+  const sites=gardenPlanting().map(plan=>{
     const {X,Z,a=0}=plan.site,c=Math.cos(a),s=Math.sin(a);
     const land=(x,z)=>mt.land(X+c*x+s*z,Z+c*z-s*x);
     const obstacles=[];
+    for(const [x,z,h] of plan.elms||[])obstacles.push([x,z,.38*h]);
     for(const [x,z,h] of plan.pines)obstacles.push([x,z,.34*h]);
     for(const [x,z,h] of plan.willows||[])obstacles.push([x,z,.42*h]);
     for(const [x,z,h] of plan.peaks||[])obstacles.push([x,z,.29*h]);
@@ -62,30 +65,47 @@ function westGardens(T){
   function build(entry){
     const {plan,land}=entry,{site:{X,Z,a=0},focus}=plan;
     const root=new T.Group(),seed=1987+focus;
-    root.rotation.y=a;root.position.set(X,0,Z);root.name='西岸 · 松石';root.userData.bankMirror=true;
+    root.rotation.y=a;root.position.set(X,0,Z);root.name=plan.name||'西岸 · 松石';root.userData.bankMirror=true;
     entry.root=root;an.add(root);
     const edge=gardenWaterline(T,root,seed);
     const {rand}=riverWorkshop(T,seed);
     for(const row of plan.peaks||[])edge.group(...row);
     // Sample the sloping terrain on both sides of each inlet. Stop at the
     // first wet cell, so opposite banks cannot be joined across a channel.
-    for(const [lo,hi,centre,sign,gap] of plan.banks||[]){
+    for(const [i,line] of (plan.shores||[]).entries())edge.along(line,i<2?-1:1);
+    for(const [lo,hi,centre,sign,gap,axis=0,range=17] of plan.banks||[]){
       let line=[];
       function flush(){
-        if(line.length>1)edge.along(line,sign,x=>Math.abs(x)<gap||
+        if(line.length>1)edge.along(line,sign,x=>Math.abs(x-axis)<gap||
           plan.site===skySite&&(Math.abs(x)<9.2||Math.abs(x)>21));
         line=[];
       }
       for(let x=lo;x<=hi;x+=.8){
-        let z=centre-17*sign;
-        while((z-centre)*sign<17&&land(x,z)>-.56)z+=.4*sign;
-        if((z-centre)*sign>=17||land(x,z-.4*sign)<=-.56){flush();continue}
+        let z=centre-range*sign;
+        while((z-centre)*sign<range&&land(x,z)>-.56)z+=.4*sign;
+        if((z-centre)*sign>=range||land(x,z-.4*sign)<=-.56){flush();continue}
         if(line.length&&Math.abs(line[line.length-1][1]-z)>2.3)flush();
         line.push([x,z-.2*sign]);
       }
       flush();
     }
-    for(const [x,z,h,a] of plan.pines){
+    if(plan.paved){
+      const craft=gardenCraft(T),pits=craft.batch();
+      for(const [x,z,h] of [...plan.pines,...plan.elms]){
+        const r=.89*h;
+        for(const a of [-1,1]){
+          pits.box(0xa9a394,x+a*r,.081,z,.157,.206,r*2+.15);
+          pits.box(0x999486,x,.081,z+a*r,r*2-.16,.206,.157);
+        }
+        pits.box(0x66613a,x,.039,z,r*2,.075,r*2);
+        for(let j=0;j<18;j++){
+          const a=j*2.4;
+          edge.sedge(x+.62*r*Math.cos(a),z+.62*r*Math.sin(a),.04,.18+.29*rand());
+        }
+        edge.ledge(x+.57*r,z+.39*r,-.089,.233,.194,.247,.48);
+      }
+      pits.finish(root).name='树池 · 素石条边';
+    }else for(const [x,z,h,a] of plan.pines){
       for(let j=0;j<14;j++){
         const b=a+.92*Math.sin(j*2.4),d=(.51+rand()*2.48)*h;
         const u=x+d*Math.cos(b),v=z+d*Math.sin(b),y=land(u,v);
@@ -94,7 +114,8 @@ function westGardens(T){
       }
     }
     const paint=[edge.finish(),westPines(T,root,plan.pines,land,seed)];
-    if(plan.willows)paint.push(bankWillows(T,root,plan.willows,seed+51));
+    if(plan.elms)paint.push(oldBankTrees(T,root,plan.elms,land,seed+16));
+    if(plan.willows)paint.push(bankWillows(T,root,plan.willows,seed+51,land));
     if(plan.hill)paint.push(xingOrchard(T,root,gardenCraft(T),plan.hill,land));
     entry.update=d=>{for(const show of paint)show(d,garden.season.value,Kt)};
   }
@@ -110,13 +131,10 @@ function westGardens(T){
   return {blocked,frame};
 }
 
-// Open crooked leaders, long side boughs and short upright fans of needles.
-// Coarse fans carry the silhouette while the fine tips are culled at a distance.
-function westPines(T,root,trees,land,seed){
-  const {V,C,radial,batch,rand}=riverWorkshop(T,seed*7);
-  const {sin,cos,PI}=Math,whole=2*PI;
-  const bark=batch(),sprays=batch(),tips=batch(),wind={value:0};
-  const barkBase=C(0x563d32),lichen=C(0x827956),dark=C(0x193e32),sun=C(0x708945);
+// A tapering stem shared by broadleaf trees and pines.
+function gardenBranch(work,bark){
+  const {V,C,rand}=work,{sin,cos}=Math,whole=2*Math.PI;
+  const barkBase=C(0x563d32),lichen=C(0x827956);
   function limb(path,width,end,n=7){
     let last,normal=V(1,0,0);
     const ridges=Array.from({length:n},()=>.67+rand()*.65);
@@ -136,6 +154,16 @@ function westPines(T,root,trees,land,seed){
       last=ring;
     }
   }
+  return limb;
+}
+
+// Open crooked leaders, long side boughs and short upright fans of needles.
+// Coarse fans carry the silhouette while the fine tips are culled at a distance.
+function westPines(T,root,trees,land,seed){
+  const work=riverWorkshop(T,seed*7),{V,C,radial,batch,rand}=work;
+  const {sin,cos,PI}=Math,whole=2*PI;
+  const bark=batch(),sprays=batch(),tips=batch(),wind={value:0};
+  const limb=gardenBranch(work,bark),dark=C(0x193e32),sun=C(0x708945);
   function fan(p,a,r,shade){
     const col=dark.clone().lerp(sun,.12+rand()*.36);
     for(let i=0;i<12;i++){
