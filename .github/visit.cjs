@@ -63,29 +63,29 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(464.1,630.5);
-    const hall=await walk("d",472.5);
-    assert(Math.abs(hall[1]-1.12)<.11);
-    const exit=await walk("d",482.8);
+    await place(473.76,624.2);
+    const hall=await walk("w",616.8);
+    assert(Math.abs(hall[1]-.68)<.11);
+    const exit=await walk("s",622.8);
     await page.keyboard.up("Shift");
     assert(exit[1]<.15);
-    console.log("PASS Windows Chrome: rear annex west stair to east stair");
+    console.log("PASS Windows Chrome: Wenshu octagon and south stair");
     for(const [name,...coords] of [
-      ["rear",470,4,613,474,3.5,637],
-      ["over",466,36,620,474,0,636],
       ["map",473.76,108,651,473.76,0,637],
-      ["east",487,4,625,476,3,631],
-      ["west",462,3.5,627,469,2.5,630.5],
-      ["inside",473.76,3,636,473.76,3,629],
-      ["pass",466,2.8,630.5,480,2.8,630.5],
-      ["tie",482,9,625,475,7,631]
+      ["pavilion",482,4.2,626,473.76,4.8,615.45],
+      ["front",473.76,2.6,627,473.76,4.1,615.45],
+      ["inside",473.76,2.2,617.6,474,4,612.13],
+      ["rear",462,5,605,473,4.6,615],
+      ["tiers",481,10,621,474,6.8,615],
+      ["plan",473.76,53,615.55,473.76,0,615.45],
+      ["court",490,17,596,474,3,617]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: rear annex west stair to east stair, return to title");
+    console.log("PASS: Wenshu octagon and south stair, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;
