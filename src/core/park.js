@@ -16,6 +16,8 @@ const qichunEntry={x:699.36,z:722.08,screen:10.02,halfWidth:11.4,side:14.24,clea
 const qichunMoon={x:696.54,z:645.2,span:7.5,width:2.56,west:670,east:734,north:629,south:695};
 // 既有两院轴线相差2.82。两头各留直段，在中间缓收，保留7/107原位置。
 const moonSouth={start:qichunMoon.z+qichunMoon.span,end:692.16,half:2.53};
+// 94/0 院坪。暂保留挡在中路的 7/107，依两侧净空布置绕行路。
+const entryWalk={half:1.6,turn:696.48};
 function moonRoadX(z){
   const t=Math.min(1,Math.max(0,(z-moonSouth.start-4)/(moonSouth.end-moonSouth.start-8)));
   return qichunMoon.x+(qichunEntry.x-qichunMoon.x)*t*t*(3-2*t);
@@ -253,6 +255,10 @@ function qichunEntryHeight(x,z){
   if(dx>8.3&&dx<24.5&&Math.abs(dz)<.47&&Math.abs(dx-gate.side)>=gate.clear)return 3.42;
   if(dz>-.74&&dz<.34&&Math.abs(Math.abs(dx-gate.side)-1.53)<.21)return 3.86;
   if(Math.abs(dx-gate.side)<=gate.clear&&Math.abs(dz)<=1.255)return .082;
+  if(z>=moonSouth.end&&dz< -1.255){
+    if(z<entryWalk.turn&&dx<=gate.side+entryWalk.half)return .061;
+    if(Math.abs(dx-gate.side)<=entryWalk.half)return .061;
+  }
   if(dz>=6.92&&dz<=10.92&&dx<=16.2)return .061;
   if(dz>1.255&&dz<6.92&&Math.abs(dx-gate.side)<=1.8)return .061;
   return null;
@@ -329,6 +335,24 @@ function buildQichunEntry(T,scene){
   }
   flagstones(0,8.92,32.4,4,36,6);
   for(const s of [-1,1])flagstones(s*gate.side,4.0875,3.6,5.665,4,9);
+  // 院内夹道在北墙外横向收合，中央留口接月河南路。
+  const half=entryWalk.half,outer=gate.side+half;
+  const top=moonSouth.end-gate.z,turn=entryWalk.turn-gate.z;
+  const run=-1.255-turn,middle=(turn+top)/2;
+  flagstones(0,middle,2*outer,turn-top,44,6);
+  for(const s of [-1,1]){
+    const x=s*gate.side;
+    flagstones(x,turn+run/2,2*half,run,4,35);
+    for(const f of [-1,1]){
+      for(let j=0;j<14;j++){
+        path.box(0x968f84,x+f*(half-.078),.058,turn+(j+.5)*run/14,.156,.02,run/14-.018);
+      }
+    }
+    const len=outer-moonSouth.half;
+    path.box(0x968f84,s*(outer-len/2),.058,top+.078,len,.02,.156);
+    path.box(0x968f84,s*(outer-.078),.058,middle+.078,.156,.02,turn-top-.156);
+    path.box(0x968f84,s*(gate.side-half)/2,.058,turn-.078,gate.side-half,.02,.156);
+  }
   path.finish();
 }
 

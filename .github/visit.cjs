@@ -33,7 +33,7 @@ const assert = require("node:assert/strict");
     const mark="queueMicrotask(() => a_()";
     assert.equal(src.split(mark).length,2);
     fs.writeFileSync("dist/qa.html",src.replace(mark,`
-      window.place=()=>df(697.95,693.3,0);
+      window.place=([x,z])=>df(x,z,0);
       window.stateGate=()=>[we.x,we.y,we.z,mt.land(696.54,645.2),mt.ground(696.54,645.2),mt.land(696.54,653),mt.land(696.54,637.5)];
       window.viewGate=(x,y,z,u,v,w)=>{
         Kn.position.set(x,y,z);Kn.lookAt(u,v,w);Kn.updateMatrixWorld();
@@ -42,41 +42,54 @@ const assert = require("node:assert/strict");
       };
     `+mark));
     await start("qa.html");
-    await page.evaluate(()=>window.place());
-    const origin=await page.evaluate(()=>window.stateGate());
-    console.log("Crossing start",JSON.stringify(origin));
-    assert(Math.abs(origin[0]-697.95)<.01&&origin[2]>692.16&&Number.isFinite(origin[1]));
-    await page.keyboard.down("Shift");await page.keyboard.down("w");
-    try {
-      await page.waitForFunction(()=>window.stateGate()[2]<653,undefined,{timeout:168000});
-      const mid=await page.evaluate(()=>window.stateGate());
-      assert(mid[2]>639&&Math.abs(mid[0]-697.95)<.1&&mid[1]>=0);
-      console.log("Crossing middle",JSON.stringify(mid));
-      await page.waitForFunction(()=>window.stateGate()[2]<637,undefined,{timeout:90000});
+    const state=()=>page.evaluate(()=>window.stateGate().slice(0,3));
+    const place=async(x,z)=>{
+      await page.evaluate(c=>window.place(c),[x,z]);
+      console.log("Crossing start",JSON.stringify(await state()));
+      await page.keyboard.down("Shift");
+    };
+    const walk=async(k,t)=>{
+      await page.keyboard.down(k);
+      try{
+        await page.waitForFunction(([k,t])=>{
+          const [x,y,z]=window.stateGate();
+          return k==="w"?z<t:k==="s"?z>t:k==="a"?x<t:x>t;
+        },[k,t],{timeout:145000});
+      }finally{
+        await page.keyboard.up(k);
+        console.log("Crossing "+k,JSON.stringify(await state()));
+      }
+      const p=await state();
+      assert(p.every(Number.isFinite));
+      return p;
+    };
+    for(const side of [-1,1]){
+      const x=699.36+side*14.24;
+      await place(x,726);
+      const turn=await walk("w",695.1);
+      assert(Math.abs(turn[0]-x)<.3&&turn[2]>692.16);
+      await walk(side>0?"a":"d",699.36+side*.72);
+      const end=await walk("w",689.8);
+      await page.keyboard.up("Shift");
+      assert(Math.abs(end[0]-699.36)<2.45&&end[2]<690);
     }
-    finally {
-      await page.keyboard.up("w");await page.keyboard.up("Shift");
-      console.log("Crossing end",JSON.stringify(await page.evaluate(()=>window.stateGate())));
-    }
-    const dest=await page.evaluate(()=>window.stateGate());
-    assert(Math.abs(dest[0]-697.95)<.1&&dest[2]<637&&Number.isFinite(dest[1]));
-    console.log("PASS Windows Chrome: traverse south approach from outer court and cross to north bank");
+    console.log("PASS Windows Chrome: both side gates round the hall to the river approach");
     for(const [name,...coords] of [
       ["site",699.36,116,747.08,699.36,0,682.08],
-      ["axis",664.36,22,671.08,699.36,0,669.08],
-      ["back",696.54,5.2,632,696.54,1,657],
-      ["top",700,54,679,698,0,673],
-      ["north",696.54,3,651,699,1,688],
-      ["south",699.36,3,694,697,1,660],
-      ["middle",700,2,673,696,0.1,660],
-      ["outer",699.36,15,681,699.36,2,708]
+      ["outer",699.36,15,681,699.36,2,708],
+      ["top",699.36,51,713,699.36,0,709],
+      ["west",685.12,2.1,723.6,685.12,1,701],
+      ["east",713.6,3,714,713.6,1,699],
+      ["turn",683.7,3,694.32,702,1,694.32],
+      ["front",699.36,9,739,699.36,2,720],
+      ["gate",699.36,2,727,699.36,1,709]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: south approach, outer court and north bank, return to title");
+    console.log("PASS: both side gates round the hall to the river approach, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;
