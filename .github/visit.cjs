@@ -63,31 +63,26 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(501.22,605.2);
-    const edge=await walk("w",593.8);
-    assert(Math.abs(edge[1]-.072)<.02);
+    await place(473.76,587.2);
+    const end=await walk("w",565.5);
     await page.keyboard.up("Shift");
-    await place(473.76,593.2);
-    const exit=await walk("w",581.3);
-    await page.keyboard.up("Shift");
-    assert(exit[2]<581.5);
-    console.log("PASS Windows Chrome: rear court lane and north gate");
+    assert(end[2]<566&&Math.abs(end[0]-473.76)<.25);
+    console.log("PASS Windows Chrome: temple north hills");
     for(const [name,...coords] of [
-      ["gate",473.76,2.1,593.4,473.76,1,585],
-      ["lane",458,3.5,593,489,1,593],
-      ["path",501.22,3,606,501.22,1,591],
-      ["top",473.76,43,596.2,473.76,0,596],
-      ["corner",502,6,604,491,4,599],
+      ["gate",473.76,2.1,589,473.76,1,575],
       ["north",473.76,78,584,473.76,0,568],
       ["river",473.76,14,588,473.76,0,552],
-      ["map",473.76,108,651,473.76,0,637]
+      ["bank",481,4,539,479,1,573],
+      ["west",445,9,567,473,1.5,568],
+      ["pass",474,2,578,483,1,558],
+      ["map",483,115,569,483,0,545]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: rear court lane and north gate, return to title");
+    console.log("PASS: temple north hills, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;

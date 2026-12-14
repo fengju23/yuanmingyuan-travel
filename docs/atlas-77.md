@@ -974,3 +974,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49419599116)通过。启动入园，沿 Z605.05 按键分走两侧夹道，西至 X446.11、东至501.39。核 west、east、plan、corner。join 机位在楼内，外山面有细缝待收口，返回首页。
 
+### 绮春园 · 正觉寺北门内分路接后楼两翼
+
+乾隆三十八年建寺后至咸丰十年前。据[园方盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)及[北门通园记载](https://www.yuanmingyuanpark.cn/ymyyj/yj005/201012/t20101223_229313.html)，对照[前版 back、corner](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49419599116)和[原北门内草带](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49405851118)，自门槛接至院坪，向东西分行绕顺山殿，接回最上楼南阶。北院门和楼院关系有据，具体路形、石材及宽度按游戏通行推定。同步合拢顺山殿两端山墙上缘细缝。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49420187566)通过。启动入园，按键分走东夹道及北门出园，核 gate、lane、path、top、corner，返回首页。
+
