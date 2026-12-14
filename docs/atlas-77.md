@@ -660,3 +660,11 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49350685633)通过。进入海晏堂、开合水钟、起停、返回首页。首版实机近景见青色檐线穿过弧形饰面，外移收边后复测。另查背立面两端、檐上近景、南北庭院与西面。
 
+### 图51、53 两楼之间的连廊
+
+[发掘简报](https://wwj.beijing.gov.cn/bjww/resource/cms/article/362762/659344/2018100814164098875.pdf#page=94)确认西侧十一间楼与工字形蓄水楼以廊道连接。乾隆时期[北面](https://commons.wikimedia.org/wiki/File:圆明园铜版画册-9.jpg)及[南面](https://commons.wikimedia.org/wiki/File:圆明园铜版画册-10.jpg)可见上层栏杆转折、向蓄水楼方向抬升，下层有拱券、瓶花纹样与门扇。
+
+将原低矮短廊接到上层中门前，局部平台高 6.18，向东收窄，至蓄水楼一端升至 6.36 游戏单位。两翼伸出范围、踏步、券数及门扇安放均按近景间距推定。廊内与上层未开放，地面可从南北两侧走到闭门前。两楼间距仍待平面图校正。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49351952789)通过。进入海晏堂、操作水钟、起停、返回首页。复核南北庭院、两侧斜视、廊下及平台上方机位。
+
