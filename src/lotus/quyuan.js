@@ -899,6 +899,7 @@ function fitEastTerrace39(T,units,scene){
   deck.position.set(t.x,0,t.z);
   deck.receiveShadow=true;
   scene.add(deck);
+  fitEastTiles39(T,units,scene,unit,39);
   t.ready=true;
 }
 
@@ -907,9 +908,9 @@ function fitEastTerrace39(T,units,scene){
 function plantEastBank39(forest,land){
   if(!eastTerrace39.ready)return;
   const clusters=[
-    ['pine',-309.8,-50.2,1.8,.76,.85],
+    ['pine',-308.8,-46.9,1.8,.68,.78],
     ['pine',-307.3,-62.4,4.3,.92,1.04],
-    ['pine',-313.1,-45.3,.3,.59,.67],
+    ['pine',-314.7,-43.8,.3,.59,.67],
     ['elm',-277.8,-56.3,2.2,1.14,1.26],
     ['elm',-272.6,-52.1,.7,.94,1.03],
     ['elm',-277.2,-46.8,5.2,.82,.91],
@@ -927,4 +928,54 @@ function plantEastBank39(forest,land){
     if(y<=-.65||!forest[kind])continue;
     forest[kind].push([x,-z,y-.11,angle,width,height]);
   }
+}
+
+// 只调整东亭这一处实例。原模型按索引前缀分远中近三档，前两档漏掉屋心和宝顶。
+function fitEastTiles39(T,units,scene,source,slot){
+  const g=source.lods[2].geometry, pos=g.attributes.position;
+  const color=g.attributes.color.clone(), shade=new T.Color();
+  const tiles=new Map([
+    [0x1f5d54,0x535452], // 瓦垄间的底面
+    [0x3b7e70,0x79796d], // 瓦垄和脊
+    [0x245c50,0x54493a], // 檐下
+    [0x90291f,0x855332], // 柱和檐口
+    [0x571c18,0x53382a],
+    [0xb34028,0xa07848],
+    [0xdfa148,0xc09757]
+  ]);
+  const byte=c=>Math.round(255*Math.sqrt(c));
+  const crown=new Uint8Array(pos.count);
+  for(let i=0;i<pos.count;i++){
+    const rgb=(byte(color.getX(i))<<16)|(byte(color.getY(i))<<8)|byte(color.getZ(i));
+    // 在本地坐标中筛出顶层连续瓦面及金属件，不复制近景逐条瓦垄。
+    if((rgb===0x1f5d54&&pos.getY(i)>8.1)||(rgb===0xdfa148&&pos.getY(i)>9.2))crown[i]=1;
+    if(!tiles.has(rgb))continue;
+    shade.setHex(tiles.get(rgb));
+    color.setXYZ(i,shade.r,shade.g,shade.b);
+  }
+  const full=g.index.array, counts=[];
+  const lods=source.lods.map((original,level)=>{
+    const geometry=new T.BufferGeometry(), stop=source.counts[level];
+    geometry.attributes={...g.attributes,color};
+    geometry.boundingSphere=g.boundingSphere;
+    if(level===2)geometry.setIndex(g.index);
+    else{
+      const indices=Array.from(full.subarray(0,stop));
+      for(let j=stop;j<full.length;j+=3){
+        const a=full[j],b=full[j+1],c=full[j+2];
+        if(crown[a]||crown[b]||crown[c])indices.push(a,b,c);
+      }
+      geometry.setIndex(indices);
+    }
+    counts.push(geometry.index.count);
+    const mesh=new T.InstancedMesh(geometry,original.material,1);
+    mesh.name='曲院风荷｜东亭灰瓦重檐';
+    mesh.instanceMatrix.setUsage(T.DynamicDrawUsage);
+    mesh.frustumCulled=false;mesh.visible=false;
+    mesh.receiveShadow=true;mesh.castShadow=level>0;
+    scene.add(mesh);
+    return mesh;
+  });
+  (source.retired??=new Set()).add(slot);
+  units.push({lods,counts,ctr:[source.ctr[slot]],ms:source.ms.slice(16*slot,16*slot+16),num:1,tree:false});
 }
