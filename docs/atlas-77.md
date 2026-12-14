@@ -569,3 +569,13 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 [从桥头看原植点](../gallery/quyuan39-west.jpg) · [同一机位调整后](../gallery/quyuan39-west-pines.jpg) · [从水面斜看西岸](../gallery/quyuan39-west-shore.jpg)
 
 [Windows Chrome 验收记录](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49321295642)。首页进入曲院、开合舆图、返回首页均正常。测试角色由西向东穿坊上桥，抵达 X = −402.12，再折返至 X = −419.35，Z 始终为 −56.4。牌额从桥头可见，正南水面视角仍有松冠掩映。
+
+## 海晏堂西面
+
+### 折岸与十二兽座
+
+[图50《海晏堂西面》](https://commons.wikimedia.org/wiki/File:圆明园铜版画册-8.jpg)中，双阶之间的两排石座沿直岸向前展开，转角后收成前弧。两篇资料分别用[菱形](https://www.thepaper.cn/newsDetail_forward_1750908)与[椭圆形](https://www.thepaper.cn/newsDetail_forward_25106980)概括池形。本次按画面可见的折线和弧段取形，池宽、岸长、曲率均按游戏现有双阶间距估算，尚无实测平面校准。
+
+由堂前向西，北列牛、兔、蛇、羊、鸡、猪，南列鼠、虎、龙、马、猴、狗。两列各六座相连，兽首向池内，水钟仍按子至亥索引。水面、池沿、兽座与通行判断共用轮廓。沿双阶内、中、外三条线共抽查 1,206 个位置，均未触及池界。
+
+[Windows Chrome 验收记录](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49325737529)。从首页进入水法寻踪，打开并关闭水钟，起步登阶、中途停步后返回首页。另由测试机位拍摄西面、俯视、壁泉和生肖近景，截图随验收任务暂存五天。

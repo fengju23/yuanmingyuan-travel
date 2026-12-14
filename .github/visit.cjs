@@ -50,7 +50,7 @@ const assert = require("node:assert/strict");
       ["west",-56,7.8,0,-22,5.45,0],
       ["plan",-39,32,0,-31,0,0],
       ["stone",-35,4.9,3,-20.5,3,0],
-      ["animals",-36,4.2,-.7,-27,2,-8]
+      ["shell",-28.75,4.4,-1.74,-22,2.49,0]
     ]){
       const img=await page.evaluate(c=>window.viewCourt(...c),coords);
       assert(img.length>15000);
