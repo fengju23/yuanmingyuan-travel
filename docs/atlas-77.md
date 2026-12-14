@@ -968,3 +968,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49418972274)通过。启动入园，从 Z608.4 进下层至 Z601.42、高0.83，退回至 Z607.75、高0.04，核 front、oblique、roof、rear、plan、map，返回首页。
 
+### 绮春园 · 最上楼东西各补三间顺山殿
+
+乾隆三十八年建寺后至咸丰十年前。据[园方盛时平面图及文字](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)和[《成府村志》相关记述](https://www.yuanmingyuanpark.cn/ymyyj/yj005/201012/t20101223_229313.html)，楼两侧各三间。与[前版 plan、back](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49418972274)对比，沿后缘接低檐，两座殿的南阶退于楼前阶，将原占位两松移到北院。屋面、开口、退进量、树位均推定。保留配殿和回廊，未定转角房形式。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49419599116)通过。启动入园，沿 Z605.05 按键分走两侧夹道，西至 X446.11、东至501.39。核 west、east、plan、corner。join 机位在楼内，外山面有细缝待收口，返回首页。
+
