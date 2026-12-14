@@ -796,3 +796,11 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49381660278)通过。启动游园，定位至南岸，首次步行跨桥等待超时，复测按住 Shift 往返过桥（Z约636.50、653.88，桥面中心高0.605、河床−1.72、南北接岸均约0.02），返回首页。查桥面、河弯、迎晖殿院门和三处旧机位。东岸背景坡坎偏陡，西湾衔接偏窄，下一轮修顺。
 
+### 绮春园 · 月河东坡和西湾接口
+
+沿用嘉庆十四年以后[二宫门前的月河](https://www.yuanmingyuanpark.cn/ymyyj/yj020/201012/t20101226_229505.html)定位。对照[前轮 Windows 实景](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49381660278)中 bank、back 和 river，原河床限高越过岸肩，东侧出现直坎。只在河床范围内压低标高，扩大坡脚过渡带，弯头向东回收。西湾接口的南缘放宽，北缘小幅调整，保留旧水湾和桥心。同步地形、行走网格和植被根高。
+
+坡面变化和岸线宽度按现有游戏地形推定，未接通东面的另一片水面。史料尚不足以确认东西两端的水口形式。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49382930975)通过。启动、入园、按键往返过桥并回到首页，查东坡四条断面、两岸、河弯和俯视。
+
