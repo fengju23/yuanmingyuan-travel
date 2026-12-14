@@ -45,7 +45,6 @@ const assert = require("node:assert/strict");
     const state=()=>page.evaluate(()=>window.stateGate().slice(0,3));
     const place=async(x,z)=>{
       await page.evaluate(c=>window.place(c),[x,z]);
-      await page.waitForTimeout(3200);assert.deepEqual(errors,[]);
       console.log("Crossing start",JSON.stringify(await state()));
       await page.keyboard.down("Shift");
     };
@@ -64,28 +63,31 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(473.76,698.2);
-    const p=await walk("w",687.9);
-    const end=await walk("w",677);
-    await page.keyboard.up("Shift");
-    assert(p[1]>.66&&p[1]<1&&end[1]<.2&&end[2]<678);
-    console.log("PASS Windows Chrome: enter the three bay temple gate from outside and cross both arches");
+    for(const side of [-1,1]){
+      const x=473.76+side*13.2;
+      await place(x,694.4);
+      const p=await walk("w",689.95);
+      const q=await walk("w",683.85);
+      await page.keyboard.up("Shift");
+      assert(Math.abs(q[0]-x)<.25&&p[1]<.16&&q[2]<684.2);
+    }
+    console.log("PASS Windows Chrome: temple splayed walls and both side door walks");
     for(const [name,...coords] of [
-      ["facade",473.76,3.1,702.4,473.76,3.5,686],
-      ["inside",473.76,3.2,673,473.76,2,688],
-      ["side",488.5,5.2,695.7,474,3.7,687],
-      ["close",476.8,1.97,697,473.76,3.1,690.5],
+      ["pan",473.76,6,709,473.76,2.6,688],
+      ["east",486.96,2,696,486.96,1.8,687],
+      ["west",460.56,2,696,460.56,1.8,687],
+      ["wing",484,3.4,695,483.2,1.8,688.5],
+      ["tile",457,8,693,466,2.2,688],
       ["front",473.76,36,699,473.76,0,677],
       ["court",460,9,664,473.76,2,680],
-      ["axis",473.76,3.2,691,473.76,1.6,678],
-      ["back",473.76,2.2,587,473.76,2,602]
+      ["look",464,3.8,680,461,1.4,690]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: enter the three bay temple gate from outside and cross both arches, return to title");
+    console.log("PASS: temple splayed walls and both side door walks, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;

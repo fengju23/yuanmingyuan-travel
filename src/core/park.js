@@ -477,9 +477,6 @@ function buildTempleGate(T,scene,units){
     // 原额四体字形未核，石额留素面。
     box(grey,0,4.784,z+side*.3,2.42,.415,.146);
     box(stone,0,4.784,z+side*.384,2.3,.328,.062);
-    box(red,side*8.86,1.665,2.10,3.34,3.34,.78);
-    box(grey,side*8.86,.313,2.10,3.34,.64,.87);
-    box(0x434c4e,side*8.86,3.17,2.10,3.42,.26,1.21);
   }
   box(0x632b20,0,5.215,0,14.79,.38,8.77);
   box(0x414749,0,9.713,0,11.62,.32,.352);
@@ -489,6 +486,58 @@ function buildTempleGate(T,scene,units){
   g.setAttribute('color',new T.Float32BufferAttribute(colors,3));g.computeVertexNormals();
   const arches=new T.Mesh(g,new T.MeshStandardMaterial({side:T.DoubleSide,vertexColors:true,roughness:.9}));
   arches.castShadow=arches.receiveShadow=true;root.add(arches);finish();
+}
+// 沿97/0原墙第二对壁柱收边。八字墙从山门外侧向南展开，角门正对寺内。
+const templeWing={inner:7.30,outer:11.36,z:.28,wall:2.10,door:13.20};
+function buildTempleWings(T,scene,unit){
+  const w=templeWing,root=new T.Group();
+  root.name='正觉寺 · 八字墙与左右角门';
+  root.position.set(zhengTemple.x,0,zhengTemple.south);scene.add(root);
+  const {box,bar,pivot,finish}=courtBuilder(T,root);
+  const a=unit.lods[0].geometry.attributes.position;
+  // 仅收短南墙靠山门一节，连同原墙端的壁柱一起退至角门外侧。
+  for(let i=0;i<a.count;i++){
+    const x=a.getX(i)*unit.ms[0],z=a.getZ(i)*unit.ms[10]+unit.ms[14];
+    if(Math.abs(Math.abs(x)-10.46)<.49&&Math.abs(z-689.295)<.72){
+      a.setX(i,(x+Math.sign(x)*4.03)/unit.ms[0]);
+    }
+  }
+  a.needsUpdate=true;
+  const red=0x9b392a,wood=0x753024,stone=0xb5ac9c,tile=0x444c4e;
+  const dx=w.outer-w.inner,dz=w.wall-w.z,len=Math.hypot(dx,dz);
+  for(const s of [-1,1]){
+    pivot(s*(w.inner+w.outer)/2,0,(w.z+w.wall)/2,-s*Math.atan2(dz,dx));
+    box(0x888174,0,.324,0,len+.24,.66,.83);
+    box(stone,0,.676,0,len+.26,.113,.87);
+    box(red,0,1.867,0,len+.22,2.27,.7);
+    box(wood,0,3.025,0,len+.29,.122,.85);
+    for(const f of [-1,1]){
+      box(tile,0,3.214,f*.307,len+.39,.115,.69,f*.418);
+      for(const y of [.953,2.74])box(0xad5340,0,y,f*.36,len-.44,.062,.052);
+      for(const k of [-1,1])box(0xad5340,k*(len/2-.22),1.848,f*.36,.064,1.845,.052);
+      for(let j=-10;j<=10;j++)bar(0x5f6767,.046,[j*.226,3.396,0],[j*.226,3.129,f*.63]);
+    }
+    box(tile,0,3.412,0,len+.49,.149,.225);
+    pivot(s*w.door,0,w.wall);
+    box(red,-s*1.542,1.532,0,.97,3.04,.76);
+    for(const f of [-1,1]){
+      box(stone,f*1.177,.333,0,.405,.56,1.08);
+      box(wood,f*1.178,1.688,0,.315,2.59,.91);
+      box(red,f*.976,1.385,-.47,.11,2.56,1.026);
+      for(const y of [.36,1.37,2.41])box(wood,f*.899,y,-.47,.05,.069,1.02);
+      box(tile,0,3.372,f*.421,3.676,.136,.997,f*.503);
+      for(let j=-8;j<=8;j++)bar(0x636965,.05,[j*.21,3.681,0],[j*.21,3.201,f*.87]);
+    }
+    box(wood,0,2.843,0,3.118,.338,1.046);
+    box(0x2a554e,0,3.1,0,3.346,.18,1.211);
+    for(let i=0;i<4;i++)box(wood,0,3.232+i*.092,0,3.21,.097,1.35-.316*i);
+    box(tile,0,3.704,0,3.83,.173,.23);
+    box(stone,0,.04,0,2.492,.116,1.988);
+    for(const f of [-1,1])for(let j=0;j<6;j++){
+      for(let k=-1;k<=1;k++)box((j+k)%2?0xb9af9e:0xb0a997,k*.768,.016,f*(1.258+.53*j),.754,.097,.516);
+    }
+  }
+  finish();
 }
 function openZhengNorth(T,scene,unit){
   const gate=zhengTemple,source=unit.lods[0],geo=source.geometry;
@@ -533,8 +582,18 @@ function openZhengNorth(T,scene,unit){
 function qichunEntryHeight(x,z){
   const rear=Math.abs(z-zhengTemple.north),offset=Math.abs(x-zhengTemple.x);
   const fromGate=z-zhengTemple.south;
+  if(offset>=templeWing.inner&&offset<14.55&&Math.abs(fromGate-templeWing.wall)<4.19){
+    const w=templeWing,dist=Math.abs(offset-w.door),d=fromGate-w.wall;
+    const t=Math.min(1,(offset-w.inner)/(w.outer-w.inner));
+    if(offset<=w.door-1&&Math.abs(fromGate-w.z-t*(w.wall-w.z))<.46)return 3.14;
+    if(dist<1.38&&Math.abs(d)<.995){
+      if(dist>.87&&d<.61)return 2.76;
+      return .098;
+    }
+    if(dist<1.15)return .065;
+    if(Math.abs(d)<.61&&offset>w.outer)return 0;
+  }
   if(offset<10.47&&Math.abs(fromGate)<5.35){
-    if(offset>=7.2&&Math.abs(fromGate-2.10)<.44)return 3.3;
     if(offset>6.77&&offset<7.32&&Math.abs(fromGate)<4.15)return 5.16;
     if(offset>1.37&&offset<7.32&&Math.abs(Math.abs(fromGate)-4.12)<.34)return 5.16;
     if(offset<10.19)return .80;
@@ -1365,6 +1424,7 @@ function re(j,W,me,le,xe){let Me=(me-6)*i/24,Se=Math.sin(Me),G=o(-.17,.15,Se),oe
       buildYingWalk(Mr,s);
       openYingCorners(Mr,s,v[96]);
       openZhengNorth(Mr,s,v[97]);
+      buildTempleWings(Mr,s,v[97]);
       for(const tree of d.pine||[]){
         if(Math.abs(tree[0]-473.76)<.05&&Math.abs(tree[1]+700.30)<.05){
           tree[0]=465.3;tree[1]=-705.6;tree[2]=c(tree[0],-tree[1]);
