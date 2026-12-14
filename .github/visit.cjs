@@ -54,10 +54,10 @@ const assert = require("node:assert/strict");
       ["west",-56,7.8,0,-22,5.45,0],
       ["north",35,7,-28,35,4.2,0],
       ["south",35,6.2,28,35,4.2,0],
-      ["nw",30,7,-26,18,7.8,-12],
-      ["se",30,7,26,18,7.8,12],
-      ["link",21.5,3.45,-10,20,3.38,-4],
-      ["deck",21,16,9,20,5,0]
+      ["foot",29,1.68,-9,25,1,-6.2],
+      ["middle",35,2,10,35,1.86,4.7],
+      ["door",25,2,11.5,25,1.86,6.2],
+      ["end",3,7.6,48,3,7,23]
     ]){
       const img=await page.evaluate(c=>window.viewCourt(...c),coords);
       assert(img.length>15000);
@@ -65,7 +65,7 @@ const assert = require("node:assert/strict");
     }
     await home();
     assert.deepEqual(errors,[]);
-    console.log("PASS: west, north and south courts, rear hall and gallery at street and deck levels, return to title");
+    console.log("PASS: west, both courts, foundation, middle and side doors, hall end, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;

@@ -724,18 +724,44 @@ function buildHaiyan(T,root){
     for(const [offset,count,depth] of blocks){
       const mid=tankX+offset*bay,width=count*bay;
       box(mid,3.01,0,width,5.78,2*depth,edge);
-      for(const [y,h,over,c] of [[.32,.38,.17,shade],[.57,.12,.21,white],
+      for(const [y,h,over,c] of [[.32,.38,.17,ash],[.57,.12,.21,shade],
         [5.61,.15,.12,stone],[5.82,.21,.24,white],[6.01,.13,.19,shade],
         [6.19,.14,.26,stone]])box(mid,y,0,width+over,h,2*depth+over,c);
       for(const s of sides){
         const face=(x,y,d=0)=>v(x,y,s*(depth+d));
         const tile=(x,y,d,w,h,t,c)=>box(x,y,s*(depth+d),w,h,t,c);
+        // 发掘简报图十九至二十三。台基石分层，外缘留半米散水，门阶压住铺砖。
+        const slate=0x888b86,cap=0xb1b2a8;
+        tile(mid,.192,.141,width,.12,.282,slate);
+        tile(mid,.349,.101,width,.198,.202,0x666d70);
+        for(let j=0;j<count;j++){
+          const u=mid-width/2+(j+.5)*bay;
+          tile(u,.35,.109,bay-.017,.19,.215,slate);
+          tile(u,.527,.138,bay-.012,.164,.276,cap);
+        }
+        const bricks=Math.round(width/.21),pitch=width/bricks;
+        tile(mid,.135,.534,width,.022,.50,0x555d60);
+        for(let j=0;j<bricks;j++){
+          tile(mid-width/2+(j+.5)*pitch,.147,.489,pitch-.011,.022,.407,j%3?0x858b8c:0x919797);
+        }
+        for(let j=0;j<bricks;j+=2){
+          const n=min(2,bricks-j);
+          tile(mid-width/2+(j+n/2)*pitch,.149,.742,pitch*n-.009,.026,.084,slate);
+        }
         tile(mid,6.64,0,width,.81,.22,stone);
         tile(mid,7.05,0,width+.13,.117,.35,white);
         for(let j=0;j<=count;j++){
           const x=mid-width/2+j*bay;
           tile(x,3.1,.082,.214,5,.21,stone);
-          for(const y of [.74,5.28,5.48,6.62])tile(x,y,.14,.32,y===6.62?.77:.16,.26,white);
+          for(const y of [5.28,5.48,6.62])tile(x,y,.14,.32,y===6.62?.77:.16,.26,white);
+          // Square foot and stepped half-profile. Return the corner stones into the side walls.
+          const end=j===0||j===count;
+          const inset=end?(j===0?1:-1):0;
+          for(const [y,h,w,d,c] of [[.69,.16,.834,.21,slate],[.794,.048,.70,.20,cap],
+            [.841,.046,.62,.19,slate],[.892,.056,.49,.17,cap],[.93,.02,.43,.16,slate]]){
+            tile(x+inset*(w/2-.126),y,d/2,w,h,d,c);
+            if(end)tile(x-inset*.055,y,-w/2+.03,.141,h,w,c);
+          }
           part('urn',stone,x,7.1,s*depth,.285,.305,.285);
         }
         for(let j=0;j<count;j++){
@@ -744,15 +770,19 @@ function buildHaiyan(T,root){
           for(const f of sides)curve(10,t=>face(x+.62*cos(t*PI),6.62+f*.202*sin(t*PI),.155),.036,white);
           bead(x,6.62,s*(depth+.17),.118,.126,.07,amber);
           if(x===mid){
-            // Closed double doors with fanlights.
-            tile(x,1.77,.045,1.39,2.36,.14,teal);
+            // 门址2、5是非实用门。保留图上的门形，退入墙面，不装门环。
+            const blind=offset===0;
+            tile(x,1.77,.045,1.39,2.36,.14,blind?0x566e68:teal);
+            tile(x,.584,.325,1.82,.107,.65,cap);
             for(const f of sides){
-              tile(x+f*.75,1.77,.145,.136,2.44,.245,white);
+              tile(x+f*.75,1.8,.145,.174,2.34,.245,stone);
+              tile(x+f*.75,.748,.165,.236,.22,.3,cap);
+              for(let k=0;k<3;k++)tile(x+f*.75,2.833+k*.086,.176,.24+.049*k,.086,.271+k*.034,white);
               for(const y of [1.17,2.19]){
-                tile(x+f*.34,y,.13,.574,.83,.062,brass);
-                tile(x+f*.34,y,.176,.485,.739,.042,teal);
+                tile(x+f*.34,y,.13,.574,.83,.062,blind?ash:brass);
+                tile(x+f*.34,y,.176,.485,.739,.042,blind?0x62756b:teal);
               }
-              bead(x+f*.098,1.66,s*(depth+.22),.062,.08,.057,amber);
+              if(!blind)bead(x+f*.098,1.66,s*(depth+.22),.062,.08,.057,amber);
             }
             for(let k=0;k<12;k++){
               const fan=q=>face(x+.695*cos(q*PI/12),2.94+.695*sin(q*PI/12),.127);
@@ -762,7 +792,7 @@ function buildHaiyan(T,root){
             }
             curve(20,t=>face(x+.754*cos(PI*t),2.94+.754*sin(PI*t),.158),.091,white);
             tile(x,2.949,.174,1.68,.125,.214,stone);
-            for(let k=0;k<3;k++)tile(x,.198+k*.15,.49-k*.128,1.83,.157,.96-k*.256,stone);
+            for(let k=0;k<3;k++)tile(x,.198+k*.145,.49-k*.095,1.83,.157,.96-k*.19,cap);
             continue;
           }
           tile(x,2.24,.065,.99,2.65,.183,white);
