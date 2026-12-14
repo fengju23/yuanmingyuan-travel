@@ -139,8 +139,54 @@ function buildMoonBridge(T,scene){
   }
   finish();
 }
+// 96/0 的两段南墙各退到第二根壁柱，保留门侧原柱和原院坪。
+const yingCorner={offset:7.77,z:627.58,clear:1.11};
+function openYingCorners(T,scene,unit){
+  const a=unit.lods[0].geometry.attributes.position;
+  const scale=unit.ms[0],center=unit.ms[14],gate=yingCorner;
+  const cuts=[];
+  for(let i=0;i<a.count;i++){
+    const dx=a.getX(i)*scale,dz=a.getZ(i)*unit.ms[10]+center-gate.z;
+    if(Math.abs(Math.abs(dx)-6.05)<.012&&Math.abs(dz)<.49)cuts.push(i);
+  }
+  if(!cuts.length)return;
+  for(const i of cuts)a.setX(i,Math.sign(a.getX(i))*9.43/scale);
+  a.needsUpdate=true;
+  const root=new T.Group();
+  root.name='绮春园 · 二宫门角门';scene.add(root);
+  const {box,bar,ball,pivot,finish}=courtBuilder(T,root);
+  const red=0x943b2e,beam=0x673227,stone=0xc5b9a4,tile=0x42454a,cap=0x616568;
+  for(const s of [-1,1]){
+    pivot(qichunMoon.x+s*gate.offset,0,gate.z);
+    box(stone,0,.066,0,2.76,.136,2.37);
+    box(0xafa799,0,.107,1.34,2.9,.078,.34);
+    for(const f of [-1,1]){
+      box(0xafa193,f*1.298,.268,0,.371,.442,1.18);
+      box(red,f*1.298,1.523,0,.336,2.11,.805);
+      box(beam,f*1.166,1.501,0,.107,2.36,.682);
+      box(red,f*1.183,1.36,-.508,.103,2.411,1.036);
+      for(let j=0;j<4;j++){
+        box(beam,f*1.12,.324+j*.681,-.508,.045,.068,1.002);
+        for(const k of [-1,1])ball(0xb59152,f*1.092,.324+j*.681,-.508+k*.325,.028,.042,.042);
+      }
+      box(0x245446,0,2.817,f*.436,3.41,.137,.174);
+      box(tile,0,3.123,f*.467,3.901,.136,1.065,f*.471);
+      for(let j=-9;j<=9;j++)bar(cap,.045,[j*.203,3.425,0],[j*.203,2.958,f*.959]);
+    }
+    box(red,0,2.625,0,3.372,.211,.871);
+    box(0x27544d,0,2.94,0,3.563,.154,1.117);
+    for(let j=0;j<5;j++)box(0x884134,0,3.039+.072*j,0,3.227,.081,1.306-.256*j);
+    box(cap,0,3.456,0,4.068,.142,.208);
+  }
+  finish();
+}
 function qichunEntryHeight(x,z){
   const b=qichunMoon;
+  const gap=Math.abs(Math.abs(x-b.x)-yingCorner.offset),dzGate=z-yingCorner.z;
+  if(gap<1.53&&Math.abs(dzGate)<1.19){
+    if(gap>=yingCorner.clear&&dzGate<.55&&dzGate> -1.03)return 2.65;
+    if(gap<yingCorner.clear)return .134;
+  }
   if(z>=moonApron.start&&z<moonApron.end&&Math.abs(x-b.x)<=apronHalf(z))return .065;
   if(Math.abs(z-b.z)<=b.span&&Math.abs(x-b.x)<b.width+.12){
     return moonBridgeLevel(z-b.z)+(Math.abs(x-b.x)>b.width-.13 ? .21 : 0);
@@ -843,6 +889,7 @@ function re(j,W,me,le,xe){let Me=(me-6)*i/24,Se=Math.sin(Me),G=o(-.17,.15,Se),oe
       qichunMoonTrees(d,c);
       buildMoonBridge(Mr,s);
       buildMoonApron(Mr,s);
+      openYingCorners(Mr,s,v[96]);
       // 门前中线留出望向影壁的空隙，保留原松并按东坡地面重新落根。
       for(const tree of d.pine||[]){
         if(Math.abs(tree[0]-qichunEntry.x)<.05&&Math.abs(tree[1]+741.66)<.05){
