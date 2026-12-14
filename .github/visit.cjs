@@ -43,20 +43,34 @@ const assert = require("node:assert/strict");
     const mark = "queueMicrotask(() => a_()";
     assert.equal(src.split(mark).length,2);
     fs.writeFileSync("dist/qa.html",src.replace(mark,`
-      window.viewCourt=(x,y,z,u,v,w)=>{
+      window.viewCourt=(x,y,z,u,v,w,px=-46,pz=0,old=false)=>{
+        const saved=we.clone();
+        we.set(738.84+px,.12,-733.2+pz);
         Kn.position.set(738.84+x,y,-733.2+z);Kn.lookAt(738.84+u,v,-733.2+w);Kn.updateMatrixWorld();
-        mt.update(Kn,Kt,0,Fn);di.render(an,Kn);
+        mt.update(Kn,Kt,0,Fn);
+        const hall=an.getObjectByName("海晏堂 · 十二时泉");
+        const legacy=()=>an.children.some(m=>m.name==="海晏堂 · 庭园与花坛"&&m.visible);
+        if(old){hall.visible=false;if(!legacy())throw Error("missing legacy hall");}
+        else {
+          west.frame(.03);
+          if(!hall.visible||legacy())throw Error("missing or duplicate hall");
+          if(west.near()!==1&&west.where()===1)throw Error("clock outside court");
+        }
+        di.render(an,Kn);
+        we.copy(saved);
         return di.domElement.toDataURL('image/jpeg',.94);
       };
     `+mark));
     await visit("qa.html");
     for(const [name,...coords] of [
       ["west",-56,7.8,0,-22,5.45,0],
-      ["panel",-30,6.4,0,-20,5.3,0],
-      ["front",-27,1.9,0,-22.8,1.96,0],
-      ["angle",-25.5,2.07,3.1,-23.1,2.12,0],
-      ["shell",-28,3.6,0,-22,2.8,0],
-      ["lip",-26,5.4,2.7,-22.7,2.4,0]
+      ["old",-90,27,0,0,5,0,-84,0,true],
+      ["far",-90,27,0,0,5,0,-84],
+      ["near",-90,27,0,0,5,0,-82],
+      ["prior",0,62,-94,0,1,0,0,-84,true],
+      ["north",0,62,-94,0,1,0,0,-84],
+      ["east",64,22,-7,0,5,0,61],
+      ["back",-30,6.4,0,-20,5.3,0]
     ]){
       const img=await page.evaluate(c=>window.viewCourt(...c),coords);
       assert(img.length>15000);
@@ -64,7 +78,7 @@ const assert = require("node:assert/strict");
     }
     await home();
     assert.deepEqual(errors,[]);
-    console.log("PASS: west, screen, lower flutes, shell relief, bowl and lip, return to title");
+    console.log("PASS: old and revised west and north, east boundary, return to near, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;

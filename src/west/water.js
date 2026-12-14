@@ -142,7 +142,7 @@ function imperialJets(T,root,jets,pools){
     di.setRenderTarget(prev);di.setClearColor(clear,opacity);di.shadowMap.autoUpdate=shadow;
     di.clippingPlanes=prior;water.forEach(o=>o.visible=true);
   }
-  return (t,delta,night,enable,show=0)=>{
+  return (t,delta,night,enable,show=0,distant=false)=>{
     uniforms.clock.value=t;uniforms.night.value=night;uniforms.lightShow.value=show;
     uniforms.pixel.value=di.domElement.height;
     let hits=0;
@@ -158,7 +158,8 @@ function imperialJets(T,root,jets,pools){
       }
     }
     rings.count=hits;rings.instanceMatrix.needsUpdate=true;attribs.bend.needsUpdate=true;
-    reflect(t);
+    if(distant)uniforms.seeMirror.value=0;
+    else reflect(t);
   };
 }
 
@@ -175,7 +176,8 @@ function fountainWorld(T){
     [x,z]=xy(1);if(Math.abs(x)<55&&Math.abs(z)<38)return 1;
     [x,z]=xy(2);return Math.abs(x)<35.5&&Math.abs(z)<45?2:-1;
   };
-  let hai,grand,volume=0;
+  let hai,grand,volume=0,haiyanLods=[];
+  function trackHaiyan(lods){haiyanLods=lods}
   function mount(id){
     const root=new T.Group();root.position.set(places[id][0],0,places[id][1]);
     root.name=id===1?'海晏堂 · 十二时泉':'远瀛观 · 大水法';an.add(root);
@@ -237,8 +239,22 @@ function fountainWorld(T){
   const confined=()=>covered(we.x,we.z)||where()===0||where()===2&&we.y>.6||where()===1&&we.y>.55;
   function frame(dt,sign,all,streams,hour,concert){
     const id=near(),k=garden.season.value,n=Math.max(0,Math.min(1,.53-Math.sin((gn-6)*Math.PI/12)*3.55));
-    if(id===1&&!hai||id===2&&!grand)mount(id);
-    if(hai)hai.root.visible=id===1;
+    // Unit 84 still determines visibility outside the courtyard. Render the same
+    // hall, reservoir and pool there without changing the active walk or puzzle.
+    const distant=id!==1&&haiyanLods.some(mesh=>mesh.visible);
+    if(distant)for(const mesh of haiyanLods)mesh.visible=false;
+    if((id===1||distant)&&!hai)mount(1);
+    if(id===2&&!grand)mount(2);
+    if(hai){
+      hai.root.visible=id===1||distant;
+      hai.fill.visible=hai.light.visible=id===1;
+      hai.house.detail(id===1);
+      if(distant){
+        hai.yard(k,n);hai.house.update(Kt,k,n);
+        hai.animals.highlight(sign,Kt,false);
+        hai.water(Kt,dt,n,j=>+(j.kind==='shell'||j.kind==='corner'||j.id===sign),0,true);
+      }
+    }
     if(grand)grand.root.visible=id===2;
     volume=0;if(!id)return;
     const [x,z]=xy(id),w=id===1?hai:grand;
@@ -256,5 +272,5 @@ function fountainWorld(T){
       volume=Math.max(0,1-dist(x,z-5)/35)*(streams?1:.51);
     }
   }
-  return {near,where,height,blocked,covered,confined,frame,places,xy,rush:()=>volume,animal:i=>hai?.animals.mouths[i]};
+  return {near,where,height,blocked,covered,confined,frame,places,xy,trackHaiyan,rush:()=>volume,animal:i=>hai?.animals.mouths[i]};
 }

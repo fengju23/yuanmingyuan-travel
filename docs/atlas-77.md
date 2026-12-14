@@ -740,3 +740,11 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49369899746)通过。进入海晏堂、操作水钟、起停登阶并返回首页。首次近景发现一侧叶饰误用角度作颜色，修复后复测。比对西面、栏板、环口正侧面和承水石。
 
+### 图50 壁泉承水蚌壳的壳腹与前唇
+
+以乾隆时期[西面铜版画](https://commons.wikimedia.org/wiki/File:圆明园铜版画册-8.jpg)为准，用[水法研究图5的遗存照片](https://www.thepaper.cn/newsDetail_forward_25106980)补看侧缘与雕饰。将原等厚薄片改成外鼓的分瓣壳腹，抬起低唇两侧，补内壁珠列与外侧叠扇，保留中央跌水和原有水纹。
+
+正面部分扇纹被跌水遮挡，斜侧面可见。遗存有残缺，外腹曲度、珠列与扇瓣数量、溢水宽度均按游戏比例推定。照片只用于判断构件形态，不将现状破损搬入乾隆场景。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49371217859)通过。进入海晏堂、开合水钟、起停登阶并返回首页。另查西面、栏板、承水石正侧低角度与俯视。
+
