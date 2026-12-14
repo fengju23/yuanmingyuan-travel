@@ -828,3 +828,11 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49387875874)通过。启动、入园，从门外铺地分别穿过两门到原院坪后返回首页。核对门外、门内、正面及俯视机位。
 
+### 绮春园 · 宫门院北缘至月河南岸
+
+取嘉庆十四年以后的两门格局。[三园河道图研究](https://www.dpm.org.cn/Uploads/pdf/1574/T00096_00.pdf)所述中路自大宫门向北过石桥，与[园方二宫门前月河记录](https://www.yuanmingyuanpark.cn/ymyyj/yj020/201012/t20101226_229505.html)相互参照。同治规划不作为嘉庆朝实测。对比[旧庭院俯视和轴线](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49375317146)，原桥南至宫门院北缘是一段带树列的土坡。
+
+在 Z=652.70 至692.16 间修坡，调整挡路树木，铺设中路。桥端 X=696.54，院端 X=699.36，中段略弯以调和既有两院中线差。路幅、收分、石面及移树均为游戏推定。保留7/107配殿，未将其指认为朝房，原大宫门至桥南尚须绕行。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49389520883)通过。首测定位参数错误，修正脚本后重测。启动入园，按键从宫门院北缘沿中路疾跑过桥到北岸，返回首页。实测 X=697.95，依次经过 Z=693.30、652.79、636.65。对照轴线斜视、北岸回望、南路、院坪和俯视。
+
