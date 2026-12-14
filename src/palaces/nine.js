@@ -31,7 +31,7 @@ function createLakeWalk(T){
     return Y+.084;
   }
   function height(x,z){
-    if(banks.blocked(x,z))return 5;
+    const bank=banks.floor(x,z);if(bank!==null)return bank;
     const tower=gao.height(x,z);if(tower!==null)return tower;
     const gorge=wuling.height(x,z);if(gorge!==null)return gorge;
     const pavilion=wan.height(x,z);if(pavilion!==null)return pavilion;
@@ -197,10 +197,12 @@ function createLakeWalk(T){
       Nn.visible=false;
       if(!Ji)$('region').textContent=byTea?'听雪茶舍':byKite?'丹青鸢坊':'买卖街';
     }
+    const atNorth=free&&!!northWalkName(we.x,we.z);
+    if(atNorth)Nn.visible=false;
     const atGao=gao.frame(),atGorge=wuling.frame(),atWan=wan.frame(),atChang=chang.frame();
     const here=axis.frame()?0:peony.frame()?1:tian.frame()?2:bitong.frame()?3:ciyun.frame()?4:sky.frame()?5:xing.frame()?6:tan.frame()?7:ru.frame()?8:atChang?10:-1;
     const court=forecourt.frame()||qianhu.frame()||qin.frame();
-    document.body.classList.toggle('freeGarden',!gardenGuides()&&(here>=0||court||active()||atWan||atGorge||atGao));
+    document.body.classList.toggle('freeGarden',!gardenGuides()&&(here>=0||court||active()||atWan||atGorge||atGao||atNorth));
     if(atGao||atGorge||atWan||court){spot=-1;previous='';return}
     if(here>=0){spot=here;previous='';return}
     if(active())spot=9;

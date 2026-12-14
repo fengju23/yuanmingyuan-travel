@@ -236,18 +236,15 @@ function buildGao(T,root,silk){
   }
   path(0,11.37,3.781,6.24,7,.082);
   // Keep the open lawn in the middle; let blossom and stone frame the edges.
-  const grove=xingOrchard(T,root,craft,gaoSite.trees),stones=batch();
+  const grove=xingOrchard(T,root,craft,gaoSite.trees),stones=gardenWaterline(T,root,415);
   for(const [i,[x,z]] of gaoSite.trees.entries()){
-    const flip=x>0?1:-1;
-    for(let j=0;j<7;j++){
-      const a=j*2.4+i,h=(1.21-j*.143)*(.88+.17*cos(i*8));
-      const u=x+flip*(.77+.393*Math.sqrt(j)*sin(a)),v=z+.507*Math.sqrt(j)*cos(a);
-      const tilt=new T.Quaternion().setFromAxisAngle(V(0,0,1),.12*sin(a));
-      stones.add(craft.rock,[0x76766d,0x999888,0x848579][j%3],u,h*.29,v,.43,h*.65,.51,tilt);
-      stones.add(craft.rock,0x859957,u+.07,h*.742,v,.34,h*.241,.447,tilt);
-    }
+    const side=x>0?1:-1;
+    // Keep low stones under the scattered flowering trees. The largest
+    // rock faces belong to the rear ridge, not the open western field.
+    const h=.63+.44*(.5+.5*cos(i*3.86));
+    stones.group(x+side*.76,z,h,side*.72+i*.51);
   }
-  const stonebeds=stones.finish(root,craft.material.clone());
+  const rockbeds=stones.finish();
   function sign(x,z,y,title,w){
     const canvas=document.createElement('canvas');canvas.width=768;canvas.height=204;
     const c=canvas.getContext('2d');
@@ -288,8 +285,7 @@ function buildGao(T,root,silk){
   const detail=trim.finish(root),lamps=light.finish(root,craft.glow);
   return (d,hour)=>{
     grove(d,garden.season.value,Kt);
-    stonebeds.visible=d<136;
-    stonebeds.material.color.setHex(garden.season.value===3?0xc4d7dd:0xffffff);
+    rockbeds(d,garden.season.value,Kt);
     detail.visible=d<89;lamps.visible=d<132;
     const sunset=Math.max(0,Math.min(1,(Math.abs(hour-12)-4.5)*.72));
     craft.glow.emissiveIntensity=.12+sunset*1.46;

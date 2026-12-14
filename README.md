@@ -1,8 +1,18 @@
 # 圆明游记 · 开发与维护手册
 
-[打开游戏](https://fengju23.github.io/yuanmingyuan-travel/)　·　[游园实景](gallery/)　·　[人物与锦缎原画](originals/paintings/)　·　[Blender 工程](originals/blender/圆明园_Blender工程.zip)　·　[版本索引](archive/versions.json)
+[打开游戏](https://fengju23.github.io/yuanmingyuan-travel/)　·　[参考网址与 77 幅图出处](docs/references.md)　·　[游园实景](gallery/)　·　[人物与锦缎原画](originals/paintings/)　·　[Blender 工程](originals/blender/圆明园_Blender工程.zip)　·　[版本索引](archive/versions.json)
 
 **开发从本仓库的 `main` 分支开始。** 网页直接读取本仓库的源文件。修改后先预览，再提交并推送。GitHub Pages 从 `main` 的根目录发布，游戏网址保持不变。单独在电脑上执行 `git commit` 只会生成本地提交，还要执行 `git push`。
+
+![山高水长，隔河看向平川与重楼](gallery/平川松汀/stream.jpg)
+
+### 平川松汀 · 从山高水长到水木明瑟
+
+登楼向西望，平川一直延伸到柳岸。过北曲桥时顺着朱栏转弯，到松树下回望桥身。想看四季变化，可以从澹泊宁静的田埂起步，看看春秧如何长成低头的秋穗。
+
+[山高水长](https://fengju23.github.io/yuanmingyuan-travel/?walk=gao)　·　[北曲桥](https://fengju23.github.io/yuanmingyuan-travel/?walk=bend)　·　[鸿慈永祜](https://fengju23.github.io/yuanmingyuan-travel/?walk=anyou)　·　[澹泊宁静](https://fengju23.github.io/yuanmingyuan-travel/?walk=rice)　·　[映水兰香](https://fengju23.github.io/yuanmingyuan-travel/?walk=brook)　·　[水木明瑟](https://fengju23.github.io/yuanmingyuan-travel/?walk=grove)
+
+[六处实景与新旧对照](gallery/平川松汀/)　·　[看原画及分景参考资料](docs/references.md)　·　[本轮复原范围](docs/atlas-77.md#平川松汀)
 
 ![前湖近岸，隔着荷叶看向九洲](gallery/御河西渡/shore.jpg)
 

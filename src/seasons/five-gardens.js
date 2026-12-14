@@ -25,7 +25,7 @@ function westPlanting(){
   ];
 }
 
-function gardenPlanting(){return [...eastPlanting(),...westPlanting()]}
+function gardenPlanting(){return [...eastPlanting(),...westPlanting(),...northPlanting()]}
 
 // Replace only individually identified instances, in the original forest coordinate system.
 function clearGardenBanks(forest){
@@ -51,13 +51,23 @@ function gardenBanks(T){
     for(const [x,z,h] of plan.willows||[])obstacles.push([x,z,.42*h]);
     for(const [x,z,h] of plan.peaks||[])obstacles.push([x,z,.29*h]);
     for(const [x,z] of plan.hill||[])obstacles.push([x,z,.26]);
+    for(const [x,z,h] of plan.crags||[])obstacles.push([x,z,.37*h]);
     const circles=obstacles.map(([x,z,r])=>[X+c*x+s*z,Z+c*z-s*x,r*r]);
     const nearX=X+plan.focus*s,nearZ=Z+plan.focus*c;
-    return {plan,land,circles,nearX,nearZ};
+    const extent=circles.reduce((r,[x,z])=>Math.max(r,Math.abs(x-nearX)+2,Math.abs(z-nearZ)+2),36);
+    return {plan,land,circles,nearX,nearZ,extent};
   });
+  const decks=sites.filter(site=>site.plan.span).map(site=>bridgeFooting(site.plan));
+  function floor(x,z){
+    for(const deck of decks){
+      const y=deck(x,z);
+      if(y!==null)return y;
+    }
+    return blocked(x,z)?5:null;
+  }
   function blocked(x,z){
     for(const site of sites){
-      if(Math.abs(x-site.nearX)>36||Math.abs(z-site.nearZ)>30)continue;
+      if(Math.abs(x-site.nearX)>site.extent||Math.abs(z-site.nearZ)>site.extent)continue;
       for(const [u,v,r2] of site.circles)if((x-u)**2+(z-v)**2<r2)return true;
     }
     return false;
@@ -69,6 +79,8 @@ function gardenBanks(T){
     entry.root=root;an.add(root);
     const edge=gardenWaterline(T,root,seed);
     const {rand}=riverWorkshop(T,seed);
+    if(plan.contours||plan.crags)northShore(edge,plan,land,rand);
+    if(plan.span)bentTimbers(T,root,plan.span);
     for(const row of plan.peaks||[])edge.group(...row);
     // Sample the sloping terrain on both sides of each inlet. Stop at the
     // first wet cell, so opposite banks cannot be joined across a channel.
@@ -91,7 +103,7 @@ function gardenBanks(T){
     }
     if(plan.paved){
       const craft=gardenCraft(T),pits=craft.batch();
-      for(const [x,z,h] of [...plan.pines,...plan.elms]){
+      for(const [x,z,h] of [...plan.pines,...(plan.elms||[])]){
         const r=.89*h;
         for(const a of [-1,1]){
           pits.box(0xa9a394,x+a*r,.081,z,.157,.206,r*2+.15);
@@ -114,6 +126,7 @@ function gardenBanks(T){
       }
     }
     const paint=[edge.finish(),westPines(T,root,plan.pines,land,seed)];
+    if(plan.rice)paint.push(northernFields(T,root,seed));
     if(plan.elms)paint.push(oldBankTrees(T,root,plan.elms,land,seed+16));
     if(plan.willows)paint.push(bankWillows(T,root,plan.willows,seed+51,land));
     if(plan.hill)paint.push(xingOrchard(T,root,gardenCraft(T),plan.hill,land));
@@ -128,7 +141,7 @@ function gardenBanks(T){
       if(entry.root.visible)entry.update(d);
     }
   }
-  return {blocked,frame};
+  return {floor,frame};
 }
 
 // A tapering stem shared by broadleaf trees and pines.
