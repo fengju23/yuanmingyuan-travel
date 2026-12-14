@@ -170,6 +170,7 @@ function buildHaiyan(T,root){
   // 图51、53。西楼以东另起工字形蓄水楼。坐标仅适用于现有近景。
   // 组合示意图3只用于比例推定。固定西正面，让背墙、连廊、蓄水楼与东阶共用定位。
   const front=-12,bodyDepth=9,back=front+bodyDepth,hallMid=(front+back)/2;
+  const porch=-15.77,wingStart=14.7,wingEnd=22.82,wingMid=(wingStart+wingEnd)/2;
   const bay=2,tankWest=back+8,tankX=tankWest+6.5*bay,tankEast=tankX+6.5*bay;
   const blocks=[[-5,3,6.2],[0,7,4.7],[5,3,6.2]];
   // 图51、53。角池沿两条南北向水道配对，池址为近景中的相对位置。
@@ -212,6 +213,13 @@ function buildHaiyan(T,root){
     }
     if(x>=back&&((x<tankWest&&b<2.55)||(x<back+2.47&&b<7.05)))return 30;
     if(x>front-.66&&x<back+.68&&b<23.46)return 30;
+    if(b>wingStart-.52&&b<wingEnd+.52&&x>=porch-1.09&&x<=front){
+      if(x>porch-.56&&x<porch+.56&&
+          min(abs(b-wingStart),abs(b-wingMid),abs(b-wingEnd))<.61)return 30;
+      if(x<porch-.72)return floorY+.15;
+      if(x<porch-.38)return floorY+.30;
+      return floorY+.45;
+    }
     if(x>=-14.14&&x< -11.7&&b<6.67)return 30;
     if(x>=-14.32&&x<=-12&&b>6.31&&b<9.05)return 30;
     if(x>=-17.5&&x< -12&&b<=9.6){
@@ -509,8 +517,50 @@ function buildHaiyan(T,root){
     const over=y===5.47||y===13.22?1.62:1.13;
     box(hallMid,y,0,bodyDepth+over,y===5.66?.088:.216,46+over,y===5.66?amber:y===13.22?white:stone);
   }
+  // 图50与水法研究图3、4：两翼下层向西出廊，上部为可由门扇通向的露台。
+  function wing(s){
+    const z=wingMid*s,width=wingEnd-wingStart+.92;
+    const slab=(x,y,h,w,c)=>box((x+front)/2,y,z,front-x,h,w,c);
+    for(let j=0;j<3;j++)slab(porch-1.09+.355*j,floorY+.075+j*.15,.15,width+.12-.06*j,stone);
+    for(const [y,h,over,c] of [[4.97,.28,.38,edge],[5.17,.13,.46,white],
+      [5.32,.18,.42,shade],[5.52,.22,.54,stone],[5.673,.094,.58,white]]){
+      slab(porch-over,y,h,width,c);
+    }
+    for(const b of [wingStart,wingMid,wingEnd]){
+      col(porch,s*b,.57,4.31,.264);
+      if(b!==wingMid)rail(v(porch-.24,top,b*s),v(front-.53,top,b*s),7,false);
+    }
+    rail(v(porch-.24,top,wingStart*s),v(porch-.24,top,wingEnd*s),18);
+    for(const b of [wingStart,wingEnd]){
+      box(porch-.24,top+.56,b*s,.59,1.15,.646,stone);
+      box(porch-.544,top+.56,b*s,.037,.837,.478,shade);
+      bead(porch-.58,top+.56,b*s,.045,.341,.169,white);
+    }
+    // Projecting upper bays with glazed double doors and triangular pediments.
+    box(front-.235,9.128,z,.47,6.802,width-.28,edge);
+    for(const f of sides){
+      const u=z+f*2.03;
+      windowBay(front-.01,1.12,u,1.82,2.975,false);
+      box(front-.526,8.42,u,.156,5.31,2.28,white);
+      for(const k of sides){
+        const b=u+k*.519;
+        box(front-.649,8.42,b,.107,5.11,1.026,teal);
+        box(front-.724,9.063,b,.07,3.61,.886,blue);
+        for(let j=-4;j<=4;j++)box(front-.778,9.063+.368*j,b,.05,.036,.917,amber);
+        for(let j=-1;j<=1;j++)box(front-.777,9.063,b+.219*j,.05,3.6,.033,amber);
+        box(front-.716,6.495,b,.084,1.154,.872,brass);
+        box(front-.772,6.495,b,.042,1.018,.735,teal);
+        bead(front-.808,7.063,u+k*.139,.073,.094,.076,amber);
+        line(v(front-.79,11.152,u+k*1.35),v(front-.79,11.957,u),.116,white);
+        line(v(front-.787,11.067,u+k*1.15),v(front-.787,11.737,u),.043,brass);
+      }
+      box(front-.683,11.069,u,.413,.162,2.71,stone);
+      shell(front-.792,11.114,u,.483);
+    }
+  }
   for(const s of sides){
-    for(let i=0;i<4;i++){
+    wing(s);
+    for(let i=0;i<2;i++){
       let z=s*(8.61+i*4.06);
       windowBay(-12.01,6.769,z,2.24,4.26);
       windowBay(-12.01,1.12,z,1.82,2.975,false);
@@ -519,7 +569,10 @@ function buildHaiyan(T,root){
     }
     for(let i=0;i<=4;i++){
       let z=s*(6.58+i*4.06);
-      col(-12.348,z,5.641,6.738,.375);
+      if(i===3){
+        for(const f of sides)curve(22,t=>v(front-.709,7.46+3.41*t,z+f*.48*sin(turn*t)),.073,white);
+        for(const y of [7.46,9.165,10.87])bead(front-.731,y,z,.159,.224,.171,brass);
+      }else col(i>1?front-.772:front-.348,z,5.641,6.738,i>1?.271:.375);
       box(-12.25,2.835,z,.869,4.916,.9,stone);
       for(let k=1;k<8;k++)box(-12.32,.397+k*.547,z,.807,.036,.903,shade);
       box(-12.429,4.723,z,.822,.189,1.27,white);

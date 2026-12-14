@@ -700,3 +700,11 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49360709944)通过。进入海晏堂、开合水钟、起停登阶、返回首页。对比端面前后同机位、上层细部、南端斜视和西面。
 
+### 图50 西面两翼柱廊和露台
+
+乾隆时期[西面铜版画](https://commons.wikimedia.org/wiki/File:圆明园铜版画册-8.jpg)两端可见三角门楣和露台栏杆。参照[水法研究图3、4及说明](https://www.thepaper.cn/newsDetail_forward_25106980)，将端部各两间的二层墙面略向前出挑，原拱窗改作格扇门，底层加柱廊与三级踏步，廊顶作露台。保留中央三间和原弧阶游览路线。
+
+树冠遮挡下的柱距、出挑深度、门扇分格和栏板细节均按现有开间与净空推定。地面可进入柱廊，露台和室内未开放。代码采样覆盖两侧各两处柱间进退、西面弧阶32级和东阶往返。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49361934619)通过。进入海晏堂、操控水钟、起停登阶并返回首页。核对西面、柱廊、栏杆与门扇近景、端面、阶旁俯视及两翼斜视。
+
