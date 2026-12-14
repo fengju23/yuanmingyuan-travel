@@ -63,29 +63,29 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(696.54,654.6);
-    const center=await walk("w",645.95);
-    assert(center[1]>.46&&center[2]>642);
-    const north=await walk("w",636.5);
+    await place(698.41,635.6);
+    const top=await walk("s",644.45);
+    const bank=await walk("s",654);
     await page.keyboard.up("Shift");
-    assert(Math.abs(north[0]-696.54)<.25&&north[2]<637&&north[1]>=0);
-    console.log("PASS Windows Chrome: stone arch crossing from south bank to north");
+    assert(top[1]>.43&&bank[2]>653&&bank[1]<.17&&Math.abs(bank[0]-698.41)<.22);
+    console.log("PASS Windows Chrome: bridge east edge north to south and check both abutments");
     for(const [name,...coords] of [
       ["west",685,0.39,644,696.54,0.01,645.2],
       ["east",708,0.43,643.7,696.54,0,645.2],
       ["low",690,-0.09,645.2,696.54,0.03,645.2],
       ["bank",682,2.4,641.6,696.54,0,645.2],
       ["deck",696.54,2.1,653.4,696.54,1.5,627],
-      ["rear",696.54,9,573,696.54,2,590],
-      ["rearSite",696.54,65,610,696.54,0,576],
-      ["north",696.54,2.45,588,696.54,2,563]
+      ["abut",701.7,0.55,646.3,699.1,-0.02,649.6],
+      ["inner",696.54,13,585.5,696.54,1.5,595],
+      ["hill",688,22,551,696.54,0,587],
+      ["outer",697,19,595,696.54,0,568]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: stone arch crossing from south bank to north, return to title");
+    console.log("PASS: bridge east edge north to south and check both abutments, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;

@@ -882,3 +882,11 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49401090208)通过。启动入园，从北岸 X=696.54、Z=634.40 按键穿二宫门，经 Z≈618.60 到正殿前 Z≈600.17，返回首页。查 site、inner、stairs、hall，door 机位被门梁挡住。另查上轮朝房 eaves、tree，可见东侧檐线，树冠远端仍遮住部分画面。
 
+### 绮春园 · 月河石桥券腹
+
+目标为嘉庆十四年以后门区。核[样式雷图档《圆明园卷续编》第十函目录第16项](https://www.sohu.com/a/205841450_717218)，著录绮春园宫门内一孔石券桥平样；再参照[三园河道图研究](https://www.dpm.org.cn/Uploads/pdf/1574/T00096_00.pdf)中路过石桥的记述。尚未取得平样原图，题名不能确定图中桥与当前桥位一一对应。没有挪用敷春堂残桥尺寸。
+
+对照[原桥 bank、deck](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49382930975)，在原直边桥底下按两岸净空拟合单孔弧券。通水口半跨3.735，矢高0.944，干砌外观分21块，均为游戏推定。桥心、桥面行走高度、水面与两岸道路未变。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49403532886)通过。启动入园，按键从南岸 Z=654.60 过桥顶（高度约0.605）至北岸 Z≈636.17，返回首页。复核 east、west、low、bank、deck，券腹可见，桥台与两岸交界仍需收口。
+
