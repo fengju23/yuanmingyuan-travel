@@ -33,7 +33,7 @@ const assert = require("node:assert/strict");
     const mark="queueMicrotask(() => a_()";
     assert.equal(src.split(mark).length,2);
     fs.writeFileSync("dist/qa.html",src.replace(mark,`
-      window.place=s=>df(696.54+s*7.77,631.25,0);
+      window.place=()=>df(697.95,693.3,0);
       window.stateGate=()=>[we.x,we.y,we.z,mt.land(696.54,645.2),mt.ground(696.54,645.2),mt.land(696.54,653),mt.land(696.54,637.5)];
       window.viewGate=(x,y,z,u,v,w)=>{
         Kn.position.set(x,y,z);Kn.lookAt(u,v,w);Kn.updateMatrixWorld();
@@ -43,12 +43,23 @@ const assert = require("node:assert/strict");
     `+mark));
     await start("qa.html");
     await page.evaluate(()=>window.place());
+    const origin=await page.evaluate(()=>window.stateGate());
+    console.log("Crossing start",JSON.stringify(origin));
+    assert(Math.abs(origin[0]-697.95)<.01&&origin[2]>692.16&&Number.isFinite(origin[1]));
     await page.keyboard.down("Shift");await page.keyboard.down("w");
-    try {await page.waitForFunction(()=>window.stateGate()[2]<637,undefined,{timeout:210000})}
+    try {
+      await page.waitForFunction(()=>window.stateGate()[2]<653,undefined,{timeout:168000});
+      const mid=await page.evaluate(()=>window.stateGate());
+      assert(mid[2]>639&&Math.abs(mid[0]-697.95)<.1&&mid[1]>=0);
+      console.log("Crossing middle",JSON.stringify(mid));
+      await page.waitForFunction(()=>window.stateGate()[2]<637,undefined,{timeout:90000});
+    }
     finally {
       await page.keyboard.up("w");await page.keyboard.up("Shift");
       console.log("Crossing end",JSON.stringify(await page.evaluate(()=>window.stateGate())));
     }
+    const dest=await page.evaluate(()=>window.stateGate());
+    assert(Math.abs(dest[0]-697.95)<.1&&dest[2]<637&&Number.isFinite(dest[1]));
     console.log("PASS Windows Chrome: traverse south approach from outer court and cross to north bank");
     for(const [name,...coords] of [
       ["site",699.36,116,747.08,699.36,0,682.08],
