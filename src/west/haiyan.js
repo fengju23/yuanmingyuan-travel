@@ -169,8 +169,25 @@ function buildHaiyan(T,root){
   const path=(a,r,y,s)=>v(-17.5-cos(a)*r,y,s*(17.5-sin(a)*r));
   // 图51、53。西楼以东另起工字形蓄水楼。坐标仅适用于现有近景。
   const tankX=35,bay=2,blocks=[[-5,3,6.2],[0,7,4.7],[5,3,6.2]];
-  function height(x,z){
+  // 图52。每侧四跑，前两跑和后两跑各共用一处外平台。
+  const flights=[1.55,6.55,2.95,6.55,1.55],runWidth=1.4,runEdge=i=>53.8-runWidth*i;
+  const rise=.175,steps=9,runY=i=>floorY+i*steps*rise;
+  function height(x,z,y=floorY){
     const b=abs(z);
+    // The top landing bridges the lower doorway. Keep the two walking levels separate.
+    if(x>47.72&&x<49.26&&b<1.55&&y>5)return runY(4);
+    if(x>=48.2&&x<=54.12&&b<8.28){
+      if(b<1.55){
+        if(y>5||b>1.24&&abs(x-53.1)>.37)return 30;
+      }else{
+        if(b>7.66||x>53.48||x<48.52)return 30;
+        const i=floor((53.8-x)/runWidth),u=(b-flights[i])/(flights[i+1]-flights[i]);
+        if(b>6.83&&abs(x-51)>.32)return runY(i<2?1:3);
+        if(b>1.86&&b<2.69&&abs(x-51)<1.06)return runY(2);
+        if(abs(x-runEdge(i)+runWidth/2)>.37)return 30;
+        return runY(i)+rise*(u<0?0:min(steps,1+floor(u*steps)));
+      }
+    }
     for(const [offset,count,depth] of blocks){
       const dx=abs(x-tankX-offset*bay);
       if(dx<count*bay/2+.46 && b<depth+.49)return 30;
@@ -651,7 +668,7 @@ function buildHaiyan(T,root){
           for(const f of sides)curve(10,t=>face(x+.62*cos(t*PI),6.62+f*.202*sin(t*PI),.155),.036,white);
           bead(x,6.62,s*(depth+.17),.118,.126,.07,amber);
           if(x===mid){
-            // Closed double doors with fanlights. Only the west stair remains interactive.
+            // Closed double doors with fanlights.
             tile(x,1.77,.045,1.39,2.36,.14,teal);
             for(const f of sides){
               tile(x+f*.75,1.77,.145,.136,2.44,.245,white);
@@ -688,6 +705,7 @@ function buildHaiyan(T,root){
         for(const s of sides){
           box(mid,8.29,s*5.46,3.72,2.24,.15,edge);
           for(const f of sides)col(mid+1.94*f,s*5.51,6.39,3.13,.136,false);
+          if(offset>0&&s>0)continue; // East entrance faces the return stairs.
           for(let k=-2;k<=2;k++){
             const x=mid+s*2.29,z=k*2.08;
             box(x,8.17,z,.17,1.96,1.45,white);
@@ -712,6 +730,67 @@ function buildHaiyan(T,root){
     }
   }
   waterHouse();
+  function eastStairs(){
+    const upper=runY(4);
+    // Central landing and the paved approach beneath it.
+    box(48.42,upper-.115,0,2.38,.23,3.1,stone);
+    rail(v(49.6,upper,-1.55),v(49.6,upper,1.55),7);
+    box(51.56,.126,0,6.64,.022,3.1,stone);
+    for(let k=-2;k<=2;k++)box(51.56,.141,k*.62,6.64,.008,.019,shade);
+    for(let k=0;k<=10;k++)box(48.3+k*.65,.141,0,.016,.008,3.1,shade);
+    for(const [x,y,h] of [[48.17,.14,2.57],[47.32,upper,2.31]]){
+      box(x,y+h/2,0,.15,h,1.92,teal);
+      for(const s of sides){
+        box(x+.08,y+h/2,1.02*s,.27,h,.16,white);
+        for(const f of [.25,.74]){
+          box(x+.095,y+f*h,.46*s,.066,.414*h,.8,brass);
+          box(x+.136,y+f*h,.46*s,.039,.35*h,.68,teal);
+        }
+        bead(x+.19,y+h*.51,.112*s,.067,.079,.067,amber);
+      }
+      box(x+.12,y+h,0,.24,.15,2.26,white);
+      const center=v(x+.09,y+h,0),arc=t=>v(x+.09,y+h+.81*sin(PI*t),.97*cos(PI*t));
+      for(let i=0;i<16;i++){
+        quad(center,arc(i/16),arc((i+1)/16),center,blue);
+        if(i%2===0)line(center,arc(i/16),.032,amber);
+      }
+      curve(20,arc,.116,white);
+    }
+    for(const s of sides){
+      for(const z of [1.57,3.91,5.09])col(47.43,s*z,upper,3.08,.12,false);
+      box(47.35,8.03,s*2.81,.17,2.24,1.51,white);
+      box(47.48,8.03,s*2.81,.1,1.98,1.28,blue);
+      for(let j=-2;j<=2;j++)box(47.55,8.03,s*2.81+.21*j,.043,2,.024,amber);
+      for(let j=-3;j<=3;j++)box(47.55,8.03+.25*j,s*2.81,.043,.024,1.29,amber);
+      // Stepped masonry, with continuous sloped copings on each exposed edge.
+      for(let i=0;i<4;i++){
+        const x=runEdge(i),a=flights[i],b=flights[i+1],dz=(b-a)/steps;
+        for(let j=0;j<steps;j++){
+          const h=runY(i)+rise*(j+1)-floorY,z=s*(a+dz*(j+.5));
+          box(x-runWidth/2,floorY+h/2,z,runWidth,h,abs(dz),edge);
+          box(x-runWidth/2,floorY+h-.036,z,runWidth+.026,.072,abs(dz)+.022,white);
+        }
+        rail(v(x,runY(i),s*a),v(x,runY(i+1),s*b),i===0||i===3?12:9);
+      }
+      for(const i of [1,2,3]){
+        const x=runEdge(i),h=runY(i)-floorY,b=i===2?1.55:7.95,z=b+(i===2?.7:-.7);
+        box(x,floorY+h/2,s*z,2*runWidth,h,runWidth,edge);
+        box(x,runY(i)-.061,s*z,2*runWidth+.05,.122,runWidth+.05,white);
+        rail(v(x+runWidth,runY(i),s*b),v(x-runWidth,runY(i),s*b),6,false);
+        rail(v(x+runWidth,runY(i),s*b),v(x+runWidth,runY(i),s*flights[i]),3,false);
+        // Recessed cartouches below the landings.
+        const face=x+runWidth+.04,cy=floorY+h*.5;
+        box(face,cy,s*z,.073,min(h*.72,2.28),1.15,shade);
+        box(face+.046,cy,s*z,.045,min(h*.6,2.04),.99,stone);
+        curve(32,t=>{
+          const r=.37+.055*cos(6*turn*t);
+          return v(face+.09,cy+min(1.9,h*.66)*r*sin(turn*t),s*z+r*cos(turn*t));
+        },.042,white);
+        bead(face+.114,cy,s*z,.084,.225,.15,brass);
+      }
+    }
+  }
+  eastStairs();
   // Paired sunken parterres leave the water clock clear on the west side.
   const beds=[];
   for(let s of sides)for(let [x,z,w,d]of [[-25,29,26,5.6],[2.5,29,20,5.6],[32,16,14,8],[32,29,14,5.6]]){
