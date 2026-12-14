@@ -548,3 +548,16 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 [原岸](../gallery/quyuan39-terrace-after.jpg) · [从南面看松榆与石岸](../gallery/quyuan39-shore-south.jpg) · [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49318077985)
 
 正式构建从首页进入曲院、打开并关闭舆图、返回首页。另用测试落点从西向东穿过亭前石台，再沿原路折返，返回首页。斜望东亭时近处松冠遮住一部分檐口，远景亭顶有缝，留待下一轮调整。
+
+### 东亭屋面和坊间视线
+
+第 118 页东亭可见灰暗屋面与暖色木构，坊亭之间的松树仍给檐口留出空隙。将两株近松退向水岸，保持从坊前望向亭子的视线。只对东亭实例 4/39 调整瓦面与木构色调，其他 50 座共用亭保留原色。具体用料、颜色和树位均为推定，沿用原模型的重檐和八角平面。
+
+原模型的远、中景索引缺了屋心，导致宝顶悬空。沿用原近景中的瓦面和宝顶连接件，三个距离的顶点最高处均约为 12.84 个游戏单位。远景保留简化瓦面。
+
+| Windows Chrome 同机位 | 修改前 | 修改后 |
+|---|---|---|
+| 坊前斜望 | [松冠遮挡](../gallery/quyuan39-view-before.jpg) | [松间看亭](../gallery/quyuan39-view-after.jpg) |
+| 南面隔水 | [宝顶悬空](../gallery/quyuan39-shore-south.jpg) | [屋脊接合](../gallery/quyuan39-roof-south.jpg) |
+
+[Windows Chrome 实测记录](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49319502517)。从首页进入曲院，开合舆图并返回首页。测试机位沿东亭石台往返，检查四个角度，退出正常。

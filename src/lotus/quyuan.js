@@ -694,7 +694,7 @@ function bankLevel39(x,u){
 }
 
 // 图三十九。以原桥模型为基准，保留原有桥面、桥洞和通行判定。
-function fitQuyuanBridge39(T,units,scene,trees){
+function fitQuyuanBridge39(T,units,scene,trees,land){
   const bridge=units[56];
   if(!bridge?.lods[2]?.name.includes('九孔青石券体'))return;
   const group=new T.Group();
@@ -710,6 +710,7 @@ function fitQuyuanBridge39(T,units,scene,trees){
     if((Math.abs(x-45)<.1 && Math.abs(offset-6)<.1)||
        (Math.abs(x-51)<.1 && Math.abs(offset-8)<.1))pine[1]+=Math.sign(north)*4;
   }
+  fitJinaoBank39(trees,land);
   const board=new T.BoxGeometry(.08,1.65,2.89);
   const edge=new T.MeshLambertMaterial({color:0x704422});
   const face=new T.PlaneGeometry(2.86,1.62);
@@ -978,4 +979,32 @@ function fitEastTiles39(T,units,scene,source,slot){
   });
   (source.retired??=new Set()).add(slot);
   units.push({lods,counts,ctr:[source.ctr[slot]],ms:source.ms.slice(16*slot,16*slot+16),num:1,tree:false});
+}
+
+// 图三十九左侧。西坊以北松树近水，西南松树向岸角偏出，桥前仍可正望匾额。
+function fitJinaoBank39(forest,land){
+  const pines=forest.pine||[];
+  // 只改西坊已从檐下退开的四个植点，不替换其他景区共用的树。
+  const positions=[
+    [-411.6,66.4,-410.9,-65.1],
+    [-417.6,68.4,-416.2,-67.7],
+    [-411.6,46.4,-414.2,-47.3],
+    [-417.6,44.4,-422.9,-46.4]
+  ];
+  for(const [oldX,north,x,z] of positions){
+    const pine=pines.find(t=>Math.abs(t[0]-oldX)<.1 && Math.abs(t[1]-north)<.1);
+    if(!pine)continue;
+    pine[0]=x;pine[1]=-z;pine[2]=land(x,z)-.11;
+  }
+  // 南侧洲头的低石贴着水线，北侧留出一段空岸。
+  for(const [x,z,angle,w,h] of [
+    [-428.9,-43.6,1.3,.53,.33],[-427.7,-43.4,3.9,.68,.44],
+    [-426.3,-43.55,2.5,.38,.29],[-415.2,-43.45,5.3,.43,.31],
+    [-413.9,-43.7,3.1,.61,.37],[-412.6,-43.8,4.7,.49,.28],
+    [-409.6,-45.5,.8,.53,.39],[-408.8,-46.8,2.1,.42,.27],
+    [-410.2,-68.3,4.4,.48,.32],[-411.5,-68.9,1.9,.66,.43]
+  ]){
+    const y=land(x,z);
+    if(y>-.65)forest.rock.push([x,-z,y-.11,angle,w,h]);
+  }
 }
