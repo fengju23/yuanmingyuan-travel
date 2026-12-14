@@ -716,3 +716,11 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49362940913)通过。进入海晏堂、操作水钟、起停登阶、返回首页。另查门口、门楣、侧面檐线、中轴与西面整体。
 
+### 图50 中央三间与两翼之间的四窗
+
+按乾隆时期[图50西面](https://commons.wikimedia.org/wiki/File:圆明园铜版画册-8.jpg)上层两组相邻窗和[水法研究图4](https://www.thepaper.cn/newsDetail_forward_25106980)，分开方形窗框与上方的双弧卷头窗楣，在两窗之间补托饰，转折处用并列分节壁柱。保留下层旧窗，树冠遮挡处未直接套用上层样式。
+
+窗格数、卷头曲率、分段高度、墙面挑出量按游戏开间推定。夜间玻璃色仍需比对，未改动水法和游览路线。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49364214792)通过。进入海晏堂、开合水钟、起停登阶、返回首页。对比两组方窗、楣饰近景、西面中轴及露台。
+
