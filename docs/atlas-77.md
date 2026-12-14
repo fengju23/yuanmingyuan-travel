@@ -618,3 +618,13 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49343060860)通过。由首页进入海晏堂，开合水钟，开始并中止登阶后回到首页。复核同机位蚌壳图和水面侧视图。
 
+## 海晏堂蓄水楼
+
+### 图51北面与图53南面
+
+对照乾隆时期[北面](https://commons.wikimedia.org/wiki/File:圆明园铜版画册-9.jpg)、[南面](https://commons.wikimedia.org/wiki/File:圆明园铜版画册-10.jpg)和北京市文物研究所[《长春园海晏堂蓄水楼遗址考古发掘简报》印刷页88–89](https://wwj.beijing.gov.cn/bjww/resource/cms/article/362762/659344/2018100814164098875.pdf#page=94)。西面十一间楼与东侧蓄水楼由廊道联系。蓄水楼南北各十三间，中央七间内收，两端各出三间。两面均按画中第2、7、12间置门，其余十间置窗。上层东西两端设水车房，中段表现蓄水池“锡海”。[发掘资料整理](https://collection.sina.com.cn/dfz/henan/yj/2016-10-12/doc-ifxwrhpm3018624.shtml)另记四角八角喷泉池。
+
+在海晏堂现有近景内，将工字形楼体布置于局部 X = 22 至 48，短廊接西楼。进深、门窗尺度、栏板纹样及廊道长度按场地推定，未把夯土台分层尺寸当作建筑外轮廓。门扇关闭，楼体与连廊设通行边界。远景轮廓、东面折阶和四角水池另核。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49344106185)通过。进入海晏堂、开合水钟、起步登阶并停步、返回首页。另查南北立面、俯视、东面和西面机位。
+
