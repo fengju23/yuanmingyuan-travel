@@ -745,11 +745,13 @@ function buildKingHall(T,scene,units){
   finish();
 }
 // 正觉寺：按图录中轴顺序分开各殿。以下尺寸以院宽拟合，非实测米数。
-const sanHall={z:637,half:14.75,depth:7.48,top:1.12,posts:[2.14,6.08,9.82,13.25]};
+// 盛时平面图南北门间约447格。三圣殿距北门约238格，台明宽约110格。
+const sanHall={z:639.5,scaleX:.86,half:14.75,depth:7.48,top:1.12,posts:[2.14,6.08,9.82,13.25]};
+const templeYellow=[0xc1842d,0xd99e40,0xb0792e];
 // 以檐口、四条垂脊和正脊放样。瓦垄从檐口上收，到相交的垂脊截止。
-function templeHip(T,root,parts,w,d,y,rise,ridge){
+function templeHip(T,root,parts,w,d,y,rise,ridge,palette=[0x41494d,0x515a5e,0x596166]){
   const {bar,ball}=parts,verts=[],colors=[];
-  const tile=new T.Color(0x41494d),light=new T.Color(0x515a5e),edge=0x596166;
+  const tile=new T.Color(palette[0]),light=new T.Color(palette[1]),edge=palette[2];
   function quad(a,b,c,e,color){
     verts.push(...a,...b,...c,...a,...c,...e);
     for(let j=0;j<6;j++)colors.push(color.r,color.g,color.b);
@@ -784,7 +786,15 @@ function templeHip(T,root,parts,w,d,y,rise,ridge){
   g.computeVertexNormals();
   const roof=new T.Mesh(g,new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide}));
   roof.castShadow=roof.receiveShadow=true;root.add(roof);
-  if(ridge>0)bar(edge,.18,[-ridge,y+rise,0],[ridge,y+rise,0]);
+  if(ridge>0){
+    const peak=y+rise;
+    bar(edge,.18,[-ridge,peak,0],[ridge,peak,0]);
+    for(const s of [-1,1]){
+      const x=ridge*s;
+      bar(edge,.245,[x,peak-.08,0],[x+s*.16,peak+.43,0]);
+      bar(edge,.14,[x+s*.16,peak+.43,0],[x-s*.26,peak+.61,0]);
+    }
+  }
 }
 function templeLattice(parts,x,z,width,bottom,top,door){
   const {box}=parts,wood=0x803526,step=width/4;
@@ -801,6 +811,7 @@ function templeLattice(parts,x,z,width,bottom,top,door){
 function buildSanHall(T,scene,units){
   const h=sanHall,root=new T.Group();
   root.name='正觉寺 · 三圣殿';root.position.set(zhengTemple.x,0,h.z);scene.add(root);
+  root.scale.x=h.scaleX;
   // 只替换寺内通用殿，保留其余六座和两院配殿。
   // openHallGeometry 已把开门的四殿拆到另一组，旧编号 6 不再是当前下标。
   const closed=units[6];
@@ -815,7 +826,7 @@ function buildSanHall(T,scene,units){
   }
   const p=courtBuilder(T,root),{box,bar,finish}=p;
   const red=0x9a392b,stone=0xcac1b1,green=0x27544f;
-  for(const [w,d,z] of [[2*h.half,2*h.depth,0],[14.6,1.8,h.depth+.9]]){
+  for(const [w,d,z] of [[2*h.half,2*h.depth,0],[19.8,1.8,h.depth+.9]]){
     box(0x958d81,0,.51,z,w-.15,.99,d-.08);
     box(stone,0,1.03,z,w,.18,d);
   }
@@ -847,22 +858,22 @@ function buildSanHall(T,scene,units){
     }
   }
   box(0x674431,0,6.96,0,28.8,.22,13.12);
-  templeHip(T,root,p,15.65,8.31,7.05,4.95,8.58);
+  templeHip(T,root,p,15.65,8.31,7.05,4.95,7.42,templeYellow);
   finish();
 }
-function sanHeight(offset,z){
-  const h=sanHall,d=z-h.z;
+function sanHeight(worldOffset,z){
+  const h=sanHall,d=z-h.z,offset=worldOffset/h.scaleX;
   if(offset<h.half&&Math.abs(d)<h.depth){
     if(Math.abs(offset-13.25)<.36&&Math.abs(d)<5.94)return 6.5;
     if(offset>1.55&&offset<13.51&&Math.abs(Math.abs(d)-5.74)<.35)return 6.5;
     if(Math.abs(offset-1.79)<.21&&Math.abs(d)>3.72&&Math.abs(d)<5.74)return 5.73;
     return h.top;
   }
-  if(offset<7.3&&d>=h.depth&&d<9.28)return h.top;
+  if(offset<9.9&&d>=h.depth&&d<9.28)return h.top;
   if(offset<3.59&&d>=9.28&&d<11.66)return h.top-.15*Math.floor((d-9.28)/.34);
   // 仅清除原6/6台明、月台及三路踏跺的旧碰撞，不侵入两侧配殿。
-  if(offset<19.98&&z>603.88&&z<636.13||offset<15.98&&z>=636.13&&z<639.5)
-    return offset<3.57 ? .04:.02;
+  if(worldOffset<19.98&&z>603.88&&z<636.13||worldOffset<15.98&&z>=636.13&&z<639.5)
+    return worldOffset<3.57 ? .04:.02;
   return null;
 }
 function qichunEntryHeight(x,z){

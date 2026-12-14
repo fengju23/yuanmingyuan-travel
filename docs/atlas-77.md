@@ -936,3 +936,11 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49413145444)通过。启动入园，沿中路从 Z=671.50 按键北上，殿内 Z≈661.79 高0.80，下阶至 Z≈651.44 高0.05，返回首页。核 axis、side、inside、rear、window、court、map。tower 机位受松冠遮挡。
 
+### 绮春园 · 正觉寺三圣殿七开间与旧台基清理
+
+乾隆三十八年建寺后至咸丰十年前。据[园方论文印刷页20–21](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=22)七开间、庑殿顶及[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)的前后顺序，比对[原版 map、court](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49413145444)，拆出原6/6通用大殿，保留其他六处同型建筑、7/117–120与回廊。原台明、月台约占 X453.88–493.64、Z604–636.02，踏跺延至639.37。清除这段旧高度，改为七间殿、月台、中阶与两侧移松，暂置 Z637。敞门供游览。尺寸、柱距、窗棂、石作推定，现灰顶及殿位待按新取得的图版校正。
+
+[首测](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49415216888)可行走，但俯视发现分组后旧殿仍在，改按分组后的中心位置剔除。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49416092176)通过。启动入园，按键登阶入殿 Z640.54、高1.12，另从 Z621 穿过原台基至610.20，高0.04。核对 map、rear、over、axis。旧殿及其高台均已消失，返回首页。
+

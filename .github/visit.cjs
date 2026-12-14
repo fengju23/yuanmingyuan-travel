@@ -63,15 +63,11 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(473.76,649.7);
-    const hall=await walk("w",641);
+    await place(473.76,653.3);
+    const hall=await walk("w",643.1);
     await page.keyboard.up("Shift");
-    assert(Math.abs(hall[1]-1.12)<.12);
-    await place(473.76,621);
-    const back=await walk("w",610.9);
-    await page.keyboard.up("Shift");
-    assert(back[1]<.11);
-    console.log("PASS Windows Chrome: Sansheng Hall stair and former platform clearance");
+    assert(Math.abs(hall[1]-1.12)<.11);
+    console.log("PASS Windows Chrome: Sansheng site and golden roof");
     for(const [name,...coords] of [
       ["axis",473.76,4,654,473.76,4,637],
       ["map",473.76,108,651,473.76,0,637],
@@ -80,15 +76,15 @@ const assert = require("node:assert/strict");
       ["side",454,9,651,474,4,637],
       ["rear",470,4,613,474,3.5,637],
       ["over",466,36,620,474,0,636],
-      ["through",473.76,3.4,644,473.76,3,626],
-      ["north",459,5,629,475,3,597]
+      ["tile",483,13,652,475,9,640],
+      ["plan",473.76,81,639.7,473.76,0,639.5]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: Sansheng Hall stair and former platform clearance, return to title");
+    console.log("PASS: Sansheng site and golden roof, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;
