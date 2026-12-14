@@ -62,6 +62,7 @@ const assert = require("node:assert/strict");
     for(const [name,...coords] of [
       ["terrace",-310,8,-41,-296,1,-56.4],
       ["south",-307,6,-21,-298,3,-56.4],
+      ["roof",-299,7.5,-42,-296,6,-56.4],
       ["bank",-318,5,-50,-292,3,-56.4]
     ]){
       const img=await page.evaluate(c=>window.viewBank(...c),coords);
