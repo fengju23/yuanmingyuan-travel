@@ -19,7 +19,7 @@ const assert = require("node:assert/strict");
     const key = k=>page.keyboard.press(k);
     const start = async file=>{
       await page.goto(pathToFileURL(path.resolve("dist",file)).href);
-      await visible("start");await click("start");await visible("help");
+      await visible("start");await click("start");await page.locator("#splash").waitFor({state:"hidden"});
     };
     const home = async ()=>{
       for(let i=0;i<3&&!await page.locator("#help").isVisible();i++){
