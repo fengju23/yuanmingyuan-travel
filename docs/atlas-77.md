@@ -980,3 +980,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49420187566)通过。启动入园，按键分走东夹道及北门出园，核 gate、lane、path、top、corner，返回首页。
 
+### 绮春园 · 依正觉寺北岸收筑北山、留出山口
+
+乾隆三十八年建寺后至咸丰十年前。[园方记北山后有池及南北向石桥](https://www.yuanmingyuanpark.cn/ymyyj/yj005/201012/t20101223_229313.html)，参[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)与[前版 north、river](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49420187566)。在北门与现有池边之间分东西起坡，保留水面和门外通路，局部加密网格，同步地形高度、树根和坡松。北山今日已平，坡高、山口转折、树种与位置按当前池岸推定。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49421250265)通过。启动入园，自后院按键穿北门上西坡至 Z565 附近，查 gate、west、pass、bank、river、map，返回首页。
+
