@@ -701,6 +701,7 @@ function fitQuyuanBridge39(T,units,scene,trees){
   group.name='曲院风荷｜金鳌玉蝀桥';
   group.position.fromArray(bridge.ms,12);
   scene.add(group);
+  fitBridgeStone39(T,bridge.lods[2].geometry,group);
 
   // 原植点按东西、北向记录。只退让挤入两座坊侧檐的松树。
   for(const pine of trees.pine||[]){
@@ -752,6 +753,85 @@ function bridgePlaque39(T,title){
   // 两面均从观者右手起读。
   [...title].forEach((ch,i)=>ctx.fillText(ch,705-i*386,295,350));
   const texture=new T.CanvasTexture(canvas);
+  texture.colorSpace=T.SRGBColorSpace; texture.anisotropy=4;
+  return texture;
+}
+
+// 只取南北两个竖直面，排除同色的拱腹、顶面和侧边。沿用原券洞的三角形边界。
+function fitBridgeStone39(T,geometry,group){
+  const {position:p,color:c}=geometry.attributes, index=geometry.index.array;
+  const faces=[], uv=[], bosses=[];
+  const matches=(i,r,g,b)=>Math.abs(c.getX(i)-(r/255)**2)<.0001 &&
+    Math.abs(c.getY(i)-(g/255)**2)<.0001 && Math.abs(c.getZ(i)-(b/255)**2)<.0001;
+  const wall=(i,z)=>Math.abs(p.getZ(i)-z)<.001 && matches(i,126,142,144);
+  for(let j=0;j<index.length;j+=3){
+    const a=index[j], b=index[j+1], d=index[j+2], side=Math.sign(p.getZ(a));
+    const z=side*2.28;
+    if(!wall(a,z)||!wall(b,z)||!wall(d,z))continue;
+    for(const i of [a,b,d]){
+      const x=p.getX(i), y=p.getY(i);
+      faces.push(x,y,z+side*.007);
+      uv.push(x/4,y/3.6);
+    }
+  }
+  // 旧模型的八角星饰在图中无据，将其收进桥墙。网格版本不符时保留原貌。
+  for(let i=0;i<p.count;i++){
+    const z=Math.abs(p.getZ(i));
+    if(p.getY(i)<2.3 && Math.abs(p.getX(i))<31 &&
+       (Math.abs(z-2.327)<.001||Math.abs(z-2.401)<.001) && matches(i,201,205,193))bosses.push(i);
+  }
+  if(faces.length!==940*9||bosses.length!==1024)return;
+  for(const i of bosses)p.setZ(i,p.getZ(i)*.93);
+  p.needsUpdate=true;
+  const surface=new T.BufferGeometry();
+  surface.setAttribute('position',new T.BufferAttribute(new Float32Array(faces),3));
+  surface.setAttribute('uv',new T.BufferAttribute(new Float32Array(uv),2));
+  surface.computeVertexNormals();
+  const stone=new T.MeshLambertMaterial({map:bridgeBlocks39(T),side:T.DoubleSide,
+    polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1});
+  const wallMesh=new T.Mesh(surface,stone);
+  wallMesh.name='九孔桥｜券间砌面';
+  wallMesh.receiveShadow=true;
+  group.add(wallMesh);
+}
+
+function bridgeBlocks39(T){
+  const canvas=document.createElement('canvas');
+  canvas.width=canvas.height=512;
+  const ctx=canvas.getContext('2d');
+  ctx.fillStyle='#b18a4e'; ctx.fillRect(0,0,512,512);
+  // 错缝铺排，边角跨出贴图的石块与对边共用同一组顶点和颜色。
+  function point(i,j){
+    const u=i&7, v=j&7;
+    return [i*64+7*Math.sin(32*u+9*v),j*64+6*Math.cos(11*u-31*v)];
+  }
+  ctx.lineJoin='round';
+  for(let j=-1;j<=9;j++)for(let i=j&1;i<=8;i+=2){
+    const shade=Math.round(9*Math.sin(43*(i&7)+17*(j&7)));
+    const tint=ctx.createLinearGradient(0,j*64-64,0,j*64+64);
+    tint.addColorStop(0,`rgb(${230+shade},${204+shade},${150+shade})`);
+    tint.addColorStop(1,`rgb(${195+shade},${166+shade},${110+shade})`);
+    const corners=[point(i,j-1),point(i+1,j),point(i,j+1),point(i-1,j)];
+    ctx.beginPath();
+    for(let k=0;k<4;k++){
+      const [x,y]=corners[k], [u,v]=corners[(k+1)%4];
+      const cut=.21+.035*Math.sin((i&7)*7+(j&7)*13+k);
+      ctx.lineTo(x+(u-x)*cut,y+(v-y)*cut);
+      ctx.lineTo(u+(x-u)*cut,v+(y-v)*cut);
+    }
+    ctx.closePath(); ctx.fillStyle=tint; ctx.fill();
+    ctx.strokeStyle='#9a7846';ctx.lineWidth=7;ctx.stroke();
+    ctx.strokeStyle='#c3a466';ctx.lineWidth=3;ctx.stroke();
+  }
+  // 固定种子的浅色砂点，重载时不改变砌面。
+  let seed=1744;
+  const next=()=>((seed=Math.imul(1664525,seed)+1013904223)>>>0)/4294967296;
+  for(let i=0;i<17000;i++){
+    ctx.fillStyle=i%2?'rgba(255,241,191,.22)':'rgba(88,65,36,.14)';
+    ctx.fillRect(next()*512,next()*512,1+next()*3,1+next()*2);
+  }
+  const texture=new T.CanvasTexture(canvas);
+  texture.wrapS=texture.wrapT=T.RepeatWrapping;
   texture.colorSpace=T.SRGBColorSpace; texture.anisotropy=4;
   return texture;
 }
