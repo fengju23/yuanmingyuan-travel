@@ -1430,3 +1430,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49490497415)通过。启动入园，沿Z622.46由X477.88向西走至470.90，核 tier、belt、top、eave，返回首页。
 
+### 绮春园 · 正觉寺文殊亭下檐柱头承托与红椽
+
+乾隆三十八年建寺后至咸丰十年前。对照[盛时图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=7)、[今貌檐下](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=11)与[原 eave、corner](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49490497415)，八角柱头按角平分线挑出，横枋分出青绿和金线。每坡红椽随檐角升起，椽头浅色。整修后照片只作形态参照，斗拱组合、椽数与纹样均试拟。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49491156314)通过。启动入园，从Z623.62沿南路登阶，停在Z618.82门槛、高0.466，核 eave、corner、low、walk，返回首页。
+

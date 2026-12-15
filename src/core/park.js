@@ -1508,12 +1508,42 @@ function wenshuDrum(p,r,half,ceiling){
     bar(0x599682,.016,[i*.385+s*.163,head+.195,r+.134],[i*.385,head+.195+t*.084,r+.134]);
   box(jade,0,ceiling-.108,r,span+.17,.398,.49);
 }
+// 亭下檐：按各坡的起翘排椽，角柱上各做一次斜向承托。
+function wenshuEaves(p,r,half){
+  const {bar,box}=p,jade=0x236055,blue=0x223e55,gold=0xcbab68;
+  const tan=half/r;
+  box(blue,0,4.02,r,half*2+.12,.36,.426);
+  for(const s of [-1,1])box(gold,0,4.02+s*.154,r+.215,half*2,.021,.018);
+  for(let i=-2;i<=2;i++){
+    const x=i*.46;
+    box(jade,x,4.02,r+.214,.406,.219,.016);
+    for(const s of [-1,1])for(const t of [-1,1])
+      bar(i===0?gold:0x7ea897,.014,[x+.179*s,4.02,r+.232],[x,4.02+t*.091,r+.232]);
+  }
+  // 角部挑出逐层加长，横拱与斜挑在八角中线上相交。
+  for(let i=0;i<3;i++){
+    const d=r+.07+i*.207,y=4.096+i*.147;
+    box(i===1?blue:jade,d*tan,y,d,.29+i*.064,.154,.411,0,Math.PI/8);
+    box(jade,d*tan,y+.069,d,.551+i*.106,.081,.174,0,Math.PI/8);
+    for(const s of [-1,1]){
+      const u=s*(.213+i*.053);
+      box(i===1?0x317469:blue,d*tan+u*Math.cos(Math.PI/8),y+.136,d-u*Math.sin(Math.PI/8),.125,.084,.156,0,Math.PI/8);
+    }
+  }
+  bar(jade,.109,[(r+.38)*tan,4.394,r+.38],[4.29*tan,4.585,4.29]);
+  for(let j=-6;j<=6;j++){
+    const u=j/7,lift=u**4;
+    const tip=[4.38*tan*u,4.171+.46*lift,4.38];
+    bar(0x953929,.067,[(r-.1)*tan*u,4.454+.109*lift,r-.1],tip);
+    bar(0xd7c49a,.047,tip,[tip[0],tip[1]-.004,tip[2]+.014]);
+  }
+}
 function buildWenshu(T,scene){
   const h=wenshu,tan=Math.tan(Math.PI/8),cos=Math.cos(Math.PI/8);
   const root=new T.Group();root.name='正觉寺 · 文殊亭';
   root.position.set(zhengTemple.x,-h.drop,h.z);scene.add(root);
   const p=courtBuilder(T,root),{pivot,bar,box,add,ball,finish}=p;
-  const red=0x993629,jade=0x245950,stone=0xc6beac,grey=0x545c60;
+  const red=0x993629,stone=0xc6beac,grey=0x545c60;
   const r=h.apothem,half=r*tan,ceiling=h.floor+2*half*11/4.8;
   function slab(color,y,a,d){
     add('oct',color,0,y,0,a/cos,d,a/cos,0,Math.PI/8);
@@ -1529,9 +1559,7 @@ function buildWenshu(T,scene){
     pivot(0,0,0,i*Math.PI/4);
     bar(stone,.229,[half,h.floor,r],[half,.93,r]);
     bar(red,.146,[half,.93,r],[half,4.13,r]);
-    box(jade,0,4.04,r,half*2+.2,.37,.42);
-    box(0xb88543,0,3.84,r,half*2+.12,.06,.37);
-    box(jade,half,4.17,r,.41,.32,.91);
+    wenshuEaves(p,r,half);
     if(i===0)wenshuFront(p,r);
     wenshuDrum(p,2.65,2.65*tan,ceiling);
   }
