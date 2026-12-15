@@ -2639,9 +2639,9 @@ function placeTemplePairs(T,scene,units){
       ms.set(m.subarray(j,j+16),i*16);
       p.pivot(m[j+12],0,m[j+14],Math.atan2(m[j+8],m[j+10]));
       pairWallFoot(p,m,j);
-      if(!north)return;
       pairTreads(p,m,j);
       pairEdgeStones(p,m,j);
+      if(!north)return;
       const half=Math.abs(m[j+2])*10.31,depth=Math.abs(m[j+8])*5.15;
       const ceiling=m[j+13]+5.32*m[j+5];
       northPairEaves(p,m,j,half,depth,ceiling);
@@ -2656,13 +2656,11 @@ function templePairHeight(x,z,original){
   const dx=x-zhengTemple.x,offset=Math.abs(dx),s=Math.sign(dx);
   for(const row of templePairs){
     const front=(row.offset-offset)/row.depth,along=(z-row.z)/row.length;
-    if(row===templePairs[0]){
-      const stair=pairStairHeight(row,front,along);
-      if(stair!==null)return stair;
-      const porch=pairPorchHeight(row,front,along);
-      if(porch!==null)return porch;
-    }
-    // 反算到原碰撞格，保留台阶、柱脚与门槛。范围止于原大殿残留高度之前。
+    const stair=pairStairHeight(row,front,along);
+    if(stair!==null)return stair;
+    const porch=pairPorchHeight(row,front,along);
+    if(porch!==null)return porch;
+    // 其余下架和门槛沿用原碰撞格。范围止于原大殿残留高度之前。
     if(front>=-4.37&&front<=5.64&&Math.abs(along)<=9.68){
       const y=original(zhengTemple.x+s*(26.25-front),row.oldZ+along);
       return y>.05 ? .05+(y-.05)*row.height:.02;
