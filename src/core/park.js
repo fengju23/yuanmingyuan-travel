@@ -2124,11 +2124,30 @@ function buildTempleCorners(T,scene){
     box(green,mid,4.06,cz,3.06,.32,length+.29);
     box(0x73412f,(h.outer+edge)/2,4.16,z,h.outer-edge,.15,5.09);
     const crossEnd=2*z-h.back;
+    // 夹道的梁架沿柱列收边，到内转角改由窗上檐枋承短椽。
+    const post=25.48,clear=h.inner-post,run=crossEnd-h.back;
+    box(0x743729,post,3.97,z,.26,.29,run);
+    box(green,h.inner,3.97,cz,.27,.24,length);
+    for(let i=0;i<2;i++){
+      const center=z+(i-.5)*run/2;
+      for(let j=0;j<10;j++){
+        const u=post+clear*(j+.5)/10;
+        box(j%3?0x81432f:0x763827,u,4.064,center,clear/10-.009,.052,run/2-.01);
+      }
+    }
+    box(0x67362a,(post+h.inner)/2,3.965,z,clear,.19,.18);
+    const turn=z+h.span;
+    for(let i=0;i<11;i++){
+      const a=turn+(front-turn)*(i+.5)/11;
+      bar(0x893928,.068,[x-h.span,4.083,a],[h.inner,4.207,a]);
+    }
     for(const a of [h.back,crossEnd]){
       box(green,(edge+h.outer)/2,3.95,a,h.outer-edge,.42,.38);
       box(0xb0874d,(edge+x)/2,3.72,a,x-edge,.06,.4);
-      bar(0xb9b3a6,.24,[25.48,0,a],[25.48,.39,a]);
-      bar(red,.16,[25.48,.39,a],[25.48,3.91,a]);
+      bar(0xb9b3a6,.24,[post,0,a],[post,.39,a]);
+      bar(red,.16,[post,.39,a],[post,3.91,a]);
+      box(0x713026,post,3.59,a,.4,.13,.4);
+      box(green,post,3.68,a,.61,.095,.43);
     }
     p.pivot(h.inner,0,cz,-Math.PI/2);
     // 横梁落在柱心。出转角后的一格与低檐下两格接向北配殿。

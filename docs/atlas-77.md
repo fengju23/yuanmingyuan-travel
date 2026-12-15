@@ -1550,3 +1550,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49515632883)通过。启动入园，贴窗沿 X502.02 南行到 Z606.72，西侧沿 X445.50 北行到 Z592.62，检查 frame、joint、foot、west，返回首页。
 
+### 绮春园 · 正觉寺顺山殿夹道梁下承木与转角短椽
+
+乾隆三十八年建寺后至咸丰十年前。据[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)的折线与[盛时图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=7)两翼灰瓦关系，维持原檐口，沿夹道两排柱加纵枋，横梁间分板，内折处改向排短椽。对照[前版 inner、under](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49515632883)。图中看不清屋底，板缝、承木、椽数及颜色按游戏尺度试拟。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49516793268)通过。启动入园，沿东侧 X500.36 南行至 Z605.45，西侧 X447.16 北行至 Z595.34，检查 inner、turn、under、west、lane，返回首页。
+
