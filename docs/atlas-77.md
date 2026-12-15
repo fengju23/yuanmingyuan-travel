@@ -1676,3 +1676,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49554776217)通过。启动入园，沿 Z625.02 登东阶至 X499.19、脚高 0.60，退至 X495.48、脚高 0.072。两房各验八处边界并抽样花叶、雨线和雪片，檐下样区均为零，外部均有飘落，查 cap、rear、west、play，返回首页。
 
+### 绮春园 · 正觉寺三圣殿两侧横墙小门铺石与门扇接南北纵路
+
+乾隆三十八年建寺后至咸丰十年前。据[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)图纵约416、距中轴约80格的两处矩形，沿用门道试排，对照[前版 court、slab](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49554776217)。两道纵路北段收至开启的门扇外，门枕间横石接内外分块。两门沿用折墙门的轴头、檐椽和山尖，阻挡与铺地按朝北开向调整。门向、式样与尺度仍属推拟。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49555994486)通过。启动入园，东门偏东沿 X492.65 北行至 Z639.05，西门沿 X455.51 南行至 Z646.64，查 slab、back、leaves、peak，返回首页。
+
