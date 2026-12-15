@@ -1376,3 +1376,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49481455857)通过。启动入园，沿X473.76由Z622.40登南阶至亭内Z617.60、高0.68，核 entry、inside、side、base、north，返回首页。
 
+### 绮春园 · 正觉寺文殊亭彩漆勾金供桌与鼎炉
+
+乾隆三十八年建寺后至咸丰十年前。据[《成府村志》稿转录，文殊阁段](https://www.sohu.com/a/167303906_660430)所记彩漆勾金供桌与鼎炉，对照[前版 entry、side](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49481455857)，桌置白石座前，宽1.38、深0.444，保留门扇内侧横行空间。红漆色、牙板、金线位置、炉耳、三足与各尺寸均试拟，未据他殿陈设添其他供器。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49482152559)通过。启动入园，在Z617.41从X475.75向西经过桌前至X473.67，转南出亭下阶至Z622.21、高0.04，核 entry、detail、feet、side，返回首页。
+

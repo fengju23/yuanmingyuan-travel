@@ -1280,6 +1280,46 @@ function buildWenshuSeat(T,root,p){
   }
   p.pivot();
 }
+// 《成府村志》稿记亭中彩漆勾金供桌、鼎炉一份。依门扇内缘留横行空处。
+const wenshuTable={half:.69,z:1.495,depth:.222,height:.69};
+function buildWenshuTable(T,root,p){
+  const {half,z,depth,height}=wenshuTable;
+  const red=0x992b20,deep=0x5b221b,gold=0xe3ad4e,bronze=0x89643a;
+  p.pivot(0,wenshu.floor,z);
+  p.box(red,0,height-.032,0,half*2,.064,depth*2);
+  p.box(gold,0,height-.044,0,half*2+.006,.009,depth*2+.006);
+  for(const s of [-1,1]){
+    const x=s*(half-.116),d=s*(depth-.06);
+    p.box(deep,0,.552,d,1.15,.135,.043);
+    p.box(red,x,.552,0,.052,.135,.31);
+    for(const y of [.506,.602])p.box(gold,0,y,d*1.14,1.108,.01,.009);
+    p.box(red,x,.155,0,.044,.066,.31);
+    for(const t of [-1,1]){
+      const a=t*(half-.116);
+      p.box(red,a,.314,d,.064,.628,.064);
+      p.box(deep,a,.04,d,.078,.08,.078);
+      p.box(gold,a,.084,d,.078,.014,.078);
+      p.box(gold,a,.305,d+s*.033,.009,.40,.006);
+      p.bar(red,.023,[a,.35,d],[a*.72,.493,d]);
+    }
+  }
+  // 空心炉腹折回内壁，炉耳与三足为推拟。
+  const contour=[[0,.099],[.11,.096],[.168,.132],[.19,.188],[.183,.235],[.147,.268],
+    [.146,.294],[.17,.301],[.17,.32],[.13,.32],[.127,.26],[.16,.218],[.158,.161],[.112,.128],[0,.128]];
+  const bowl=new T.Mesh(new T.LatheGeometry(contour.map(([r,y])=>new T.Vector2(r,y)),32),
+    new T.MeshStandardMaterial({color:bronze,metalness:.36,roughness:.52}));
+  bowl.position.set(0,wenshu.floor+height,z);
+  bowl.castShadow=bowl.receiveShadow=true;root.add(bowl);
+  for(let j=0;j<3;j++){
+    const a=j*2*Math.PI/3,u=Math.sin(a),v=Math.cos(a);
+    p.bar(bronze,.029,[u*.143,height,v*.143],[u*.116,height+.13,v*.116],'tapered',1);
+  }
+  for(const s of [-1,1]){
+    for(const t of [-1,1])p.bar(bronze,.014,[s*.132,height+.313,t*.066],[s*.149,height+.407,t*.066],'rod',1);
+    p.bar(bronze,.015,[s*.149,height+.407,-.078],[s*.149,height+.407,.078],'rod',1);
+  }
+  p.pivot();
+}
 function buildWenshu(T,scene){
   const h=wenshu,tan=Math.tan(Math.PI/8),cos=Math.cos(Math.PI/8);
   const root=new T.Group();root.name='正觉寺 · 文殊亭';
@@ -1293,6 +1333,7 @@ function buildWenshu(T,scene){
   slab(0x938d83,.31,h.base-.1,.58);
   slab(stone,.606,h.base,.148);
   buildWenshuSeat(T,root,p);
+  buildWenshuTable(T,root,p);
   slab(0x664637,ceiling+.065,2.96,.13);
   for(let j=0;j<4;j++){
     const top=h.floor-.15*j;
@@ -1355,6 +1396,7 @@ function wenshuHeight(x,z){
     if(Math.abs(a-h.apothem)<.27&&!(d>0&&x<.94))return 4.25;
     if(d>2.2&&d<h.apothem&&Math.abs(x-1.065)<.15)return 3.85;
     if(x<wenshuSeat.half&&Math.abs(d-wenshuSeat.z)<wenshuSeat.depth)return h.floor+wenshuSeat.height;
+    if(x<wenshuTable.half&&Math.abs(d-wenshuTable.z)<wenshuTable.depth)return h.floor+wenshuTable.height;
     return h.floor;
   }
   if(x<1.18&&d>=h.base&&d<h.base+1.34)return h.floor-.15*Math.floor((d-h.base)/.335);
