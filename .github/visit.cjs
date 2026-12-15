@@ -63,24 +63,24 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(516.22,642);
-    await walk("w",626);
+    await place(517.08,645);
+    await walk("s",664);
     await page.keyboard.up("Shift");
-    console.log("PASS Windows Chrome: middle north monks lane");
+    console.log("PASS Windows Chrome: monks south through cross gate");
     for(const [name,...coords] of [
       ["map",520,106,644,520,0,638],
-      ["pair",520,26,636,520,0,634],
-      ["doors",514,3,631,521,2,635],
-      ["lane",516,2.2,624,520,1.6,640],
-      ["south",516,3,643,521,2,636],
-      ["next",521,29,654,521,0,655]
+      ["pair",520,24,655,520,0,654],
+      ["door",514,2.85,652,522,1.8,655],
+      ["turn",516,3,647,520,1.9,658],
+      ["back",517,2.2,664,517,1,655],
+      ["next",520,29,672,520,0,671]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: middle north monks lane, return to title");
+    console.log("PASS: monks south through cross gate, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;
