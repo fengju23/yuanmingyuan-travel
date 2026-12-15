@@ -1622,3 +1622,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49530539140)通过。启动入园，由两院中阶分别走到北组东殿 X498.79 和南组西殿 X447.73，均止于门前后退回横路，核对 center、openwork、west，返回首页。
 
+### 绮春园 · 正觉寺北配殿前后瓦口与檐下雨雪花叶遮挡
+
+乾隆三十八年建寺后至咸丰十年前。取[盛时图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=7)灰瓦色调，对照[早版 ends、up](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49526828593)及[前版 front](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49530539140)。沿两面瓦垄补筒瓦端面与垄间瓦口，依转向后的两坡举折遮挡游戏季节粒子，留出山面以外与脊上空间。顶式、垄距、瓦头均推定。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49531713032)通过。启动入园，沿东殿柱内侧 X498.755 自 Z612.76 南行至 619.20。两侧各核八处屋面内外点，檐下范围抽样花瓣、雨线端点、雪片均为零，范围外均有，核对 cap、play，返回首页。
+
