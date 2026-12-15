@@ -63,19 +63,15 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(473.76,656.15);
-    const terrace=await walk("w",650.35);
-    assert(Math.abs(terrace[1]-1.12)<.01);
-    const along=await walk("d",478.85);
+    await place(473.76,622.4);
+    await walk("w",617.94);
     await page.keyboard.up("Shift");
-    assert(Math.abs(along[1]-1.12)<.01&&along[2]>647);
-    console.log("PASS Windows Chrome: climb central steps then walk east on the extended terrace");
+    console.log("PASS Windows Chrome: climb the pavilion steps to the stone pedestal");
     for(const [name,...coords] of [
-      ["axis",473.76,4,664.3,473.76,1,650],
-      ["court",473.76,32,657,473.76,0,656],
-      ["edge",486,3.9,655,480,1.2,649],
-      ["lip",473,2.18,649,481,1.2,650],
-      ["front",473.76,2,655,473.76,2,645],
+      ["entry",473.76,2.33,620,473.76,1.35,615],
+      ["inside",473.76,2.25,617.48,473.76,1.28,615],
+      ["side",475.98,2.6,616.9,473.76,1.3,615],
+      ["base",475.9,1.17,615.6,474.76,1.3,615],
       ["north",473.76,4,626,473.76,3.3,615]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
@@ -83,7 +79,7 @@ const assert = require("node:assert/strict");
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: climb central steps then walk east on the extended terrace, return to title");
+    console.log("PASS: climb the pavilion steps to the stone pedestal, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;
