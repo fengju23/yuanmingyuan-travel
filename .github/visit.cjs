@@ -63,10 +63,10 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(473.76,623.62);
-    await walk("w",619.22);
+    await place(469.86,623.17);
+    await walk("d",475.5);
     await page.keyboard.up("Shift");
-    console.log("PASS Windows Chrome: approach the Wenshu south eaves and climb the low step");
+    console.log("PASS Windows Chrome: cross the Wenshu approach to the east under the tiled roofs");
     for(const [name,...coords] of [
       ["tier",479,6.1,623,474,5.3,616],
       ["top",473.76,4,626,473.76,4.7,615.45],
@@ -75,15 +75,16 @@ const assert = require("node:assert/strict");
       ["corner",478.05,3.3,620.4,475.19,3.81,618.82],
       ["spire",477,10.1,619.2,473.76,9.14,615.45],
       ["roof",473.1,8.24,622.7,473.76,7.27,617.75],
-      ["low",473.76,1.3,623.75,473.76,3.11,619],
-      ["walk",473.76,2,622.6,473.76,2.11,618.7]
+      ["north",473.76,12,614,473.76,0,605],
+      ["court",474,23,620,474,0,609],
+      ["tip",474.3,9.56,617.3,473.76,9.25,615.45]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: approach the Wenshu south eaves and climb the low step, return to title");
+    console.log("PASS: cross the Wenshu approach to the east under the tiled roofs, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;
