@@ -1640,3 +1640,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49547280012)通过。启动入园，由东 Z625.02、西 Z625.47 各自横路登至门前 X499.19、448.33，脚高均由 0.072 升至 0.6 后退回 0.072，核对 tread、rooms。west 边缘受角色遮挡，join 受树遮挡，返回首页。
 
+### 绮春园 · 正觉寺北配殿南附房两面山尖沿瓦底收合
+
+乾隆三十八年建寺后至咸丰十年前。依[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)两侧分段与[盛时图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=7)灰顶朱墙关系，对照[前版 end](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49547280012)。两座附房的山墙由逐段直立块改为随两坡连续收合，保留原屋脊、墙厚和东西进深差。山尖轮廓与檐下收口按游戏瓦底推定，房间用途未定。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49548225766)通过。启动入园，沿东侧 X496.05 从 Z622.66 南行至 Z631.82，核对 end、gables、westend，返回首页。
+

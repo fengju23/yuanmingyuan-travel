@@ -2860,13 +2860,34 @@ function roomStones(p,w,d){
   }
   p.box(0xcabfac,0,.54,d/2+.025,2*t.half,.12,.027);
 }
+// 沿瓦底裁出完整山尖。檐口在墙面之外，山墙两肩应高于出檐处。
+function roomGables(T,root,p,w,face,run,rise){
+  const half=w/2-.065,peak=3.32+rise-.04,shoulder=peak-rise*face/run;
+  const pos=[];
+  function quad(a,b,c,d){pos.push(...a,...b,...c,...a,...c,...d)}
+  for(const s of [-1,1]){
+    const x=s*half;
+    for(const z of [-face,face]){
+      quad([x,3.32,z],[x,3.32,0],[x,peak,0],[x,shoulder,z]);
+      quad([-half,3.32,z],[half,3.32,z],[half,shoulder,z],[-half,shoulder,z]);
+    }
+    const z=s*face;
+    quad([-half,peak,0],[half,peak,0],[half,shoulder,z],[-half,shoulder,z]);
+    p.box(0x6e3427,0,shoulder-.08,z+s*.049,w-.116,.15,.104);
+  }
+  const g=new T.BufferGeometry();
+  g.setAttribute('position',new T.Float32BufferAttribute(pos,3));
+  g.applyMatrix4(p.group.matrix);g.computeVertexNormals();
+  const wall=new T.Mesh(g,new T.MeshStandardMaterial({color:0x963428,roughness:.8,side:T.DoubleSide}));
+  wall.castShadow=wall.receiveShadow=true;root.add(wall);
+}
 function buildSanReturns(T,scene){
   const h=sanReturn,r=sideRooms,root=new T.Group(),p=courtBuilder(T,root);
   root.name='正觉寺 · 北配殿南附房与折墙';scene.add(root);
   for(const s of [-1,1]){
     const end=r.end(s),angle=-s*Math.PI/2;
     p.pivot(zhengTemple.x+s*(r.front+r.back)/2,0,(r.start+end)/2,angle);
-    buildTempleBays(p,end-r.start,r.back-r.front,3,1,roomStones);
+    buildTempleBays(p,end-r.start,r.back-r.front,3,1,{T,root,steps:roomStones});
     p.pivot(zhengTemple.x+s*h.offset,0,h.door,-s*Math.PI/2);
     templeWallDoor(p);
     const u=s*(end-h.door),v=s*(sanCourt.z-h.door);
@@ -3373,12 +3394,12 @@ function buildMonkRoom(p,[a,b,front,count,door]){
   p.pivot((front+back)/2,0,(a+b)/2,-Math.PI/2);
   buildTempleBays(p,b-a,back-front,count,door);
 }
-function buildTempleBays(p,w,d,count,door,steps){
+function buildTempleBays(p,w,d,count,door,detail){
   const {box,bar}=p;
   const bay=w/count,face=d/2-.42,red=0x963428,timber=0x742c21;
   box(0x766f65,0,.24,0,w,.58,d);
   box(0xafa38e,0,.54,0,w+.06,.12,d+.04);
-  if(steps)steps(p,w,d);
+  if(detail?.steps)detail.steps(p,w,d);
   else if(door>=0){
     const entry=(door+.5)*bay-w/2;
     for(let i=0;i<2;i++)box(0xb6ac99,entry,.1+.1*i,d/2+.51-i*.34,1.49,.2+.2*i,.35);
@@ -3407,7 +3428,8 @@ function buildTempleBays(p,w,d,count,door,steps){
   box(0x455448,0,3.059,face+.095,w,.18,.21);
   // 两坡灰瓦，房间错进处露出山面。
   const run=d/2+.31,rise=run*.427;
-  for(let i=0;i<14;i++)box(red,0,3.32+rise*(i+.5)/14,0,w-.14,rise/14+.005,2*face*(1-i/14));
+  if(detail)roomGables(detail.T,detail.root,p,w,face,run,rise);
+  else for(let i=0;i<14;i++)box(red,0,3.32+rise*(i+.5)/14,0,w-.14,rise/14+.005,2*face*(1-i/14));
   for(const s of [-1,1]){
     box(0x454748,0,3.32+rise/2,s*run/2,w+.07,.143,Math.hypot(run,rise),s*Math.atan2(rise,run));
     const n=Math.ceil(w/.23);
