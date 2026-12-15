@@ -88,8 +88,43 @@ function plantTempleHill(d,land){
       [466,570,5.1,.7],[491,564,4.5,.85],[503,567,2,.93],[506,566,.6,.73]])
     d.pine.push([x,-z,land(x,z)-.16,angle,scale,scale]);
 }
+// 盛时图石路以南另有河，东端北折。游戏南垣与图不合，先在墙内留岸。
+const templeRiver={west:392,east:558,north:716,south:755,
+  line:[[402,745],[412,737],[421,732],[431,729],[442,728.5],
+    [529,727.2],[539,727],[543,726.2],[546,724.5],[548,721],[548.5,717]]};
+function riverDistance(x,z){
+  const line=templeRiver.line;
+  let d2=Infinity;
+  for(let i=1;i<line.length;i++){
+    const [a,b]=line[i-1],dx=line[i][0]-a,dz=line[i][1]-b;
+    const t=Math.max(0,Math.min(1,((x-a)*dx+(z-b)*dz)/(dx*dx+dz*dz)));
+    d2=Math.min(d2,(x-a-t*dx)**2+(z-b-t*dz)**2);
+  }
+  return Math.sqrt(d2);
+}
+function cutTempleRiver(x,z,y){
+  const r=templeRiver;
+  if(x<=r.west||x>=r.east||z<=r.north||z>=r.south||y< -3)return y;
+  const d=riverDistance(x,z);
+  if(d>=8.6)return y;
+  const smooth=t=>t<=0?0:t>=1?1:t*t*(3-2*t);
+  // 河肩逐渐贴回坡脚，东口仅下切，保留已有水湾。
+  const bed=-1.8+1.85*smooth((d-3.36)/3.16);
+  const blend=smooth((8.6-d)/2.46)*smooth((z-r.north)/4);
+  return y+Math.min(0,bed-y)*blend;
+}
+function clearTempleRiver(trees,ground){
+  const r=templeRiver;
+  for(const kind of Object.keys(trees))trees[kind]=trees[kind].filter(tree=>{
+    const x=tree[0],z=-tree[1];
+    if(x<r.west||x>r.east||z<r.north||z>r.south||riverDistance(x,z)>8.6)return true;
+    tree[2]=ground(x,z);
+    return tree[2]>=-.1;
+  });
+}
 function qichunMoonGround(grid){
-  for(const [b,cut] of [[qichunMoon,qichunCut],[gateForecourt,trimForecourt],[templeHill,raiseTempleHill]]){
+  for(const [b,cut] of [[qichunMoon,qichunCut],[gateForecourt,trimForecourt],
+      [templeHill,raiseTempleHill],[templeRiver,cutTempleRiver]]){
     for(let z=b.north;z<=b.south;z++)for(let x=b.west;x<=b.east;x++){
       const i=(z+1100)*2800+x+1400;
       grid[i]=Math.round(100*cut(x,z,grid[i]/100));
@@ -101,6 +136,7 @@ function qichunMoonShape(T,mesh){
   refineQichunSlope(T,mesh,qichunMoon,qichunCut);
   refineQichunSlope(T,mesh,gateForecourt,trimForecourt);
   refineQichunSlope(T,mesh,templeHill,raiseTempleHill);
+  refineQichunSlope(T,mesh,templeRiver,cutTempleRiver);
 }
 function refineQichunSlope(T,mesh,bounds,cut){
   const sphere=mesh.boundingSphere;
@@ -2485,6 +2521,7 @@ function re(j,W,me,le,xe){let Me=(me-6)*i/24,Se=Math.sin(Me),G=o(-.17,.15,Se),oe
       dressTempleWalls(Mr,s,v[97]);
       buildTempleStreet(Mr,s,c);
       clearTempleStreet(d,c);
+      clearTempleRiver(d,c);
       buildTempleTowers(Mr,s);
       buildTempleForecourt(Mr,s,v[15].plantings);
       for(const tree of d.pine||[]){

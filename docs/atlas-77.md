@@ -1064,3 +1064,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49435843554)通过。启动入园，沿中轴从 Z710.22 按键北行至山门内 Z686.34，核 entry、front、slope、wide，side 局部被树遮挡，返回首页。
 
+### 绮春园 · 正觉寺东西石路与山门外丁字口
+
+乾隆三十八年建寺后至咸丰十年前。[平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)标石路，西折点约横589、东桥西口1128，山门约848；[盛时图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=7)见横路宽于门前直路。参[前版 wide](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49435843554)，横路取 X414.36–540.36、宽4.10，北缘在路口留缺，挪开压路树木。东西路端按游戏坡脚、水口暂定，未接桥。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49436586304)通过。启动入园，从 X465.4 沿横路向东过丁字口到 X487.10，核 wide、mouth、entry、west、east，turn 机位被挡，返回首页。
+

@@ -34,7 +34,7 @@ const assert = require("node:assert/strict");
     assert.equal(src.split(mark).length,2);
     fs.writeFileSync("dist/qa.html",src.replace(mark,`
       window.place=([x,z])=>df(x,z,0);
-      window.stateGate=()=>[we.x,we.y,we.z,mt.land(696.54,645.2),mt.ground(696.54,645.2),mt.land(696.54,653),mt.land(696.54,637.5)];
+      window.stateGate=()=>[we.x,we.y,we.z,mt.ground(474,728),mt.ground(541,726),mt.ground(474,736)];
       window.viewGate=(x,y,z,u,v,w)=>{
         Kn.position.set(x,y,z);Kn.lookAt(u,v,w);Kn.updateMatrixWorld();
         mt.update(Kn,Kt,0,Fn);di.render(an,Kn);
@@ -63,25 +63,28 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(465.4,712.72);
-    const crossing=await walk("d",482);
+    await place(508,719);
+    const bank=await walk("d",520);
     await page.keyboard.up("Shift");
-    assert(crossing[0]>482);
-    console.log("PASS Windows Chrome: eastbound across temple stone road");
+    assert(bank[2]<721);
+    const river=await page.evaluate(()=>window.stateGate().slice(3,6));
+    console.log("Crossing river",JSON.stringify(river));
+    assert(river[0]<-1&&river[1]<-1&&river[2]>-.2);
+    console.log("PASS Windows Chrome: temple river and north bank");
     for(const [name,...coords] of [
       ["wide",473.76,140,728,473.76,0,711],
-      ["entry",473.76,63,720,473.76,0,699],
-      ["turn",469,5,717,474,1,708],
-      ["west",452,3,712.72,420,1,712.72],
-      ["east",515,2,712.72,540,0.6,712.72],
-      ["mouth",546,47,730,546,0,712]
+      ["bank",512,3.5,722,500,0,728],
+      ["turn",473.76,6.5,716,473.76,1,702],
+      ["east",547,50,741,546,0,715],
+      ["west",421,50,755,426,0,728],
+      ["shore",460,2.3,734.5,473,1.1,719]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: eastbound across temple stone road, return to title");
+    console.log("PASS: temple river and north bank, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;
