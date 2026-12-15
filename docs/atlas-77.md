@@ -1688,3 +1688,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49557661939)通过。启动入园，沿 Z636.14 出东折墙门，转南至 X503.40、Z642.03，查 east、inside、west、low，返回首页。
 
+### 绮春园 · 正觉寺三圣殿两处丁字墙瓦坡斜交
+
+乾隆三十八年建寺后至咸丰十年前。据[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)横墙与两侧折墙的交接关系，参[盛时图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=7)瓦色。对照[前版 top、tile](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49557661939)，横墙北坡按折墙顶宽分开，垄瓦沿两道斜线缩短，南坡与横脊通长。等高等坡和斜线做法均推定，未改其余院墙。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49558631044)通过。启动入园，沿 X492.01 从 Z645.60 北穿横墙门，在院内东转至 X498.45，复核 top、tile、edge、south，返回首页。
+
