@@ -1873,7 +1873,11 @@ function buildWestHut(T,scene,trees,land){
   p.pivot(h.x,h.base,h.z);
   buildTempleBays(p,h.w,h.d,3,1);
   p.finish();
-  // 檐前两榆靠东移，留出向南踏跺。
+  // 檐前两榆靠东移，中阶正对的树移到屋西，留出向南通道。
+  for(const tree of trees.autumn){
+    if(Math.abs(tree[0]-h.x)>.9||Math.abs(-tree[1]-691.84)>.5)continue;
+    tree[0]=413.4;tree[1]=-688.3;tree[2]=land(tree[0],-tree[1])-.16;
+  }
   for(const tree of trees.elm){
     if(Math.abs(tree[0]-h.x)>6||Math.abs(-tree[1]-689)>1.5)continue;
     tree[0]+=6.2;tree[2]=land(tree[0],-tree[1])-.17;
