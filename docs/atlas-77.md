@@ -1226,3 +1226,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49461850657)通过。启动入园，沿X547从Z631向南按键至Z643.43，核 spur、crest、ridge、path、south，返回首页。
 
+### 绮春园 · 正觉寺最上楼两翼补东西转角房
+
+乾隆三十八年建寺后至咸丰十年前。[盛时平面图和建筑清单](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)两端见斜分转角，另参[园方文字](https://www.yuanmingyuanpark.cn/xs/ktsb/201503/t20150319_4171338.html)。对比[前版 back](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49461850657)与[旧甬道 top](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49420187566)，原13/195、201廊顶内缘距轴32.32，故在顺山殿外收窄转角房，瓦坡斜接转南，柱下留原北院甬道。左右同形、进深、隔扇、坡脊和檐下穿行是游戏推定，图上两边分段有异。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49462657804)通过。启动入园，沿东侧X501.22由Z592.6按键南行至605.58，另沿西侧X446.3从Z605北行至593.11，核 east、west、outer、inside，返回首页。
+
