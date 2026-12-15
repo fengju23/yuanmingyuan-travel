@@ -2378,12 +2378,54 @@ function paveSummitApproach(p){
     }
   }
 }
+// 亭后不开门。沿八角台明左右绕行，转折处以斜面裁石，不把八角补成方台。
+const pavilionSkirt=5.52;
+function skirtEdge(apothem,d){
+  return Math.min(apothem,Math.SQRT2*apothem-d);
+}
+function paveWenshuSides(T,root,p){
+  const h=wenshu,b=pavilionSkirt,pos=[],colors=[];
+  function slab(s,t,l,r,d,f,color){
+    const tint=new T.Color(color);
+    const pt=(a,y,z)=>[s*skirtEdge(a,z),y,h.z+t*z];
+    const vertices=y=>[pt(l,y,d),pt(r,y,d),pt(r,y,f),pt(l,y,f)];
+    const v=[...vertices(.072),...vertices(-.01)];
+    function face(a,b,c,e){
+      for(const i of [a,b,c,a,c,e]){pos.push(...v[i]);colors.push(tint.r,tint.g,tint.b)}
+    }
+    face(0,1,2,3);
+    for(let k=0;k<4;k++){const j=(k+1)%4;face(k,j,j+4,k+4)}
+  }
+  const bands=[h.base-.085, h.base+.72,b-.145,b];
+  for(const s of [-1,1]){
+    const edge=h.clear+h.cheek;
+    p.box(0xb7af9f,s*(edge+pavilionWalk.half)/2,.025,h.z+h.base+h.tread/2,
+      pavilionWalk.half-edge-.01,.094,h.tread-.01);
+    for(const t of [-1,1]){
+      for(let i=1;i<bands.length;i++){
+        const a=bands[i-1],u=bands[i],k=Math.SQRT2-1;
+        // 两侧转角不在同一断面，分别在内外棱转折处断开。
+        const cuts=[0,.83,a*k,u*k,2.99,h.base];
+        for(let j=1;j<cuts.length;j++){
+          slab(s,t,a+.004,u-.004,cuts[j-1]+.004,cuts[j]-.004,
+            i===3?0xa49c8f:(i+j)%2?0xbcb4a6:0xc9c1b1);
+        }
+      }
+    }
+  }
+  const g=new T.BufferGeometry();
+  g.setAttribute('position',new T.Float32BufferAttribute(pos,3));
+  g.setAttribute('color',new T.Float32BufferAttribute(colors,3));g.computeVertexNormals();
+  const stones=new T.Mesh(g,new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide}));
+  stones.receiveShadow=true;root.add(stones);
+}
 function buildTempleLanes(T,scene){
   const root=new T.Group(),p=courtBuilder(T,root);
   root.name='正觉寺 · 两侧院路';root.position.x=zhengTemple.x;scene.add(root);
   paveSanWalk(p);
   pavePavilionWalk(p);
   paveSummitApproach(p);
+  paveWenshuSides(T,root,p);
   for(const s of [-1,1])for(const [from,to,line,half,cross] of courtLanes[s>0?1:0]){
     const n=Math.ceil((to-from)/1.05),step=(to-from)/n;
     const edges=courtLanes[s>0?1:0].filter(a=>a[4]!==cross&&(a[0]===line+half||a[1]===line-half));
@@ -2403,6 +2445,9 @@ function buildTempleLanes(T,scene){
 }
 function templeLaneHeight(dx,z){
   const x=Math.abs(dx);
+  const d=Math.abs(z-wenshu.z);
+  if(d<=wenshu.base&&x>=skirtEdge(wenshu.base,d)&&x<=skirtEdge(pavilionSkirt,d))return .072;
+  if(z>=wenshu.z+wenshu.base&&z<pavilionWalk.start&&x>=wenshu.clear+wenshu.cheek&&x<=pavilionWalk.half)return .072;
   if(z>=summitToe&&z<=wenshu.z-wenshu.base&&x<=(z<rearPath.end?summitSteps.half:pavilionWalk.half))return .072;
   if(z>=sanWalk.north&&z<=sanWalk.south&&x<=sanWalkWidth(z))return .072;
   if(z>=pavilionWalk.start&&z<pavilionWalk.end&&x<=pavilionWalk.half)return .072;

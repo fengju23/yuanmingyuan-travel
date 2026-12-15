@@ -63,28 +63,31 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(473.76,601);
-    assert(Math.abs((await walk("s",609.3))[1]-.072)<.02);
-    await walk("d",478.6);
-    await walk("s",620.1);
+    await place(469.04,620.6);
+    assert(Math.abs((await walk("w",615.65))[1]-.072)<.02);
+    await walk("w",609.95);
+    await walk("d",473.33);
+    assert((await walk("w",603.73))[1]>.75);
     await page.keyboard.up("Shift");
-    console.log("PASS Windows Chrome: descend Zuishang and turn around the east side of Wenshu");
+    console.log("PASS Windows Chrome: round Wenshu on the west and climb the rear hall stair");
     for(const [name,...coords] of [
+      ["west",465.5,2,610,470,0,615],
+      ["side",465.5,5.6,616,469.7,0,615],
+      ["heel",470,3.2,622,471,0.1,619],
+      ["east",482.1,4.8,615,477.8,0.1,615],
       ["north",473.76,12,614,473.76,0,605],
       ["court",474,23,620,474,0,609],
       ["entry",474,1.9,610.6,473.76,0.37,605.4],
       ["step",477,1.3,607,475.6,0.52,605],
       ["back",470.6,2.38,607.9,473.76,0.15,611.6],
-      ["map",474,25,615,474,0,615.45],
-      ["west",465.5,2,610,470,0,615],
-      ["east",481,3,609,478,0,615]
+      ["map",474,25,615,474,0,615.45]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: descend Zuishang and turn around the east side of Wenshu, return to title");
+    console.log("PASS: round Wenshu on the west and climb the rear hall stair, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;
