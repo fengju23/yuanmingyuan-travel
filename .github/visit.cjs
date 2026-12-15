@@ -29,7 +29,8 @@ const assert = require("node:assert/strict");
     };
     await start("index.html");
     await key("w");await home();
-    const src=fs.readFileSync("dist/index.html","utf8");
+    const src=fs.readFileSync("dist/index.html","utf8").replace("buildTempleOuterGates(Mr,s,d,c);",
+      "buildTempleOuterGates(Mr,s,d,c);window.yardTrees=Object.entries(d).flatMap(([k,v])=>Array.isArray(v)?v.filter(t=>t[0]>515&&t[0]<535&&-t[1]>681&&-t[1]<694).map(t=>[k,...t.slice(0,6)]):[]);");
     const mark="queueMicrotask(() => a_()";
     assert.equal(src.split(mark).length,2);
     fs.writeFileSync("dist/qa.html",src.replace(mark,`
@@ -64,32 +65,31 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(517.08,686.46);
-    await walk("s",690.04);
-    await walk("a",516.54);
+    console.log("Qichun trees",JSON.stringify(await page.evaluate(()=>window.yardTrees)));
+    await place(525.87,684.14);
+    await walk("s",687.88);
     await page.keyboard.up("Shift");
-    await place(518.08,690.48);
-    await walk("w",686.47);
+    await place(525.84,595.34);
+    await walk("a",521.49);
     await page.keyboard.up("Shift");
-    console.log("PASS Windows Chrome: leave the south opening, turn west and enter again beside the east jamb");
+    console.log("PASS Windows Chrome: approach the southeast return and walk west along the north wall");
     for(const [name,...coords] of [
-      ["south",516.87,2.78,685.07,517.1,0.95,689.18],
-      ["exit",516.71,3.57,687.48,518.56,2.33,689.32],
-      ["outside",519.31,2.28,690.71,516.12,1.39,689.29],
-      ["toe",517.45,0.75,688.36,518.55,0.31,689.3],
-      ["ridge",517.21,3.24,688.67,518.51,2.73,689.29],
       ["se",529.22,3.78,691.35,527.08,2.51,689.3],
       ["in",523.44,4.85,685.67,527.08,1.45,689.3],
       ["ne",530.14,5.72,591.1,527.08,2.25,594.32],
       ["high",526.81,7.68,690.23,527.08,2.33,689.29],
-      ["wall",531.46,1.86,690.09,527.03,0.67,689.27]
+      ["wall",531.46,1.86,690.09,527.03,0.67,689.27],
+      ["nroof",525.19,4.17,592.6,527.06,2.71,594.38],
+      ["trees",524.28,10.72,693.72,524.7,0,687.96],
+      ["road",533.66,8.4,695.35,529.65,0,688.85],
+      ["green",522.74,1.78,683.86,525.65,2.44,689.29]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: leave the south opening, turn west and enter again beside the east jamb, return to title");
+    console.log("PASS: approach the southeast return and walk west along the north wall, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;
