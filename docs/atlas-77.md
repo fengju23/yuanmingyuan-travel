@@ -1634,3 +1634,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49534125923)通过。启动入园，沿西殿 X447.885 从 Z657.86 北行至 650.33，核对 curve、eaves、play。两殿各八个檐内外和坡面采样点通过，檐下抽样花瓣、雨线端点、雪片均为零，范围外均有，返回首页。
 
+### 绮春园 · 正觉寺北配殿南附房两级踏石与门前短路
+
+乾隆三十八年建寺后至咸丰十年前。据[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)两侧分格，沿用西长东短的试排，对照[前版 rooms](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49534125923)与[旧版 steps](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49464728684)。中格两级按本侧门位分铺，错开接缝，两边收条，台明边石对齐支路。阶宽、级数、材质和用途未见清代详图，不据现状定名。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49547280012)通过。启动入园，由东 Z625.02、西 Z625.47 各自横路登至门前 X499.19、448.33，脚高均由 0.072 升至 0.6 后退回 0.072，核对 tread、rooms。west 边缘受角色遮挡，join 受树遮挡，返回首页。
+
