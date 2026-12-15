@@ -1274,3 +1274,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49468223664)通过。启动入园，沿Z691.9按键自X441东行至455.61，核 west、profile、east、corner、door，返回首页。
 
+### 绮春园 · 正觉寺东西角门短阶接院内铺石
+
+乾隆三十八年建寺后至咸丰十年前。[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)仅绘山门中路直通石路，[盛时图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=7)角门前有短台脚，未见横向铺道。对照[前版 door](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49468223664)，撤去伸入草地的平铺长条，两门抬高门枕，内外各接两级短阶，内接院坪。级数、尺度及铺面推定，史载角门不常开，沿用开放通行玩法。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49469251422)通过。启动入园，按键在X460.56由Z685.3出西角门至695.01，在X486.96由695入东角门至684.20，核 west、east、inside、wing，返回首页。
+
