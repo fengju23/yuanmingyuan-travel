@@ -629,6 +629,12 @@ function buildTempleGate(T,scene,units){
 }
 // 沿97/0原墙第二对壁柱收边。八字墙从山门外侧向南展开，角门正对寺内。
 const templeWing={inner:7.30,outer:11.36,z:.28,wall:2.10,door:13.20};
+// 角门外短阶落在草地，内侧接院中铺石。门扇与门枕随台明抬起。
+const wingSill={top:.375,half:1.12,tread:.39,rise:.125};
+function wingSillHeight(d){
+  const {top,half,tread,rise}=wingSill;
+  return top-rise*Math.max(0,Math.ceil((Math.abs(d)-half)/tread));
+}
 function buildTempleWings(T,scene,unit){
   const w=templeWing,root=new T.Group();
   root.name='正觉寺 · 八字墙与左右角门';
@@ -658,8 +664,11 @@ function buildTempleWings(T,scene,unit){
       for(let j=-10;j<=10;j++)bar(0x5f6767,.046,[j*.226,3.396,0],[j*.226,3.129,f*.63]);
     }
     box(tile,0,3.412,0,len+.49,.149,.225);
+    const {top,half,tread}=wingSill;
     pivot(s*w.door,0,w.wall);
     box(red,-s*1.542,1.532,0,.97,3.04,.76);
+    box(0x888174,-s*1.66,.156,0,.78,.351,.825);
+    pivot(s*w.door,top-.098,w.wall);
     for(const f of [-1,1]){
       box(stone,f*1.177,.333,0,.405,.56,1.08);
       box(wood,f*1.178,1.688,0,.315,2.59,.91);
@@ -672,9 +681,17 @@ function buildTempleWings(T,scene,unit){
     box(0x2a554e,0,3.1,0,3.346,.18,1.211);
     for(let i=0;i<4;i++)box(wood,0,3.232+i*.092,0,3.21,.097,1.35-.316*i);
     box(tile,0,3.704,0,3.83,.173,.23);
-    box(stone,0,.04,0,2.492,.116,1.988);
-    for(const f of [-1,1])for(let j=0;j<6;j++){
-      for(let k=-1;k<=1;k++)box((j+k)%2?0xb9af9e:0xb0a997,k*.768,.016,f*(1.258+.53*j),.754,.097,.516);
+    pivot(s*w.door,0,w.wall);
+    box(0x827c70,0,.128,0,2.68,.312,2*half-.08);
+    box(stone,0,top-.052,0,2.77,.104,2*half);
+    for(const f of [-1,1])for(let j=0;j<2;j++){
+      const d=half+(j+.5)*tread,h=wingSillHeight(d);
+      box(0x918c81,0,h/2-.042,f*d,2.45,h-.06,tread);
+      box(j?0xb6ad9e:0xc6bcab,0,h-.045,f*d,2.49,.09,tread+.026);
+      for(const k of [-1,1])box(stone,k*1.272,h/2,f*d,.185,h+.05,tread);
+    }
+    for(let j=0;j<4;j++){
+      for(let k=-1;k<=1;k++)box((j+k)%2?0xb9af9e:0xb0a997,k*.768,.016,-half-2*tread-.57*(j+.5),.754,.097,.557);
     }
   }
   finish();
@@ -2299,11 +2316,11 @@ function qichunEntryHeight(x,z,ground){
     const w=templeWing,dist=Math.abs(offset-w.door),d=fromGate-w.wall;
     const t=Math.min(1,(offset-w.inner)/(w.outer-w.inner));
     if(offset<=w.door-1&&Math.abs(fromGate-w.z-t*(w.wall-w.z))<.46)return 3.14;
-    if(dist<1.38&&Math.abs(d)<.995){
-      if(dist>.87&&d<.61)return 2.76;
-      return .098;
+    if(dist<1.39&&Math.abs(d)<=wingSill.half+2*wingSill.tread){
+      if(dist>.87&&d>-.995&&d<.61)return 3.04;
+      return wingSillHeight(d);
     }
-    if(dist<1.15)return .065;
+    if(dist<1.15&&d<0)return .065;
     if(Math.abs(d)<.61&&offset>w.outer)return 0;
   }
   if(offset<10.47&&Math.abs(fromGate)<5.35){

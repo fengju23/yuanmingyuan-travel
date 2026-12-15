@@ -63,26 +63,29 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(441,691.9);
-    await walk("d",455);
+    await place(460.56,685.3);
+    await walk("s",694.2);
     await page.keyboard.up("Shift");
-    console.log("PASS Windows Chrome: south wall eaves and path");
+    await place(486.96,695);
+    await walk("w",684.8);
+    await page.keyboard.up("Shift");
+    console.log("PASS Windows Chrome: west gate exit and east gate entry over raised stone thresholds");
     for(const [name,...coords] of [
-      ["front",474,9,712,473.76,3,689],
-      ["west",445,3.7,692.7,449,3,689.3],
-      ["east",504,4,693,499,2.9,689.3],
-      ["profile",450,2,691.5,450,3.06,689.3],
-      ["corner",439,5.2,695,435,2.8,689],
-      ["door",455,3.4,693,460,2,689.3],
       ["entry",473,32,708,473,0,689],
-      ["bank",548,45,702,548,0,702]
+      ["west",458,2.6,695,460.56,1.25,689.3],
+      ["east",489,1.8,693.8,487,1,689.3],
+      ["inside",463,2,685,460.56,1.5,689.3],
+      ["wing",467,4.7,696,464,2.1,688],
+      ["front",474,9,712,473.76,3,689],
+      ["arch",471,2.8,695,473.76,3,691.3],
+      ["wall",451,4,697,451,1.8,689.3]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: south wall eaves and path, return to title");
+    console.log("PASS: west gate exit and east gate entry over raised stone thresholds, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;
