@@ -1814,3 +1814,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49601652198)通过。启动入园，首测遮挡函数作用域有误，修正测试页后复测，各门五点查瓦面遮挡，沿 X528.96 北穿东门、X416.01 南穿西门，查 door、east、sill、side，返回首页。
 
+### 绮春园 · 正觉寺外横门两侧斜墙与转角石座、柱帽相接
+
+乾隆三十八年建寺后至咸丰十年前。据[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)寺角斜线接门旁横段，对照[前版 elbow、bend、post](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49601652198)。东南 X524.75、西南 X420.20 两折点保留，门旁短墙和斜墙分别收在角柱内，两层柱帽接高低瓦坡，压石外缘与转角阻挡一致。图上折线用途未定，柱式及截面均推拟。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49603251635)通过。启动入园，沿 Z698.19 东行、Z700.92 西行通过柱前，查 elbow、post、cap、foot，bend 仍有枝叶遮挡，返回首页。
+
