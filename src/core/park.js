@@ -1687,6 +1687,11 @@ const summitRoof={half:12.97,depth:4.63,y:8.62,rise:3.12};
 const wingRoof={half:5.49,depth:3.8,y:4.56,rise:2.16};
 // 用同一组举折拦住瓦下的四季粒子，保留屋顶上方和檐外的飘落。
 function underSummitRoof(x,y,z){
+  if(z>696&&z<701&&y<3.65){
+    for(const g of templeWings){
+      if(underCourtGate(Math.abs(x-g.x),Math.abs(z-g.z),y-g.base))return true;
+    }
+  }
   if(x>eastYard.west){
     if(y<=courtRoof.high&&underCourtGate(Math.abs(x-annexDoor.x),Math.abs(z-annexDoor.z),y))return true;
     return underMonkRoof(x,y,z);
@@ -2906,25 +2911,18 @@ function underCourtGate(u,d,y){
   if(d<=.1055&&u<=1.825)return y<=r.high;
   return u<=r.half&&d<=r.eave&&y<=r.crest-d*r.slope;
 }
-function templeWallDoor(p,fold){
+function templeWallDoor(p,{T,root}){
   const {box,bar}=p,red=0x953328,stone=0xc5bca9;
-  if(fold)returnDoorFloor(p);
-  else box(stone,0,.052,0,2.97,.115,1.7);
+  returnDoorFloor(p);
   for(const s of [-1,1]){
     box(red,s*1.294,1.416,0,.441,2.84,.86);
     box(stone,s*1.29,.241,0,.46,.491,.995);
-    if(fold)box(0x672c21,s*1.095,1.49,0,.138,2.79,.55);
-    else box(0x672c21,s*1.075,1.49,0,.178,2.79,.55);
-    if(fold)returnDoorLeaf(p,s);
-    else{
-      box(red,s*.985,1.375,-.568,.104,2.48,1.04);
-      for(const y of [.42,1.385,2.38])box(0x723128,s*.933,y,-.568,.053,.077,1.032);
-    }
+    box(0x672c21,s*1.095,1.49,0,.138,2.79,.55);
+    returnDoorLeaf(p,s);
     box(0x454c50,0,3.133,s*.505,2*courtRoof.half,.147,1.135,.45*s);
     for(let i=-8;i<=8;i++){
       const u=i*.205,d=courtRoof.eave;
       bar(0x62676a,.045,[u,3.448,0],[u,2.967,s*d]);
-      if(!fold)continue;
       bar(0x535b60,.062,[u,2.971,s*(d-.047)],[u,2.947,s*(d+.036)]);
       bar(0x373f44,.041,[u,2.947,s*(d+.033)],[u,2.947,s*(d+.043)]);
       if(i<8)box(0x50585e,u+.1025,2.885,s*(d+.009),.156,.073,.057);
@@ -2932,8 +2930,7 @@ function templeWallDoor(p,fold){
   }
   box(0x742d21,0,2.697,0,2.99,.236,.75);
   box(0x285448,0,2.866,0,3.14,.144,1.66);
-  if(fold)returnDoorGable(fold.T,fold.root,p,red);
-  else for(let j=0;j<6;j++)box(red,0,2.959+.08*j,0,3.02,.084,1.78-.30*j);
+  returnDoorGable(T,root,p,red);
   box(0x424749,0,3.449,0,3.65,.173,.211);
 }
 function buildSanCourt(T,scene){
@@ -2947,11 +2944,6 @@ function buildSanCourt(T,scene){
     templeWallDoor(p,{T,root});
   }
   p.finish();
-}
-function templeWallHeight(x,z){
-  if(Math.abs(x)<.86&&Math.abs(z)<.85)return .11;
-  if(Math.abs(x)>=.86&&Math.abs(x)<1.54&&z>=-1.1&&z<=.48)return 2.77;
-  return null;
 }
 // 北配殿五间段南端另见分格。按图中西长东短的关系试排三格，不计入东跨院。
 const sanReturn={offset:25.72,door:636.14};
@@ -3854,7 +3846,7 @@ function buildTempleOuterGates(T,scene,trees,land){
     p.pivot(x,base,z);
     templeScreenWall(p,-3.66,-1.5);
     templeScreenWall(p,1.5,3.66);
-    templeWallDoor(p);
+    templeWallDoor(p,{T,root});
     // 墙脚埋到原坡下，斜接处用柱收头。
     for(const s of [-1,1])templeWallPier(p,s*3.58);
     const start=x+side*3.58,dx=endX-start,dz=endZ-z,len=Math.hypot(dx,dz);
@@ -3888,8 +3880,8 @@ function templeWingHeight(x,z){
   }
   for(const g of templeWings){
     const u=x-g.x,v=z-g.z;
-    if(Math.abs(u)<=4&&Math.abs(v)<=1.1){
-      const door=templeWallHeight(u,v);
+    if(Math.abs(u)<=4&&Math.abs(v)<=courtSill.outer){
+      const door=courtDoorHeight(Math.abs(u),-v);
       if(door!==null)return g.base+door;
       if(Math.abs(u)>=1.5&&Math.abs(v)<.41)return g.base+2.87;
     }

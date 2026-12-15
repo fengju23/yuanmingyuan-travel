@@ -29,8 +29,7 @@ const assert = require("node:assert/strict");
     };
     await start("index.html");
     await key("w");await home();
-    const src=fs.readFileSync("dist/index.html","utf8").replace("buildTempleOuterGates(Mr,s,d,c);",
-      "buildTempleOuterGates(Mr,s,d,c);window.yardTrees=Object.entries(d).flatMap(([k,v])=>Array.isArray(v)?v.filter(t=>t[0]>515&&t[0]<535&&-t[1]>681&&-t[1]<694).map(t=>[k,...t.slice(0,6)]):[]);");
+    const src=fs.readFileSync("dist/index.html","utf8");
     const mark="queueMicrotask(() => a_()";
     assert.equal(src.split(mark).length,2);
     fs.writeFileSync("dist/qa.html",src.replace(mark,`
@@ -65,31 +64,35 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    console.log("Qichun trees",JSON.stringify(await page.evaluate(()=>window.yardTrees)));
-    await place(525.87,684.14);
-    await walk("s",687.88);
+    const cover=await page.evaluate(()=>[[528.33,697.04,.04],[416.62,699.78,.105]].map(([x,z,h])=>
+      [[0,3.53,0],[0,3.55,0],[1.6,2.8,.91],[1.6,3.1,-.91],[0,2.7,1.13]].map(([u,y,d])=>underSummitRoof(x+u,y+h,z+d))));
+    console.log("Qichun roof",JSON.stringify(cover));
+    for(const row of cover)assert.deepEqual(row,[true,false,true,false,false]);
+    await place(528.96,700.12);
+    await walk("w",694.71);
     await page.keyboard.up("Shift");
-    await place(525.84,595.34);
-    await walk("a",521.49);
+    await place(416.01,697.18);
+    await walk("s",701.88);
     await page.keyboard.up("Shift");
-    console.log("PASS Windows Chrome: approach the southeast return and walk west along the north wall");
+    console.log("PASS Windows Chrome: walk north beside the east gate leaf then south through the west gate");
     for(const [name,...coords] of [
-      ["se",529.22,3.78,691.35,527.08,2.51,689.3],
-      ["in",523.44,4.85,685.67,527.08,1.45,689.3],
-      ["ne",530.14,5.72,591.1,527.08,2.25,594.32],
-      ["high",526.81,7.68,690.23,527.08,2.33,689.29],
-      ["wall",531.46,1.86,690.09,527.03,0.67,689.27],
-      ["nroof",525.19,4.17,592.6,527.06,2.71,594.38],
-      ["trees",524.28,10.72,693.72,524.7,0,687.96],
-      ["road",533.66,8.4,695.35,529.65,0,688.85],
-      ["green",522.74,1.78,683.86,525.65,2.44,689.29]
+      ["door",528.33,1.79,700.68,528.33,1.37,697.04],
+      ["east",527.97,0.99,694.22,529.1,0.21,697.03],
+      ["gable",525.86,3.33,694.71,526.83,3.26,697.04],
+      ["west",416.62,1.71,703.83,416.62,1.32,699.78],
+      ["sill",417.28,0.97,696.66,415.79,0.26,699.71],
+      ["side",418.98,3.82,701.92,418.13,3.26,699.78],
+      ["elbow",523.74,5.41,700.11,524.75,2.35,697.04],
+      ["bend",422.6,4.61,701.49,420.2,2.45,699.78],
+      ["post",523.33,1.46,699.78,524.75,0.35,697.04],
+      ["shore",536.73,3.38,700.56,536.79,1.48,697.04]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: approach the southeast return and walk west along the north wall, return to title");
+    console.log("PASS: walk north beside the east gate leaf then south through the west gate, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;
