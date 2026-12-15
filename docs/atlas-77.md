@@ -1970,3 +1970,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49646160485)通过。启动入园，东侧沿 X492.01 南行转西，西侧沿 X455.51 北行转东，脚高均 .072，查 corner、side、north、room、gate，返回首页。
 
+### 绮春园 · 正觉寺北配殿台明前两弯边石北折入夹道
+
+乾隆三十八年建寺后至咸丰十年前。沿用[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)北配殿与两翼转折关系，对照[前版 elbow、west](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49646160485)。低檐房前两弯按夹道宽度分四石，台明前边石转北接外缘，内缘留口。走线、石料与分块推拟。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49647265155)通过。启动入园，东侧沿 X501.22 南行转西，西侧沿 Z608.31 西行转北，查 elbow、west、bend，返回首页。
+
