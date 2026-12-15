@@ -792,6 +792,28 @@ function buildTempleWings(T,scene,unit){
 }
 // 北门仍向院内敞开。以门枕内缘限定净口，门扇和上、下轴窝共用轴线。
 const rearLeaf={axis:1.262,pin:.106,clear:1.166,end:1.256};
+// 中条贯通两门枕，院内两排与甬路对缝，门外收向山脚草地。
+const rearSill={half:1.88,depth:1.29,bed:.30,top:.101};
+function rearSillHeight(z){
+  const h=rearSill,d=Math.abs(z);
+  if(d<=h.bed)return h.top;
+  if(d<(h.depth+h.bed)/2)return z>0?.087:.079;
+  return z>0?.072:.056;
+}
+function rearSillStones(box){
+  const h=rearSill,w=rearLeaf.clear,center=rearPath.half-.16;
+  box(0xbdb5a6,0,h.top/2,0,2*w-.006,h.top,h.bed*2-.006);
+  for(const s of [-1,1]){
+    const d=(h.depth-h.bed)/2;
+    box(0xa8a092,s*(h.half+w)/2,.048,0,h.half-w-.006,.106,h.depth*2);
+    for(let j=0;j<2;j++){
+      const z=s*(h.bed+(j+.5)*d),y=rearSillHeight(z);
+      box(j?0xc5bead:0xbab3a4,0,y-.05,z,2*center-.006,.1,d-.008);
+      for(const side of [-1,1])
+        box(0xaaa294,side*(center+w)/2,y-.05,z,w-center-.006,.1,d-.008);
+    }
+  }
+}
 // 北门和院墙小门进深不同。瓦板中心、倾角与厚度同时决定两山的收口。
 const rearRoof={half:2.29,angle:.475,center:.522,y:3.521,thick:.138,length:1.195,
   ridge:3.876,span:2.38,lip:1.12,pitch:.216};
@@ -818,7 +840,7 @@ function openZhengNorth(T,scene,unit){
   root.position.set(gate.x,0,gate.north);scene.add(root);
   const {box,bar,finish}=courtBuilder(T,root);
   const tile=0x42494a,stone=0xb6ae9e,red=0x88362a,wood=0x673126,r=rearRoof;
-  box(stone,0,.048,0,3.76,.105,2.58);
+  rearSillStones(box);
   box(wood,0,2.994,0,3.68,.315,1.08);
   box(0x2e5751,0,3.229,0,4.22,.155,1.36);
   for(const side of [-1,1]){
@@ -2334,7 +2356,7 @@ function templeCornerHeight(x,z){
   return x>=h.inner-.14&&x<h.outer+.14&&z>=h.back-.12&&z<=h.end-.3?4.1:.585;
 }
 // 北院中门到院坪，再沿后楼两翼绕行。图上未标具体铺装。
-const rearPath={start:zhengTemple.north+1.29,cross:593.1,side:27.46,end:606.12,half:1.07};
+const rearPath={start:zhengTemple.north+rearSill.depth,cross:593.1,side:27.46,end:606.12,half:1.07};
 // 以两座台明的外沿为界，夹道中央仍沿用北门甬路。
 const passageEdges=[
   [summitWings.offset+summitWings.half,rearPath.side-rearPath.half,
@@ -4241,9 +4263,10 @@ function qichunEntryHeight(x,z,ground,walker){
     if(offset>1.37&&offset<7.32&&Math.abs(Math.abs(fromGate)-4.12)<.34)return 5.16;
     if(offset<10.19)return .80;
   }
-  if(rear<1.29&&offset<1.88){
-    if(offset<rearLeaf.clear)return .101;
+  if(rear<rearSill.depth&&offset<rearSill.half){
+    if(offset<rearLeaf.clear)return rearSillHeight(z-zhengTemple.north);
     if(rear<.62||z>zhengTemple.north&&rear<=rearLeaf.end&&offset<1.34)return 2.85;
+    return rearSill.top;
   }
   const b=qichunMoon;
   if(z>=yingWalk.start&&z<yingWalk.end&&Math.abs(x-b.x)<=yingWalkHalf(z))return .068;
