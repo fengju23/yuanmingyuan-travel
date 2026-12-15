@@ -2024,3 +2024,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49660106635)通过。启动入园，沿 Z630.50 自 X466.34 登西阶穿门至 X470.05，另从 X477.67 东下至 X482.47，查 edge、west、door，返回首页。
 
+### 绮春园 · 正觉寺抱厦顶板接正殿北额枋，撤去室内瓦头
+
+乾隆三十八年建寺后至咸丰十年前。依据[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)后出三间与正殿相接的关系，对照[前版 axis、end、gap](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49660106635)。顶板南延至殿北额枋，补横木承接两侧，只在墙外留南檐瓦头。顶板及横木为游戏推拟。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49661162166)通过。启动入园，沿 X473.76 自 Z631.09 南入殿至 Z635.89，北返至 Z630.65，脚高均为 1.12，查 axis、end、back、gap，返回首页。
+

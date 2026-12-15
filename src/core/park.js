@@ -1152,7 +1152,7 @@ function underSanHip(r,x,y,z){
   return y<=r.y+hipLift(r.rise,t,u);
 }
 // 以檐口、四条垂脊和正脊放样。瓦垄从檐口上收，到相交的垂脊截止。
-function templeHip(T,root,parts,w,d,y,rise,ridge,palette=[0x41494d,0x515a5e,0x596166]){
+function templeHip(T,root,parts,{w,d,y,rise,ridge},palette,joinedHalf=0){
   const {bar,ball}=parts,verts=[],colors=[];
   const tile=new T.Color(palette[0]),light=new T.Color(palette[1]),edge=palette[2];
   function quad(a,b,c,e,color){
@@ -1177,6 +1177,8 @@ function templeHip(T,root,parts,w,d,y,rise,ridge,palette=[0x41494d,0x515a5e,0x59
         quad(at(t,l),at(t,h),at(b,h),at(b,l),i%2?tile:light);
         if(!j){
           const a=at(0,l),c=at(0,h);
+          // 抱厦南面在殿内，外挑部分保留瓦头和檐边。
+          if(side===0&&joinedHalf&&Math.abs((a[0]+c[0])/2)<joinedHalf)continue;
           quad(c,a,[a[0],a[1]-.18,a[2]],[c[0],c[1]-.18,c[2]],tile);
           ball(edge,...a,.093);
         }
@@ -1296,8 +1298,7 @@ function buildSanHall(T,scene,units){
     }
   }
   box(0x674431,0,6.96,0,28.8,.22,13.12);
-  const r=sanRoof;
-  templeHip(T,root,p,r.w,r.d,r.y,r.rise,r.ridge,templeYellow);
+  templeHip(T,root,p,sanRoof,templeYellow);
   finish();
 }
 function sanHeight(worldOffset,z){
@@ -1473,9 +1474,13 @@ function buildSanAnnex(T,scene){
       box(stone,u,top-.032,a.door-mid,step-.006,.064,2*a.clear);
     }
   }
-  box(0x69442d,0,5.91,.5,11.73,.2,4.84);
-  const r=annexRoof;
-  templeHip(T,root,parts,r.w,r.d,r.y,r.rise,r.ridge,templeYellow);
+  // 顶板沿两侧檐枋入正殿北额枋，横木在两端落在侧枋上。
+  const north=rear-.82,tie=annexRoof.d;
+  box(0x69442d,0,5.91,(north+inner)/2,11.73,.2,inner-north);
+  box(jade,0,5.675,tie,2*a.post,.27,.32);
+  box(0x936938,0,5.53,tie,2*a.post-.42,.046,.27);
+  for(const s of [-1,1])box(0x22524b,s*(a.post-.27),5.465,tie,.56,.166,.41);
+  templeHip(T,root,parts,annexRoof,templeYellow,a.post);
   finish();
 }
 function annexHeight(x,z){
