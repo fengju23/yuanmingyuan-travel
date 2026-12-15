@@ -1586,3 +1586,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49522275909)通过。启动入园，沿 X505.97 自 Z609.38 北行至 Z601.85，复查 seam、foot、wfoot、join，折角红斑已消失，返回首页。
 
+### 绮春园 · 正觉寺两翼甬路沿北配殿台明折向院内纵路
+
+乾隆三十八年建寺后至咸丰十年前。据[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)转角以下分格与五间段的先后关系，对照[前版 high、route、steps](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49522275909)。7/118、120 按游戏现有变换换算台明北沿 Z609.413。甬路从 Z606.12 接低檐窗下，沿台明折回两侧纵路。转向、宽度和石材属游戏推定，未加门阶。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49523180194)通过。启动入园，东侧由 X501.22、Z604.88 南行再西转至 X492.06、Z608.15，西侧沿 Z608.26 东行到 X455.46，终点均高 0.072，检查 route、steps、high、east、west、bend，返回首页。
+

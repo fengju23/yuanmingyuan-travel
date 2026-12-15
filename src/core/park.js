@@ -2719,6 +2719,8 @@ const annexToe=sanAnnex.half+sanTerrace.step*sanTerrace.count;
 const annexApron=sanAnnex.clear+sanAnnex.strip;
 const pavilionWalk={start:wenshu.z+wenshu.base+wenshu.tread,end:sanAnnex.back,
   half:3.57,stepHalf:wenshu.clear,turn:annexToe+1.1};
+// 北配殿台明北沿实测 Z609.413，低檐段台明随之收口。由夹道折入院内，止于纵路外缘。
+const northTurn={z:cornerLink.south-1.1,outer:cornerLink.front-.02,inner:rearPath.side-rearPath.half};
 // 铺装与走法为游园推定。每段为起止、轴线、半宽、横向。
 const commonLanes=[
   // 掖门与三圣殿侧门不在同一直线上，各自止于南配殿中阶横路。
@@ -2727,6 +2729,8 @@ const commonLanes=[
   ...pairApproach(templePairs[1],3.57,1.15),
   [sanCourt.z+.85,templePairs[1].z-1.15,sanCourt.door,1,false],
   [rearPath.end,sanCourt.z-.85,sanCourt.door,1,false],
+  [rearPath.end,northTurn.z-1.1,(northTurn.inner+northTurn.outer)/2,(northTurn.outer-northTurn.inner)/2,false],
+  [sanCourt.door+1,northTurn.outer,northTurn.z,1.1,true],
   ...pairApproach(templePairs[0],sanCourt.door+1,1.1),
   [annexToe,pavilionWalk.turn+1.1,sanAnnex.door,annexApron,true],
   [pavilionWalk.turn+1.1,sanCourt.door-1,sanAnnex.door,1.1,true],
