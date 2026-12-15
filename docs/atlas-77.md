@@ -1616,3 +1616,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49529652425)通过。启动入园，从 X496.97 上东阶至 X499.60、高 0.596，退回横路。沿西阶条石 X448.627 从 Z649.39 南行至 659.64，核对 west、base，返回首页。
 
+### 绮春园 · 正觉寺四配殿明间门框、裙板与门环
+
+乾隆三十八年建寺后至咸丰十年前。沿[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)四殿各五间布局，参看[盛时图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=7)明暗分区，对照[前版南组 entrance](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49529652425)和[北组 face](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49528674093)。保留原型明间四扇格心，按两组柱距各设边框、横披、裙板与石木下槛。门位取中阶轴线，门扇数、铜色门环及细部推定。维持室内关闭。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49530539140)通过。启动入园，由两院中阶分别走到北组东殿 X498.79 和南组西殿 X447.73，均止于门前后退回横路，核对 center、openwork、west，返回首页。
+

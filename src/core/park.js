@@ -2576,6 +2576,33 @@ function northPairEaves(p,m,j,half,depth,ceiling){
     }
   }
 }
+// 明间沿用原型四扇格心和闭合状态。裙板收在两柱础之间，不把槛窗改成可通行的入口。
+function pairDoor(p,m,j){
+  const sx=Math.abs(m[j+2]),sy=m[j+5],z=3.049*Math.abs(m[j+8]);
+  const y=h=>m[j+13]+h*sy,w=.975*sx;
+  const red=0x9b3929,dark=0x63241e,bronze=0xb38246;
+  p.box(0xaca498,0,y(.768),z,3.46*sx,.12,.19);
+  p.box(dark,0,y(.894),z+.023,3.68*sx,.093,.123);
+  p.box(dark,0,y(3.985),z+.023,3.8*sx,.092,.107);
+  p.box(red,0,y(4.267),z+.023,3.8*sx,.072,.123);
+  for(const s of [-1,1]){
+    p.box(dark,s*1.83*sx,y(2.59),z+.017,.082,3.36*sy,.105);
+    for(const k of [.5,1.5]){
+      const x=k*s*w;
+      p.box(0x802c21,x,y(1.489),z+.008,w-.069,1.046*sy,.025);
+      p.box(red,x,y(1.489),z+.022,w-.123,.921*sy,.021);
+      for(const a of [-1,1])p.box(red,x+a*(w/2-.023),y(2.44),z+.025,.034,2.99*sy,.046);
+      for(const h of [1,2.033,2.238])p.box(red,x,y(h),z+.023,w-.012,.057,.048);
+      p.box(dark,x,y(4.123),z+.012,w-.04,.117,.04);
+      for(const i of [-1,0,1])p.box(red,x+i*w*.26,y(4.123),z+.036,.024,.133,.027);
+    }
+    const x=s*.102,h=y(2.135);
+    p.bar(bronze,.065,[x,h,z+.015],[x,h,z+.049]);
+    p.bar(dark,.023,[x,h,z+.047],[x,h,z+.084]);
+    const point=a=>[x+.055*Math.sin(a),h-.049+.055*Math.cos(a),z+.069];
+    for(let n=0;n<12;n++)p.bar(bronze,.01,point(n*Math.PI/6),point((n+1)*Math.PI/6));
+  }
+}
 function placeTemplePairs(T,scene,units){
   const unit=units[7],m=unit.ms,slots=[];
   if(unit.counts.join(',')!=='13434,19722,132408')return;
@@ -2639,6 +2666,7 @@ function placeTemplePairs(T,scene,units){
       ms.set(m.subarray(j,j+16),i*16);
       p.pivot(m[j+12],0,m[j+14],Math.atan2(m[j+8],m[j+10]));
       pairWallFoot(p,m,j);
+      pairDoor(p,m,j);
       pairTreads(p,m,j);
       pairEdgeStones(p,m,j);
       if(!north)return;
