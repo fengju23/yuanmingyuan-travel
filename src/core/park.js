@@ -1334,7 +1334,16 @@ function buildSanAnnex(T,scene){
       box(red,x,3.25,(l+r)/2,.24,4.26,r-l);
     box(0x753124,x,5.1,a.door-mid,.28,.52,2.1);
     for(const j of [-1,1])box(0x753124,x,3,a.door-mid+j*1.03,.31,3.8,.14);
-    for(const dir of [-1,1])sanCheek(T,root,s*a.half,a.door-mid+dir*(a.clear+a.strip/2),s>0?0:Math.PI,a.strip);
+    // 台身退在挑出的阶条石下，补足首级背后的空隙。两端方石分别承接垂带和望柱。
+    const setback=.075,course=h.top-.18;
+    box(0x958d81,s*(a.half-setback/2),course/2,a.door-mid,setback,course,2*a.clear);
+    for(const dir of [-1,1]){
+      const z=a.door-mid+dir*(a.clear+a.strip/2);
+      box(0xaca394,s*(a.half-setback/2),course/2,z,setback,course,a.strip-.032);
+      const rise=sanCheekHeight(0)-h.top;
+      box(0xd7cebd,s*(a.half-a.strip/2),h.top+rise/2,z,a.strip,rise,a.strip);
+      sanCheek(T,root,s*a.half,z,s>0?0:Math.PI,a.strip);
+    }
     for(let j=0;j<sanTerrace.count;j++){
       const top=h.top-.15*j,step=sanTerrace.step,u=s*(a.half+step*(j+.5));
       box(0xaca394,u,(top-.064)/2,a.door-mid,step,top-.064,2*a.clear);
@@ -2499,8 +2508,8 @@ function layoutSanRails(){
   const h=sanHall,a=sanAnnex,edge=h.half*h.scaleX-.15;
   const back=h.z-h.depth+.15,front=h.z+h.depth-.15;
   const terrace=sanTerrace.half*h.scaleX-.15,lip=h.z+sanLip-.15;
-  const end=a.back+.15,wing=a.half-.15;
-  const run=(x,z,u,v,n)=>sanRails.push({x,z,u,v,n});
+  const end=a.back+.15,wing=a.half-a.strip/2;
+  const run=(x,z,u,v,n,stairEnd=-1)=>sanRails.push({x,z,u,v,n,stairEnd});
   for(const s of [-1,1]){
     run(sanTerrace.railX*s,lip,terrace*s,lip,3);
     run(terrace*s,lip,terrace*s,front,Math.ceil(sanTerrace.depth/2.2));
@@ -2508,8 +2517,8 @@ function layoutSanRails(){
     run(edge*s,front,edge*s,back,8);
     run(edge*s,back,wing*s,back,4);
     const postOffset=a.clear+a.strip/2;
-    run(wing*s,back,wing*s,a.door+postOffset,1);
-    run(wing*s,a.door-postOffset,wing*s,end,1);
+    run(wing*s,back,wing*s,a.door+postOffset,1,1);
+    run(wing*s,a.door-postOffset,wing*s,end,1,0);
   }
   run(-wing,end,wing,end,6);
 }
@@ -2519,14 +2528,15 @@ function buildSanRails(T,scene){
   root.name='三圣殿 · 台明白石栏';root.position.x=zhengTemple.x;scene.add(root);
   const {box,add,ball,pivot,finish}=courtBuilder(T,root);
   const white=0xe3dfd2,tone=0xc7c2b6,lip=0xf1ecdf;
-  for(const {x,z,u,v,n} of sanRails){
+  for(const {x,z,u,v,n,stairEnd} of sanRails){
     const pitch=Math.hypot(u-x,v-z)/n;
     pivot(x,sanHall.top,z,Math.atan2(z-v,u-x));
     for(let j=0;j<=n;j++){
       const pos=j*pitch,key=[x+(u-x)*j/n,z+(v-z)*j/n].map(k=>k.toFixed(3)).join(',');
       if(!used.has(key)){
         used.add(key);
-        box(tone,pos,.11,0,.29,.22,.29);
+        const base=j===stairEnd ? sanCheekHeight(0)-sanHall.top : 0;
+        box(tone,pos,(.22+base)/2,0,.29,.22-base,.29);
         box(white,pos,.54,0,.202,.87,.202);
         box(lip,pos,.955,0,.247,.065,.247);
         add('oct',tone,pos,1.024,0,.109,.094,.109);
