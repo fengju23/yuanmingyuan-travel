@@ -3340,7 +3340,7 @@ const pavilionWalk={start:wenshu.z+wenshu.base+wenshu.tread,end:sanAnnex.back,
   half:3.57,stepHalf:wenshu.clear,turn:annexToe+1.1};
 // 北配殿台明北沿实测 Z609.413，低檐段台明随之收口。由夹道折入院内，止于纵路外缘。
 const northTurn={z:cornerLink.south-1.1,outer:cornerLink.front-.02,inner:rearPath.side-rearPath.half};
-// 铺装与走法为游园推定。每段为起止、轴线、半宽、横向。
+// 铺装与走法为游园推定。每段为起止、轴线、半宽、横向，转角另记纵路方向（南正北负）。
 const commonLanes=[
   // 掖门与三圣殿侧门不在同一直线上，各自止于南配殿中阶横路。
   [kingHall.z+1.53,templeTower.z-1.44,kingCourt.gate,1,false],
@@ -3349,12 +3349,13 @@ const commonLanes=[
   [sanCourt.z+courtSill.inner,templePairs[1].z-1.15,sanCourt.door,1,false],
   [rearPath.end,sanCourt.z-courtSill.outer,sanCourt.door,1,false],
   [rearPath.end,northTurn.z-1.1,(northTurn.inner+northTurn.outer)/2,(northTurn.outer-northTurn.inner)/2,false],
-  [sanCourt.door+1,northTurn.outer,northTurn.z,1.1,true],
+  [sanCourt.door+1,northTurn.inner,northTurn.z,1.1,true],
+  [northTurn.inner,northTurn.outer,northTurn.z,1.1,true,-1],
   ...pairApproach(templePairs[0],sanCourt.door+1,1.1),
   [annexToe,pavilionWalk.turn+1.1,sanAnnex.door,annexApron,true],
   [pavilionWalk.turn+1.1,sanCourt.door-1,sanAnnex.door,1.1,true],
   [pavilionWalk.half,annexToe,sanAnnex.back-1.1,1.1,true],
-  [annexToe,pavilionWalk.turn+1.1,sanAnnex.back-1.1,1.1,true,true],
+  [annexToe,pavilionWalk.turn+1.1,sanAnnex.back-1.1,1.1,true,1],
   [sanAnnex.back,sanAnnex.door-annexApron,pavilionWalk.turn,1.1,false],
   [sanCourt.door+1,sanReturn.offset-courtSill.inner,sanReturn.door,courtSill.half,true],
   [sanReturn.offset+courtSill.outer,32.8,sanReturn.door,courtSill.half,true]
@@ -3482,14 +3483,14 @@ function paveWenshuSides(T,root,p){
   const stones=new T.Mesh(g,new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide}));
   stones.receiveShadow=true;root.add(stones);
 }
-// 抱厦北侧两处直角整段裁石。外边石顺角南折，内侧开口与两阶前短路同宽。
-function paveAnnexBend(p,s,from,to,line,half){
+// 抱厦外边石向南折，北配殿台明前反向折入夹道。按各自净宽收石。
+function paveCourtBend(p,s,from,to,line,half,dir){
   const rim=.14,depth=2*half-rim,span=to-from-rim;
   p.pivot(s*(from+to)/2,0,line);
   p.box(0x938c80,0,.023,0,to-from,.076,2*half);
-  p.box(0xa79f92,0,.063,-half+rim/2,to-from-.01,.018,rim-.004);
+  p.box(0xa79f92,0,.063,dir*(-half+rim/2),to-from-.01,.018,rim-.004);
   for(let row=0;row<2;row++){
-    const z=half-depth+(row+.5)*depth/2;
+    const z=dir*(half-depth+(row+.5)*depth/2);
     p.box(0xa79f92,s*(to-from-rim)/2,.063,z,rim-.004,.018,depth/2-.01);
     for(let col=0;col<2;col++){
       const x=(col+.5)*span/2-(to-from)/2;
@@ -3523,7 +3524,7 @@ function buildTempleLanes(T,scene){
   paveWenshuSides(T,root,p);
   for(const s of [-1,1])for(const [from,to,line,half,cross,bend] of courtLanes[s>0?1:0]){
     if(bend){
-      paveAnnexBend(p,s,from,to,line,half);
+      paveCourtBend(p,s,from,to,line,half,bend);
       continue;
     }
     const edges=courtLanes[s>0?1:0].filter(([a,b,axis,w,horizontal])=>
