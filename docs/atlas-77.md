@@ -1478,3 +1478,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49499253336)通过。启动入园，沿中轴入楼持续前行止于 Z600.31、高0.83，另沿 Z601.02 从 X465.8 向东走至 X481.50，核 central、lotus、across、row、west，返回首页。
 
+### 绮春园 · 正觉寺最上楼上层木背光与莲座
+
+乾隆三十八年建寺后至咸丰十年前。[园方论文](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=23)记上层五尊，参照[造办处档案转述](https://www.sohu.com/a/167303906_660430)，核[前版 upper、span](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49499253336)。三尺零六分是像身连座通高，不能据此定座高。上层试置五具木背光与木莲座，集中于一案，留南北通道。案式、背光尖顶、间距与色泽均推拟，未作造像。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49500036671)通过。启动入园，从东梯上楼，至 X478.04 向南绕过案端，沿 Z601.66 向西至 X469.32、高4.825，核 five、wood、upper、aisle，返回首页。
+

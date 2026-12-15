@@ -63,29 +63,33 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(485.02,602.21);
-    assert(Math.abs((await walk("w",597.39))[1]-4.825)<.03);
-    await walk("a",478.72);
-    await walk("s",600.78);
-    assert(Math.abs((await walk("a",470.11))[1]-4.825)<.03);
+    await place(466.85,597.22);
+    await walk("a",462.24);
+    await page.keyboard.down("a");
+    await page.waitForTimeout(2200);
+    await page.keyboard.up("a");
+    const stop=await state();
+    console.log("Crossing stop",JSON.stringify(stop));
+    assert(stop[0]>461.51&&stop[0]<462.24&&Math.abs(stop[1]-.83)<.03);
+    await walk("d",466.5);
     await page.keyboard.up("Shift");
-    console.log("PASS Windows Chrome: climb east stair round the dais and walk west before five wooden seats");
+    console.log("PASS Windows Chrome: reach west sutra cabinet behind lower stairs and return along north windows");
     for(const [name,...coords] of [
-      ["upper",473.76,6.18,602.32,473.76,5.81,598.9],
-      ["span",482.61,6.92,602.53,475,6.42,599],
-      ["five",476.93,6.65,602.53,474.21,6.13,599.11],
-      ["wood",474.6,6.63,600.58,473.66,6.29,599.26],
-      ["aisle",466,6.2,600.63,476,6.02,600.33],
-      ["under",473.76,2.68,603.08,473.76,1.82,599.3],
-      ["book",463.9,2.57,597.52,463.02,2.09,596.68],
-      ["corner",467,2.65,597.56,462.5,2.38,597.18]
+      ["case",463.34,2.24,597.23,461.27,1.96,597.2],
+      ["cord",462.27,2.31,597.5,461.3,2.1,597.19],
+      ["room",465.82,2.42,597.3,461.91,1.93,597.19],
+      ["corner",467,2.65,597.56,462.5,2.38,597.18],
+      ["alcove",464.65,3.45,602.39,462.3,2.37,599.34],
+      ["entry",473.76,2.26,601.08,473.76,2.54,603.2],
+      ["door",477.15,2.6,601,474.83,2.51,602.49],
+      ["main",473.76,3.54,612,473.76,3.31,603.3]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: climb east stair round the dais and walk west before five wooden seats, return to title");
+    console.log("PASS: reach west sutra cabinet behind lower stairs and return along north windows, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;

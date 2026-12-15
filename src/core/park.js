@@ -1793,6 +1793,36 @@ function buildUpperLotus(p){
     p.bar(wood,.38,[x,top+.18,z],[x,top+.226,z]);
   }
 }
+// 经柜转录有记西山、记两山两种。暂只试置西山下层一段，避开南侧梯脚。
+const summitCase={x:-12.5,z:-2.50,half:.58,depth:.27,height:2.24};
+function buildSutraCase(p){
+  const a=summitCase,wood=0x763b22,dark=0x4a251a,band=0xdba434;
+  p.pivot(a.x,summitHall.top,a.z,Math.PI/2);
+  p.box(dark,0,1.1,-.21,1.06,2.16,.066);
+  for(const s of [-1,1]){
+    p.box(wood,s*.518,1.1,0,.065,2.16,.484);
+    p.box(dark,s*.518,1.1,.24,.079,2.16,.028);
+    p.box(wood,s*.236,.332,.19,.456,.424,.05);
+    p.box(dark,s*.236,.332,.22,.381,.346,.022);
+    p.ball(band,s*.067,.36,.241,.024,.032,.021);
+  }
+  p.box(dark,0,.056,0,a.half*2,.112,a.depth*2);
+  p.box(dark,0,a.height-.047,0,a.half*2,.094,a.depth*2);
+  for(let i=0;i<5;i++){
+    const y=.58+i*.315;
+    p.box(wood,0,y,0,1.01,.043,.484);
+    // 夹板间叠放经叶，黄带沿短边绕束。无经文题名和册数依据。
+    for(let j=0;j<(i%2?1:2);j++){
+      const x=(i%3-1)*.034,y0=y+.086+j*.128;
+      p.box(0xd2be96,x,y0,.018,.793,.084,.317);
+      for(const s of [-1,1]){
+        p.box(wood,x,y0+s*.051,.018,.823,.018,.344);
+        p.box(band,x+s*.244,y0,.018,.037,.125,.353);
+      }
+    }
+  }
+  p.pivot();
+}
 function buildSummitHall(T,scene){
   const root=new T.Group(),h=summitHall;
   root.name='正觉寺 · 最上楼';root.position.set(zhengTemple.x,0,h.z);scene.add(root);
@@ -1814,6 +1844,7 @@ function buildSummitHall(T,scene){
   buildSummitStairs(p);
   buildSummitLotus(p);
   buildUpperLotus(p);
+  buildSutraCase(p);
   box(0x744731,0,8.58,0,26.14,.17,8.12);
   for(const s of [-1,1]){
     const z=s*3.43;
@@ -1841,8 +1872,8 @@ function buildSummitHall(T,scene){
   templeGable(p,12.97,4.63,8.62,3.12);
   finish();
 }
-function summitHeight(x,z,walker){
-  const h=summitHall,d=z-h.z;
+function summitHeight(dx,z,walker){
+  const h=summitHall,d=z-h.z,x=Math.abs(dx);
   if(x<h.half&&Math.abs(d)<h.depth){
     const f=summitFlight,u=Math.abs(x-f.axis);
     // 只在楼内按脚下标高分层，不写入存档。楼梯投影单独取踏步，不受切层影响。
@@ -1865,6 +1896,8 @@ function summitHeight(x,z,walker){
     }
     const a=summitAltars;
     if(Math.abs(d-a.z)<a.depth&&a.bays.some(v=>Math.abs(x-v)<a.half))return h.top+a.height;
+    const c=summitCase;
+    if(Math.abs(dx-c.x)<c.depth&&Math.abs(d-c.z)<c.half)return h.top+c.height;
     if(d>1.76&&d<3.44&&Math.abs(x-1.62)<.18)return 4.43;
     return h.top;
   }
@@ -3155,7 +3188,7 @@ function qichunEntryHeight(x,z,ground,walker){
   const corner=templeCornerHeight(offset,z);if(corner!==null)return corner;
   const rearWalk=rearPathHeight(offset,z);if(rearWalk!==null)return rearWalk;
   const wing=wingHeight(offset,z);if(wing!==null)return wing;
-  const summit=summitHeight(offset,z,walker);if(summit!==null)return summit;
+  const summit=summitHeight(x-zhengTemple.x,z,walker);if(summit!==null)return summit;
   const pavilion=wenshuHeight(offset,z);if(pavilion!==null)return pavilion;
   if(atSanRail(x-zhengTemple.x,z))return sanHall.top+1;
   const annex=annexHeight(offset,z);if(annex!==null)return annex;
