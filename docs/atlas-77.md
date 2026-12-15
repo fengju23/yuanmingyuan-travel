@@ -1910,3 +1910,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49633980756)通过。启动入园，由 X473.13 西侧北出至 Z583.12，换 X474.40 东侧南返至 Z588.13，查 east、west、section、under，返回首页。
 
+### 绮春园 · 正觉寺北门两檐瓦口及瓦下飘落遮挡
+
+乾隆三十八年建寺后至咸丰十年前。据[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)北门和后楼相对位置，对照[前版 front、under、ridge](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49633980756)。两坡按瓦板顶面重排筒瓦，檐边补瓦头、滴水。飘落按北门自身的屋脊与坡面遮挡，保留檐外飘落。瓦式及间距为游戏推拟。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49635176988)通过。启动入园，沿 X473.76 北出南回，查 tile、front、south，抽测屋脊、瓦坡、檐内外共十点的遮挡判定，返回首页。
+
