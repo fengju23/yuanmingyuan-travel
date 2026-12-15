@@ -1880,3 +1880,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49627299138)通过。启动入园，沿 Z688.08 东行至 X432.95、沿 X425.5 北行至 Z690.14，穿过两处原树位，查 west、wide、house、path，返回首页。
 
+### 绮春园 · 正觉寺东跨院四处横墙石脚分层接主院
+
+乾隆三十八年建寺后至咸丰十年前。据[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)东附院北界和分隔关系，对照[前版 ne、north](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49627299138)。北墙、两道横隔与横门墙的西端按主院原墙厚退收，压石从 .70 经 .593 落到约 .48。不增壁柱，通口宽度不动。高差取原模型，石块分法推拟。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49628652750)通过。启动入园，沿 X514.08 从北墙旁向南至 Z598.97，再沿 Z607.54 东行至 X516.72，查 foot、outer、lower、step、gate，返回首页。
+
