@@ -1712,3 +1712,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49564058080)通过。启动入园，沿 Z625.02 和 Z625.47 分别登东、西附房中阶，持续前进被闭门挡住，脚高 0.60，回撤至短路 0.072，查 door、jamb、bolt，返回首页。
 
+### 绮春园 · 正觉寺北配殿南附房两檐短椽与柱头承木
+
+乾隆三十八年建寺后至咸丰十年前。据[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)两侧长短不同的房列，参看[盛时图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=7)灰瓦轮廓及[前版 eave](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49564058080)。按各自三间宽度分排短椽，檐枋移到柱外，前后承木分别接柱头、背墙。分间、椽距、用色与承托细部推定，未沿用到其他房列。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49565605847)通过。启动入园，沿前檐外侧东路 X498.04 南行至 Z628.21，西路 X449.48 北行至 Z622.35，查 eave、low、west、rear，返回首页。
+
