@@ -2540,10 +2540,26 @@ function pairEdgeStones(p,m,j){
     p.box(i===4?0xd1c7b5:0xc9bfad,x,y-.033,z+.005,w,.066,(e.front-e.back)*sz+.01);
   }
 }
+const pairPosts=[-9.93,-8.65,-5.47,-1.98,1.98,5.47,8.65,9.93];
+function pairPorchHeight(row,front,along){
+  const t=pairStair,e=pairLip,u=along/t.scale,f=front/t.scale;
+  if(Math.abs(u)>e.half||f<3.89||f>e.front)return null;
+  const sy=t.scale*row.height,base=t.base+sy*t.rise*t.count;
+  if(f>=e.back)return base+t.cap;
+  // 原型柱身半径约 .162，柱脚包箍略宽。方础外角在廊下可踩，不延伸为整根柱。
+  const dz=f-4.16;
+  for(const post of pairPosts){
+    const dx=u-post;
+    if(dx*dx+dz*dz<=.167**2)return t.base+4.33*sy;
+    if(Math.abs(dx)<=.259&&Math.abs(dz)<=.259)
+      return t.base+sy*(dx*dx+dz*dz<=.215**2?.99:.788);
+  }
+  return base+.016*sy;
+}
 function northPairEaves(p,m,j,half,depth,ceiling){
   // 沿用原型的五间柱距和两端回廊。封板退到柱头后，露出原有枋上承木。
   const sx=Math.abs(m[j+2]),inset=4.16*Math.abs(m[j+8]);
-  const posts=[-9.93,-8.65,-5.47,-1.98,1.98,5.47,8.65,9.93].map(x=>x*sx);
+  const posts=pairPosts.map(x=>x*sx);
   p.box(0x6c3528,0,ceiling-.25,0,half*2,.35,2*(inset-.13));
   p.box(0x2e534b,0,ceiling-.05,0,half*2+.18,.155,depth*1.81);
   for(const s of [-1,1]){
@@ -2643,9 +2659,8 @@ function templePairHeight(x,z,original){
     if(row===templePairs[0]){
       const stair=pairStairHeight(row,front,along);
       if(stair!==null)return stair;
-      const e=pairLip,t=pairStair;
-      if(Math.abs(along)<=e.half*t.scale&&front>=e.back*t.scale&&front<=e.front*t.scale)
-        return t.base+t.count*t.rise*row.height*t.scale+t.cap;
+      const porch=pairPorchHeight(row,front,along);
+      if(porch!==null)return porch;
     }
     // 反算到原碰撞格，保留台阶、柱脚与门槛。范围止于原大殿残留高度之前。
     if(front>=-4.37&&front<=5.64&&Math.abs(along)<=9.68){
