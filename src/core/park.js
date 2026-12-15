@@ -1255,6 +1255,19 @@ function sanBay(p,x,z,span,door){
   p.box(0x742d22,x,h.top+(rise+low)/2,z,clear,rise-low,.254);
   templeLattice(p,x,z,span-.22,h.top+rise,5.73,door);
 }
+// 明间向殿内开。转轴与方础相让，门扇进深按半个轴距换算到世界坐标。
+const sanLeaf={axis:1.565,edge:.12,inset:.17};
+function sanOpenLeaf(p,dir,s){
+  const h=sanHall,l=sanLeaf,x=dir*l.axis,pin=s*(5.74-l.inset);
+  const len=l.axis*h.scaleX,mid=pin-s*len/2,wood=0x762d22;
+  p.box(0xd2c8b7,x,h.top+.06,pin,.28,.12,.29);
+  p.box(wood,x,5.64,pin,.36,.15,.56);
+  p.bar(0x5d291d,.077,[x,h.top+.12,pin],[x,5.57,pin]);
+  p.box(0x9a392b,x,3.41,mid,.125,4.26,len);
+  for(const end of [.07,len-.07])p.box(wood,x,3.41,pin-s*end,.20,4.26,.14);
+  for(const y of [1.40,2.62,4.63,5.42])
+    p.box(wood,x,y,mid,2*l.edge,.16,len-.28);
+}
 function buildSanHall(T,scene,units){
   const h=sanHall,root=new T.Group();
   root.name='正觉寺 · 三圣殿';root.position.set(zhengTemple.x,0,h.z);scene.add(root);
@@ -1336,7 +1349,7 @@ function buildSanHall(T,scene,units){
         const a=h.posts[j],b=h.posts[j+1];
         sanBay(p,dir*(a+b)/2,z,b-a,j===0);
       }
-      box(red,1.79*dir,3.42,z-s*.96,.16,4.60,1.94);
+      sanOpenLeaf(p,dir,s);
     }
   }
   box(0x674431,0,6.96,0,28.8,.22,13.12);
@@ -1348,7 +1361,9 @@ function sanHeight(worldOffset,z){
   if(offset<h.half&&Math.abs(d)<h.depth){
     if(Math.abs(offset-13.25)<.36&&Math.abs(d)<5.94)return 6.5;
     if(offset>h.posts[0]&&offset<h.posts[3]&&Math.abs(Math.abs(d)-5.74)<(offset<h.posts[1]?.127:.165))return 6.5;
-    if(Math.abs(offset-1.79)<.21&&Math.abs(d)>3.72&&Math.abs(d)<5.74)return 5.73;
+    const l=sanLeaf,reach=5.74-l.inset-Math.abs(d);
+    if(Math.abs(offset-l.axis)<l.edge&&reach>=0&&reach<=l.axis*h.scaleX||
+       Math.abs(offset-l.axis)<.14&&Math.abs(reach)<.145)return 5.73;
     return h.top;
   }
   if(offset<sanTerrace.half&&d>=h.depth&&d<sanLip)return h.top;

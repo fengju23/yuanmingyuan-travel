@@ -2042,3 +2042,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49663173704)通过。启动入园，沿 X475.60 从抱厦南行抵北檐柱前 Z633.18，被挡后退至 Z631.15，另沿 Z646.13 东行至 X484.98，查 base、column、walk，返回首页。
 
+### 绮春园 · 正觉寺三圣殿窗下石脚与次间下槛通行边界
+
+乾隆三十八年建寺后至咸丰十年前。据[园方论文](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=22)七开间及[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)后出厦格局，对照[前版 base、walk](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49663173704)。外两间下设分层石脚和木槛，次间保留低槛。抱厦与正殿交界由正殿接管下槛两面的通行判定。做法与尺寸推拟。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49664419613)通过。启动入园，自抱厦沿 X477.25 向南抵次间下槛后退回，另沿 X473.76 穿明间入殿，查 inner、walk、base，返回首页。
+
