@@ -63,30 +63,41 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(505.97,618.62);
-    await walk("s",624.9);
-    await page.keyboard.up("Shift");
-    await place(441.55,625.37);
-    await walk("w",619.64);
-    await page.keyboard.up("Shift");
-    console.log("PASS Windows Chrome: pass the back of both side rooms beside the gallery");
+    for(const [x,z,east] of [[496.9,625.02,true],[450.6,625.47,false]]){
+      await place(x,z);
+      const k=east?"d":"a";
+      const top=await walk(k,east?499.041:448.479);
+      await page.keyboard.down(k);
+      await page.evaluate(()=>new Promise(done=>{
+        let left=6;
+        const frame=()=>--left?requestAnimationFrame(frame):done();
+        requestAnimationFrame(frame);
+      }));
+      await page.keyboard.up(k);
+      const stop=await state();
+      console.log("Crossing stop",JSON.stringify(stop));
+      assert(Math.abs(stop[1]-.6)<.01&&Math.abs(stop[0]-473.76)<25.60);
+      const paving=await walk(east?"a":"d",east?497.31:450.21);
+      assert(Math.abs(paving[1]-.072)<.01);
+      await page.keyboard.up("Shift");
+    }
+    console.log("PASS Windows Chrome: climb both sets of steps, press against closed doors then retreat");
     for(const [name,...coords] of [
-      ["link",505.9,2.6,622.61,503.88,2.14,620.47],
-      ["gap",505.44,1.44,622.69,503.74,1.13,621.11],
-      ["join",496.83,2.47,622.65,499.37,2.28,621.36],
-      ["under",503.78,1.49,619.86,504.1,0.69,621.53],
-      ["west",441.13,1.08,620.08,442.83,0.59,621.44],
-      ["corner",449.31,1.29,620.76,447.7,0.88,621.53],
-      ["foot",505.76,0.82,620.32,504.46,0.3,621.53],
       ["step",497.67,0.95,625.05,499.17,0.62,625.8],
-      ["door",496.7,1.52,624.75,499.45,1.74,625.04]
+      ["door",496.7,1.52,624.75,499.45,1.74,625.04],
+      ["bolt",498.53,1.71,625.31,499.35,1.58,625.04],
+      ["west",451.25,1.74,625.37,448.03,1.73,625.4],
+      ["jamb",449.44,1.11,624.83,447.97,0.68,624.86],
+      ["base",498.08,1.01,623.23,499.43,0.88,623.9],
+      ["eave",498.05,1.9,626.66,499.32,3.1,624.38],
+      ["window",497.75,1.7,627.22,499.3,1.91,627.32]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: pass the back of both side rooms beside the gallery, return to title");
+    console.log("PASS: climb both sets of steps, press against closed doors then retreat, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;
