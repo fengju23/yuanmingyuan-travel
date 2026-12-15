@@ -1790,3 +1790,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49582526933)通过。启动入园，沿 X516.57 南行连续穿过两道横墙，查 mouth、endcap、step、side，首测院外机位截图过短，移入院内后复测，返回首页。
 
+### 绮春园 · 正觉寺东夹道南端压石与瓦下合缝
+
+乾隆三十八年建寺后至咸丰十年前。据[园方僧房记载](https://www.yuanmingyuanpark.cn/ymyyj/yj005/201012/t20101223_229313.html)及[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)东侧长线和南组房列，对照[前版 blind、lane、endcap](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49582526933)。沿用 X524.64、Z675.84 墙端，按局部墙轴收压石、斜板和瓦端，北组四处端柱同补瓦底，通行边界取压石外缘。南端位置、墙头做法和绕行空间为游戏推定。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49596479650)通过。启动入园，沿 X525.77 南行至 Z677.32 后向西绕至 X522.06，查 blind、lane、end、base、endcap，返回首页。
+
