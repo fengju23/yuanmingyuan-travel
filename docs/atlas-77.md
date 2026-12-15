@@ -1778,3 +1778,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49578999443)通过。启动入园，沿 Z607.09 东行，再从 X525.91 南入夹道，查 northcap、above、northbase、wall，返回首页。
 
+### 绮春园 · 正觉寺东跨院横门门枕、北开门扇与瓦下山尖
+
+乾隆三十八年建寺后至咸丰十年前。据[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)东跨院南段横隔关系，对照[前版 door、leaf、top](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49578999443)。沿用 X517.08、Z660.18 门位，铺石向北延至 1.12，分扇加轴接门枕，碰撞随扇面，山尖贴瓦底并补檐下短椽、瓦口与飘落遮挡。门式、开向及尺寸为游戏推拟。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49580351535)通过。启动入园，沿 X517.08 北穿横门，再沿 X517.70 靠东扇南穿，查 door、leaf、foot、ridge，返回首页。
+
