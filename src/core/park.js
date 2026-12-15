@@ -708,9 +708,6 @@ function buildTempleForecourt(T,scene,pines){
   const {pivot,box,bar,ball,add,finish}=courtBuilder(T,root);
   const stone=0xc2b9a7,iron=0x494642,wood=0x87432a;
   for(const s of [-1,1]){
-    // 两株松退到横路以北，避开两楼南檐与旗杆。
-    const pine=pines.find(t=>Math.abs(t[0]-zhengTemple.x-s*17.85)<.03&&Math.abs(t[1]+674.07)<.03);
-    if(pine)pine[1]=-(b.z-7.1);
     const start=3.57,end=b.offset-b.base-1.01,step=(end-start)/12;
     for(let i=0;i<12;i++){
       const x=s*(start+step*(i+.5));
@@ -1276,7 +1273,7 @@ function buildKingCourt(T,scene,pines){
     // 留出门前和门后草地，不让松干挡门。
     for(const tree of pines)if(Math.abs(tree[0]-zhengTemple.x-s*17.85)<.03&&
       (Math.abs(tree[1]+660.42)<.03||Math.abs(tree[1]+674.07)<.03))
-      tree[0]=zhengTemple.x+s*21.2;
+      {tree[0]=zhengTemple.x+s*10.9;if(tree[1]<-670)tree[1]=-674.25}
     for(const [a,b] of [[6.51,k.gate-k.half],[k.gate+k.half,k.end]]){
       const w=b-a;
       pivot(s*(a+b)/2,0,0);
@@ -1301,11 +1298,12 @@ function buildKingCourt(T,scene,pines){
     box(tile,0,4.312,0,7.29,.212,.215);
     // 分片填满券顶至檐枋，内弧和两面石券同心。
     for(let i=0;i<33;i++){
-      const a=(i+.5)*Math.PI/33,y=spring+r*Math.sin(a);
+      const a=(i+.5)*Math.PI/33,y=spring+Math.sqrt((r+.11)**2-(r*Math.cos(a))**2);
       const w=2*r*Math.sin(Math.PI/66)*Math.sin(a);
       box(red,r*Math.cos(a)*Math.cos(Math.PI/66),(y+top)/2,0,w+.002,top-y,1.09);
       box(i%2?stone:0xd7cfbe,(r+.104)*Math.cos(a),spring+(r+.104)*Math.sin(a),0,.208,2*(r+.21)*Math.tan(Math.PI/66),1.226,0,0,a);
     }
+    for(let j=0;j<7;j++)box(0x713127,0,3.736+.08*j,0,6.81,.083,2.63-j*.38);
   }
   finish();
 }
