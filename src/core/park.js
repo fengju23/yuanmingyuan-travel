@@ -708,9 +708,6 @@ function buildTempleForecourt(T,scene,pines){
   const {pivot,box,bar,ball,add,finish}=courtBuilder(T,root);
   const stone=0xc2b9a7,iron=0x494642,wood=0x87432a;
   for(const s of [-1,1]){
-    // 两株松退到横路以北，避开两楼南檐与旗杆。
-    const pine=pines.find(t=>Math.abs(t[0]-zhengTemple.x-s*17.85)<.03&&Math.abs(t[1]+674.07)<.03);
-    if(pine){pine[0]=zhengTemple.x+s*16.4;pine[1]=-(b.z-7.85)}
     const start=3.57,end=b.offset-b.base-1.01,step=(end-start)/12;
     for(let i=0;i<12;i++){
       const x=s*(start+step*(i+.5));
@@ -1264,6 +1261,60 @@ function atSanRail(x,z){
   return sanRails.some(r=>x>=Math.min(r.x,r.u)-.16&&x<=Math.max(r.x,r.u)+.16&&
     z>=Math.min(r.z,r.v)-.16&&z<=Math.max(r.z,r.v)+.16);
 }
+// 天王殿两掖门。盛时平面图两门心相距约140格。墙止于现有游廊内柱。
+const kingCourt={gate:15.96,half:3.42,clear:1.13,end:32.94};
+function buildKingCourt(T,scene,pines){
+  const k=kingCourt,root=new T.Group();
+  root.name='正觉寺 · 天王殿掖门与横墙';
+  root.position.set(zhengTemple.x,0,kingHall.z);scene.add(root);
+  const {box,bar,pivot,finish}=courtBuilder(T,root);
+  const red=0xa03e31,stone=0xcfc7b6,tile=0x41464a,base=0x918b82;
+  for(const s of [-1,1]){
+    // 留出门前和门后草地，不让松干挡门。
+    for(const tree of pines)if(Math.abs(tree[0]-zhengTemple.x-s*17.85)<.03&&
+      (Math.abs(tree[1]+660.42)<.03||Math.abs(tree[1]+674.07)<.03))
+      {tree[0]=zhengTemple.x+s*10.9;if(tree[1]<-670)tree[1]=-674.25}
+    for(const [a,b] of [[6.51,k.gate-k.half],[k.gate+k.half,k.end]]){
+      const w=b-a;
+      pivot(s*(a+b)/2,0,0);
+      box(base,0,.23,0,w,.47,.72);
+      box(red,0,1.54,0,w,2.22,.54);
+      for(const f of [-1,1])box(tile,0,2.73,f*.25,w,.14,.57,f*.39);
+      box(0x56595b,0,2.88,0,w,.16,.17);
+    }
+    pivot(s*k.gate,0,0);
+    const r=k.clear,top=3.67,spring=2.03;
+    box(stone,0,.055,0,2*r+.14,.104,3.06);
+    for(const f of [-1,1]){
+      box(red,f*(k.half+r)/2,top/2,0,k.half-r,top,1.09);
+      box(base,f*(k.half+r)/2,.185,0,k.half-r,.37,1.22);
+      box(stone,f*(r+.104),spring/2,0,.208,spring,1.23);
+      box(0x85332a,f*(r+.085),1.12,1.14,.148,2.07,1.22);
+      box(0x7b3026,f*(k.half-.23),1.91,0,.28,3.3,1.25);
+      box(tile,0,3.89,f*.845,7.18,.19,1.87,f*.407);
+      for(let j=-15;j<=15;j++)bar(0x55595b,.052,[j*.23,4.295,0],[j*.23,3.568,f*1.72]);
+    }
+    box(0x713127,0,3.602,0,6.98,.205,3.14);
+    box(tile,0,4.312,0,7.29,.212,.215);
+    // 分片填满券顶至檐枋，内弧和两面石券同心。
+    for(let i=0;i<33;i++){
+      const a=(i+.5)*Math.PI/33,y=spring+Math.sqrt((r+.11)**2-(r*Math.cos(a))**2);
+      const w=2*r*Math.sin(Math.PI/66)*Math.sin(a);
+      box(red,r*Math.cos(a)*Math.cos(Math.PI/66),(y+top)/2,0,w+.002,top-y,1.09);
+      box(i%2?stone:0xd7cfbe,(r+.104)*Math.cos(a),spring+(r+.104)*Math.sin(a),0,.208,2*(r+.21)*Math.tan(Math.PI/66),1.226,0,0,a);
+    }
+    for(let j=0;j<7;j++)box(0x713127,0,3.736+.08*j,0,6.81,.083,2.63-j*.38);
+  }
+  finish();
+}
+function kingCourtHeight(x,z){
+  const k=kingCourt,dx=Math.abs(x-k.gate);
+  if(x<6.52||x>k.end||Math.abs(z)>1.78)return null;
+  if(dx<k.clear-.09&&Math.abs(z)<1.53)return .107;
+  if(Math.abs(dx-k.clear)<.16&&z>=-.59)return 2.12;
+  if(dx<k.half&&Math.abs(z)<.61||Math.abs(z)<.31)return 2.76;
+  return null;
+}
 function qichunEntryHeight(x,z){
   const rear=Math.abs(z-zhengTemple.north),offset=Math.abs(x-zhengTemple.x);
   const rearWalk=rearPathHeight(offset,z);if(rearWalk!==null)return rearWalk;
@@ -1274,6 +1325,7 @@ function qichunEntryHeight(x,z){
   const annex=annexHeight(offset,z);if(annex!==null)return annex;
   const san=sanHeight(offset,z);if(san!==null)return san;
   const ky=Math.abs(z-kingHall.z)/kingHall.plan,kx=offset/kingHall.plan;
+  const divider=kingCourtHeight(offset,z-kingHall.z);if(divider!==null)return divider;
   if(kx<10.19&&ky<5.355){
     if(Math.abs(kx-8.93)<.35&&ky<4.42)return 5.19;
     if(kx>1.51&&kx<9.16&&Math.abs(ky-kingHall.front)<.33)return 5.19;
@@ -2173,6 +2225,7 @@ function re(j,W,me,le,xe){let Me=(me-6)*i/24,Se=Math.sin(Me),G=o(-.17,.15,Se),oe
       buildWaitingHalls(Mr,s,v);
       buildTempleGate(Mr,s,v);
       buildKingHall(Mr,s,v);
+      buildKingCourt(Mr,s,v[15].plantings);
       buildSanHall(Mr,s,v);
       buildSanAnnex(Mr,s);
       buildSanRails(Mr,s);

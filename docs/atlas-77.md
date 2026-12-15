@@ -1004,3 +1004,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49423632068)通过。启动入园，从钟鼓楼间 Z679.40 按键向北上阶穿明间，到殿后院地 Z660.97，查 south、map、court、axis、side、steps、rear，返回首页。
 
+### 绮春园 · 正觉寺天王殿两掖门与分院横墙
+
+乾隆三十八年建寺后至咸丰十年前。[园方平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)列东西掖门，两门心相距约140图格，南北门间约447格。[盛时图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=7)见红墙、灰顶及弧口。依[前版 south、rear](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49423632068)，在天王殿两侧距轴15.96处开门，横墙收至原游廊内侧，保留廊道。门高、券石、开扇与松位按通行推定。[首测](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49425821223)近景见内券露红、松枝压檐，已修正。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49426391356)通过。启动入园，从前院按键分穿西、东掖门，均到 Z664 附近。查 east、west、south、rear，返回首页。
+
