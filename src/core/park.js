@@ -1823,6 +1823,26 @@ function buildSutraCase(p){
   }
   p.pivot();
 }
+// 《成府村志》稿提及西板墙与入梯小门。靠梯侧试排，北端仍留经柜通路。
+const westPartition={x:-summitFlight.axis+summitFlight.half+.13,half:summitFlight.end,thick:.078};
+function buildWestPartition(p){
+  const a=westPartition,y=summitHall.top,top=summitFlight.floor-.21;
+  const dark=0x592a20,wood=0x7b3926,w=a.half*2/12;
+  p.pivot(a.x,y,0,Math.PI/2);
+  for(let j=0;j<12;j++){
+    p.box(j%3?wood:0x803f29,(j-5.5)*w,(top-y)/2,0,w-.005,top-y,.082);
+  }
+  p.box(dark,0,.104,0,2*a.half,.208,.13);
+  p.box(dark,0,top-y-.085,0,2*a.half,.17,.14);
+  for(const i of [-1,0,1])p.box(dark,i*(a.half-.052),(top-y)/2,0,.104,top-y,2*a.thick);
+  for(const h of [.94,2.48])p.box(0x643122,0,h,0,a.half*2,.085,.121);
+  // 门楣只跨南侧梯脚，开口内不另设门扇或高槛。
+  const end=3.22,span=end-a.half;
+  p.box(dark,-end,(top-y)/2,0,.11,top-y,2*a.thick);
+  p.box(wood,-end+span/2,(top-y+2.46)/2,0,span,top-y-2.46,.082);
+  for(const h of [2.46,top-y-.084])p.box(dark,-end+span/2,h,0,span,.156,.153);
+  p.pivot();
+}
 // 沿明间原门位收合两侧柱缝。开门、低槛为通行设定，未见原门实测。
 const summitDoor={z:3.43,hinge:1.62,leaf:1.64,sill:.071};
 function summitPortal(p){
@@ -1867,6 +1887,7 @@ function buildSummitHall(T,scene){
   buildSummitLotus(p);
   buildUpperLotus(p);
   buildSutraCase(p);
+  buildWestPartition(p);
   box(0x744731,0,8.58,0,26.14,.17,8.12);
   for(const s of [-1,1]){
     const z=s*3.43;
@@ -1919,6 +1940,8 @@ function summitHeight(dx,z,walker){
     if(Math.abs(d-a.z)<a.depth&&a.bays.some(v=>Math.abs(x-v)<a.half))return h.top+a.height;
     const c=summitCase;
     if(Math.abs(dx-c.x)<c.depth&&Math.abs(d-c.z)<c.half)return h.top+c.height;
+    const w=westPartition;
+    if(Math.abs(dx-w.x)<w.thick&&Math.abs(d)<w.half)return f.floor;
     const g=summitDoor;
     if(d>g.z-g.leaf-.03&&d<g.z+.01&&Math.abs(x-g.hinge)<.18)return 4.43;
     if(x<g.hinge&&Math.abs(d-g.z)<.133)return h.top+g.sill;
