@@ -1316,3 +1316,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49473590668)通过。启动入园，从X460沿横路向西登阶至X454.13台明，高0.48，机位核 drum、stand、angle、tower，未登楼，返回首页。
 
+### 绮春园 · 正觉寺东钟楼悬梁钟纽与中空钟体
+
+乾隆三十八年建寺后至咸丰十年前。[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)标东钟楼。对照[前版 bell](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49473590668)，改实心拼块为有内膛的钟体，补钟唇、腰部弦纹、钟纽与穿销悬梁。仅参考[北京大觉寺明钟介绍](https://wwj.beijing.gov.cn/bjww/wwjzzcslm/1731063/1731066/djs/1731072/1731217/index.html)理解构件，未套用尺寸、铭文或图饰。正觉寺原钟外形、悬挂方式和材质未明。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49474237746)通过。启动入园，沿Z678.9从X487.6向东登阶至493.38台明，高0.48，机位核 bell、beam、mouth、tower，未登楼，返回首页。
+
