@@ -2459,17 +2459,23 @@ function buildRearPath(T,scene){
         }
       }
     }
-    const cuts=[summitSteps.half,summitHall.half,summitWings.offset-wingSteps.half,summitWings.offset+wingSteps.half,h.side-h.half];
-    for(let i=1;i<cuts.length;i++){
-      const a=cuts[i-1],b=cuts[i],n=Math.ceil((b-a)/1.17),step=(b-a)/n;
-      const north=rearPavingEdge((a+b)/2),depth=h.end-north;
-      for(let j=0;j<n;j++){
-        const x=s*(a+(j+.5)*step);
-        for(const dir of [-1,1]){
-          const z=dir<0?north+.08:h.end-.08;
-          box(0xaaa294,x,.025,z,step-.009,.094,.16);
-          box((j+dir+1)%3?0xcfc7b6:0xc6bfaf,x,.025,north+depth/2+dir*(depth-.32)/4,
-            step-.009,.094,(depth-.32)/2-.008);
+    // 顺山殿阶心与院内纵路错开 .93。两排石各按本侧开口断缝，避免切出窄碎石。
+    const mid=h.end-h.half;
+    for(const north of [true,false]){
+      const cuts=north
+        ?[summitSteps.half,summitHall.half,summitWings.offset-wingSteps.half,
+          summitWings.offset+wingSteps.half,h.side-h.half]
+        :[summitSteps.half,pavilionWalk.half,sanCourt.door-1,sanCourt.door+1,h.side-h.half];
+      for(let i=1;i<cuts.length;i++){
+        const a=cuts[i-1],b=cuts[i],n=Math.ceil((b-a)/1.17),step=(b-a)/n;
+        const x=(a+b)/2,edge=north?rearPavingEdge(x):h.end,dir=north?-1:1;
+        const open=north?Math.abs(x-summitWings.offset)<wingSteps.half
+          :x<pavilionWalk.half||Math.abs(x-sanCourt.door)<1;
+        const depth=Math.abs(edge-mid)-(open?0:rim);
+        for(let j=0;j<n;j++){
+          const u=s*(a+(j+.5)*step);
+          if(!open)box(0xaaa294,u,.025,edge-dir*rim/2,step-.009,.094,rim);
+          box((j+dir+1)%3?0xcfc7b6:0xc6bfaf,u,.025,mid+dir*depth/2,step-.009,.094,depth-.008);
         }
       }
     }

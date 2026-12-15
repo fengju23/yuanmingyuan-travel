@@ -1940,3 +1940,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49639391571)通过。启动入园，北门内南行东转，西端西行南转，东端北行西转，三次转向前后脚高 .072，查 tee、walk、west、east，返回首页。
 
+### 绮春园 · 正觉寺两翼夹道南口铺石与低檐房台明
+
+乾隆三十八年建寺后至咸丰十年前。沿用[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)两翼转角分格，对照[前版 westend、lane](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49639391571)。夹道南端按低檐房台明和短路宽度重分两排石，补齐外缘靠台处的 .20 空带及脚高，内缘留出横路口。铺法、宽度为游园推拟。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49640664378)通过。启动入园，Z605.32 处抽测 X502.39 和 X445.13 脚高均 .072，东侧南行转西、西侧西行转北，查 eastend、westend、stone、front，返回首页。
+

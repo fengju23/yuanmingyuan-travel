@@ -64,37 +64,30 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    for(const [x,z,y] of [[502.39,605.32,0.072],[445.13,605.32,0.072]]){
-      await page.evaluate(c=>window.place(c),[x,z]);
-      const p=await state();
-      console.log("Slope",JSON.stringify(p));
-      assert(Math.abs(p[1]-y)<.002);
-    }
-    await place(501.22,601.43);
-    await walk("s",604.69);
-    await walk("a",497.21);
+    await place(489.56,605.14);
+    await walk("d",492.56);
+    await walk("w",602.67);
     await page.keyboard.up("Shift");
-    await place(449.79,605.06);
-    await walk("a",446.66);
-    await walk("w",600.9);
+    await place(455.51,602.24);
+    await walk("s",609.45);
     await page.keyboard.up("Shift");
-    console.log("PASS Windows Chrome: check both outer paving seams and turn between wing passages and the front walk");
+    console.log("PASS Windows Chrome: turn onto the east wing steps and leave the west steps by the longitudinal walk");
     for(const [name,...coords] of [
-      ["westend",447.6,3.87,601.37,446.3,0.16,604.97],
-      ["eastend",500.55,2.71,602.8,501.22,0.16,605.39],
-      ["stone",501.01,1.32,604.07,502.35,0.22,605.32],
-      ["front",445.31,2.3,607.88,446.32,0.12,604.88],
-      ["bent",499.67,2.85,606.07,500.11,0.17,608.49],
       ["apron",495,3.86,606.9,492.96,0.16,605.43],
       ["step",491.38,2.13,606.84,493.69,0.26,603.44],
-      ["slab",455.77,2.83,607.3,455.4,0.12,605.79]
+      ["slab",455.77,2.83,607.3,455.4,0.12,605.79],
+      ["west",457.96,3.43,606.91,454.83,0.28,604.06],
+      ["toe",491.91,0.96,605.54,492.51,0.17,603.56],
+      ["link",476.68,3.37,608.46,476.45,0.07,605.91],
+      ["room",487.64,3.4,607.51,487.32,0.22,603.05],
+      ["pav",475.99,4.5,608.43,476.24,0.24,611.99]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: check both outer paving seams and turn between wing passages and the front walk, return to title");
+    console.log("PASS: turn onto the east wing steps and leave the west steps by the longitudinal walk, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;
