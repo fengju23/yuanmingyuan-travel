@@ -1820,3 +1820,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49603251635)通过。启动入园，沿 Z698.19 东行、Z700.92 西行通过柱前，查 elbow、post、cap、foot，bend 仍有枝叶遮挡，返回首页。
 
+### 绮春园 · 正觉寺东南岸路两段短墙的柱脚与水湾收头
+
+乾隆三十八年建寺后至咸丰十年前。据[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)东南横线与水湾位置，对照[前版 shore、edge、bank、pair](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49603251635)。墙脚随台地下伸，短墙两端退至柱下，路侧压石外缘仍在 X534.73 和 X539.15，不动水线。断口供原土路通行，分段、柱帽及尺寸推拟，未将水上白带认作桥闸。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49604565052)通过。启动入园，沿 X535.29 北行、X538.56 南行穿过岸路，查 shore、edge、bank、pair、banktop，返回首页。
+
