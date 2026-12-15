@@ -790,6 +790,8 @@ function buildTempleWings(T,scene,unit){
   }
   finish();
 }
+// 北门仍向院内敞开。以门枕内缘限定净口，门扇和上、下轴窝共用轴线。
+const rearLeaf={axis:1.262,pin:.106,clear:1.166,end:1.256};
 function openZhengNorth(T,scene,unit){
   const gate=zhengTemple,source=unit.lods[0],geo=source.geometry;
   const a=geo.attributes.position,scale=unit.ms[0],half=a.getX(1)*scale;
@@ -818,8 +820,19 @@ function openZhengNorth(T,scene,unit){
     box(stone,x,.315,0,.52,.53,1.22);
     box(red,x,1.755,0,.42,2.64,1.12);
     box(wood,x,2.775,0,.53,.18,1.34);
-    box(red,side*1.261,1.47,.611,.116,2.68,1.29);
-    for(const y of [.4,1.42,2.54])box(wood,side*1.189,y,.611,.056,.098,1.26);
+    const h=rearLeaf,u=side*h.axis,span=h.end-h.pin,mid=h.pin+span/2;
+    const seat=2*(h.axis-h.clear);
+    box(0x988d7b,u,.165,h.pin,seat,.13,.362);
+    box(stone,u,.244,h.pin,seat-.012,.046,.245);
+    box(wood,u,2.769,h.pin,seat,.144,.318);
+    bar(wood,.057,[u,.226,h.pin],[u,2.803,h.pin]);
+    for(const y of [.285,2.669])
+      bar(0x51463b,.073,[u,y-.023,h.pin],[u,y+.023,h.pin]);
+    // 轴头上下露出，门板避开门枕和上枋。横带的内缘与门枕对齐。
+    for(let j=0;j<5;j++)
+      box(j%2?red:0x8f3729,u,1.485,h.pin+(j+.5)*span/5,.103,2.336,span/5-.006);
+    for(const y of [.426,1.42,2.526])
+      box(wood,side*(h.clear+.024),y,mid,.048,.098,span-.014);
     box(tile,0,3.521,side*.522,4.58,.138,1.195,side*.475);
     for(let j=-10;j<=10;j++){
       const u=j*.216;
@@ -4202,8 +4215,8 @@ function qichunEntryHeight(x,z,ground,walker){
     if(offset<10.19)return .80;
   }
   if(rear<1.29&&offset<1.88){
-    if(offset<1.19)return .101;
-    if(rear<.62||z>zhengTemple.north&&offset<1.34)return 2.85;
+    if(offset<rearLeaf.clear)return .101;
+    if(rear<.62||z>zhengTemple.north&&rear<=rearLeaf.end&&offset<1.34)return 2.85;
   }
   const b=qichunMoon;
   if(z>=yingWalk.start&&z<yingWalk.end&&Math.abs(x-b.x)<=yingWalkHalf(z))return .068;
