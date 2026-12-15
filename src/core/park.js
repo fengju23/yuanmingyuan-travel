@@ -3080,18 +3080,22 @@ function roomGables(T,root,p,w,face,run,rise){
   const wall=new T.Mesh(g,new T.MeshStandardMaterial({color:0x963428,roughness:.8,side:T.DoubleSide}));
   wall.castShadow=wall.receiveShadow=true;root.add(wall);
 }
-// 背墙在台明内退 .42。南山面止于折墙，北山面抵前角柱础，不填配殿回廊。
-function roomPlinth(p,w,d,side){
+// 背墙内退 .42。附房南山止于折墙，僧房两山都转至角柱，不跨座连砌。
+function roomWallFoot(p,w,d,returnSide=0){
   const half=w/2-.065,face=d/2-.42;
   for(const [color,y,height,depth,lip] of [
     [0x6b7170,.764,.328,.147,.06],[0xafa999,.964,.072,.184,.086]
   ]){
     p.box(color,0,y,-face-depth/2,2*half,height,depth);
-    const start=-face-depth,stop=face-.245;
-    p.box(color,side*(half+lip/2),y,(start+stop)/2,lip,height,stop-start);
-    const front=face-.035;
-    p.box(color,-side*(half+lip/2),y,(start+front)/2,lip,height,front-start);
+    const start=-face-depth;
+    for(const s of [-1,1]){
+      const stop=face-(s===returnSide ? .245 : .035);
+      p.box(color,s*(half+lip/2),y,(start+stop)/2,lip,height,stop-start);
+    }
   }
+}
+function roomPlinth(p,w,d,side){
+  roomWallFoot(p,w,d,side);
   // 附房与配殿的台面相差约 .02。仅在附房错出后廊的一段包边，不压住柱脚。
   const row=templePairs[0],edge=row.offset+pairLip.front*row.depth*pairStair.scale;
   const length=sideRooms.back-edge;
@@ -3668,6 +3672,15 @@ function buildMonkRoom(T,root,p,[a,b,front,count,door]){
   const back=monkBack;
   p.pivot((front+back)/2,0,(a+b)/2,-Math.PI/2);
   buildTempleBays(p,b-a,back-front,count,door,{T,root,monk:true});
+  roomWallFoot(p,b-a,back-front);
+  // 两端阶条石沿山面分块转到背墙前，紧邻的短座也保留独立台明。
+  const depth=back-front,n=Math.ceil(depth/1.24);
+  for(const s of [-1,1]){
+    for(let i=0;i<n;i++){
+      const z=depth*((i+.5)/n-.5);
+      p.box(i%2?0xb2aa9b:0xbdb4a5,s*((b-a)/2+.035),.54,z,.016,.118,depth/n-.009);
+    }
+  }
   // 各座山面随本座进深起坡，错进处两道封檐各收在本座瓦边内。
   const run=(back-front)/2+.31,rise=run*roomRoof.pitch;
   for(const end of [-1,1])for(const s of [-1,1]){

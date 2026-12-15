@@ -1754,3 +1754,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49573532578)通过。启动入园，沿 X520.39 北行过偏门前，沿 X525.91 南行穿房后夹道至 Z624.53，查 head、jog、behind、gap，返回首页。
 
+### 绮春园 · 正觉寺东跨院八座僧房瓦头、滴水与檐下飘落遮挡
+
+乾隆三十八年建寺后至咸丰十年前。依[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)错进房列，参考[盛时图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=7)灰瓦轮廓，对照[前版 cap、east、northend](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49573532578)。前后檐按垄补瓦头、滴水，端垄内退 0.02 避免穿入邻座。分座取两坡、屋脊和出檐范围，不遮盖房间空地和横门。瓦件尺度为推拟，粒子遮挡属游园效果。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49575081164)通过。启动入园，沿 X519.39 北行至 Z609.47，八座各查八处屋面边界，四组抽样的檐下花叶、雨线及雪片均为零，外部有飘落，查 play、cap、gap、east，返回首页。
+
