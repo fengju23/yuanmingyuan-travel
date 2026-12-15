@@ -1928,3 +1928,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49637450380)通过。启动入园，沿 X473.76 从 Z588.05 北行到 Z576.16，原路返至 Z589.04，查 out、pave、turn、road、bend，返回首页。
 
+### 绮春园 · 正觉寺北门两檐短椽与柱上承木
+
+乾隆三十八年建寺后至咸丰十年前。沿用[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)北垣中门，对照[前版 under、beam、lintel](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49637450380)。两侧短椽与瓦垄同距，椽背随瓦板下皮，柱上两层承木托住檐下横木。椽数、支承和漆色据游戏门宽推拟。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49638331825)通过。启动入园，在 X474.51 北出、X473.01 南回，查 ends、under、beam、top，返回首页。
+

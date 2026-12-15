@@ -826,6 +826,23 @@ const rearRoof={half:2.29,angle:.475,center:.522,y:3.521,thick:.138,length:1.195
 const rearPitch=Math.tan(rearRoof.angle);
 const rearCrest=rearRoof.y+rearRoof.center*rearPitch+rearRoof.thick/(2*Math.cos(rearRoof.angle));
 function rearTileTop(d){return rearCrest-d*rearPitch}
+// 北门两侧短椽从枋边挑出，椽背沿瓦板下皮，椽头止于滴水以内。
+function rearEaves(box,bar,side){
+  const r=rearRoof,radius=.048;
+  const axis=d=>rearTileTop(d)-(r.thick+radius)/Math.cos(r.angle)+.004;
+  const inner=.643,outer=r.lip-.117,seat=.756;
+  const top=axis(seat)-radius/Math.cos(r.angle)+.009;
+  box(0x763124,0,top-.055,seat*side,4.22,.11,.169);
+  for(const s of [-1,1]){
+    const x=s*(zhengTemple.rearClear+.205);
+    box(0x823628,x,top-.167,side*.641,.29,.114,.48);
+    box(0x672e23,x,top-.256,side*.585,.225,.067,.349);
+  }
+  for(let j=-9;j<=9;j++){
+    const x=j*r.pitch;
+    bar(0x943b2b,radius,[x,axis(inner),side*inner],[x,axis(outer),side*outer]);
+  }
+}
 function openZhengNorth(T,scene,unit){
   const gate=zhengTemple,source=unit.lods[0],geo=source.geometry;
   const a=geo.attributes.position,scale=unit.ms[0],half=a.getX(1)*scale;
@@ -868,6 +885,7 @@ function openZhengNorth(T,scene,unit){
     for(const y of [.426,1.42,2.526])
       box(wood,side*(h.clear+.024),y,mid,.048,.098,span-.014);
     box(tile,0,r.y,side*r.center,2*r.half,r.thick,r.length,side*r.angle);
+    rearEaves(box,bar,side);
     for(let j=-10;j<=10;j++){
       const u=j*r.pitch,d=r.lip-.053;
       bar(0x606768,.052,[u,rearCrest,0],[u,rearTileTop(d),side*d]);
