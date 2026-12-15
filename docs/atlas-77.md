@@ -1040,3 +1040,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49430135058)通过。启动入园，按键西出至西廊夹道，另自东廊入文殊亭院，查 bend、side、end、west、east，返回首页。
 
+### 绮春园 · 北院甬道接配殿、抱厦与最上楼前横路
+
+乾隆三十八年建寺后至咸丰十年前。以[园方平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)的前后院次序及[前版 side、court](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49430135058)门阶关系为约束。两道自三圣殿侧门北接后楼前横路，留出文殊亭周边空地，短支路分别抵配殿中阶、抱厦侧阶和折墙门。石面高0.072，既有门槛及阶高保留。图未标这些路的走线、宽度和铺法，均为游戏通行设计。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49430889364)通过。启动入园，从西门以南 Z645.30 持续向北，经后楼横路上西顺山殿台明 Z601.71，核 top、route、turn、annex、side、rear，返回首页。
+

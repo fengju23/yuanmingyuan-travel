@@ -1462,8 +1462,45 @@ function sanReturnHeight(x,z){
   if(door!==null)return door;
   return Math.abs(z-h.door)>1.5&&Math.abs(d)<.34?2.72:null;
 }
+// 配殿各口、阶脚有据。铺装与走法为游园推定。每段为起止、轴线、半宽、横向。
+const templeLanes=[
+  [rearPath.end,sanCourt.z-.85,sanCourt.door,1,false],
+  [sanCourt.door+1,templePairs[0].offset-6.047*templePairs[0].depth,templePairs[0].z,1.1,true],
+  [sanAnnex.half+2.38,sanCourt.door-1,sanAnnex.door,1.1,true],
+  [sanCourt.door+1,sanReturn.offset-.85,sanReturn.door,.92,true],
+  [sanReturn.offset+.85,32.8,sanReturn.door,.92,true]
+];
+function buildTempleLanes(T,scene){
+  const root=new T.Group(),p=courtBuilder(T,root);
+  root.name='正觉寺 · 两侧院路';root.position.x=zhengTemple.x;scene.add(root);
+  for(const s of [-1,1])for(const [from,to,line,half,cross] of templeLanes){
+    const n=Math.ceil((to-from)/1.05),step=(to-from)/n;
+    const edges=templeLanes.filter(a=>a[4]&&(a[0]===line+half||a[1]===line-half));
+    for(let j=0;j<n;j++){
+      const t=from+(j+.5)*step;
+      p.pivot(s*(cross?t:line),0,cross?line:t,cross?Math.PI/2:0);
+      p.box(0x938c80,0,.023,0,2*half,.076,step);
+      for(const f of [-1,1]){
+        const join=!cross&&edges.some(a=>Math.abs(t-a[2])<a[3]&&(a[0]>line?1:-1)===s*f);
+        const w=half-(join?0:.14);
+        p.box([0xc1b9aa,0xcac3b4,0xc5beaf][(j+f+2)%3],f*w/2,.063,0,w-.012,.018,step-.01);
+        if(!join)p.box(0xa79f92,f*(half-.07),.063,0,.136,.018,step-.01);
+      }
+    }
+  }
+  p.finish();
+}
+function templeLaneHeight(x,z){
+  if(x<8||x>33||z<605||z>644)return null;
+  for(const [from,to,line,half,cross] of templeLanes){
+    const t=cross?x:z;
+    if(t>=from&&t<=to&&Math.abs((cross?z:x)-line)<=half)return .072;
+  }
+  return null;
+}
 function qichunEntryHeight(x,z){
   const rear=Math.abs(z-zhengTemple.north),offset=Math.abs(x-zhengTemple.x);
+  const lane=templeLaneHeight(offset,z);if(lane!==null)return lane;
   const returns=sanReturnHeight(offset,z);if(returns!==null)return returns;
   if(offset>=sanCourt.start&&offset<=sanCourt.end&&Math.abs(z-sanCourt.z)<1.14){
     const d=offset-sanCourt.door;
@@ -2389,6 +2426,7 @@ function re(j,W,me,le,xe){let Me=(me-6)*i/24,Se=Math.sin(Me),G=o(-.17,.15,Se),oe
       buildSanRails(Mr,s);
       buildSanCourt(Mr,s);
       buildSanReturns(Mr,s);
+      buildTempleLanes(Mr,s);
       buildWenshu(Mr,s);
       buildSummitHall(Mr,s);
       buildSummitWings(Mr,s,v[15].plantings);
