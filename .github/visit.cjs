@@ -63,27 +63,32 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(505.97,609.38);
-    await walk("w",602.52);
+    await place(501.22,604.88);
+    await walk("s",607.61);
+    const bend=await walk("a",492.83);
+    assert(Math.abs(bend[1]-.072)<.001);
     await page.keyboard.up("Shift");
-    console.log("PASS Windows Chrome: follow the stepped wall northwards past the lower bays");
+    await place(446.3,608.26);
+    const west=await walk("d",454.68);
+    assert(Math.abs(west[1]-.072)<.001);
+    await page.keyboard.up("Shift");
+    console.log("PASS Windows Chrome: turn west at the east plinth and walk east at the west plinth");
     for(const [name,...coords] of [
-      ["seam",506.03,1.3,606.25,505.45,0.98,604.6],
-      ["rear",506.16,2.6,608.32,505.28,3.37,605.22],
-      ["foot",506.03,1.28,602.97,505.39,0.88,604.7],
-      ["wfoot",441.53,1.2,608.17,442.1,0.92,604.86],
-      ["join",505.98,1.57,605.94,505.33,2.58,604.68],
-      ["nwing",506.09,1.87,607.42,505.5,0.71,610.4],
       ["route",501.22,3.01,603.3,501.32,0.14,609.45],
       ["steps",497.1,2.8,609.51,501.28,0.45,608.07],
-      ["high",497,18,607,497,0,607.1]
+      ["high",497,18,607,497,0,607.1],
+      ["east",500.87,1.6,605.6,501.3,0.35,609.38],
+      ["west",448.87,2.24,605.66,447.08,0.18,608.64],
+      ["bend",493.68,2.26,608.24,500.4,0.24,608.38],
+      ["front",495,2.5,609.22,501.22,2.8,615.35],
+      ["low",495.21,1.4,615.45,500.21,0.75,615.45]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: follow the stepped wall northwards past the lower bays, return to title");
+    console.log("PASS: turn west at the east plinth and walk east at the west plinth, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;
