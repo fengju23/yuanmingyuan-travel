@@ -1802,3 +1802,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49598779542)通过。启动入园，沿 X517.08 南出西折，再沿 X518.08 北入，首测内角机位截图过短，后退复测并查 south、exit、toe、ridge，返回首页。
 
+### 绮春园 · 正觉寺东跨院青灰墙顶与南北瓦墙转角
+
+乾隆三十八年建寺后至咸丰十年前。据[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)东院轮廓和[文物调查](https://wwj.beijing.gov.cn/bjww/resource/cms/article/bjww_362762/10869859/2020092815400122305.pdf#page=83)东墙残段的单层拨檐砖、青灰两坡顶，对照[前版 ne、wall、se](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49598779542)。东侧墙身、下碱和压石各自通至外皮，南北墙至内面止，瓦脊沿灰坡收缝。残段未定转角细部，南北墙瓦式及交接推拟。[园方墙史](https://www.yuanmingyuanpark.cn/xs/yjbg/202108/t20210831_4483376.html)所记 2008 年砌石另属现代整修。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49600026087)通过。启动入园，沿 X525.87 南抵东南角内侧，再沿 Z595.34 自东北角西行，查 se、wall、ne、nroof、in，返回首页。
+

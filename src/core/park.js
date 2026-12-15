@@ -2848,13 +2848,21 @@ function sanWallJoint(T,root,p,start,end,join,side,at=sanReturn.offset,bend=fals
   const roof=new T.Mesh(g,new T.MeshStandardMaterial({color:0x42494c,side:T.DoubleSide}));
   roof.castShadow=roof.receiveShadow=true;root.add(roof);
 }
-function templeScreenWall(p,start,end,greyCap=false){
-  const x=(start+end)/2,w=end-start;
-  p.box(0x8e8378,x,.21,0,w,.43,.65);
-  p.box(0xb7ad9b,x,.437,0,w,.087,.697);
-  p.box(0x9e3a2c,x,1.53,0,w,2.13,.49);
+function templeScreenWall(p,start,end,greyCap=false,meetEast=false){
+  // 跨院东墙通长，南北墙各层到东墙内皮止。其余院墙仍按原端点绘制。
+  function course(color,y,height,depth){
+    const half=depth/2;
+    const a=greyCap?start-half:start,b=greyCap?end+half:meetEast?end-half:end;
+    p.box(color,(a+b)/2,y,0,b-a,height,depth);
+  }
+  course(0x8e8378,.21,.43,.65);
+  course(0xb7ad9b,.437,.087,.697);
+  course(0x9e3a2c,1.53,2.13,.49);
   // 东墙残段记一层拨檐砖、青灰抹顶。只试用于跨院最外侧，内隔墙仍用瓦。
   if(greyCap){
+    // 单层拨檐砖越过墙角，灰坡盖过两边瓦口。残段未提供转角详图。
+    start-=.525;end+=.525;
+    const x=(start+end)/2,w=end-start;
     const count=Math.ceil(w/.49),step=w/count;
     p.box(0x787776,x,2.65,0,w,.15,.684);
     for(let j=0;j<count;j++){
@@ -2869,6 +2877,8 @@ function templeScreenWall(p,start,end,greyCap=false){
     p.box(0x687173,x,2.89,0,w,.093,.069);
     return;
   }
+  if(meetEast)end-=.346;
+  const x=(start+end)/2,w=end-start;
   for(const s of [-1,1]){
     p.box(0x6b433a,x,2.545,s*.271,w,.122,.133);
     p.box(0x42494c,x,2.694,s*.24,w,.125,.54,s*.424);
@@ -2878,7 +2888,15 @@ function templeScreenWall(p,start,end,greyCap=false){
       p.bar(0x596066,.046,[u,2.878,0],[u,2.661,s*.5]);
     }
   }
-  p.box(0x424548,x,2.874,0,w,.13,.19);
+  if(meetEast){
+    // 灰坡与瓦坡相交处用窄带收缝，压脊沿灰坡接入，末列筒瓦留在坡外。
+    for(const s of [-1,1]){
+      p.bar(0x606970,.047,[end+.195,2.889,s*.07],[end-.043,2.806,s*.226]);
+      p.bar(0x606970,.04,[end-.043,2.806,s*.226],[end-.043,2.666,s*.503]);
+    }
+  }
+  const extra=meetEast?.243:0;
+  p.box(0x424548,x+extra/2,2.874,0,w+extra,.13,.19);
 }
 // 横墙与折墙的门顶共用局部坐标。瓦面上缘随坡降至檐口，正脊另按实际宽高截取。
 const courtRoof={half:1.755,eave:1.018,high:3.5355,slope:Math.tan(.45),
@@ -3912,12 +3930,12 @@ function buildEastYard(T,scene,trees,land){
   root.name='正觉寺 · 东跨院';scene.add(root);
   const {west,east,north,south,entry}=eastYard;
   p.pivot(0,0,north);
-  templeScreenWall(p,west,east);
+  templeScreenWall(p,west,east,false,true);
   p.pivot(0,0,south);
   // 南口只为游园通行，两侧墙身各退至压石边，保留原有净宽和斜墙外通路。
   const opening=eastYard.clear+monkEnd.width/2-monkEnd.inset;
   templeScreenWall(p,west,entry-opening);
-  templeScreenWall(p,entry+opening,east);
+  templeScreenWall(p,entry+opening,east,false,true);
   for(const s of [-1,1])monkWallEnd(p,entry+s*opening,s);
   p.pivot(east,0,0,-Math.PI/2);
   templeScreenWall(p,north,south,true);
