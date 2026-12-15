@@ -64,36 +64,37 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(473.76,589.13);
-    await walk("s",592.74);
-    await walk("d",478.1);
+    for(const [x,z,y] of [[502.39,605.32,0.072],[445.13,605.32,0.072]]){
+      await page.evaluate(c=>window.place(c),[x,z]);
+      const p=await state();
+      console.log("Slope",JSON.stringify(p));
+      assert(Math.abs(p[1]-y)<.002);
+    }
+    await place(501.22,601.43);
+    await walk("s",604.69);
+    await walk("a",497.21);
     await page.keyboard.up("Shift");
-    await place(450.24,593.1);
-    await walk("a",446.68);
-    await walk("s",597.05);
+    await place(449.79,605.06);
+    await walk("a",446.66);
+    await walk("w",600.9);
     await page.keyboard.up("Shift");
-    await place(501.22,597.25);
-    await walk("w",593.46);
-    await walk("a",497.27);
-    await page.keyboard.up("Shift");
-    console.log("PASS Windows Chrome: turn through the north junction and both rear corners");
+    console.log("PASS Windows Chrome: check both outer paving seams and turn between wing passages and the front walk");
     for(const [name,...coords] of [
-      ["walk",473.76,2.38,590.2,473.76,0.08,593.05],
-      ["fork",474.88,4.15,591.7,473.8,0.13,592.93],
-      ["west",446.78,3.97,591.1,446.3,0.16,594.27],
-      ["east",499.23,4.5,591.65,501.22,0.22,594.25],
-      ["tee",472.45,3.16,594.76,473.76,0,592.97],
-      ["lane",501.16,2.59,593.35,501.04,0.17,598.36],
       ["westend",447.6,3.87,601.37,446.3,0.16,604.97],
-      ["eastend",500.55,4.71,602.8,501.22,0.16,605.39],
-      ["south",476.22,5.18,607.25,473.76,0.08,605.62]
+      ["eastend",500.55,2.71,602.8,501.22,0.16,605.39],
+      ["stone",501.01,1.32,604.07,502.35,0.22,605.32],
+      ["front",445.31,2.3,607.88,446.32,0.12,604.88],
+      ["bent",499.67,2.85,606.07,500.11,0.17,608.49],
+      ["apron",495,3.86,606.9,492.96,0.16,605.43],
+      ["step",491.38,2.13,606.84,493.69,0.26,603.44],
+      ["slab",455.77,2.83,607.3,455.4,0.12,605.79]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: turn through the north junction and both rear corners, return to title");
+    console.log("PASS: check both outer paving seams and turn between wing passages and the front walk, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;
