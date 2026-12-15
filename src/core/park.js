@@ -1412,6 +1412,26 @@ function annexNorthEaves(p,rear){
     }
   }
 }
+function annexSideEaves(p,s,rear){
+  const r=annexRoof,x=s*sanAnnex.post,run=r.d-.14;
+  const edge=z=>r.y-.16+hipLift(r.rise,0,z/r.d);
+  // 侧檐在角梁处与北檐交接，南端收在正殿檐下。
+  const start=rear-.74,end=2.76;
+  p.box(0x573124,s*5.73,5.705,(start+end)/2,.14,.155,end-start);
+  for(const z of [rear,sanAnnex.door-annexCenter+1.03,end-.13]){
+    p.box(0x22524b,x+s*.30,5.54,z,.72,.26,.42);
+    p.box(0x8a492e,x+s*.46,5.63,z,.38,.118,.55);
+  }
+  p.bar(0x703225,.109,[s*5.27,5.68,start],[s*(r.w-.14),edge(run),-run]);
+  const n=Math.ceil(2*run/.29);
+  for(let j=0;j<n;j++){
+    const a=run*(2*j/n-1),b=a+2*run/n,z=(a+b)/2,y=edge(z);
+    const inner=z<0?-start*z/run:end*z/run;
+    p.bar(0x9b412e,.066,[s*5.66,5.77,inner],[s*(r.w-.06),y,z]);
+    p.bar(0xc19350,.056,[s*(r.w-.066),y,z],[s*(r.w-.026),y,z]);
+    p.bar(0x703225,.066,[s*(r.w-.14),edge(a)+.058,a],[s*(r.w-.14),edge(b)+.058,b]);
+  }
+}
 function buildSanAnnex(T,scene){
   const a=sanAnnex,h=sanHall,root=new T.Group();
   const front=h.z-5.74,mid=annexCenter;
@@ -1432,6 +1452,7 @@ function buildSanAnnex(T,scene){
       bar(red,.19,[u,1.41,rear],[u,5.49,rear]);
     }
     box(jade,x,5.61,(inner+rear)/2,.51,.51,inner-rear+.52);
+    annexSideEaves(parts,s,rear);
     const left=a.door-mid-1.03,right=a.door-mid+1.03;
     for(const [l,r] of [[rear,left],[right,inner]])
       box(red,x,3.25,(l+r)/2,.24,4.26,r-l);

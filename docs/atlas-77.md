@@ -2012,3 +2012,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49655290293)通过。启动入园，沿 Z630.50 自东侧 X480.24 和西侧 X467.12 分别穿门，脚高均从 0.82 至 1.12，查 door、inner、top、foot，返回首页。
 
+### 绮春园 · 正觉寺抱厦北檐三间短椽与柱上承木
+
+乾隆三十八年建寺后至咸丰十年前。依[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)后出三间的既有量读，对照[前版 rear、under](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49655290293)。四柱顶分层承托檐枋，按柱距分排短椽，向两角撒开并随瓦口抬高。椽数、色彩和承木形制推拟。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49658993410)通过。启动入园，沿 Z626.86 自 X470.42 东行至 X476.86，另沿 Z630.50 登东阶穿门至 X477.65，查 rear、under、edge，返回首页。
+
