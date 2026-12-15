@@ -1670,3 +1670,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49553577219)通过。启动入园，复测东门同一偏南路线 Z636.86，X497.10 东行至 502.99 后西返至 496.66，查 top、peg、bars，返回首页。
 
+### 绮春园 · 正觉寺北配殿南附房两坡瓦口与檐下飘落遮挡
+
+乾隆三十八年建寺后至咸丰十年前。据[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)西长东短分段及[盛时图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=7)灰瓦色别，对照[前版 hall、cap](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49553577219)。逐垄补前后瓦头及垄间滴水，依两座附房各自南端、坡线与出檐范围遮挡花叶、雨雪。瓦件形制推拟，飘落为游戏效果。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49554776217)通过。启动入园，沿 Z625.02 登东阶至 X499.19、脚高 0.60，退至 X495.48、脚高 0.072。两房各验八处边界并抽样花叶、雨线和雪片，檐下样区均为零，外部均有飘落，查 cap、rear、west、play，返回首页。
+

@@ -1692,6 +1692,10 @@ function underSummitRoof(x,y,z){
   if(dSouth<7.1&&Math.abs(dx-south.offset)<3.7)
     return y<=southTileHeight(dSouth,Math.abs(dx-south.offset));
   if(dx>cornerHouse.axis+cornerHouse.span)return false;
+  if(z>=sideRooms.start-.035&&z<=sideRooms.end(x-zhengTemple.x)+.035){
+    const d=Math.abs(dx-roomRoof.axis);
+    if(d<=roomRoof.run&&y<=roomRoof.eave+.079+(roomRoof.run-d)*roomRoof.pitch)return true;
+  }
   if(Math.abs(z-templePairs[0].z)<=northRoof.half+.28)
     return underTempleGable(northRoof,Math.abs(dx-templePairs[0].offset),y);
   if(dx>=cornerHouse.start&&underCornerRoof(dx,y,z))return true;
@@ -2898,6 +2902,8 @@ const sideRooms={
   front:sanReturn.offset-.42,back:31.36,
   end:side=>side<0?629.46:628.55
 };
+const roomRoof={axis:(sideRooms.front+sideRooms.back)/2,run:(sideRooms.back-sideRooms.front)/2+.31,
+  pitch:.427,eave:3.32};
 // 两侧三格各以明间定阶心，阶口与短路等宽。上一级为台明边石。
 const roomStep={half:.745,tread:.34,rise:.2,count:2,strip:.117};
 function roomStones(p,w,d){
@@ -3499,7 +3505,7 @@ function buildTempleBays(p,w,d,count,door,detail){
   }
   box(0x455448,0,3.059,face+.095,w,.18,.21);
   // 两坡灰瓦，房间错进处露出山面。
-  const run=d/2+.31,rise=run*.427;
+  const run=detail?roomRoof.run:d/2+.31,rise=run*roomRoof.pitch;
   if(detail)roomGables(detail.T,detail.root,p,w,face,run,rise);
   else for(let i=0;i<14;i++)box(red,0,3.32+rise*(i+.5)/14,0,w-.14,rise/14+.005,2*face*(1-i/14));
   for(const s of [-1,1]){
@@ -3508,6 +3514,12 @@ function buildTempleBays(p,w,d,count,door,detail){
     for(let i=0;i<=n;i++){
       const x=w*(i/n-.5);
       bar(0x606366,.047,[x,3.41+rise,0],[x,3.41,s*run]);
+      if(detail){
+        const y=roomRoof.eave+.077;
+        bar(0x586064,.063,[x,y,s*(run-.013)],[x,y-.018,s*(run+.081)]);
+        bar(0x3d454b,.039,[x,y-.018,s*(run+.078)],[x,y-.018,s*(run+.089)]);
+        if(i<n)box(0x4f5759,x+w/(2*n),y-.076,s*(run+.061),w/n-.041,.084,.041);
+      }
     }
     box(0x343c40,0,3.29,s*run,w+.08,.154,.11);
   }
