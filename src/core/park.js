@@ -1308,14 +1308,34 @@ function stairCheek(T,root,x,z,yaw,width,run,start,end){
   mesh.position.set(x,0,z);mesh.rotation.y=yaw;
   mesh.castShadow=mesh.receiveShadow=true;root.add(mesh);
 }
+// 抱厦北沿按六段石栏排阶条石，两端转入侧阶。下层错缝，收在阶条石内。
+const annexBays=6;
+function annexPlatform(box,mid){
+  const a=sanAnnex,back=a.back-mid,depth=-2*back,half=a.half-.075;
+  const lip=sanHall.top-.18,stone=0xcac1b1;
+  box(0x897f73,0,lip/2,.04,2*half,lip,depth-.08);
+  function face(n,y,h,x,z,w,d,tint){
+    const step=w/n;
+    for(let i=0;i<n;i++)box(tint,x-w/2+(i+.5)*step,y,z,step-.008,h,d);
+  }
+  face(annexBays,lip+.09,.18,0,back+.18,2*a.half,.36,stone);
+  box(stone,0,lip+.09,.18,2*a.half,.18,depth-.36);
+  for(let i=0;i<3;i++){
+    const height=(lip-.012)/3,y=.012+height*(i+.5);
+    const tint=[0xaba395,0x9c9488,0xa49b8e][i],length=i===0?.066:.04;
+    face(annexBays+i%2,y,height-.008,0,back+.08-length/2,2*half,length,tint);
+    const side=a.door-a.clear-a.strip-a.back-.08;
+    for(const s of [-1,1])
+      box(tint,s*(half+length/4),y,back+.08+side/2,length/2,height-.008,side-.008);
+  }
+}
 function buildSanAnnex(T,scene){
   const a=sanAnnex,h=sanHall,root=new T.Group();
   const seam=h.z-h.depth,front=h.z-5.74,mid=(seam+a.back)/2;
   root.name='三圣殿 · 后抱厦';root.position.set(zhengTemple.x,0,mid);scene.add(root);
   const parts=courtBuilder(T,root),{box,bar,finish}=parts;
   const red=0x943829,jade=0x27544f,stone=0xcac1b1;
-  box(0x958d81,0,.51,0,a.half*2-.15,.99,seam-a.back-.08);
-  box(stone,0,1.03,0,a.half*2,.18,seam-a.back);
+  annexPlatform(box,mid);
   const rear=a.wall-mid,inner=front-mid;
   box(red,0,3.25,rear,3.64,4.26,.24);
   box(jade,0,5.6,rear,11.68,.57,.52);
@@ -2520,7 +2540,7 @@ function layoutSanRails(){
     run(wing*s,back,wing*s,a.door+postOffset,1,1);
     run(wing*s,a.door-postOffset,wing*s,end,1,0);
   }
-  run(-wing,end,wing,end,6);
+  run(-wing,end,wing,end,annexBays);
 }
 function buildSanRails(T,scene){
   if(!sanRails.length)layoutSanRails();
