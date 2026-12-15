@@ -1843,6 +1843,45 @@ function buildWestPartition(p){
   for(const h of [2.46,top-y-.084])p.box(dark,-end+span/2,h,0,span,.156,.153);
   p.pivot();
 }
+// 金勋《成府村志》稿记罗汉床一架。比例借清宫同类器，非正觉寺原物尺寸。
+const westCouch={x:westPartition.x+.56,z:.704,half:1,depth:.465,height:1.08};
+function buildWestCouch(p){
+  const a=westCouch,wood=0x602e21,dark=0x41221c,inset=0xb8ac99;
+  const {box,pivot}=p;
+  pivot(a.x,summitHall.top,a.z,Math.PI/2);
+  for(const s of [-1,1]){
+    for(const dir of [-1,1]){
+      const x=s*.904,z=dir*.374;
+      box(dark,x,.224,z,.102,.37,.1);
+      box(wood,x,.048,z,.121,.087,.119);
+      box(wood,x,.338,z,.113,.144,.114);
+    }
+    box(wood,0,.345,s*.374,1.814,.11,.068);
+    box(wood,s*.904,.345,0,.068,.11,.751);
+    for(let j=-5;j<=5;j++){
+      box(dark,j*.148,.347,s*.41,.115,.073,.012);
+      box(wood,j*.148,.347,s*.417,.081,.042,.009);
+    }
+  }
+  box(dark,0,.417,0,1.89,.057,.823);
+  box(wood,0,.488,0,2*a.half,.093,2*a.depth);
+  box(inset,0,.528,0,1.815,.024,.771);
+  // 后围三段，侧围低于当心一扇。承托线脚与方腿不越出床沿。
+  function screen(x,z,width,h,side){
+    const y=(.535+h)/2;
+    const panel=(color,w,height,d)=>box(color,x,y,z,side?d:w,height,side?w:d);
+    panel(wood,width,h-.535,.062);
+    panel(dark,width-.083,h-.614,.073);
+    panel(inset,width-.136,h-.666,.079);
+    box(wood,x,h-.017,z,side?.083:width,.034,side?width:.083);
+  }
+  screen(0,-.409,.884,a.height,false);
+  for(const s of [-1,1]){
+    screen(s*.7,-.409,.516,.994,false);
+    screen(s*.926,.024,.798,.906,true);
+  }
+  pivot();
+}
 // 沿明间原门位收合两侧柱缝。开门、低槛为通行设定，未见原门实测。
 const summitDoor={z:3.43,hinge:1.62,leaf:1.64,sill:.071};
 function summitPortal(p){
@@ -1888,6 +1927,7 @@ function buildSummitHall(T,scene){
   buildUpperLotus(p);
   buildSutraCase(p);
   buildWestPartition(p);
+  buildWestCouch(p);
   box(0x744731,0,8.58,0,26.14,.17,8.12);
   for(const s of [-1,1]){
     const z=s*3.43;
@@ -1942,6 +1982,8 @@ function summitHeight(dx,z,walker){
     if(Math.abs(dx-c.x)<c.depth&&Math.abs(d-c.z)<c.half)return h.top+c.height;
     const w=westPartition;
     if(Math.abs(dx-w.x)<w.thick&&Math.abs(d)<w.half)return f.floor;
+    const bed=westCouch;
+    if(Math.abs(dx-bed.x)<bed.depth&&Math.abs(d-bed.z)<bed.half)return h.top+bed.height;
     const g=summitDoor;
     if(d>g.z-g.leaf-.03&&d<g.z+.01&&Math.abs(x-g.hinge)<.18)return 4.43;
     if(x<g.hinge&&Math.abs(d-g.z)<.133)return h.top+g.sill;
