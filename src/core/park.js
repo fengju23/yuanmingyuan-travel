@@ -1138,6 +1138,19 @@ const sanStrip=2*(sanTerrace.railX/sanHall.scaleX-sanTerrace.clear);
 const sanLip=sanHall.depth+sanTerrace.depth;
 const sanToe=sanLip+sanTerrace.count*sanTerrace.step;
 const templeYellow=[0xc1842d,0xd99e40,0xb0792e];
+const sanRoof={w:15.65,d:8.31,y:7.05,rise:4.95,ridge:7.42};
+const annexRoof={w:6.47,d:3.18,y:5.99,rise:1.91,ridge:3.55};
+function hipLift(rise,t,u){
+  return rise*(.39*t+.61*t*t)+.135*rise*Math.pow(Math.abs(u),5)*(1-t)**2;
+}
+// 从檐口向正脊反求所在瓦坡。角部取两坡先到的一面，同垂脊共用起翘量。
+function underSanHip(r,x,y,z){
+  if(x>r.w||z>r.d||y>r.y+r.rise)return false;
+  if(y<=r.y)return true;
+  const end=(r.w-x)/(r.w-r.ridge),side=1-z/r.d,t=Math.min(end,side);
+  const u=end<side ? z/(r.d*(1-t)) : x/(r.w-(r.w-r.ridge)*t);
+  return y<=r.y+hipLift(r.rise,t,u);
+}
 // 以檐口、四条垂脊和正脊放样。瓦垄从檐口上收，到相交的垂脊截止。
 function templeHip(T,root,parts,w,d,y,rise,ridge,palette=[0x41494d,0x515a5e,0x596166]){
   const {bar,ball}=parts,verts=[],colors=[];
@@ -1151,7 +1164,7 @@ function templeHip(T,root,parts,w,d,y,rise,ridge,palette=[0x41494d,0x515a5e,0x59
     const half=across?w:d,end=across?ridge:0,run=across?d:w-ridge;
     function at(t,u){
       const span=half+(end-half)*t,along=u*span;
-      const lift=rise*(.39*t+.61*t*t)+.135*rise*Math.pow(Math.abs(u),5)*(1-t)**2;
+      const lift=hipLift(rise,t,u);
       const out=(across?d:w)-run*t;
       return across?[sign*along,y+lift,sign*out]:[sign*out,y+lift,-sign*along];
     }
@@ -1254,7 +1267,8 @@ function buildSanHall(T,scene,units){
     }
   }
   box(0x674431,0,6.96,0,28.8,.22,13.12);
-  templeHip(T,root,p,15.65,8.31,7.05,4.95,7.42,templeYellow);
+  const r=sanRoof;
+  templeHip(T,root,p,r.w,r.d,r.y,r.rise,r.ridge,templeYellow);
   finish();
 }
 function sanHeight(worldOffset,z){
@@ -1275,6 +1289,7 @@ function sanHeight(worldOffset,z){
 }
 // 北出三间，承接正殿明间与两次间。两边下阶，中间留设供奉的位置。
 const sanAnnex={back:627.96,wall:628.89,half:5.67,post:5.229,door:630.5,clear:1.01,strip:.30};
+const annexCenter=(sanHall.z-sanHall.depth+sanAnnex.back)/2;
 // 高台的阶侧收在望柱座下。按净宽外缘作梯形帮石，斜面自首级顶落至末级。
 function sanCheekHeight(run){
   const t=sanTerrace;
@@ -1331,7 +1346,7 @@ function annexPlatform(box,mid){
 }
 function buildSanAnnex(T,scene){
   const a=sanAnnex,h=sanHall,root=new T.Group();
-  const seam=h.z-h.depth,front=h.z-5.74,mid=(seam+a.back)/2;
+  const front=h.z-5.74,mid=annexCenter;
   root.name='三圣殿 · 后抱厦';root.position.set(zhengTemple.x,0,mid);scene.add(root);
   const parts=courtBuilder(T,root),{box,bar,finish}=parts;
   const red=0x943829,jade=0x27544f,stone=0xcac1b1;
@@ -1371,7 +1386,8 @@ function buildSanAnnex(T,scene){
     }
   }
   box(0x69442d,0,5.91,.5,11.73,.2,4.84);
-  templeHip(T,root,parts,6.47,3.18,5.99,1.91,3.55,templeYellow);
+  const r=annexRoof;
+  templeHip(T,root,parts,r.w,r.d,r.y,r.rise,r.ridge,templeYellow);
   finish();
 }
 function annexHeight(x,z){
@@ -1801,6 +1817,9 @@ function underSummitRoof(x,y,z){
     return underMonkRoof(x,y,z);
   }
   const dx=Math.abs(x-zhengTemple.x),wing=dx>summitRoof.half+.28;
+  if(z>=annexCenter-annexRoof.d&&z<=sanHall.z+sanRoof.d&&dx<=sanRoof.w*sanHall.scaleX)
+    return underSanHip(sanRoof,dx/sanHall.scaleX,y,Math.abs(z-sanHall.z))||
+      underSanHip(annexRoof,dx,y,Math.abs(z-annexCenter));
   if(dx<=rearRoof.span&&Math.abs(z-zhengTemple.north)<=rearRoof.lip){
     const d=Math.abs(z-zhengTemple.north);
     if(d<=.125)return y<=rearRoof.ridge+.0805;

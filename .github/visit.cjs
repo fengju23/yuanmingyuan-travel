@@ -34,6 +34,7 @@ const assert = require("node:assert/strict");
     assert.equal(src.split(mark).length,2);
     fs.writeFileSync("dist/qa.html",src.replace(mark,`
       window.place=([x,z])=>df(x,z,0);
+      window.probeRoof=underSummitRoof;
       window.stateGate=()=>[we.x,we.y,we.z,mt.ground(474,728),mt.ground(541,726),mt.ground(474,736)];
 
       window.viewGate=(x,y,z,u,v,w)=>{
@@ -64,26 +65,35 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(467.14,626.86);
-    await walk("d",480.12);
+    const cover=await page.evaluate(()=>[
+      [0,7.88,629.99],[0,7.92,629.99],[6.42,6.14,626.86],[-6.42,6.31,626.86],
+      [0,6.11,626.86],[6.51,2,629.99],[0,2,626.74],[0,7.14,631.24],
+      [0,11.98,639.5],[0,12.1,639.5],[13.41,7.56,647.77],[-13.49,2,639.5],
+      [0,7.39,647.74],[-13.38,7.33,639.5],[0,2,647.88],[0,7.21,633.05]
+    ].map(([x,y,z])=>window.probeRoof(473.76+x,y,z)));
+    console.log("Entry probes",JSON.stringify(cover));
+    assert.deepEqual(cover,[true,false,true,false,false,false,false,true,true,false,true,false,false,false,false,true]);
+    await place(473.76,630.44);
+    await walk("s",638.18);
+    await walk("w",631.21);
     await page.keyboard.up("Shift");
-    console.log("PASS Windows Chrome: walk east along the back of the annex past both corners");
+    console.log("PASS Windows Chrome: check both hip roofs at sixteen points and enter the hall from the annex and back");
     for(const [name,...coords] of [
-      ["rear",479.93,2.44,624.17,476.22,1.1,628.43],
-      ["below",482.54,1.55,626.47,478.95,0.77,628.55],
-      ["west",466.37,1.32,625.28,469.17,0.64,628.02],
-      ["base",472.78,1.17,625.61,474.37,0.68,628.12],
-      ["turn",483.55,3.3,627.41,480.49,0.55,629.35],
       ["door",484.22,3.07,629.71,478.06,3.36,630.51],
       ["top",475.56,3.07,630.38,479.33,4.37,630.47],
-      ["outside",466.05,2.33,630.24,470.68,3.62,630.51]
+      ["outside",466.05,2.33,630.24,470.68,3.62,630.51],
+      ["roof",483.37,12.76,621.41,475.45,6.73,630.25],
+      ["joins",488.4,8.56,628.89,478.23,6.28,632.11],
+      ["entry",473.78,3.03,637.85,473.73,3.85,632.38],
+      ["porch",478.33,2.04,653.14,476.89,1.08,651.24],
+      ["south",468.23,2.86,655.71,472.25,1.24,651.13]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: walk east along the back of the annex past both corners, return to title");
+    console.log("PASS: check both hip roofs at sixteen points and enter the hall from the annex and back, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;
