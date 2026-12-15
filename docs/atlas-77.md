@@ -1796,3 +1796,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49596479650)通过。启动入园，沿 X525.77 南行至 Z677.32 后向西绕至 X522.06，查 blind、lane、end、base、endcap，返回首页。
 
+### 绮春园 · 正觉寺东跨院南口两端压石退收及瓦坡封边
+
+乾隆三十八年建寺后至咸丰十年前。据[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)东院南墙与斜墙相邻关系，对照[前版 south、exit、outside、toe](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49596479650)。X517.08 处保留游园缺口，两侧墙身各退 .05，压石内缘净距仍为 2.8，端头按瓦坡补斜板、封边，碰撞随石脚伸出。通口与做法属游戏推定，未据此立门。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49598779542)通过。启动入园，沿 X517.08 南出西折，再沿 X518.08 北入，首测内角机位截图过短，后退复测并查 south、exit、toe、ridge，返回首页。
+

@@ -3642,7 +3642,7 @@ function buildStreetBridge(T,scene,b){
   finish();
 }
 // 正觉寺盛时平面图，东跨院北端止于后楼一带。南墙缺口仅供游园。
-const eastYard={west:512.61,east:527.08,north:594.32,south:689.295,entry:517.08};
+const eastYard={west:512.61,east:527.08,north:594.32,south:689.295,entry:517.08,clear:1.4};
 // 图中南段横墙的小矩形，按门道试排。保留东侧夹道。
 const yardSpine=524.64,spineEnd=675.84,annexDoor={x:517.08,z:660.18};
 // 北配殿对面两道横隔，靠主院一侧留出游园通道，图中未明示门式。
@@ -3914,8 +3914,11 @@ function buildEastYard(T,scene,trees,land){
   p.pivot(0,0,north);
   templeScreenWall(p,west,east);
   p.pivot(0,0,south);
-  templeScreenWall(p,west,entry-1.4);
-  templeScreenWall(p,entry+1.4,east);
+  // 南口只为游园通行，两侧墙身各退至压石边，保留原有净宽和斜墙外通路。
+  const opening=eastYard.clear+monkEnd.width/2-monkEnd.inset;
+  templeScreenWall(p,west,entry-opening);
+  templeScreenWall(p,entry+opening,east);
+  for(const s of [-1,1])monkWallEnd(p,entry+s*opening,s);
   p.pivot(east,0,0,-Math.PI/2);
   templeScreenWall(p,north,south,true);
   p.pivot(yardSpine,0,0,-Math.PI/2);
@@ -3956,9 +3959,12 @@ function buildEastYard(T,scene,trees,land){
 }
 function eastYardHeight(x,z){
   const {west,east,north,south,entry}=eastYard;
-  if(x<west||x>east+.36||z<north-.36||z>south+.36)return null;
+  if(x<west||x>east+.36||z<north-.36||z>south+monkEnd.depth/2)return null;
   const room=monkFloor(x,z);if(room!==null)return room;
-  if(x>=east-.36||z<north+.36||z>south-.36&&Math.abs(x-entry)>1.4)return 2.87;
+  const jamb=Math.abs(x-entry)-eastYard.clear;
+  if(jamb>=0&&jamb<=monkEnd.width&&Math.abs(z-south)<=monkEnd.depth/2)return 2.87;
+  if(z>south+.36)return null;
+  if(x>=east-.36||z<north+.36||z>south-.36&&jamb>=0)return 2.87;
   if(hitsMonkEnd(spineEnd-z,x-yardSpine))return 2.87;
   if(Math.abs(x-yardSpine)<.36&&z>=monkCourt.walls[0]-.36&&z<=spineEnd)return 2.87;
   if(x<=yardSpine){
