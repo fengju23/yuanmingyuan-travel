@@ -3817,6 +3817,17 @@ const templeWings=[
 const westReturns=[[413.04,699.78],[410.4,703.05],[405.3,706.17],[392.2,710.6]];
 // 图中双格北缘向东达水边。岸路是游戏原路，断墙让行，不推定水上白带的构造。
 const eastReturns=[[531.91,534.32,false],[539.56,542.03,true]],eastLine=697.04;
+// 门旁斜墙比短墙低，柱帽下分两层承接瓦端，石座向坡下延伸。
+const wingPier={axis:3.58,half:.44};
+function wingCorner(p,x){
+  p.box(0x746e66,x,.102,0,.84,.61,.84);
+  p.box(0xb5ab99,x,.454,0,2*wingPier.half,.104,2*wingPier.half);
+  p.box(0x90382b,x,1.518,0,.742,2.056,.742);
+  p.box(0x754236,x,2.515,0,.824,.13,.824);
+  p.box(0x474e50,x,2.675,0,1.042,.25,1.042);
+  p.box(0x596064,x,2.846,0,1.136,.192,1.136);
+  p.box(0x41484b,x,2.977,0,.93,.084,.93);
+}
 function templeWallPier(p,x){
   p.box(0x90382b,x,1.4,0,.73,2.85,.73);
   p.box(0x79766d,x,.17,0,.82,.68,.82);
@@ -3844,14 +3855,16 @@ function buildTempleOuterGates(T,scene,trees,land){
   root.name='正觉寺 · 门外斜墙';scene.add(root);
   for(const {x,z,base,side,endX,endZ} of templeWings){
     p.pivot(x,base,z);
-    templeScreenWall(p,-3.66,-1.5);
-    templeScreenWall(p,1.5,3.66);
+    for(const s of [-1,1]){
+      const onBend=s===side,edge=onBend?wingPier.axis-.31:3.66;
+      templeScreenWall(p,s<0?-edge:1.5,s<0?-1.5:edge);
+      if(onBend)wingCorner(p,s*wingPier.axis);
+      else templeWallPier(p,s*wingPier.axis);
+    }
     templeWallDoor(p,{T,root});
-    // 墙脚埋到原坡下，斜接处用柱收头。
-    for(const s of [-1,1])templeWallPier(p,s*3.58);
-    const start=x+side*3.58,dx=endX-start,dz=endZ-z,len=Math.hypot(dx,dz);
+    const start=x+side*wingPier.axis,dx=endX-start,dz=endZ-z,len=Math.hypot(dx,dz);
     p.pivot(start,0,z,Math.atan2(-dz,dx));
-    templeScreenWall(p,0,len);
+    templeScreenWall(p,.14,len);
   }
   for(let i=1;i<westReturns.length;i++){
     const [x,z]=westReturns[i-1],[u,v]=westReturns[i];
@@ -3885,7 +3898,9 @@ function templeWingHeight(x,z){
       if(door!==null)return g.base+door;
       if(Math.abs(u)>=1.5&&Math.abs(v)<.41)return g.base+2.87;
     }
-    if(nearTempleWall(x,z,g.x+g.side*3.58,g.z,g.endX,g.endZ))return 2.87;
+    const corner=g.x+g.side*wingPier.axis;
+    if(Math.abs(x-corner)<=wingPier.half&&Math.abs(v)<=wingPier.half)return g.base+3.019;
+    if(nearTempleWall(x,z,corner,g.z,g.endX,g.endZ))return 2.87;
   }
   return null;
 }

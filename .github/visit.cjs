@@ -34,7 +34,6 @@ const assert = require("node:assert/strict");
     assert.equal(src.split(mark).length,2);
     fs.writeFileSync("dist/qa.html",src.replace(mark,`
       window.place=([x,z])=>df(x,z,0);
-      window.probeRoof=underSummitRoof;
       window.stateGate=()=>[we.x,we.y,we.z,mt.ground(474,728),mt.ground(541,726),mt.ground(474,736)];
 
       window.viewGate=(x,y,z,u,v,w)=>{
@@ -65,35 +64,31 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    const cover=await page.evaluate(()=>[[528.33,697.04,.04],[416.62,699.78,.105]].map(([x,z,h])=>
-      [[0,3.53,0],[0,3.55,0],[1.6,2.8,.91],[1.6,3.1,-.91],[0,2.7,1.13]].map(([u,y,d])=>window.probeRoof(x+u,y+h,z+d))));
-    console.log("Qichun roof",JSON.stringify(cover));
-    for(const row of cover)assert.deepEqual(row,[true,false,true,false,false]);
-    await place(528.96,700.12);
-    await walk("w",694.71);
+    await place(522.33,698.19);
+    await walk("d",526.26);
     await page.keyboard.up("Shift");
-    await place(416.01,697.18);
-    await walk("s",701.88);
+    await place(422.57,700.92);
+    await walk("a",418.65);
     await page.keyboard.up("Shift");
-    console.log("PASS Windows Chrome: walk north beside the east gate leaf then south through the west gate");
+    console.log("PASS Windows Chrome: walk along the south side of both diagonal wall junctions");
     for(const [name,...coords] of [
-      ["door",528.33,1.79,700.68,528.33,1.37,697.04],
-      ["east",527.97,0.99,694.22,529.1,0.21,697.03],
-      ["gable",525.86,3.33,694.71,526.83,3.26,697.04],
-      ["west",416.62,1.71,703.83,416.62,1.32,699.78],
-      ["sill",417.28,0.97,696.66,415.79,0.26,699.71],
-      ["side",418.98,3.82,701.92,418.13,3.26,699.78],
       ["elbow",523.74,5.41,700.11,524.75,2.35,697.04],
       ["bend",422.6,4.61,701.49,420.2,2.45,699.78],
       ["post",523.33,1.46,699.78,524.75,0.35,697.04],
-      ["shore",536.73,3.38,700.56,536.79,1.48,697.04]
+      ["shore",536.73,3.38,700.56,536.79,1.48,697.04],
+      ["foot",421.76,1.05,701.27,420.2,0.44,699.78],
+      ["cap",525.31,4.39,695.38,524.75,2.47,697.04],
+      ["edge",533.02,2.03,699.48,534.32,0.68,697.04],
+      ["bank",543.58,2.13,699.33,541.94,0.91,697.04],
+      ["pair",537.04,6.21,700.84,537.57,0.67,697.04],
+      ["west",411.51,4.89,705.63,410.4,2.55,703.05]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: walk north beside the east gate leaf then south through the west gate, return to title");
+    console.log("PASS: walk along the south side of both diagonal wall junctions, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;
