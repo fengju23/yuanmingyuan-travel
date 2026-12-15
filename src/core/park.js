@@ -2989,6 +2989,27 @@ const roomRoof={axis:(sideRooms.front+sideRooms.back)/2,run:(sideRooms.back-side
 const roomStep={half:.745,tread:.34,rise:.2,count:2,strip:.117};
 // 三间附房沿用闭门布置。门框对准阶口，门板坐在槛上，内退于抱框。
 const roomFrame={jamb:.106,lip:.124,post:.14,base:.155};
+// 次间槛窗试分两扇。下槛比窗框稍出，仍给台明前缘留出通行宽度。
+const roomSill={margin:.112,depth:.18};
+function roomWindow(p,x,z,bay){
+  const w=bay-2*roomSill.margin,leaf=(w-.15)/2;
+  const wood=0x6b2a20,red=0x883324;
+  p.box(0x842f23,x,.976,z+.026,w-.054,.75,.057);
+  p.box(0x724337,x,1.36,z+.052,w-.032,.058,.108);
+  p.box(0x97725c,x,1.426,z+roomSill.depth/2,w,.078,roomSill.depth);
+  p.box(wood,x,2.83,z+.067,w,.088,.134);
+  for(const s of [-1,1]){
+    const u=x+s*leaf/2;
+    p.box(wood,x+s*(w/2-.0375),2.126,z+.067,.075,1.322,.134);
+    p.box(0xe0d3b6,u,2.126,z+.061,leaf,1.32,.026);
+    for(const edge of [-1,1]){
+      p.box(red,u+edge*(leaf/2-.03),2.126,z+.095,.052,1.32,.056);
+      p.box(red,u,2.126+edge*.62,z+.095,leaf-.105,.08,.056);
+      p.box(red,u+edge*(leaf-.112)/6,2.126,z+.092,.029,1.16,.038);
+    }
+    for(const h of [-.29,0,.29])p.box(red,u,2.126+h,z+.094,leaf-.112,.032,.04);
+  }
+}
 function roomDoor(p,x,z){
   const h=roomStep.half,r=roomFrame,w=h-r.jamb;
   const red=0x8e3224,wood=0x6b2a20,metal=0x503c2a;
@@ -3112,7 +3133,8 @@ function sanReturnHeight(dx,z){
     if(dist<=-.42)return 3.32;
     if(post<=.065&&dist<=roomFrame.post-.42)return 3.31;
     if(post<=.085&&dist<=roomFrame.base-.42)return .825;
-    const projection=u<=roomStep.half ? .16 : .148;
+    const inWindow=Math.abs(u-bay)<=bay/2-roomSill.margin;
+    const projection=u<=roomStep.half ? .16 : inWindow ? roomSill.depth : 0;
     if(dist<=projection-.42)return 3.32;
     if(dist<=0)return .6;
     const t=roomStep;
@@ -3634,6 +3656,7 @@ function buildTempleBays(p,w,d,count,door,detail){
         box(0x40362a,center+s*.087,1.53,face+.13,.074,.12,.052);
       }
     }else{
+      if(detail){roomWindow(p,center,face,bay);continue}
       box(timber,center,2.15,face+.06,bay-.29,1.42,.11);
       box(0xddd1af,center,2.15,face+.122,bay-.42,1.25,.025);
       for(let j=-2;j<=2;j++)box(red,center+j*(bay-.41)/6,2.15,face+.146,.04,1.28,.038);
