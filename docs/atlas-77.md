@@ -1172,3 +1172,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49452334200)通过。启动入园，沿 X432 从 Z633 北行至 Z617.30，核 west、bank、spur、wall、north，返回首页。
 
+### 绮春园 · 正觉寺西墙外斜路转接山脚
+
+乾隆三十八年建寺后至咸丰十年前。[平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)西山与寺墙之间留出空带，未标两条斜路。原草地贴图 X430 附近两路止于 Z608、617，南面横路止于 Z668 附近。对照[前版 spur](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49452334200)在原坡面随山脚接通，墙上不开门。路面、走向为游戏通行设计，草花仍有侵入。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49452838679)通过。启动入园，在 X431.47 自 Z609 南行至 Z628.52，核 spur、lane，南端仅核 south 俯视，返回首页。
+
