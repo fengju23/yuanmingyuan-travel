@@ -63,24 +63,24 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(536.85,711);
-    await walk("w",691.8);
+    await place(547,631);
+    await walk("s",643);
     await page.keyboard.up("Shift");
-    console.log("PASS Windows Chrome: east bank track across wall opening");
+    console.log("PASS Windows Chrome: rock ledges beside the eastern bank");
     for(const [name,...coords] of [
-      ["east",530,48,709,530,0,692],
-      ["bank",545,14,712,538,1,693],
-      ["road",536.85,2.2,703,537,1.6,690],
-      ["outside",550,2.5,699,540,1,697],
-      ["land",537,18,698,537,0,697],
-      ["ridge",551,8,673,536,2,669]
+      ["spur",545,2.45,643,538.3,2.3,640],
+      ["crest",542,5,633,540,2.4,641],
+      ["ridge",558,18,655,540,2,630],
+      ["path",546.5,2,646,545,2,631],
+      ["south",545,2.6,675,539,2,670],
+      ["back",472,90,615,473,0,601]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: east bank track across wall opening, return to title");
+    console.log("PASS: rock ledges beside the eastern bank, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;

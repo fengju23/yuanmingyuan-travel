@@ -183,6 +183,15 @@ function createMeadow(T){
       -1.94*(1-smooth((z-608.4)/3.6))-2.8*smooth((z-662)/6);
     return Math.abs(x-mid)<1.38||Math.hypot((x-430.2)*.79,z-616.9)<1.15;
   }
+  // 正觉寺东山只让草花长在缓坡。采样覆盖草簇根部，避免在折面尖顶误判为平地。
+  function eastRock(x,z,y){
+    if(x<533||x>546||z<599||z>690)return false;
+    const r=.39;
+    const e=mt.land(x+r,z)-y,w=mt.land(x-r,z)-y;
+    const n=mt.land(x,z-r)-y,s=mt.land(x,z+r)-y;
+    return Math.max(Math.abs(e),Math.abs(w),Math.abs(n),Math.abs(s))>.16||
+      Math.hypot(e-w,n-s)>.29;
+  }
   function carpet(cx,cz){
     const a=Math.round(cx/delta),b=Math.round(cz/delta);
     if(a===lastX&&b===lastZ)return;
@@ -193,7 +202,7 @@ function createMeadow(T){
       seed=Math.imul(tx,1597334677)^Math.imul(tz,3812015801);
       const x=(tx+rand()-.5)*delta,z=(tz+rand()-.5)*delta;
       const y=mt.land(x,z);
-      if(westTemplePath(x,z))continue;
+      if(westTemplePath(x,z)||eastRock(x,z,y))continue;
       if(y< -1.01||mt.building(x,z)>-4.9||inRiceBed(x,z))continue;
       if(x>482&&x<550&&z< -766&&z> -862)continue;
       const drift=Math.sin(x*.64+Math.cos(z*.5))*.36+Math.cos(z*.48+x*.27)*.37;
