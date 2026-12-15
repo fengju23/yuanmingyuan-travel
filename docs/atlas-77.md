@@ -1322,3 +1322,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49474237746)通过。启动入园，沿Z678.9从X487.6向东登阶至493.38台明，高0.48，机位核 bell、beam、mouth、tower，未登楼，返回首页。
 
+### 绮春园 · 正觉寺天王殿东西掖门白石券脚衔接
+
+乾隆三十八年建寺后至咸丰十年前。据[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)及[盛时图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=7)天王殿两侧门位。对照[旧版 east](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49431724086)，撤去相交的矩形券块，直腿与内外弧共边，补券腹径向缝及石脚，保留松树和原门道。白石材质、十七块分券和直腿层数推定。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49474888632)通过。启动入园，沿X489.72自Z672.5按键北穿东掖门至665.52，核 east、arch、west、steps，返回首页。
+

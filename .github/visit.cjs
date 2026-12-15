@@ -63,23 +63,23 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(489.72,672.5);
-    await walk("w",665.9);
+    await place(473.76,668.5);
+    await walk("w",647.45);
     await page.keyboard.up("Shift");
-    console.log("PASS Windows Chrome: north through the east side arch of the Heavenly Kings Hall");
+    console.log("PASS Windows Chrome: north from the Heavenly Kings Hall to the raised terrace");
     for(const [name,...coords] of [
-      ["east",489.72,2.12,674,489.72,2,669],
-      ["arch",489.4,1.66,670.5,490,2.65,669],
-      ["west",456,2.2,664,457.8,1.92,669],
-      ["court",489.72,9,679,489.72,0,669],
-      ["steps",491.5,1.6,665,490,1,669]
+      ["axis",473.76,4,664.3,473.76,1,650],
+      ["stairs",471,1.4,658,474,0,665],
+      ["court",473.76,32,657,473.76,0,656],
+      ["east",491,2.4,655,502,2,655],
+      ["west",457,2.5,663,445,2,654]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: north through the east side arch of the Heavenly Kings Hall, return to title");
+    console.log("PASS: north from the Heavenly Kings Hall to the raised terrace, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;
