@@ -1436,3 +1436,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49491156314)通过。启动入园，从Z623.62沿南路登阶，停在Z618.82门槛、高0.466，核 eave、corner、low、walk，返回首页。
 
+### 绮春园 · 正觉寺文殊亭两层瓦垄、瓦头与束颈宝顶
+
+乾隆三十八年建寺后至咸丰十年前。对照[盛时图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=7)、[整修前后](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=10)、[今貌](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=11)及[原 roof、spire](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49491156314)，沿两层八角屋面补瓦垄与檐口瓦头，近顶隔垄收束。重作束颈带箍宝顶，未添现代避雷件。瓦数、端面纹饰、宝顶材质与轮廓均为试拟。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49491839856)通过。启动入园，沿Z623.17从X469.86东行至476.30，核 tier、roof、corner、tip、spire、top，返回首页。
+

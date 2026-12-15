@@ -1542,7 +1542,7 @@ function buildWenshu(T,scene){
   const h=wenshu,tan=Math.tan(Math.PI/8),cos=Math.cos(Math.PI/8);
   const root=new T.Group();root.name='正觉寺 · 文殊亭';
   root.position.set(zhengTemple.x,-h.drop,h.z);scene.add(root);
-  const p=courtBuilder(T,root),{pivot,bar,box,add,ball,finish}=p;
+  const p=courtBuilder(T,root),{pivot,bar,add,finish}=p;
   const red=0x993629,stone=0xc6beac,grey=0x545c60;
   const r=h.apothem,half=r*tan,ceiling=h.floor+2*half*11/4.8;
   function slab(color,y,a,d){
@@ -1574,6 +1574,19 @@ function buildWenshu(T,scene){
         const b=rows[i-1],t=rows[i];
         bar(grey,.082,at(b,1),at(t,1));
         const count=18;
+        // 每坡瓦垄随八角攒尖收束。贴近宝顶的末段隔垄收头，避免在尖端堆叠。
+        for(let n=1;n<count;n++){
+          if(t[0]<.3&&n%2)continue;
+          const u=2*n/count-1,a=at(b,u),v=at(t,u);
+          const radius=Math.min(.063,b[0]*tan/count*.83);
+          a[1]+=.014;v[1]+=.014;
+          bar(0x50585e,radius,a,v,t[0]/b[0]<.7?'tapered':'rod');
+          if(i===1){
+            const end=[a[0]+.084*s,a[1]-.014,a[2]+.084*c];
+            bar(0x444b51,.074,a,end);
+            bar(0x697277,.051,end,[end[0]+.012*s,end[1],end[2]+.012*c]);
+          }
+        }
         for(let j=0;j<count;j++){
           const l=2*j/count-1,v=2*(j+1)/count-1;
           const x=at(b,l),y=at(b,v),z=at(t,v),w=at(t,l);
@@ -1593,9 +1606,15 @@ function buildWenshu(T,scene){
   g.setAttribute('color',new T.Float32BufferAttribute(colors,3));g.computeVertexNormals();
   const roof=new T.Mesh(g,new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide}));
   roof.castShadow=roof.receiveShadow=true;root.add(roof);
+  // 依整修后照的束颈、凸箍与圆顶试拟回转轮廓，不附现代避雷件。
   slab(grey,ceiling+2.24,.34,.19);
-  ball(0x8a805d,0,ceiling+2.53,0,.244,.31,.244);
-  add('tapered',0x84775a,0,ceiling+2.92,0,.1,.32,.1);
+  const cap=[[0,0],[.316,0],[.316,.058],[.258,.081],[.214,.13],[.171,.207],
+    [.214,.216],[.214,.262],[.181,.278],[.182,.442],[.21,.464],[.21,.502],
+    [.167,.52],[.131,.589],[.162,.63],[.155,.7],[.112,.759],[.063,.79],[0,.8]];
+  const finial=new T.Mesh(new T.LatheGeometry(cap.map(([a,y])=>new T.Vector2(a,y)),32),
+    new T.MeshStandardMaterial({color:0x77766a,metalness:.3,roughness:.54}));
+  finial.position.y=ceiling+2.325;
+  finial.castShadow=finial.receiveShadow=true;root.add(finial);
   finish();
 }
 function wenshuHeight(x,z){
