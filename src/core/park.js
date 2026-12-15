@@ -2137,8 +2137,18 @@ function buildTempleCorners(T,scene){
     }
     p.pivot();
     // 两段瓦坡共用同一条折线，分别从檐口收至正脊，避免两个整屋顶相穿。
-    const pos=[],start=edge-.12;
+    const pos=[],gable=[],start=edge-.12;
     function panel(a,b,c,d){pos.push(...a,...b,...c,...a,...c,...d)}
+    // 南山两面共享瓦口的折点。底面封到檐枋，甬道上方仍可通行。
+    function closeEnd(a,b){
+      const foot=4.04,near=front+.095,far=front-.095;
+      function face(a,b,c,d){gable.push(...a,...b,...c,...a,...c,...d)}
+      const [u,y]=a,[v,k]=b;
+      for(const f of [near,far])face([u,foot,f],[v,foot,f],[v,k,f],[u,y,f]);
+      face([u,foot,near],[v,foot,near],[v,foot,far],[u,foot,far]);
+      face([u,y,near],[v,k,near],[v,k,far],[u,y,far]);
+      if(y===eave)face([u,foot,near],[u,y,near],[u,y,far],[u,foot,far]);
+    }
     // 沿两坡落水方向排瓦。用同一段折脊裁掉跨过斜沟的瓦垄，截点高度随瓦面插值。
     function courses(u,v,alongZ){
       const length=alongZ?x+h.span-start:h.end-z+h.span;
@@ -2165,11 +2175,7 @@ function buildTempleCorners(T,scene){
           courses(v,b,true);courses(v,b,false);
           bar(ridge,.112,v,b);
           bar(ridge,.126,w,c);
-          const width=Math.abs(c[0]-w[0]);
-          for(let j=0;j<4;j++){
-            const f=(j+.5)/4,y=w[1]+f*(c[1]-w[1])-.05;
-            box(red,w[0]+f*(c[0]-w[0]),(4.04+y)/2,front,width/4+.004,y-4.04,.19);
-          }
+          closeEnd(w,c);
         }else{
           bar(tile,.117,a,b);bar(tile,.117,b,c);
           box(green,(start+b[0])/2,eave-.14,b[2],b[0]-start+.11,.18,.15);
@@ -2182,11 +2188,14 @@ function buildTempleCorners(T,scene){
         prev=[a,b,c];
       }
     }
-    const geom=new T.BufferGeometry();
-    geom.setAttribute('position',new T.Float32BufferAttribute(pos,3));
-    geom.computeVertexNormals();
-    const roof=new T.Mesh(geom,new T.MeshStandardMaterial({color:tile,side:T.DoubleSide}));
-    roof.castShadow=roof.receiveShadow=true;root.add(roof);p.finish();
+    for(const [vertices,color] of [[pos,tile],[gable,red]]){
+      const geom=new T.BufferGeometry();
+      geom.setAttribute('position',new T.Float32BufferAttribute(vertices,3));
+      geom.computeVertexNormals();
+      const mesh=new T.Mesh(geom,new T.MeshStandardMaterial({color,side:T.DoubleSide}));
+      mesh.castShadow=mesh.receiveShadow=true;root.add(mesh);
+    }
+    p.finish();
   }
 }
 function templeCornerHeight(x,z){
