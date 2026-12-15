@@ -595,24 +595,33 @@ function buildTempleGate(T,scene,units){
     box(0x26554e,0,5.14,z,15.09,.31,.5);
     box(0x763027,0,5.315,z,15.46,.12,.65);
     for(const f of [-1,1]){
-      box(red,f*(7.31+rad)/2,2.97,z,7.31-rad,4.37,.53);
+      // 砌体止于券石外缘，避免在洞内与门框共面。
+      box(red,f*(7.31+outer)/2,2.97,z,7.31-outer,4.37,.53);
       box(grey,f*(7.31+outer)/2,1.061,z,7.31-outer,.545,.59);
-      box(stone,f*(rad+outer)/2,(spring+.78)/2,z,outer-rad,spring-.78,.68);
+      const jamb=f*(rad+outer)/2,course=(spring-1.224)/3;
+      box(0xa19889,jamb,(spring+1.224)/2,z,outer-rad-.014,spring-1.224,.66);
+      for(let j=0;j<3;j++){
+        box(j===1?0xddd4c4:stone,jamb,1.224+course*(j+.5),z,outer-rad,course-.012,.68);
+      }
       box(stone,f*1.55,1.006,z,.45,.436,.79);
       for(const x of [2.54,7.05])box(edge,f*x,3.127,z+side*.27,.21,3.75,.116);
     }
     const arc=(a,r,d)=>[r*Math.cos(a),spring+r*Math.sin(a),z+d];
-    for(let i=0;i<19;i++){
-      const a=i*Math.PI/19,b=(i+1)*Math.PI/19;
+    // 券面与券腹沿同一组径向缝分块，背后的红墙按外弧收口。
+    function voussoir(a,b,face,soffit){
       const p=arc(a,rad,-.34),q=arc(b,rad,-.34);
-      panel(p,q,arc(b,rad,.34),arc(a,rad,.34),0xb9b09f);
+      panel(p,q,arc(b,rad,.34),arc(a,rad,.34),soffit);
       for(const f of [-1,1]){
-        const u=arc(a,rad,f*.265),v=arc(b,rad,f*.265);
+        const u=arc(a,outer,f*.265),v=arc(b,outer,f*.265);
         panel(u,v,[v[0],5.15,v[2]],[u[0],5.15,u[2]],red);
-        panel(arc(a,rad,f*.34),arc(b,rad,f*.34),arc(b,outer,f*.34),arc(a,outer,f*.34),
-          [0xd4cab9,0xcfc5b2,0xded6c4][i%3]);
+        panel(arc(a,rad,f*.34),arc(b,rad,f*.34),arc(b,outer,f*.34),arc(a,outer,f*.34),face);
       }
       panel(arc(a,outer,-.34),arc(b,outer,-.34),arc(b,outer,.34),arc(a,outer,.34),stone);
+    }
+    for(let i=0;i<19;i++){
+      const a=i*Math.PI/19,b=(i+1)*Math.PI/19,seam=i ? .008 : 0;
+      if(i)voussoir(a,a+seam,0xa49c8f,0x968d7e);
+      voussoir(a+seam,b,[0xd4cab9,0xcfc5b2,0xded6c4][i%3],i%2?0xc2b9a8:0xb9b09f);
     }
     // 原额四体字形未核，石额留素面。
     box(grey,0,4.784,z+side*.3,2.42,.415,.146);

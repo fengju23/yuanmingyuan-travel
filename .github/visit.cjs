@@ -63,29 +63,26 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(460.56,685.3);
-    await walk("s",694.2);
+    await place(473.76,695.6);
+    await walk("w",680);
     await page.keyboard.up("Shift");
-    await place(486.96,695);
-    await walk("w",684.8);
-    await page.keyboard.up("Shift");
-    console.log("PASS Windows Chrome: west gate exit and east gate entry over raised stone thresholds");
+    console.log("PASS Windows Chrome: cross both stone arches from the south steps into the temple");
     for(const [name,...coords] of [
-      ["entry",473,32,708,473,0,689],
-      ["west",458,2.6,695,460.56,1.25,689.3],
-      ["east",489,1.8,693.8,487,1,689.3],
-      ["inside",463,2,685,460.56,1.5,689.3],
-      ["wing",467,4.7,696,464,2.1,688],
-      ["front",474,9,712,473.76,3,689],
       ["arch",471,2.8,695,473.76,3,691.3],
-      ["wall",451,4,697,451,1.8,689.3]
+      ["entry",475,1.8,694,473,2,691.3],
+      ["inner",473.76,2.35,689.5,473.76,3.65,691.3],
+      ["back",477,2.8,678.5,474,3,683],
+      ["foot",475.9,1.8,685.1,472.1,1.5,683],
+      ["front",474,9,712,473.76,3,689],
+      ["wing",460,4,696,464,2.2,688],
+      ["gate",473.76,2,700,473.76,3.6,688]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: west gate exit and east gate entry over raised stone thresholds, return to title");
+    console.log("PASS: cross both stone arches from the south steps into the temple, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;
