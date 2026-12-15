@@ -2000,3 +2000,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49652871741)通过。启动入园，沿 X476.39 北登至 Z650.17 高 1.12，另沿 X471.13 南下至 Z654.93 高 0.072，查 porch、joint、base，返回首页。
 
+### 绮春园 · 正觉寺三圣殿月台东西石脚沿侧面回接殿座
+
+乾隆三十八年建寺后至咸丰十年前。据[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)正殿与南月台轮廓，对照[前版 base、front](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49652871741)。前沿石脚短收至两侧转角，贴台身向北抵殿座，中层错缝，上层随两段栏板分石。石脚断面及分块推拟。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49653987136)通过。启动入园，东侧沿 X483.31 北行至 Z647.92，西侧沿 X464.21 南行至 Z652.91，起止均在院地，查 base、west、under、deck，返回首页。
+
