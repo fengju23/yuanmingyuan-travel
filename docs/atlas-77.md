@@ -1094,3 +1094,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49440422286)通过。启动入园，自墙内 Z736.38 向北过桥至 Z720.13，核 both、south、span、walk、back，北桥头树干偏近，返回首页。
 
+### 绮春园 · 南河西弯桥两岸压石与桥前草地
+
+乾隆三十八年建寺后至咸丰十年前。[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)桥口外展，北桥头与石路之间留白，[盛时图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=7)门前草地开敞。参[前版 walk、back](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49440422286)，把桥口和门前轴线上的树移向两侧，在桥端各补两列压岸石，留草地通行。压石宽高、树位均为游戏推定，未外延整段石路。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49441115357)通过。启动入园，从横路 Z712.72 按键向南，经过北桥头穿桥至南岸，核 walk、back、north、turn、site，返回首页。
+

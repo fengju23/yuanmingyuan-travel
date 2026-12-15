@@ -1575,6 +1575,13 @@ const templeStreet={start:694.20,z:712.72,half:2.05,stem:1.84,west:414.36,east:5
 function clearTempleStreet(trees,ground){
   const r=templeStreet;
   for(const group of Object.values(trees))for(const tree of group){
+    if(tree[0]>=r.west-westRun-1&&tree[0]<r.west-1){
+      const line=r.z+westBend(tree[0]),gap=-tree[1]-line;
+      if(Math.abs(gap)<r.half+1.34){
+        const z=line+(gap<1.5?-5.6:5.6);
+        tree[1]=-z;tree[2]=ground(tree[0],z);
+      }
+    }
     // 桥口及门前留草地，避免横路两侧避让时又把树移到桥轴上。
     if(-tree[1]>=r.z&&-tree[1]<723){
       if(Math.abs(tree[0]-bendBridge.x)<3.4){
@@ -1624,7 +1631,7 @@ function buildTempleStreet(T,scene,ground){
       slab(x-.09,x+.09,z+.007,z+dz-.007,0x8f8a81);
     }
   }
-  // 横路止于西折处和东水口前。丁字口北侧撤去连续边石。
+  // 横路直段止于西折处和东水口前。丁字口北侧撤去连续边石。
   for(let j=0;j<8;j++){
     const edge=j===0||j===7,step=edge ? 1.8 : 1.4;
     const z0=end+(j===0?0:.19+(j-1)*.62),z1=z0+(edge?.19:.62);
@@ -1640,6 +1647,11 @@ function buildTempleStreet(T,scene,ground){
         }
       }else slab(x+.007,next-.007,z0+.007,z1-.007,edge?0x8f8a81:tone);
       x=next;
+    }
+    // 西端沿原坡折出，边石与铺面共用一条曲线。
+    for(let k=0;k<12;k++){
+      const a=road.west-westRun+k*westRun/12;
+      slab(a+.007,a+westRun/12-.007,z0+.007,z1-.007,edge?0x8f8a81:stones[(k+j*3)%5],westBend);
     }
     // 东桥以东，按图上仍可辨认的一小段向东南缓折。
     const landing=streetBridge.x+streetBridge.run;
@@ -1659,6 +1671,12 @@ function buildTempleStreet(T,scene,ground){
 const streetBridge={x:templeStreet.east+10.5,z:templeStreet.z,run:10.5,half:1.54,apron:2.08};
 // 南河西弯处另见南北向窄桥。北岸高于南岸，南端止于墙内。
 const bendBridge={x:432.96,z:728.78,run:7.16,half:1.28,apron:2.14,fall:.19};
+// 西端转向西南，取平面图边框内可辨的约77格。
+const westRun=17.6;
+function westBend(x){
+  const d=templeStreet.west-x;
+  return .37*(d-2.5*(1-Math.exp(-d/2.5)));
+}
 function eastBend(x){
   const d=x-streetBridge.x-streetBridge.run;
   return .016*d*d;
@@ -1720,6 +1738,8 @@ function buildStreetBridge(T,scene,b){
   finish();
 }
 function qichunEntryHeight(x,z,ground){
+  if(x<templeStreet.west&&x>=templeStreet.west-westRun&&Math.abs(z-templeStreet.z-westBend(x))<=templeStreet.half)
+    return ground(x,z)+.103;
   const bend=crossingHeight(bendBridge,z-bendBridge.z,x-bendBridge.x);
   if(bend!==null)return bend;
   const crossing=crossingHeight(streetBridge,x-streetBridge.x,z-streetBridge.z);

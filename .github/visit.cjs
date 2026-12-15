@@ -63,25 +63,25 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(432.96,712.72);
-    const south=await walk("s",736.15);
+    await place(415,713.9);
+    const bend=await walk("a",405.8);
     await page.keyboard.up("Shift");
-    assert(south[2]>736);
-    console.log("PASS Windows Chrome: stone road to south bridge landing");
+    assert(bend[0]<406);
+    console.log("PASS Windows Chrome: western turn of stone road");
     for(const [name,...coords] of [
-      ["walk",433,2.4,718,433,0.4,735],
-      ["back",433,2.3,737,433,0.6,723],
-      ["turn",473.76,4.4,720,473.76,2,695],
-      ["north",433,4.3,714,433,0.15,721],
-      ["site",433,37,737,433,0,725],
-      ["bend",405,46,730,405,0,721]
+      ["bend",405,46,730,405,0,721],
+      ["top",405,22,724,405,0,716],
+      ["west",394,2.5,720,409,0.3,714],
+      ["east",419,2.6,712.72,403,0.3,715],
+      ["wide",473.76,140,728,473.76,0,711],
+      ["court",521,96,659,515,0,644]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: stone road to south bridge landing, return to title");
+    console.log("PASS: western turn of stone road, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;
