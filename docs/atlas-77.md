@@ -1856,3 +1856,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49622782685)通过。启动入园，沿 Z685.85 自 X416.18 东行至 422.62，起止脚高 .68，查 edge、post、step，屋脊、两坡与檐外共七点核飘落遮挡，返回首页。
 
+### 绮春园 · 正觉寺主院南角壁柱与门外斜墙石脚
+
+乾隆三十八年建寺后至咸丰十年前。沿用[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)主院两南角外斜线，参[许艳峰文第101–102页](https://wwj.beijing.gov.cn/bjww/resource/cms/article/bjww_362762/436174432/2023080311135385699.pdf#page=107)区分原格局和近现代整修，对照[前版 joint、outer、other](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49622782685)。97/0 原两壁柱十字相交，斜墙接入处按原压石高合为方角，碰撞取压石外沿。斜线作墙和转角石脚形制均推拟。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49623897347)通过。启动入园，沿 Z690.47 从西角东行至 X438.48、从东角西行至 X509.04，脚高均为零，查 sw、se、outer、eastwall，angle 机位受树冠遮挡，返回首页。
+
