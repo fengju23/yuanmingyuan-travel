@@ -1268,3 +1268,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49466767391)通过。启动入园，从X525.86、Z669.2沿夹道按键北行至Z656.77，核 cap、lane、side，outer、north、top 受树遮挡，返回首页。
 
+### 绮春园 · 正觉寺山门两侧看面墙改筒瓦冰盘檐
+
+乾隆三十八年建寺后至咸丰十年前。[文物调查](https://wwj.beijing.gov.cn/bjww/resource/cms/article/bjww_362762/10869859/2020092815400122305.pdf#page=77)总述西残墙18米，分段记东5米、西8米，西段记筒瓦冰盘檐。残长有异，不作清代全长。按[盛时图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=7)位置及[原墙 corner](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49432972169)，保留两侧墙线、石脚和角门，分层出檐、两坡排筒瓦。东段参照西段，层数、断面及瓦距为推定，未据同治档改墙色。[初测 profile](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49467771319)见旧柱帽穿出，已退入墙内。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49468223664)通过。启动入园，沿Z691.9按键自X441东行至455.61，核 west、profile、east、corner、door，返回首页。
+

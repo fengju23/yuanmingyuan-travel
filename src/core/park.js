@@ -1757,6 +1757,47 @@ function templeLaneHeight(dx,z){
   }
   return null;
 }
+// 山门两侧看面墙。西段调查记筒瓦冰盘檐，东段参照。仅替换97/0南墙顶，不动角门。
+function templeFrontEaves(p,a,m,first){
+  const {box,bar}=p;
+  const start=a.getX(first)*m[0],end=a.getX(first+1)*m[0];
+  const x=(start+end)/2,z=zhengTemple.south+templeWing.wall-m[14],len=Math.abs(end-start);
+  if(Math.abs(len-24.4)>.08)return;
+  // 原型四层平压顶和七个壁柱帽收进墙心，防止柱帽从枭砖间穿出。
+  for(let j=first+24;j<first+56;j++){
+    a.setY(j,(2.74+.22*(a.getY(j)*m[5]-2.86))/m[5]);
+    a.setZ(j,(z+.52*(a.getZ(j)*m[10]-z))/m[10]);
+  }
+  for(let i=first+64;i<first+168;i+=16){
+    for(let j=i;j<i+8;j++){
+      a.setZ(j,(z+.45*(a.getZ(j)*m[10]-z))/m[10]);
+      a.setY(j,a.getY(j)-.37/m[5]);
+      a.setX(j,(x+.965*(a.getX(j)*m[0]-x))/m[0]);
+    }
+  }
+  a.needsUpdate=true;
+  const w=len+.19,slate=0x454b50,lead=0x606765;
+  // 逐层出挑，枭砖处收曲。宽度和层数均为场景拟设。
+  box(0x736d64,x,2.867,z,w,.092,1.056);
+  box(0x9c9382,x,2.938,z,w,.06,1.14);
+  for(let j=0;j<6;j++){
+    const t=(j+.5)/6;
+    box(0x807d72,x,2.966+.144*t,z,w,.026,1.126+.23*t*t);
+  }
+  box(0x9a9384,x,3.147,z,w+.025,.088,1.428);
+  const run=.76,rise=.292,angle=Math.atan2(rise,run),n=Math.ceil(w/.229);
+  for(let j=0;j<10;j++)box(slate,x,3.185+rise*(j+.5)/10,z,w,rise/10+.003,1.39*(1-j/10));
+  for(const s of [-1,1]){
+    box(slate,x,3.228+rise/2,z+s*run/2,w+.035,.105,Math.hypot(run,rise),s*angle);
+    for(let j=0;j<n;j++){
+      const u=x+w*((j+.5)/n-.5);
+      bar(j%3?0x565e60:lead,.063,[u,3.563,z],[u,3.257,z+s*.795]);
+      bar(slate,.079,[u,3.267,z+s*.772],[u,3.245,z+s*.816]);
+    }
+  }
+  box(slate,x,3.563,z,w+.085,.157,.245);
+  bar(lead,.093,[x-w/2,3.654,z],[x+w/2,3.654,z]);
+}
 // 盛时图的外围朱墙。97/0 还包含院坪与甬道，只改五段墙身和壁柱。
 // 北门东半墙共用颜色属性，南角门收墙后再依实际柱位落脚。
 function dressTempleWalls(T,scene,unit){
@@ -1765,7 +1806,8 @@ function dressTempleWalls(T,scene,unit){
   const root=new T.Group();
   root.name='正觉寺 · 寺墙柱脚';
   root.position.set(m[12],0,m[14]);scene.add(root);
-  const {box,finish}=courtBuilder(T,root);
+  const p=courtBuilder(T,root),{box,finish}=p;
+  for(const first of [704,1264])templeFrontEaves(p,a,m,first);
   const byte=c=>Math.round(Math.sqrt(c)*255);
   for(let i=0;i<a.count;i+=8){
     const rgb=(byte(color.getX(i))<<16)|(byte(color.getY(i))<<8)|byte(color.getZ(i));
