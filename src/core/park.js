@@ -2771,11 +2771,35 @@ function templePairHeight(x,z,original){
 }
 // 盛时平面图上三圣殿两腋横墙比殿心偏南，墙上小矩形试作门口。
 const sanCourt={z:643.02,door:18.25,half:1.5,start:sanHall.half*sanHall.scaleX,end:kingCourt.end};
-function templeScreenWall(p,start,end,greyCap=false){
+// 横墙通长，折墙按各层厚度抵到横墙北面。横墙压石在交点用整石，两旁错缝。
+function sanWallBase(p,start,end,join){
+  function course(y,height,width,colors,pitch,center){
+    const a=start+(join<0?width/2:0),b=end-(join>0?width/2:0);
+    p.box(0x756f66,(a+b)/2,y,0,b-a,height-.012,width-.02);
+    function segment(left,right){
+      if(right<=left)return;
+      const count=Math.ceil((right-left)/pitch),step=(right-left)/count;
+      for(let i=0;i<count;i++)
+        p.box(colors[i%colors.length],left+(i+.5)*step,y,0,step-.008,height,width);
+    }
+    if(join)segment(a,b);
+    else{
+      const j=sanReturn.offset;
+      segment(a,j-center);segment(j-center,j+center);segment(j+center,b);
+    }
+  }
+  course(.21,.43,.65,[0x8e8378,0x93887c,0x897f74],1.14,.47);
+  course(.437,.087,.697,[0xb7ad9b,0xbdb3a1],1.35,.63);
+  p.box(0x9e3a2c,(start+end-join*.245)/2,1.53,0,end-start-Math.abs(join)*.245,2.13,.49);
+}
+function templeScreenWall(p,start,end,greyCap=false,join=null){
   const x=(start+end)/2,w=end-start;
-  p.box(0x8e8378,x,.21,0,w,.43,.65);
-  p.box(0xb7ad9b,x,.437,0,w,.087,.697);
-  p.box(0x9e3a2c,x,1.53,0,w,2.13,.49);
+  if(join!==null)sanWallBase(p,start,end,join);
+  else{
+    p.box(0x8e8378,x,.21,0,w,.43,.65);
+    p.box(0xb7ad9b,x,.437,0,w,.087,.697);
+    p.box(0x9e3a2c,x,1.53,0,w,2.13,.49);
+  }
   // 东墙残段记一层拨檐砖、青灰抹顶。只试用于跨院最外侧，内隔墙仍用瓦。
   if(greyCap){
     const count=Math.ceil(w/.49),step=w/count;
@@ -2832,7 +2856,7 @@ function buildSanCourt(T,scene){
   for(const s of [-1,1]){
     p.pivot(0,0,0,s===1?0:Math.PI);
     templeScreenWall(p,h.start,h.door-h.half);
-    templeScreenWall(p,h.door+h.half,h.end);
+    templeScreenWall(p,h.door+h.half,h.end,false,0);
     p.pivot(s*h.door,0,0);
     templeWallDoor(p,{T,root});
   }
@@ -2969,8 +2993,8 @@ function buildSanReturns(T,scene){
     p.pivot(zhengTemple.x+s*h.offset,0,h.door,-s*Math.PI/2);
     templeWallDoor(p,{T,root});
     const u=s*(end-.065-h.door),v=s*(sanCourt.z-h.door);
-    templeScreenWall(p,Math.min(u,v),-1.5);
-    templeScreenWall(p,1.5,Math.max(u,v));
+    templeScreenWall(p,Math.min(u,v),-1.5,false,s<0?-1:null);
+    templeScreenWall(p,1.5,Math.max(u,v),false,s>0?1:null);
   }
   p.finish();
 }
