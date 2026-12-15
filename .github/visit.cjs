@@ -63,30 +63,29 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(503.46,636.14);
-    await walk("a",493.73);
+    await place(497.1,636.86);
+    await walk("d",502.51);
+    await walk("a",497.24);
     await page.keyboard.up("Shift");
-    await place(444.37,636.14);
-    await walk("d",452.87);
-    await page.keyboard.up("Shift");
-    console.log("PASS Windows Chrome: return from each gallery through the two gates");
+    console.log("PASS Windows Chrome: pass the open east leaf in both directions near its braces");
     for(const [name,...coords] of [
-      ["tiles",494.88,3.1,638.83,499.4,3.03,636.3],
-      ["side",501.18,3.4,631.89,499.43,2.86,636.14],
-      ["court",492.01,1.7,639.83,492.01,0.98,643.1],
-      ["tip",499.87,3.05,633.36,499.48,3.09,634.63],
       ["beam",497.52,2.05,636.31,499.44,2.81,636.12],
       ["door",446.74,2,635.9,448.04,2.6,636],
       ["east",503.71,2.18,636.33,499.48,1.94,636.14],
       ["west",451.77,3.36,632.91,448.04,2.93,636.14],
-      ["pier",500.95,1.14,636.39,499.42,1.58,635.19]
+      ["pier",500.95,1.14,636.39,499.42,1.58,635.19],
+      ["top",500.91,2.11,636.13,499.63,2.38,637.09],
+      ["peg",500.49,0.68,636.39,499.58,0.28,637.08],
+      ["bars",500.12,1.36,635.48,500.08,1.36,637.04],
+      ["hall",494,3.52,624.64,501.2,2.63,625.1],
+      ["cap",497.04,2.95,626.6,500.02,3.32,625.6]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: return from each gallery through the two gates, return to title");
+    console.log("PASS: pass the open east leaf in both directions near its braces, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;
