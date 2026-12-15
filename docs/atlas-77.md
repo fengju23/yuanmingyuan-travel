@@ -1610,3 +1610,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49528674093)通过。启动入园，同线复测，沿西侧 X449.507 从 Z610.45 南行至 619.61，东侧 X498.013 从 Z620.29 北行至 611.13，起终点脚高均约 0.583，核对 line、stone，返回首页。
 
+### 绮春园 · 正觉寺三圣殿配殿中阶分石与台明外缘
+
+乾隆三十八年建寺后至咸丰十年前。[园方记述](https://www.yuanmingyuanpark.cn/ymyyj/yj005/201012/t20101223_229313.html)三圣殿东西各五楹、歇山顶。按[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)保留南组较长开间，对照[前版 court、stair](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49528674093)。7/117、119 与北组共用下架，也有东阶首级偏低、西侧台明边缘提前落地的问题。依南组实际矩阵重排四级踏石和阶条石，分算垂带、柱身和方础。石长、级数、回廊推定。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49529652425)通过。启动入园，从 X496.97 上东阶至 X499.60、高 0.596，退回横路。沿西阶条石 X448.627 从 Z649.39 南行至 659.64，核对 west、base，返回首页。
+

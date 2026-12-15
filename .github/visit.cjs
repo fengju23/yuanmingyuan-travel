@@ -63,22 +63,25 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(496.97,654.84);
-    const top=await walk("d",499.01);
-    assert(top[1]>.51);
-    const road=await walk("a",497.82);
-    assert(road[1]<.12);
-    await page.keyboard.up("Shift");
-    await place(448.627,649.39);
-    const end=await walk("s",658.92);
-    assert(Math.abs(end[1]-.583)<.015);
-    await page.keyboard.up("Shift");
-    console.log("PASS Windows Chrome: east stair round trip and west front edge of side halls");
+    for(const [x,z,dir] of [[496,615.45,1],[450.34,654.84,-1]]){
+      await place(x,z);
+      await walk(dir>0?"d":"a",dir>0?498.15:448.34);
+      await page.keyboard.down(dir>0?"d":"a");
+      await page.waitForTimeout(2500);
+      await page.keyboard.up(dir>0?"d":"a");
+      const [u,v]=await state();
+      console.log("Crossing sill stop",u,v);
+      assert(v>.5&&v<.68&&(dir>0?u<499.12:u>447.51));
+      await walk(dir>0?"a":"d",dir>0?496.93:449.91);
+      await page.keyboard.up("Shift");
+    }
+    console.log("PASS Windows Chrome: reach closed doors in both courts and return to paving");
     for(const [name,...coords] of [
-      ["south",492,5,644,502,2.3,654.8],
-      ["court",490.4,3,654.84,502,2.8,654.84],
-      ["stair",496.27,1.3,655.33,499,1,654.84],
-      ["sill",498.41,1.27,654.8,499.99,1.97,654.84],
+      ["front",495,2.5,609.22,501.22,2.8,615.35],
+      ["doors",497.51,1.73,615.48,499.16,1.91,615.45],
+      ["aisle",498.69,1.79,610.11,498.66,1.5,619.98],
+      ["openwork",498.3,2.36,615.19,499.11,1.91,615.38],
+      ["center",494.08,2.02,615.45,501.22,1.97,615.45],
       ["west",450.43,1.52,654.57,447.15,1.14,654.84],
       ["base",449.52,0.95,649.03,448.21,0.78,652.12],
       ["entrance",495.22,2.02,654.84,500,2,654.84],
@@ -89,7 +92,7 @@ const assert = require("node:assert/strict");
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: east stair round trip and west front edge of side halls, return to title");
+    console.log("PASS: reach closed doors in both courts and return to paving, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;
