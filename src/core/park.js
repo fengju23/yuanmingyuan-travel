@@ -2987,6 +2987,26 @@ const roomRoof={axis:(sideRooms.front+sideRooms.back)/2,run:(sideRooms.back-side
   pitch:.427,eave:3.32};
 // 两侧三格各以明间定阶心，阶口与短路等宽。上一级为台明边石。
 const roomStep={half:.745,tread:.34,rise:.2,count:2,strip:.117};
+// 三间附房沿用闭门布置。门框对准阶口，门板坐在槛上，内退于抱框。
+const roomFrame={jamb:.106,lip:.124,post:.14,base:.155};
+function roomDoor(p,x,z){
+  const h=roomStep.half,r=roomFrame,w=h-r.jamb;
+  const red=0x8e3224,wood=0x6b2a20,metal=0x503c2a;
+  p.box(0x48261e,x,1.76,z+.021,h*2,2.32,.046);
+  p.box(wood,x,.658,z+.08,2*w,.116,.16);
+  p.box(wood,x,2.85,z+r.lip/2,2*h+.09,.145,r.lip);
+  for(const s of [-1,1]){
+    const u=x+s*(h-r.jamb/2);
+    p.box(wood,u,1.754,z+r.lip/2,r.jamb,2.06,r.lip);
+    p.box(0xb0a492,u,.674,z+.084,r.jamb+.038,.148,.168);
+    for(let j=0;j<3;j++)
+      p.box(j===1?0x943427:red,x+s*(j+.5)*w/3,1.745,z+.064,w/3-.005,2.049,.044);
+    const bolt=x+s*.112;
+    p.add('rod',metal,bolt,1.633,z+.092,.064,.018,.064,Math.PI/2);
+    p.bar(metal,.016,[bolt,1.634,z+.1],[bolt,1.634,z+.14]);
+    p.add('ring',metal,bolt,1.575,z+.139,.056,.063,.062);
+  }
+}
 function roomStones(p,w,d){
   const t=roomStep,clear=t.half-t.strip;
   for(let i=0;i<t.count;i++){
@@ -3067,10 +3087,16 @@ function sanReturnHeight(dx,z){
   if(z<=end){
     const dist=r.front-x;
     if(x>r.back)return null;
-    if(dist<-.32)return 3.32;
+    const u=Math.abs(z-(r.start+end)/2),bay=(end-r.start)/3;
+    const post=Math.min(Math.abs(u-bay/2),Math.abs(u-1.5*bay));
+    if(dist<=-.42)return 3.32;
+    if(post<=.065&&dist<=roomFrame.post-.42)return 3.31;
+    if(post<=.085&&dist<=roomFrame.base-.42)return .825;
+    const projection=u<=roomStep.half ? .16 : .148;
+    if(dist<=projection-.42)return 3.32;
     if(dist<=0)return .6;
     const t=roomStep;
-    if(dist<t.count*t.tread&&Math.abs(z-(r.start+end)/2)<=t.half)
+    if(dist<t.count*t.tread&&u<=t.half)
       return (t.count-Math.floor(dist/t.tread))*t.rise;
     return null;
   }
@@ -3581,6 +3607,7 @@ function buildTempleBays(p,w,d,count,door,detail){
     if(i===count)break;
     const center=x+bay/2;
     if(i===door){
+      if(detail){roomDoor(p,center,face);continue}
       box(0x542a20,center,1.73,face+.036,1.34,2.26,.08);
       for(const s of [-1,1]){
         box(0x893527,center+s*.292,1.67,face+.086,.56,2.08,.045);

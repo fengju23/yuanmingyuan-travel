@@ -1706,3 +1706,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49560922246)通过。启动入园，东侧沿 X505.97 南行至 Z625.60，西侧沿 X441.55 北行至 Z618.93，查 under、corner、west 和 foot，返回首页。
 
+### 绮春园 · 正觉寺北配殿南附房抱框、木槛与闭门边界
+
+乾隆三十八年建寺后至咸丰十年前。依[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)北配殿南分格，对照[前版 door、step](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49560922246)，门框对准阶口，分板门留出木槛和门环，区分柱身、柱础和闭门边界。门式及常闭为试排。[初测](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49562224619)与[再测](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49563386634)把人物中心当作支脚位置，改按原游戏 0.104 支脚探点及 0.192 碰撞半径核验，未改角色参数。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49564058080)通过。启动入园，沿 Z625.02 和 Z625.47 分别登东、西附房中阶，持续前进被闭门挡住，脚高 0.60，回撤至短路 0.072，查 door、jamb、bolt，返回首页。
+
