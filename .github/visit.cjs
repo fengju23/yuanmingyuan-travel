@@ -63,28 +63,32 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(451.76,618);
-    await walk("s",632);
+    await place(455.51,625.47);
+    await walk("a",449.5);
     await page.keyboard.up("Shift");
-    await place(495.76,632);
-    await walk("w",618);
+    await place(492.01,625.02);
+    await walk("d",498.04);
     await page.keyboard.up("Shift");
-    console.log("PASS Windows Chrome: west and east side room fronts");
+    await place(455.51,636.14);
+    await walk("a",443.2);
+    await page.keyboard.up("Shift");
+    console.log("PASS Windows Chrome: side steps and west passage");
     for(const [name,...coords] of [
-      ["top",473,86,634,473,0,621],
-      ["west",457,4,625,445,2,625.5],
-      ["east",490,3,625,502,2,625],
+      ["top",473,76,635,473,0,622],
+      ["west",453,2.3,625.48,447,1.8,625.48],
+      ["east",493,2.3,625.02,501,1.7,625.02],
       ["joint",453,9,631,446,2,622],
-      ["lane",495,2,632,497,2,618],
-      ["bend",509,12,632,499,1,625],
-      ["end",450,4.6,638,447,2,628]
+      ["steps",496,3,622,498,0,625],
+      ["pass",450,2,636.14,440,1.8,636.14],
+      ["junction",494,10,627,495,0,626],
+      ["elbow",503,14,605,501,1,606]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: west and east side room fronts, return to title");
+    console.log("PASS: side steps and west passage, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;
