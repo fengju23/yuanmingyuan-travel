@@ -1178,3 +1178,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49452838679)通过。启动入园，在 X431.47 自 Z609 南行至 Z628.52，核 spur、lane，南端仅核 south 俯视，返回首页。
 
+### 绮春园 · 正觉寺西山北肩疏林与路缘草花
+
+乾隆三十八年建寺后至咸丰十年前。[盛时图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=7)西山近寺一侧有疏密相间的林带。对照[前版 lane、spur](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49452838679)，沿北肩高低补五株松，依新土路中线与岔口避让动态草花。树种、棵数、具体位置及路缘宽度均为推定。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49453383127)通过。启动入园，沿 X431.4 从 Z633 向北走到 Z610.21，核 lane、wall、foot、spur，返回首页。
+

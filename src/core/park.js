@@ -2844,6 +2844,10 @@ function re(j,W,me,le,xe){let Me=(me-6)*i/24,Se=Math.sin(Me),G=o(-.17,.15,Se),oe
         const x=tree[0],z=-tree[1];
         if(raiseWestRidge(x,z,0)>0)tree[2]=c(x,z)-.18;
       }
+      // 西山林带在山肩上疏排，保留西墙外甬道与池边视线。
+      for(const [x,z,scale,angle] of [[426.2,622,.66,.4],[422.7,628,.91,1.7],
+          [424.9,632,.64,4.6],[417.8,635.5,.81,2.9],[421.3,641,.72,5.8]])
+        d.pine.push([x,-z,c(x,z)-.21,angle,scale,scale]);
       buildMoonBridge(Mr,s);
       buildMoonApron(Mr,s);
       buildMoonSouth(Mr,s);
