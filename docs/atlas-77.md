@@ -1514,3 +1514,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49505798635)通过。启动入园，由东梯登楼向西走，核对 stairs、player、eave 和 wing。检出超时后重跑同一提交，楼梯和二层跟随机位的檐下统计区均为零粒子，区外各有 60、85 个，雨雪未分季实测，返回首页。
 
+### 绮春园 · 正觉寺后楼、顺山殿与北配殿山尖随瓦坡收合
+
+乾隆三十八年建寺后至咸丰十年前。[盛时图及文字](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=7)取后楼七间、左右各三间及北配殿相对位置。对照[早期 corner](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49419599116)及[上版 wing](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49505798635)，顺山殿墙身在前版已加高。本轮用内外连续山面替换小块阶梯状填面，随四段瓦坡收至脊下，北配殿按原朝向旋转。举折、墙厚及两坡顶式均为推定。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49509255411)通过。启动入园，沿 Z605.05 从 X484 向东走至 497.52，检查 gable、east、west、north、pair，两翼外山下部仍受转角房遮挡，返回首页。
+

@@ -1640,9 +1640,12 @@ function wenshuHeight(x,z){
 }
 // 最上楼与顺山殿的两坡顶：由檐至脊分折举升，山面随各段坡度封砌。
 const templeSlopes=[[0,0],[.27,.17],[.54,.41],[.79,.71],[1,1]];
-function templeGable(parts,half,depth,y,rise){
+function templeGable(T,root,parts,half,depth,y,rise){
   const {box,bar}=parts,rows=templeSlopes;
   const tile=0x444c51,grey=0x596268;
+  // 山尖沿瓦底同一组举折放样，外侧和室内都用连续坡线。配殿沿用各自的转向。
+  const pos=[],foot=y-.13;
+  function quad(a,b,c,d){pos.push(...a,...b,...c,...a,...c,...d)}
   for(const s of [-1,1]){
     for(let j=1;j<rows.length;j++){
       const [u,h]=rows[j-1],[v,k]=rows[j],dy=(k-h)*rise,dz=(v-u)*depth;
@@ -1656,9 +1659,13 @@ function templeGable(parts,half,depth,y,rise){
       }
       for(const dir of [-1,1]){
         box(grey,dir*(half+.23),mid+.04,z,.22,.29,length+.03,slope);
-        for(let i=0;i<5;i++){
-          const t=(i+.5)/5,high=rise*h+dy*t;
-          box(0x983d2d,dir*half,y+high/2-.065,z+s*dz*(.5-t),.21,high+.13,dz/5+.014);
+        const a=dir*half-.105,b=dir*half+.105;
+        const z0=s*(1-u)*depth,z1=s*(1-v)*depth,y0=y+h*rise,y1=y+k*rise;
+        for(const x of [a,b])quad([x,foot,z0],[x,foot,z1],[x,y1,z1],[x,y0,z0]);
+        quad([a,y0,z0],[a,y1,z1],[b,y1,z1],[b,y0,z0]);
+        if(j===1){
+          quad([a,foot,z0],[a,y0,z0],[b,y0,z0],[b,foot,z0]);
+          quad([a,foot,z0],[b,foot,z0],[b,foot,0],[a,foot,0]);
         }
       }
     }
@@ -1669,6 +1676,11 @@ function templeGable(parts,half,depth,y,rise){
     bar(grey,.18,[x,y+rise,0],[x+Math.sign(x)*.14,y+rise+.47,0]);
   }
   box(grey,0,y+rise+.1,0,half*2+.51,.29,.33);
+  const g=new T.BufferGeometry();
+  g.setAttribute('position',new T.Float32BufferAttribute(pos,3));
+  g.applyMatrix4(parts.group.matrix);g.computeVertexNormals();
+  const wall=new T.Mesh(g,new T.MeshStandardMaterial({color:0x983d2d,roughness:.8,side:T.DoubleSide}));
+  wall.castShadow=wall.receiveShadow=true;root.add(wall);
 }
 const summitHall={z:599.7,half:13.32,depth:4.59,top:.83,posts:[1.97,5.84,9.55,12.97]};
 const summitRoof={half:12.97,depth:4.63,y:8.62,rise:3.12};
@@ -1986,7 +1998,7 @@ function buildSummitHall(T,scene){
     box(0x6d3027,0,4.73,s*3.68,26.2,.17,.27);
   }
   summitEaves(p);
-  templeGable(p,summitRoof.half,summitRoof.depth,summitRoof.y,summitRoof.rise);
+  templeGable(T,root,p,summitRoof.half,summitRoof.depth,summitRoof.y,summitRoof.rise);
   finish();
 }
 function summitHeight(dx,z,walker){
@@ -2061,7 +2073,7 @@ function buildSummitWings(T,scene,trees){
       else for(const side of [-1,1])box(red,1.59*side,2.38,2.06,.14,3.4,1.54);
     }
     box(0x784a32,0,4.52,0,11.18,.13,6.5);
-    templeGable(p,5.49,3.8,4.56,2.16);
+    templeGable(T,root,p,5.49,3.8,4.56,2.16);
     finish();
   }
 }
@@ -2457,7 +2469,7 @@ function placeTemplePairs(T,scene,units){
       const ceiling=m[j+13]+5.32*m[j+5];
       p.box(0x6c3528,0,ceiling-.25,0,half*2,.35,depth*1.77);
       p.box(0x2e534b,0,ceiling-.05,0,half*2+.18,.155,depth*1.88);
-      templeGable(p,half,depth,ceiling+.065,depth*.55);
+      templeGable(T,root,p,half,depth,ceiling+.065,depth*.55);
     });
     p.finish();
     units.push({lods,counts,ms,num:slots.length,ctr:slots.map(i=>unit.ctr[i]),tree:false});
