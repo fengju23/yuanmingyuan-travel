@@ -63,28 +63,28 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(469.86,623.17);
-    await walk("d",475.5);
+    await place(473.76,601);
+    assert(Math.abs((await walk("s",609.3))[1]-.072)<.02);
+    await walk("d",478.6);
+    await walk("s",620.1);
     await page.keyboard.up("Shift");
-    console.log("PASS Windows Chrome: cross the Wenshu approach to the east under the tiled roofs");
+    console.log("PASS Windows Chrome: descend Zuishang and turn around the east side of Wenshu");
     for(const [name,...coords] of [
-      ["tier",479,6.1,623,474,5.3,616],
-      ["top",473.76,4,626,473.76,4.7,615.45],
-      ["belt",473.76,5.63,621,473.76,5.58,618.1],
-      ["eave",473.76,2.75,621.33,473.76,3.86,619],
-      ["corner",478.05,3.3,620.4,475.19,3.81,618.82],
-      ["spire",477,10.1,619.2,473.76,9.14,615.45],
-      ["roof",473.1,8.24,622.7,473.76,7.27,617.75],
       ["north",473.76,12,614,473.76,0,605],
       ["court",474,23,620,474,0,609],
-      ["tip",474.3,9.56,617.3,473.76,9.25,615.45]
+      ["entry",474,1.9,610.6,473.76,0.37,605.4],
+      ["step",477,1.3,607,475.6,0.52,605],
+      ["back",470.6,2.38,607.9,473.76,0.15,611.6],
+      ["map",474,25,615,474,0,615.45],
+      ["west",465.5,2,610,470,0,615],
+      ["east",481,3,609,478,0,615]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: cross the Wenshu approach to the east under the tiled roofs, return to title");
+    console.log("PASS: descend Zuishang and turn around the east side of Wenshu, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;

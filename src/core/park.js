@@ -1667,6 +1667,8 @@ function templeGable(parts,half,depth,y,rise){
   box(grey,0,y+rise+.1,0,half*2+.51,.29,.33);
 }
 const summitHall={z:599.7,half:13.32,depth:4.59,top:.83,posts:[1.97,5.84,9.55,12.97]};
+const summitSteps={half:2.11,tread:.344,count:5};
+const summitToe=summitHall.z+summitHall.depth+summitSteps.tread*summitSteps.count;
 function buildSummitHall(T,scene){
   const root=new T.Group(),h=summitHall;
   root.name='正觉寺 · 最上楼';root.position.set(zhengTemple.x,0,h.z);scene.add(root);
@@ -1674,9 +1676,9 @@ function buildSummitHall(T,scene){
   const stone=0xbfb7a6,red=0x95372a,jade=0x275950;
   box(0x978f81,0,.37,0,26.47,.71,9.03);
   box(stone,0,.75,0,2*h.half,.16,2*h.depth);
-  for(let j=0;j<5;j++){
+  for(let j=0;j<summitSteps.count;j++){
     const top=h.top-.15*j;
-    box(stone,0,top/2,h.depth+.344*(j+.5),4.22,top,.35);
+    box(stone,0,top/2,h.depth+summitSteps.tread*(j+.5),2*summitSteps.half,top,summitSteps.tread);
   }
   box(0x70452e,0,4.72,0,26.13,.21,7.31);
   box(0x744731,0,8.58,0,26.14,.17,8.12);
@@ -1714,7 +1716,7 @@ function summitHeight(x,z){
     if(d>1.76&&d<3.44&&Math.abs(x-1.62)<.18)return 4.43;
     return h.top;
   }
-  if(x<2.11&&d>=h.depth&&d<h.depth+1.72)return h.top-.15*Math.floor((d-h.depth)/.344);
+  if(x<summitSteps.half&&d>=h.depth&&z<summitToe)return h.top-.15*Math.floor((d-h.depth)/summitSteps.tread);
   return null;
 }
 // 顺山殿同最上楼后缘相齐，南檐稍退，东西各三间。
@@ -1891,7 +1893,7 @@ function buildRearPath(T,scene){
   strip(-h.side-h.half,h.cross,2*(h.side+h.half),true);
   for(const s of [-1,1]){
     strip(h.side*s,h.cross+h.half,h.end-h.cross-h.half,false);
-    const cuts=[2.12,summitHall.half,summitWings.offset-1.725,summitWings.offset+1.725,h.side-h.half];
+    const cuts=[summitSteps.half,summitHall.half,summitWings.offset-1.725,summitWings.offset+1.725,h.side-h.half];
     for(let i=1;i<cuts.length;i++){
       const a=cuts[i-1],b=cuts[i],n=Math.ceil((b-a)/1.17),step=(b-a)/n;
       const north=rearPavingEdge((a+b)/2),depth=h.end-north;
@@ -1913,7 +1915,7 @@ function rearPathHeight(x,z){
   if(z<h.start||z>h.end||x>h.side+h.half)return null;
   if(Math.abs(z-h.cross)<=h.half)return .072;
   if(z<h.cross)return x<=h.half ? .072:null;
-  return x>=h.side-h.half||z>=rearPavingEdge(x)&&x>=2.12 ? .072:null;
+  return x>=h.side-h.half||z>=rearPavingEdge(x)&&x>=summitSteps.half ? .072:null;
 }
 // 《成府村志》稿记白石雕栏。沿台明实边分段，下阶处断开，不横穿抱厦。
 const sanRails=[];
@@ -2358,11 +2360,30 @@ function pavePavilionWalk(p){
     }
   }
 }
+// 亭北轴线。阶脚至横路南缘只有一窄条，先铺通阶条，再接两侧散水。
+function paveSummitApproach(p){
+  const a=summitSteps.half,b=pavilionWalk.half,limit=wenshu.z-wenshu.base;
+  const strip=rearPath.end-summitToe;
+  p.box(0xafa798,0,.025,summitToe+strip/2,2*a,.094,strip);
+  const n=Math.ceil((limit-rearPath.end)/.94),d=(limit-rearPath.end)/n;
+  for(let j=0;j<n;j++){
+    const z=rearPath.end+d*(j+.5);
+    p.box(0x918979,0,.023,z,2*b,.076,d);
+    for(const s of [-1,1]){
+      for(let k=0;k<2;k++)
+        p.box((j+k)%2?0xc5beaf:0xcfc7b6,s*(k+.5)*a/2,.063,z,a/2-.012,.018,d-.012);
+      const w=b-a-.14;
+      p.box(j%2?0xb7af9f:0xbcb4a6,s*(a+w/2),.063,z,w-.012,.018,d-.012);
+      p.box(0xa79f92,s*(b-.07),.063,z,.13,.018,d-.012);
+    }
+  }
+}
 function buildTempleLanes(T,scene){
   const root=new T.Group(),p=courtBuilder(T,root);
   root.name='正觉寺 · 两侧院路';root.position.x=zhengTemple.x;scene.add(root);
   paveSanWalk(p);
   pavePavilionWalk(p);
+  paveSummitApproach(p);
   for(const s of [-1,1])for(const [from,to,line,half,cross] of courtLanes[s>0?1:0]){
     const n=Math.ceil((to-from)/1.05),step=(to-from)/n;
     const edges=courtLanes[s>0?1:0].filter(a=>a[4]!==cross&&(a[0]===line+half||a[1]===line-half));
@@ -2382,6 +2403,7 @@ function buildTempleLanes(T,scene){
 }
 function templeLaneHeight(dx,z){
   const x=Math.abs(dx);
+  if(z>=summitToe&&z<=wenshu.z-wenshu.base&&x<=(z<rearPath.end?summitSteps.half:pavilionWalk.half))return .072;
   if(z>=sanWalk.north&&z<=sanWalk.south&&x<=sanWalkWidth(z))return .072;
   if(z>=pavilionWalk.start&&z<pavilionWalk.end&&x<=pavilionWalk.half)return .072;
   if(x<3.57||x>33||z<605||z>678)return null;
