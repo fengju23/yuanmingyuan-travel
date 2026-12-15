@@ -792,6 +792,8 @@ function buildTempleWings(T,scene,unit){
 }
 // 北门仍向院内敞开。以门枕内缘限定净口，门扇和上、下轴窝共用轴线。
 const rearLeaf={axis:1.262,pin:.106,clear:1.166,end:1.256};
+// 北门和院墙小门进深不同。瓦板中心、倾角与厚度同时决定两山的收口。
+const rearRoof={half:2.29,angle:.475,center:.522,y:3.521,thick:.138,length:1.195};
 function openZhengNorth(T,scene,unit){
   const gate=zhengTemple,source=unit.lods[0],geo=source.geometry;
   const a=geo.attributes.position,scale=unit.ms[0],half=a.getX(1)*scale;
@@ -811,7 +813,7 @@ function openZhengNorth(T,scene,unit){
   const root=new T.Group();root.name='正觉寺 · 北院园门';
   root.position.set(gate.x,0,gate.north);scene.add(root);
   const {box,bar,finish}=courtBuilder(T,root);
-  const tile=0x42494a,stone=0xb6ae9e,red=0x88362a,wood=0x673126;
+  const tile=0x42494a,stone=0xb6ae9e,red=0x88362a,wood=0x673126,r=rearRoof;
   box(stone,0,.048,0,3.76,.105,2.58);
   box(wood,0,2.994,0,3.68,.315,1.08);
   box(0x2e5751,0,3.229,0,4.22,.155,1.36);
@@ -833,13 +835,15 @@ function openZhengNorth(T,scene,unit){
       box(j%2?red:0x8f3729,u,1.485,h.pin+(j+.5)*span/5,.103,2.336,span/5-.006);
     for(const y of [.426,1.42,2.526])
       box(wood,side*(h.clear+.024),y,mid,.048,.098,span-.014);
-    box(tile,0,3.521,side*.522,4.58,.138,1.195,side*.475);
+    box(tile,0,r.y,side*r.center,2*r.half,r.thick,r.length,side*r.angle);
     for(let j=-10;j<=10;j++){
       const u=j*.216;
       bar(0x606768,.052,[u,3.854,0],[u,3.322,side*1.084]);
     }
   }
-  for(let j=0;j<5;j++)box(wood,0,3.351+j*.093,0,3.87,.094,1.62-j*.324);
+  const slope=Math.tan(r.angle);
+  const peak=r.y+r.center*slope-r.thick/(2*Math.cos(r.angle))+.009;
+  doorGableMesh(T,root,null,wood,1.935,3.304,peak,slope);
   box(tile,0,3.876,0,4.76,.161,.25);
   finish();
 }
@@ -2993,24 +2997,33 @@ function returnDoorLeaf(p,s){
   }
 }
 // 从门顶两片瓦的下表面求山尖与横枋交线。山面缩进，沿瓦底留出短挑檐。
-function returnDoorGable(T,root,p,red){
-  const slope=Math.tan(.45),base=2.938,peak=3.133+.505*slope-.0735/Math.cos(.45)+.012;
-  const run=(peak-base)/slope,half=1.51,vertices=[];
+function doorGableMesh(T,root,matrix,tone,half,base,peak,slope){
+  const run=(peak-base)/slope,vertices=[];
   for(const s of [-1,1]){
     const x=s*half,z=s*run;
     vertices.push(x,base,-run,x,peak,0,x,base,run);
     vertices.push(-half,base,z,half,base,z,half,peak,0,
                   -half,base,z,half,peak,0,-half,peak,0);
+  }
+  // 院墙门的下口已有横枋封满，北门的山面出枋，须另封底。
+  if(!matrix)vertices.push(-half,base,-run,half,base,-run,half,base,run,
+                           -half,base,-run,half,base,run,-half,base,run);
+  const g=new T.BufferGeometry();
+  g.setAttribute('position',new T.Float32BufferAttribute(vertices,3));
+  if(matrix)g.applyMatrix4(matrix);
+  g.computeVertexNormals();
+  const m=new T.Mesh(g,new T.MeshStandardMaterial({color:tone,side:T.DoubleSide}));
+  m.castShadow=m.receiveShadow=true;root.add(m);
+}
+function returnDoorGable(T,root,p,red){
+  const slope=Math.tan(.45),base=2.938,peak=3.133+.505*slope-.0735/Math.cos(.45)+.012;
+  doorGableMesh(T,root,p.group.matrix,red,1.51,base,peak,slope);
+  for(const s of [-1,1]){
     p.box(0x71342a,s*1.262,2.735,0,.264,.13,1.39);
     p.box(0x783a2a,0,2.843,s*.841,3.25,.093,.092);
     for(let j=-7;j<=7;j++)
       p.bar(0x7c3b29,.038,[j*.211,2.91,s*.728],[j*.211,2.792,s*.973]);
   }
-  const g=new T.BufferGeometry();
-  g.setAttribute('position',new T.Float32BufferAttribute(vertices,3));
-  g.applyMatrix4(p.group.matrix);g.computeVertexNormals();
-  const m=new T.Mesh(g,new T.MeshStandardMaterial({color:red,side:T.DoubleSide}));
-  m.castShadow=m.receiveShadow=true;root.add(m);
 }
 // 折墙门向廊侧开启。铺地越过门扇端头才交还给横路，横石两端坐在门枕之间。
 function returnDoorFloor(p){

@@ -1898,3 +1898,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49630677670)通过。启动入园，沿 Z586.54 从东北角向西至 X507.68、西北角向东至 X439.83，起止脚高均为零，查 base、west、inside、top，返回首页。
 
+### 绮春园 · 正觉寺北门两扇板门与上下转轴、门枕石
+
+乾隆三十八年建寺后至咸丰十年前。据[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)北门与后楼的位置关系，对照[前版 gate、door](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49630677670)。保留朝院内敞开的玩法，两扇门分板缩短，轴头上接横枋、下落门枕，横带与门枕内缘共同限定净宽 2.332。开向、板数和尺寸均为游戏推拟。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49631916833)通过。启动入园，由 X474.45 北行至 Z583.35、X473.07 南返至 Z587.78，查 gate、foot、pivot、leaf、open，door 近景被角色遮挡，返回首页。
+

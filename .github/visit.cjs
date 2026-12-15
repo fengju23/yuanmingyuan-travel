@@ -64,31 +64,30 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(474.45,587.61);
-    await walk("w",583.96);
+    await place(473.13,587.92);
+    await walk("w",583.43);
     await page.keyboard.up("Shift");
-    await place(473.07,583.52);
-    await walk("s",587.17);
+    await place(474.4,583.33);
+    await walk("s",587.33);
     await page.keyboard.up("Shift");
-    console.log("PASS Windows Chrome: leave by the east leaf of the north gate and reenter beside the west leaf");
+    console.log("PASS Windows Chrome: cross the north gate outward on the west and inward on the east below the gable");
     for(const [name,...coords] of [
       ["gate",474.14,2.65,581.55,473.76,1.7,585.35],
-      ["door",472.92,1.25,588.31,474.86,0.77,585.64],
       ["ridge",476.75,4.27,587.46,475.32,3.2,585.31],
-      ["foot",474.12,0.64,584.38,475.02,0.33,585.49],
-      ["pivot",473.9,2.37,586.35,475.02,2.69,585.47],
-      ["open",473.69,1.45,588.91,473.76,1.51,585.31],
-      ["leaf",473.63,1.67,585.92,472.51,1.45,585.87],
       ["slope",476.45,4.52,584.33,475.42,3.51,585.33],
-      ["walk",473.93,2.61,583.81,473.76,0.17,586.08],
-      ["roof",473.6,6.3,581.62,473.73,3.2,585.35]
+      ["roof",473.6,6.3,581.62,473.73,3.2,585.35],
+      ["east",477.32,3.83,584.23,475.68,3.54,585.35],
+      ["west",470.07,3.85,586.55,471.81,3.58,585.34],
+      ["under",473.92,2.04,587.04,475.03,3.25,586.23],
+      ["front",473.66,3.43,582.75,474.73,3.47,584.35],
+      ["section",476.63,3.63,585.3,475.65,3.55,585.35]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: leave by the east leaf of the north gate and reenter beside the west leaf, return to title");
+    console.log("PASS: cross the north gate outward on the west and inward on the east below the gable, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;
