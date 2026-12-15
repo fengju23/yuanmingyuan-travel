@@ -2123,17 +2123,25 @@ function buildTempleCorners(T,scene){
     for(const a of [h.back,front])box(red,mid,2.37,a,h.outer-h.inner,3.6,.22);
     box(green,mid,4.06,cz,3.06,.32,length+.29);
     box(0x73412f,(h.outer+edge)/2,4.16,z,h.outer-edge,.15,5.09);
-    for(const a of [h.back,z+2.42]){
+    const crossEnd=2*z-h.back;
+    for(const a of [h.back,crossEnd]){
       box(green,(edge+h.outer)/2,3.95,a,h.outer-edge,.42,.38);
       box(0xb0874d,(edge+x)/2,3.72,a,x-edge,.06,.4);
       bar(0xb9b3a6,.24,[25.48,0,a],[25.48,.39,a]);
       bar(red,.16,[25.48,.39,a],[25.48,3.91,a]);
     }
     p.pivot(h.inner,0,cz,-Math.PI/2);
-    for(let i=0;i<=3;i++){
-      const u=length*(i/3-.5);
-      bar(red,.136,[u,.56,0],[u,4,0]);
-      if(i<3)templeLattice(p,u+length/6,0,length/3-.21,.59,3.88,false);
+    // 横梁落在柱心。出转角后的一格与低檐下两格接向北配殿。
+    const posts=[h.back,z,crossEnd,front];
+    for(let i=0;i<posts.length;i++){
+      const u=posts[i]-cz;
+      bar(0xb9b3a6,.178,[u,.585,0],[u,.82,0]);
+      bar(red,.136,[u,.82,0],[u,3.92,0]);
+      if(i===0||i===2)box(green,u,3.66,0,.38,.16,.38);
+      if(i){
+        const bay=posts[i]-posts[i-1];
+        templeLattice(p,u-bay/2,0,bay-.21,.59,3.88,false);
+      }
     }
     p.pivot();
     // 两段瓦坡共用同一条折线，分别从檐口收至正脊，避免两个整屋顶相穿。
