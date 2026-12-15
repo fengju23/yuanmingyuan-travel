@@ -38,16 +38,16 @@ const assert = require("node:assert/strict");
       window.checkCover=(side)=>{
         const sheet=an.getObjectByName("风物 · 雨雪与花信");
         const hit=(x,y,z)=>underSummitRoof(473.76+side*x,y,z);
-        const probes=[hit(23.84,3,615.45),hit(23.91,3,615.45),hit(27.46,6.14,615.45),
-          hit(27.46,6.22,615.45),hit(30.98,3,615.45),hit(31.09,3,615.45),
-          hit(25.81,4.95,609.42),hit(25.81,4.95,609.2)];
+        const probes=[hit(24.66,3,654.84),hit(24.83,4.23,654.84),hit(28.38,6.79,654.88),
+          hit(28.38,6.87,654.88),hit(31.84,4.48,661.14),hit(31.84,4.59,661.14),
+          hit(29.54,4.43,648.14),hit(29.54,4.51,648.14)];
         const counts=[0,2,3].map(k=>{
-          window.qaAir(k,12,{x:473.76+side*27.46,y:2.4,z:615.45},k===0?0:.8,0);
+          window.qaAir(k,12,{x:473.76+side*28.34,y:2.4,z:654.84},k===0?0:.8,0);
           let inside=0,outside=0;
           function sample(x,y,z){
             if(y<-1)return;
             const a=side*(x-473.76);
-            if(y<4.18&&a>23.91&&a<31.01&&z>609.26&&z<621.64)inside++;
+            if(y<4.17&&a>24.78&&a<31.9&&z>647.86&&z<661.82)inside++;
             else outside++;
           }
           for(const o of sheet.children){
@@ -92,8 +92,8 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(498.755,612.76);
-    await walk("s",618.78);
+    await place(447.885,657.86);
+    await walk("w",651.08);
     await page.keyboard.up("Shift");
     await page.screenshot({path:"dist/qa-play.jpg"});
     for(const side of [-1,1]){
@@ -102,23 +102,23 @@ const assert = require("node:assert/strict");
       assert.deepEqual(probes,[false,true,true,false,true,false,true,false]);
       assert(counts.every(([a,b])=>a===0&&b>0));
     }
-    console.log("PASS Windows Chrome: walk east porch and check both gabled roofs for petals rain and snow");
+    console.log("PASS Windows Chrome: walk south court west porch and check both hip and gable roofs for petals rain and snow");
     for(const [name,...coords] of [
-      ["beam",497.02,3.21,610,498.34,3.96,615],
-      ["aisle",498.69,1.79,610.11,498.66,1.5,619.98],
-      ["ends",497,3.44,615,498.28,3.97,615.97],
-      ["far",488.54,3.5,615.45,501.22,2.6,615.45],
-      ["cap",496.39,4.62,614.8,497.71,4.12,615.66],
-      ["roof",491.24,10.42,609.51,501.22,3.82,615.45],
       ["hip",494.2,8.43,646.29,502.1,3.63,654.84],
-      ["south",498.55,2.27,650,499.27,3.97,654.84]
+      ["south",498.55,2.27,650,499.27,3.97,654.84],
+      ["eaves",497.53,4.55,654.32,498.51,4.13,654.65],
+      ["curve",497.78,4.47,647.03,498.64,4.23,650.2],
+      ["west",452.24,4.1,658.03,448.79,4.12,653.11],
+      ["corridor",508.62,4.3,647,505.58,3.29,655.43],
+      ["north",493.1,6.9,633.1,501,2.51,624],
+      ["rooms",494.31,1.98,625.29,501.2,2.2,625.01]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: walk east porch and check both gabled roofs for petals rain and snow, return to title");
+    console.log("PASS: walk south court west porch and check both hip and gable roofs for petals rain and snow, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;

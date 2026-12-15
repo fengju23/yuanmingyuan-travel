@@ -1688,6 +1688,9 @@ const wingRoof={half:5.49,depth:3.8,y:4.56,rise:2.16};
 // 用同一组举折拦住瓦下的四季粒子，保留屋顶上方和檐外的飘落。
 function underSummitRoof(x,y,z){
   const dx=Math.abs(x-zhengTemple.x),wing=dx>summitRoof.half+.28;
+  const south=templePairs[1],dSouth=Math.abs(z-south.z);
+  if(dSouth<7.1&&Math.abs(dx-south.offset)<3.7)
+    return y<=southTileHeight(dSouth,Math.abs(dx-south.offset));
   if(dx>cornerHouse.axis+cornerHouse.span)return false;
   if(Math.abs(z-templePairs[0].z)<=northRoof.half+.28)
     return underTempleGable(northRoof,Math.abs(dx-templePairs[0].offset),y);
@@ -2621,6 +2624,50 @@ function pairDoor(p,m,j){
     for(let n=0;n<12;n++)p.bar(bronze,.01,point(n*Math.PI/6),point((n+1)*Math.PI/6));
   }
 }
+// 南组歇山的角部起翘。取收檐后瓦面正面三角形，按投影分格，瓦头和四季粒子共用高度。
+const southTiles=new Map();
+function readSouthTiles(a,index,row){
+  southTiles.clear();
+  const t=pairStair;
+  function vertex(i){
+    const k=index.getX(i);
+    return [a.getX(k)*row.length*t.scale,a.getZ(k)*row.depth*t.scale,t.base+a.getY(k)*row.height*t.scale];
+  }
+  // 7 号原型首档 2598..3201 为两坡及撒头，反面和装饰脊不重复计入。
+  for(let i=2598*3;i<3202*3;i+=3){
+    const [x,z,y]=vertex(i),[b,d,e]=vertex(i+1),[c,f,g]=vertex(i+2);
+    const u=b-x,v=d-z,w=c-x,h=f-z,det=u*h-w*v;
+    if(Math.abs(det)<1e-8)continue;
+    const face={x,z,y,u,v,w,h,det,dy:e-y,dh:g-y};
+    for(let j=Math.max(0,Math.floor(Math.min(x,b,c)));j<=Math.max(x,b,c);j++){
+      for(let k=Math.max(0,Math.floor(Math.min(z,d,f)));k<=Math.max(z,d,f);k++){
+        const key=j*8+k;
+        if(!southTiles.has(key))southTiles.set(key,[]);
+        southTiles.get(key).push(face);
+      }
+    }
+  }
+}
+function southTileHeight(x,z){
+  const bucket=southTiles.get(Math.floor(x)*8+Math.floor(z));
+  let top=-Infinity;
+  if(bucket)for(const a of bucket){
+    const dx=x-a.x,dz=z-a.z,b=(dx*a.h-dz*a.w)/a.det,c=(dz*a.u-dx*a.v)/a.det;
+    if(b>=-1e-5&&c>=-1e-5&&b+c<=1.00001)top=Math.max(top,a.y+b*a.dy+c*a.dh);
+  }
+  return top;
+}
+function southPairEnds(p,m,j){
+  const depth=(4.52+(5.685-4.52)*.59)*Math.abs(m[j+8]);
+  for(let i=-36;i<=36;i++){
+    const x=i*.3073*Math.abs(m[j+2]),y=southTileHeight(Math.abs(x),depth-.006);
+    if(!Number.isFinite(y))continue;
+    for(const s of [-1,1]){
+      p.bar(0x566065,.058,[x,y+.012,s*depth],[x,y+.012,s*(depth+.067)]);
+      p.bar(0x343f44,.038,[x,y+.012,s*(depth+.065)],[x,y+.012,s*(depth+.074)]);
+    }
+  }
+}
 function placeTemplePairs(T,scene,units){
   const unit=units[7],m=unit.ms,slots=[];
   if(unit.counts.join(',')!=='13434,19722,132408')return;
@@ -2660,6 +2707,7 @@ function placeTemplePairs(T,scene,units){
         if(base.has(k)||Math.abs(z)<=4.52)continue;
         a.setZ(k,Math.sign(z)*(4.52+(Math.abs(z)-4.52)*.59));
       }
+      readSouthTiles(a,source.index,row);
     }
     const index=north?new T.BufferAttribute(new Uint16Array(body),1):source.index;
     addPair(selected,attrs,index,north?counts:unit.counts,north);
@@ -2687,7 +2735,7 @@ function placeTemplePairs(T,scene,units){
       pairDoor(p,m,j);
       pairTreads(p,m,j);
       pairEdgeStones(p,m,j);
-      if(!north)return;
+      if(!north)return southPairEnds(p,m,j);
       const {half,depth,y,rise}=northRoof;
       northPairEaves(p,m,j,half,depth,y-.065);
       templeGable(T,root,p,half,depth,y,rise);
