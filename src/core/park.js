@@ -1688,6 +1688,8 @@ const wingRoof={half:5.49,depth:3.8,y:4.56,rise:2.16};
 // 用同一组举折拦住瓦下的四季粒子，保留屋顶上方和檐外的飘落。
 function underSummitRoof(x,y,z){
   const dx=Math.abs(x-zhengTemple.x),wing=dx>summitRoof.half+.28;
+  if(dx>cornerHouse.axis+cornerHouse.span)return false;
+  if(dx>=cornerHouse.start&&underCornerRoof(dx,y,z))return true;
   const r=wing?wingRoof:summitRoof;
   if(wing&&Math.abs(dx-summitWings.offset)>r.half+.28)return false;
   const d=Math.abs(z-(wing?summitWings.z:summitHall.z));
@@ -2102,12 +2104,27 @@ function wingHeight(offset,z){
   return null;
 }
 // 盛时平面图最上楼两端折向南。转角房靠游廊一侧，原北院甬道从檐下穿过。
-const cornerHouse={axis:29.22,span:2.8,end:604.92,inner:28.96,outer:31.61,back:596.26,post:25.48};
+const cornerHouse={axis:29.22,span:2.8,end:604.92,inner:28.96,outer:31.61,back:596.26,post:25.48,
+  start:summitWings.offset+summitWings.half-.12,eave:4.25,rise:1.69,folds:8};
+function cornerRoofY(t){
+  return cornerHouse.eave+cornerHouse.rise*t*(.58+.42*t);
+}
+function underCornerRoof(x,y,z){
+  const h=cornerHouse,u=x-h.axis,v=z-summitWings.z;
+  if(u>h.span||v< -h.span||z>h.end||y>h.eave+h.rise)return false;
+  // 沿斜脊切分两段，内折缺口露天。高度在相邻两条瓦面折线之间插值。
+  const d=Math.abs(u+v<=0?v:u);
+  if(d>h.span)return false;
+  if(y<=h.eave)return true;
+  const f=(1-d/h.span)*h.folds,i=Math.min(h.folds-1,Math.floor(f));
+  const a=cornerRoofY(i/h.folds),b=cornerRoofY((i+1)/h.folds);
+  return y<=a+(b-a)*(f-i);
+}
 // 图中转角以下的分格止于北配殿。沿原甬道外缘补窄段，低檐让出两端山面。
 const cornerLink={north:cornerHouse.end-.32,south:609.41,front:28.75,back:31.79};
 function buildTempleCorners(T,scene){
   const h=cornerHouse,z=summitWings.z,x=h.axis,edge=summitWings.offset+summitWings.half;
-  const eave=4.25,tile=0x485057,ridge=0x62696c,red=0x953b2b,green=0x27554e;
+  const eave=h.eave,tile=0x485057,ridge=0x62696c,red=0x953b2b,green=0x27554e;
   for(const side of [-1,1]){
     const root=new T.Group(),p=courtBuilder(T,root),{box,bar}=p;
     root.name=side<0?'正觉寺 · 西转角房':'正觉寺 · 东转角房';
@@ -2165,7 +2182,7 @@ function buildTempleCorners(T,scene){
     }
     p.pivot();
     // 两段瓦坡共用同一条折线，分别从檐口收至正脊，避免两个整屋顶相穿。
-    const pos=[],gable=[],start=edge-.12;
+    const pos=[],gable=[],start=h.start;
     function panel(a,b,c,d){pos.push(...a,...b,...c,...a,...c,...d)}
     // 南山两面共享瓦口的折点。底面封到檐枋，甬道上方仍可通行。
     function closeEnd(a,b){
@@ -2194,8 +2211,8 @@ function buildTempleCorners(T,scene){
     }
     for(const s of [-1,1]){
       let prev;
-      for(let i=0;i<=8;i++){
-        const t=i/8,d=s*h.span*(1-t),y=eave+1.69*t*(.58+.42*t);
+      for(let i=0;i<=h.folds;i++){
+        const t=i/h.folds,d=s*h.span*(1-t),y=cornerRoofY(t);
         const a=[start,y,z+d],b=[x-d,y,z+d],c=[x-d,y,h.end];
         if(prev){
           const [u,v,w]=prev;
@@ -2209,7 +2226,7 @@ function buildTempleCorners(T,scene){
           box(green,(start+b[0])/2,eave-.14,b[2],b[0]-start+.11,.18,.15);
           box(green,b[0],eave-.14,(b[2]+h.end)/2,.15,.18,h.end-b[2]);
         }
-        if(i===8&&s>0){
+        if(i===h.folds&&s>0){
           bar(ridge,.17,a,b);bar(ridge,.17,b,c);
           bar(ridge,.156,c,[x,y+.38,h.end+.12]);
         }

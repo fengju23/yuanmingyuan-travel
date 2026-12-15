@@ -1562,3 +1562,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49517828551)通过。启动入园，在原路以外沿东侧 X499.89 向南、西侧 X447.63 向北走过两排柱脚，两次记录脚下高度均由 0 到 0.072 再回到 0，检查 toe、paving、strip、floor，返回首页。
 
+### 绮春园 · 正觉寺两翼按转角折脊遮挡雨雪花叶
+
+乾隆三十八年建寺后至咸丰十年前。沿[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)两处折转和[盛时图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=7)所见瓦坡，在[前版夹道](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49517828551)上方按实际八段瓦面插值，内折缺口露天。飘落遮挡是游戏表现，坡高与挑檐沿用推定值。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49518845111)通过。启动入园，东侧沿 X501.22 南行至 Z602.89，两翼各测八处檐外、脊顶、折线与缺口。花、雨、雪三组采样均未落入所测瓦下范围，外部有粒子，核对 play、angle、aisle、ridge，返回首页。
+
