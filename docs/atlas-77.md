@@ -1694,3 +1694,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49558631044)通过。启动入园，沿 X492.01 从 Z645.60 北穿横墙门，在院内东转至 X498.45，复核 top、tile、edge、south，返回首页。
 
+### 绮春园 · 正觉寺横墙与折墙四门瓦口及檐下飘落遮挡
+
+乾隆三十八年建寺后至咸丰十年前。依[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)两组墙门相对位置，参[盛时图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=7)灰瓦色别，对照[前版 westdoor](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49558631044)。两组门顶逐垄补瓦头和滴水，按门向分别取两坡和脊顶遮挡。门位、瓦件尺度推拟，遮挡属游园效果。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49559685720)通过。启动入园，沿 X455.51 向北穿西门至 Z639.40，四门各测八处边界。东西两组抽样花叶、雨线和雪片，檐下样区均为零，外部仍有飘落，查 play、drip、wall，返回首页。
+
