@@ -1886,3 +1886,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49628652750)通过。启动入园，沿 X514.08 从北墙旁向南至 Z598.97，再沿 Z607.54 东行至 X516.72，查 foot、outer、lower、step、gate，返回首页。
 
+### 绮春园 · 正觉寺东跨院横墙瓦口与贴墙灰带
+
+乾隆三十八年建寺后至咸丰十年前。据[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)东附院北界与横隔的既有量读，对照[前版 bar、eaves](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49628652750)。四段横墙在主院东墙平檐下沿两坡收灰，筒瓦避开灰带，檐边补瓦头与垄间滴水。灰带断面、瓦式及间距均推拟，东外墙仍用灰顶。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49629615439)通过。启动入园，沿 X515.92 穿第二道横隔北行至 Z618.27，再沿 X517.08 穿横门南行至 Z662.38，查 bar、eaves、front、end，返回首页。
+

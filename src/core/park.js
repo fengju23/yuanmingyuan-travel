@@ -3863,18 +3863,26 @@ const westReturns=[[413.04,699.78],[410.4,703.05],[405.3,706.17],[392.2,710.6]];
 const eastReturns=[[531.91,534.32,false],[539.56,542.03,true]],eastLine=697.04,bankHalf=.41;
 // 门旁斜墙比短墙低，柱帽下分两层承接瓦端，石座向坡下延伸。
 const wingPier={axis:3.58,half:.44};
-// 97/0 南墙和侧墙在角上各有一根 1.10 × .61 的壁柱，两柱十字叠放。
-// 把斜墙接入的凹口合成方角，下碱和压石各比旧柱脚略宽，保留原有标高。
-const outerJoint={shaft:.566,base:.598,lip:.624,cap:.724};
-function outerJointPost(p){
+// 97/0 四角各有两根 1.10 × .61 的壁柱十字叠放。上下端按原墙的压顶分别处理。
+const outerJoint={offset:38.85,shaft:.566,base:.598,lip:.624,cap:.724};
+function outerJointPost(p,north=false){
   const h=outerJoint;
-  p.box(0x666b69,0,.233,0,2*h.base,.708,2*h.base);
-  p.box(0x96988d,0,.647,0,2*h.lip,.128,2*h.lip);
-  p.box(0x893127,0,1.625,0,2*h.shaft,1.83,2*h.shaft);
-  // 低墙瓦底、瓦脊分别落在柱头下枋和上枋间。上层包过原来十字相叠的两块柱帽。
   function band(tone,half,from,to){
     p.box(tone,0,(from+to)/2,0,2*half,to-from,2*half);
   }
+  band(0x666b69,h.base,-.121,.587);
+  band(0x96988d,h.lip,.583,.711);
+  if(north){
+    // 北垣与两侧均为平顶。压顶沿柱帽退两层，补齐原转脊外缘的缺角。
+    band(0x893127,h.shaft,.71,2.864);
+    band(0x5c5d59,.613,2.864,2.976);
+    band(0x485052,h.cap,2.976,3.19);
+    band(0x596264,.505,3.19,3.30);
+    band(0x394143,.248,3.30,3.481);
+    return;
+  }
+  band(0x893127,h.shaft,.71,2.54);
+  // 低墙瓦底、瓦脊分别落在柱头下枋和上枋间。上层包过原来十字相叠的两块柱帽。
   band(0x734036,.591,2.53,2.614);
   band(0x93382b,.603,2.614,2.861);
   band(0x706b60,.626,2.861,2.919);
@@ -3933,6 +3941,8 @@ function buildTempleOuterGates(T,scene,trees,land){
     templeScreenWall(p,.14,len-inset+.02);
     p.pivot(endX,0,endZ);
     outerJointPost(p);
+    p.pivot(zhengTemple.x-side*outerJoint.offset,0,zhengTemple.north);
+    outerJointPost(p,true);
   }
   for(const {x,z,length,dx,dz} of westSegments){
     p.pivot(x,.105,z,Math.atan2(-dz,dx));
@@ -4131,6 +4141,7 @@ function qichunEntryHeight(x,z,ground,walker){
   if(x>=landing&&x<=landing+11.2&&Math.abs(z-templeStreet.z-eastBend(x))<=templeStreet.half)
     return streetLevel(x,z,ground);
   const rear=Math.abs(z-zhengTemple.north),offset=Math.abs(x-zhengTemple.x);
+  if(rear<=outerJoint.lip&&Math.abs(offset-outerJoint.offset)<=outerJoint.lip)return 3.47;
   if(x>=templeStreet.west&&x<=templeStreet.east&&Math.abs(z-templeStreet.z)<=templeStreet.half)
     return streetLevel(x,z,ground);
   if(offset<=templeStreet.stem&&z>=templeStreet.start&&z<=templeStreet.z-templeStreet.half)
