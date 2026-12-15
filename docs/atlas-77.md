@@ -1916,3 +1916,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49635176988)通过。启动入园，沿 X473.76 北出南回，查 tile、front、south，抽测屋脊、瓦坡、檐内外共十点的遮挡判定，返回首页。
 
+### 绮春园 · 正觉寺北门分排铺石接院内甬路
+
+乾隆三十八年建寺后至咸丰十年前。沿用[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)的北门位置，对照[前版 floor、out](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49635176988)。门枕间铺中条，北向下收至山脚，南面两排接后路，分石与脚高共用尺寸。材色、分排与高差按游园推拟。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49636444164)通过。启动入园，沿 X473.18 北出、X474.36 南回，门外至院内五处脚高依次为 .056、.079、.101、.087、.072，查 floor、pave、line，返回首页。
+
