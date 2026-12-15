@@ -64,31 +64,31 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(516.83,626.99);
-    await walk("d",523.01);
+    await place(525.78,622.81);
+    await walk("w",618.43);
     await page.keyboard.up("Shift");
-    await place(523.48,675.31);
-    await walk("a",517.85);
+    await place(525.78,657.79);
+    await walk("s",662.35);
     await page.keyboard.up("Shift");
-    console.log("PASS Windows Chrome: walk east beside the central gable and west past the southern plinth");
+    console.log("PASS Windows Chrome: traverse the east passage beside the north partition and the southern gate wall");
     for(const [name,...coords] of [
-      ["base",518.2,0.9,614,519.71,0.7,614.7],
-      ["side",518.18,1.87,627.33,522.08,1.79,628.56],
-      ["south",522.24,1.09,676.42,523.33,0.72,674.45],
-      ["turn",520.19,1.14,654.68,521.07,0.72,655.98],
-      ["jog",518.97,0.99,613.69,519.95,0.7,614.5],
-      ["line",522.05,1.1,624.85,523.74,0.68,628.62],
       ["junction",521.71,4.31,622.18,524.64,2.44,620.18],
       ["spine",525.66,3.55,609.16,524.64,2.51,608.42],
       ["north",520.26,2.67,605.72,524.55,2.52,608.42],
-      ["cross",517.05,1.34,624.67,515.92,1.04,620.18]
+      ["northcap",524.63,6.28,608.46,524.64,2.63,608.42],
+      ["northbase",525.81,1.28,607.23,524.62,0.5,608.42],
+      ["line",525.8,3.56,619.57,524.57,2.68,620.21],
+      ["gate",523.06,5.42,661.49,524.58,2.53,660.18],
+      ["foot",523.31,0.98,621.46,524.53,0.41,620.15],
+      ["tip",525.78,3.45,676.8,524.67,2.42,675.84],
+      ["door",517.15,2.2,664.05,517.1,1.42,660.2]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: walk east beside the central gable and west past the southern plinth, return to title");
+    console.log("PASS: traverse the east passage beside the north partition and the southern gate wall, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;

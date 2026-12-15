@@ -2777,7 +2777,7 @@ function templePairHeight(x,z,original){
 // 盛时平面图上三圣殿两腋横墙比殿心偏南，墙上小矩形试作门口。
 const sanCourt={z:643.02,door:18.25,half:1.5,start:sanHall.half*sanHall.scaleX,end:kingCourt.end};
 // 横墙通长，折墙按各层厚度抵到横墙北面。横墙压石在交点用整石，两旁错缝。
-function sanWallBase(p,start,end,join){
+function sanWallBase(p,start,end,join,j){
   function course(y,height,width,colors,pitch,center){
     const a=start+(join<0?width/2:0),b=end-(join>0?width/2:0);
     p.box(0x756f66,(a+b)/2,y,0,b-a,height-.012,width-.02);
@@ -2789,7 +2789,6 @@ function sanWallBase(p,start,end,join){
     }
     if(join)segment(a,b);
     else{
-      const j=sanReturn.offset;
       segment(a,j-center);segment(j-center,j+center);segment(j+center,b);
     }
   }
@@ -2797,10 +2796,10 @@ function sanWallBase(p,start,end,join){
   course(.437,.087,.697,[0xb7ad9b,0xbdb3a1],1.35,.63);
   p.box(0x9e3a2c,(start+end-join*.245)/2,1.53,0,end-start-Math.abs(join)*.245,2.13,.49);
 }
-// 丁字口两脊等高，斜交线在平面上各取 45°。横墙仅北坡开口，南坡不断。
-function sanWallJoint(T,root,p,start,end,join,north){
-  sanWallBase(p,start,end,join);
-  const j=join?(join>0?end:start):sanReturn.offset,vertices=[];
+// 丁字口两脊等高，斜交线在平面上各取 45°。只切开迎向支墙的一坡。
+function sanWallJoint(T,root,p,start,end,join,side,at=sanReturn.offset){
+  const j=join?(join>0?end:start):at,vertices=[];
+  sanWallBase(p,start,end,join,j);
   const level=d=>2.872-.434*d;
   function quad(a,b,c,d){vertices.push(...a,...b,...c,...a,...c,...d)}
   function slope(s,a,b,left,right){
@@ -2814,7 +2813,7 @@ function sanWallJoint(T,root,p,start,end,join,north){
   }
   const a=start+(join<0?.3375:0),b=end-(join>0?.3375:0);
   for(const s of [-1,1]){
-    const split=!join&&s===north;
+    const split=!join&&s===side;
     p.box(0x6b433a,(a+b)/2,2.545,s*.271,b-a,.122,.133);
     if(split){
       slope(s,start,j,start,j-.5);slope(s,j,end,j+.5,end);
@@ -3886,12 +3885,17 @@ function buildEastYard(T,scene,trees,land){
   p.pivot(east,0,0,-Math.PI/2);
   templeScreenWall(p,north,south,true);
   p.pivot(yardSpine,0,0,-Math.PI/2);
-  templeScreenWall(p,monkCourt.walls[0],675.84);
+  // 夹道内墙沿南北通长。局部正面向西，北院南界与横门墙从西侧接入。
+  const [first,second]=monkCourt.walls,mid=(second+annexDoor.z)/2;
+  templeScreenWall(p,first,first+1.56);
+  sanWallJoint(T,root,p,first+1.56,mid,0,1,second);
+  sanWallJoint(T,root,p,mid,675.84,0,1,annexDoor.z);
   for(const z of monkCourt.walls){
     p.pivot(monkCourt.walk,0,z);
     const h=monkCourt.half;
     templeScreenWall(p,west-monkCourt.walk,-h);
-    templeScreenWall(p,h,yardSpine-monkCourt.walk);
+    if(z===second)sanWallJoint(T,root,p,h,yardSpine-monkCourt.walk,1,0);
+    else templeScreenWall(p,h,yardSpine-monkCourt.walk);
     for(const s of [-1,1]){
       p.box(0x8b3425,s*(h+.17),1.37,0,.34,2.68,.69);
       p.box(0x746b61,s*(h+.17),.3,0,.41,.6,.78);
@@ -3899,7 +3903,7 @@ function buildEastYard(T,scene,trees,land){
   }
   p.pivot(annexDoor.x,0,annexDoor.z);
   templeScreenWall(p,west-annexDoor.x,-1.5);
-  templeScreenWall(p,1.5,yardSpine-annexDoor.x);
+  sanWallJoint(T,root,p,1.5,yardSpine-annexDoor.x,1,0);
   templeWallDoor(p);
   for(const row of monkRows)buildMonkRoom(T,root,p,row);
   p.finish();
