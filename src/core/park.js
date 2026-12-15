@@ -3005,8 +3005,11 @@ function roomWindow(p,x,z,bay){
     for(const edge of [-1,1]){
       p.box(red,u+edge*(leaf/2-.03),2.126,z+.095,.052,1.32,.056);
       p.box(red,u,2.126+edge*.62,z+.095,leaf-.105,.08,.056);
-      p.box(red,u+edge*(leaf-.112)/6,2.126,z+.092,.029,1.16,.038);
     }
+    // 保持窗心近方格。东跨院窄间的每扇少一道直棂。
+    const cols=leaf-.112<.725?2:3;
+    for(let j=1;j<cols;j++)
+      p.box(red,u+(j/cols-.5)*(leaf-.112),2.126,z+.092,.029,1.16,.038);
     for(const h of [-.29,0,.29])p.box(red,u,2.126+h,z+.094,leaf-.112,.032,.04);
   }
 }
@@ -3674,7 +3677,7 @@ function buildTempleBays(p,w,d,count,door,options){
         box(0x40362a,center+s*.087,1.53,face+.13,.074,.12,.052);
       }
     }else{
-      if(detail){roomWindow(p,center,face,bay);continue}
+      if(options){roomWindow(p,center,face,bay);continue}
       box(timber,center,2.15,face+.06,bay-.29,1.42,.11);
       box(0xddd1af,center,2.15,face+.122,bay-.42,1.25,.025);
       for(let j=-2;j<=2;j++)box(red,center+j*(bay-.41)/6,2.15,face+.146,.04,1.28,.038);
@@ -3825,7 +3828,7 @@ function monkFloor(x,z){
     if(u<=monkEntry.half+.019){
       const lip=u>=monkEntry.half-roomFrame.jamb-.019?monkEntry.foot:monkEntry.sill;
       if(dist<=lip-.42)return 3.32;
-    }else if(u>bay/2&&dist<=-.20)return 3.32;
+    }else if(u>bay/2&&post>=roomSill.margin&&dist<=roomSill.depth-.42)return 3.32;
     if(dist<=0)return .6;
     const t=roomStep;
     if(dist<t.count*t.tread&&u<=t.half)
