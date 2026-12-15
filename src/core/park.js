@@ -1437,8 +1437,34 @@ function templeWallHeight(x,z){
   if(Math.abs(x)>=.86&&Math.abs(x)<1.54&&z>=-1.1&&z<=.48)return 2.77;
   return null;
 }
+// 北配殿南山面至三圣殿横墙。图示房墙交界不清，暂不按格数增建附房。
+const sanReturn={offset:25.72,door:636.14};
+function sanReturnStart(){
+  const h=templePairs[0];
+  return h.z+9.58*h.length;
+}
+function buildSanReturns(T,scene){
+  const h=sanReturn,root=new T.Group(),p=courtBuilder(T,root);
+  root.name='正觉寺 · 北配殿南折墙';scene.add(root);
+  for(const s of [-1,1]){
+    p.pivot(zhengTemple.x+s*h.offset,0,h.door,-s*Math.PI/2);
+    templeWallDoor(p);
+    const u=s*(sanReturnStart()-h.door),v=s*(sanCourt.z-h.door);
+    templeScreenWall(p,Math.min(u,v),-1.5);
+    templeScreenWall(p,1.5,Math.max(u,v));
+  }
+  p.finish();
+}
+function sanReturnHeight(x,z){
+  const h=sanReturn,d=x-h.offset;
+  if(Math.abs(d)>1.11||z<sanReturnStart()||z>sanCourt.z)return null;
+  const door=templeWallHeight(z-h.door,-d);
+  if(door!==null)return door;
+  return Math.abs(z-h.door)>1.5&&Math.abs(d)<.34?2.72:null;
+}
 function qichunEntryHeight(x,z){
   const rear=Math.abs(z-zhengTemple.north),offset=Math.abs(x-zhengTemple.x);
+  const returns=sanReturnHeight(offset,z);if(returns!==null)return returns;
   if(offset>=sanCourt.start&&offset<=sanCourt.end&&Math.abs(z-sanCourt.z)<1.14){
     const d=offset-sanCourt.door;
     const door=templeWallHeight(d,z-sanCourt.z);
@@ -2362,6 +2388,7 @@ function re(j,W,me,le,xe){let Me=(me-6)*i/24,Se=Math.sin(Me),G=o(-.17,.15,Se),oe
       buildSanAnnex(Mr,s);
       buildSanRails(Mr,s);
       buildSanCourt(Mr,s);
+      buildSanReturns(Mr,s);
       buildWenshu(Mr,s);
       buildSummitHall(Mr,s);
       buildSummitWings(Mr,s,v[15].plantings);

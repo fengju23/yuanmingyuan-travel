@@ -1028,3 +1028,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49428831676)通过。启动入园，西北配殿中阶上行再退到院坪，核 flank、tile、south、north、court、far，返回首页。
 
+### 绮春园 · 三圣殿东西横墙与通往文殊亭院的两处门道
+
+乾隆三十八年建寺后至咸丰十年前。[园方平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)横墙约在图纵416，接近三圣殿台明南端，墙上两小矩形距轴各约80格。参[盛时图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=7)墙色，对照[前版 court](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49428831676)，在 Z643.02 由台明至两廊分院，距轴18.25试作侧门，留出廊道。门洞、灰瓦门罩、槛石与分段尺寸按图形和游戏通行推定。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49429401947)通过。启动入园，按键西门自南向北、东门自北向南分穿，查 court、map、west、east、joint、aisle，返回首页。
+
