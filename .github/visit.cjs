@@ -64,33 +64,31 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(479.34,626.86);
-    await walk("d",482.55);
-    await walk("s",630.03);
-    await walk("a",479.28);
+    await place(492.01,627.01);
+    await walk("s",630.12);
+    await walk("a",488.49);
     await page.keyboard.up("Shift");
-    await place(468.18,626.86);
-    await walk("a",464.97);
-    await walk("s",630.03);
-    await walk("d",468.24);
+    await place(455.51,633.98);
+    await walk("w",630.86);
+    await walk("d",459.12);
     await page.keyboard.up("Shift");
-    console.log("PASS Windows Chrome: round both north corners of the annex and ascend both side stairs");
+    console.log("PASS Windows Chrome: turn inward on both annex roads from the east and west walks");
     for(const [name,...coords] of [
-      ["return",478.85,3.41,624.24,477.24,0.18,626.92],
-      ["turn",465.6,3.57,624.36,464.81,0.12,627.4],
-      ["far",480.91,3.26,624.85,482.46,0.22,627.43],
-      ["bend",483.79,2.04,625.29,482.67,0.08,627.49],
-      ["foot",463.52,2.54,628.23,465.25,0.11,630.51],
-      ["stairs",485.63,2.83,629.11,480.33,0.62,630.34],
       ["corner",490.43,3.72,628.53,492.01,0.09,630.51],
-      ["side",457.59,3.14,632.05,455.5,0.1,630.51]
+      ["side",457.59,3.14,632.05,455.5,0.1,630.51],
+      ["north",493.52,3.72,613.69,492.06,0.1,615.43],
+      ["room",453.6,3.71,627.22,455.51,0.09,625.49],
+      ["elbow",499.72,3.23,606.84,501.2,0.08,608.32],
+      ["west",448.36,2.56,609.1,446.4,0.1,608.07],
+      ["joint",456.67,3.6,610.18,455.6,0.1,608.37],
+      ["gate",493.59,3.81,634.77,492.02,0.1,636.15]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: round both north corners of the annex and ascend both side stairs, return to title");
+    console.log("PASS: turn inward on both annex roads from the east and west walks, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;
