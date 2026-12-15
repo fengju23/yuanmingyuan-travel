@@ -1931,25 +1931,28 @@ function buildWestCouch(p){
   pivot();
 }
 // 沿明间原门位收合两侧柱缝。开门、低槛为通行设定，未见原门实测。
-const summitDoor={z:3.43,hinge:1.62,leaf:1.64,sill:.071};
-function summitPortal(p){
-  const g=summitDoor,z=g.z,y=summitHall.top,red=0x913628,dark=0x682821,metal=0xa67b41;
-  p.box(dark,0,y+g.sill/2,z,3.36,g.sill,.265);
-  p.box(dark,0,3.88,z,3.76,.15,.32);
-  p.box(0xd1bc93,0,4.19,z,3.36,.47,.095);
-  for(let i=-12;i<=12;i++)p.box(red,i*.14,4.19,z,i%6?.034:.078,.49,.155);
-  p.box(red,0,4.42,z,3.76,.084,.26);
+const summitDoor={z:3.43,hinge:1.62,leaf:1.64,sill:.071,head:4.45};
+const wingDoor={z:2.83,hinge:1.59,leaf:1.54,sill:.065,head:4.06};
+function summitPortal(p,g,y){
+  const z=g.z,red=0x913628,dark=0x682821,metal=0xa67b41;
+  const top=g.head-.57,width=g.hinge*2+.12,span=width+.4;
+  p.box(dark,0,y+g.sill/2,z,width,g.sill,.265);
+  p.box(dark,0,top,z,span,.15,.32);
+  p.box(0xd1bc93,0,top+.31,z,width,.47,.095);
+  for(let i=-12;i<=12;i++)p.box(red,i*width/24,top+.31,z,i%6?.034:.078,.49,.155);
+  p.box(red,0,top+.54,z,span,.084,.26);
   for(const s of [-1,1]){
     const x=s*g.hinge;
-    p.box(red,s*1.767,2.62,z,.213,3.58,.25);
-    p.bar(dark,.094,[x,y+.064,z],[x,3.82,z]);
-    for(const h of [1,3.72])p.box(dark,x,h,z,.25,.128,.356);
-    p.box(red,x,2.35,z-g.leaf/2,.136,2.88,g.leaf);
-    for(let i=0;i<=5;i++)p.box(dark,x,2.35,z-.063-i*.303,.147,2.84,.015);
-    for(const h of [1.11,2.25,3.59])p.box(dark,x,h,z-.82,.183,.124,1.59);
+    const bottom=y+g.sill+.009,height=top-.09-bottom,mid=bottom+height/2;
+    p.box(red,x+s*.147,(y+g.head-.04)/2,z,.213,g.head-.04-y,.25);
+    p.bar(dark,.094,[x,y+.064,z],[x,top-.06,z]);
+    for(const h of [y+.17,top-.16])p.box(dark,x,h,z,.25,.128,.356);
+    p.box(red,x,mid,z-g.leaf/2,.136,height,g.leaf);
+    for(let i=0;i<=5;i++)p.box(dark,x,mid,z-.063-i*(g.leaf-.125)/5,.147,height-.04,.015);
+    for(const h of [bottom+.2,mid-.1,top-.29])p.box(dark,x,h,z-g.leaf/2,.183,.124,g.leaf-.05);
     const face=x-s*.087;
-    p.box(metal,face,2.18,z-1.43,.034,.236,.158);
-    p.add('ring',metal,face-s*.032,2.09,z-1.43,.086,.097,.086,0,Math.PI/2);
+    p.box(metal,face,y+1.35,z-g.leaf+.21,.034,.236,.158);
+    p.add('ring',metal,face-s*.032,y+1.26,z-g.leaf+.21,.086,.097,.086,0,Math.PI/2);
   }
 }
 function buildSummitHall(T,scene){
@@ -1984,7 +1987,7 @@ function buildSummitHall(T,scene){
           templeLattice(p,side*(a+b)/2,z,b-a-.15,bottom,top,false);
         }
       }
-      if(bottom===h.top&&s===1)summitPortal(p);
+      if(bottom===h.top&&s===1)summitPortal(p,summitDoor,h.top);
       else templeLattice(p,0,z,3.72,bottom,top,false);
     }
     box(0x6d3027,0,4.73,s*3.68,26.2,.17,.27);
@@ -2063,7 +2066,7 @@ function buildSummitWings(T,scene,trees){
     box(stone,0,.61,0,h.half*2,.14,h.depth*2);
     buildRearSteps(T,root,box,h,wingSteps,stone);
     for(const dir of [-1,1]){
-      const z=dir*2.83;
+      const z=dir*wingDoor.z;
       box(red,dir*5.49,2.59,0,.22,3.82,5.83);
       box(jade,0,4.29,z,11.35,.37,.53);
       box(0x936f43,0,4.09,z,11.29,.055,.55);
@@ -2074,7 +2077,7 @@ function buildSummitWings(T,scene,trees){
       }
       for(const side of [-1,1])templeLattice(p,side*3.685,z,3.42,h.top,4.06,false);
       if(dir<0)templeLattice(p,0,z,3.55,h.top,4.06,false);
-      else for(const side of [-1,1])box(red,1.59*side,2.38,2.06,.14,3.4,1.54);
+      else summitPortal(p,wingDoor,h.top);
     }
     box(0x784a32,0,4.52,0,11.18,.13,6.5);
     templeGable(T,root,p,5.49,3.8,4.56,2.16);
@@ -2085,8 +2088,10 @@ function wingHeight(offset,z){
   const h=summitWings,x=Math.abs(offset-h.offset),d=z-h.z;
   if(x<h.half&&Math.abs(d)<h.depth){
     if(Math.abs(x-5.49)<.23&&Math.abs(d)<3.02)return 4.3;
-    if(x<5.62&&(Math.abs(d+2.83)<.23||x>1.36&&Math.abs(d-2.83)<.23))return 4.3;
-    if(d>1.29&&d<2.87&&Math.abs(x-1.59)<.17)return 4.08;
+    const g=wingDoor;
+    if(x<5.62&&(Math.abs(d+g.z)<.23||x>1.36&&Math.abs(d-g.z)<.23))return 4.3;
+    if(d>g.z-g.leaf&&d<g.z+.04&&Math.abs(x-g.hinge)<.17)return g.head;
+    if(x<g.hinge&&Math.abs(d-g.z)<.133)return h.top+g.sill;
     return h.top;
   }
   if(x<=wingSteps.half&&d>=h.depth&&z<wingToe)return summitStepHeight(h,wingSteps,x,d-h.depth);

@@ -1526,3 +1526,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49510022516)通过。启动入园，沿 X492.94 进东殿至 Z599.95，沿 X453 踩西殿西垂带至台上 Z602.09，两段均由 0.072 升至 0.68 后退回横路，核 steps、edge、west、main，返回首页。
 
+### 绮春园 · 正觉寺顺山殿明间门框、横披与低槛
+
+乾隆三十八年建寺后至咸丰十年前。[园方记述](https://www.yuanmingyuanpark.cn/ymyyj/yj005/201012/t20101223_229313.html)及[盛时图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=7)支持后楼左右三间顺山殿。对照[前版 door、inside](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49510022516)，将原两块直板收至框内，加门轴、背带、环和横披，低槛纳入行走高度。主楼与两翼按各自檐枋高度分算。清代原门样式缺证，常开和低槛按游园通行设置。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49510990578)通过。启动入园，沿 X494.04、453.48 分别进东、西顺山殿至 Z599.27，再沿 X474.80 进最上楼至 Z601.65，均退回横路，核 door、west、leaf、round、main，返回首页。
+
