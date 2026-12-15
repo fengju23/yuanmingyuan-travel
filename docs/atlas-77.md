@@ -1418,3 +1418,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49488831599)通过。启动入园，从Z622.60持续向北冲刺，到桌前仍按住前进，停于Z617.37、高0.38，后退下阶至Z622.14、高0.072，核 table、legs、tray、entry，返回首页。
 
+### 绮春园 · 正觉寺文殊亭侧面四窗与横披槛墙
+
+乾隆三十八年建寺后至咸丰十年前。对照[整修前](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=9)、[整修前后](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=10)、[今貌](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=11)与[前版 side](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49488831599)，上部依照片分三格横披，下部参照整修后侧照改四扇菱窗与浅灰错缝槛墙。背面沿用侧窗，七面一致性、菱格密度和墙色为推定，未沿用旧照后期封砌。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49489836509)通过。启动入园，[首测 inner](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49489466907)见框缝透景，补压条后沿X478.99从Z619.65北行至611.58，再回到617.91。核 side、angle、inner、east、back，返回首页。
+
