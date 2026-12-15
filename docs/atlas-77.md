@@ -2048,3 +2048,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49664419613)通过。启动入园，自抱厦沿 X477.25 向南抵次间下槛后退回，另沿 X473.76 穿明间入殿，查 inner、walk、base，返回首页。
 
+### 绮春园 · 正觉寺三圣殿明间门扇避让方础，转轴接门枕
+
+乾隆三十八年建寺后至咸丰十年前。据[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)正殿与后抱厦位置，对照[前版 door、base](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49664419613)。南北两处明间门扇从柱础内侧退开，转轴下接门枕，上抵门楣下的承木。按两轴净距的一半试定扇宽，同步调整通行范围。板门、横带和内开方向推拟，敞门为游园设置。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49665584145)通过。启动入园，从南沿 X474.60 北行至 Z641.98，再从抱厦沿 X472.94 南行至 Z636.51，两次脚高均为 1.12，查 base、pivot、hall、door，返回首页。
+
