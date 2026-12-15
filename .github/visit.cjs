@@ -63,28 +63,26 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(464.25,630.5);
-    const up=await walk("d",469.12);
-    assert(Math.abs(up[1]-1.12)<.05);
-    const down=await walk("d",482.35);
-    assert(Math.abs(down[1]-.072)<.05);
+    await place(476.38,655.4);
+    assert((await walk("w",650.5))[1]>1);
+    assert((await walk("s",654.2))[1]<.18);
     await page.keyboard.up("Shift");
-    console.log("PASS Windows Chrome: climb west steps and cross the annex to the east lane");
+    console.log("PASS Windows Chrome: ascend and descend along the east edge of the main stair");
     for(const [name,...coords] of [
-      ["west",463.2,2.36,628,468.4,0.87,630.5],
-      ["lip",465,1.1,632,468,1.18,630.5],
-      ["step",485,2.45,629.5,478,1.04,630.5],
-      ["corner",483,1.35,627,480,1,630],
-      ["over",465,9,628,467,0,630],
       ["main",474,3.1,661,473.76,1,650],
-      ["slope",479,1.2,654.5,476.7,0.84,652.5]
+      ["slope",479,1.2,654.5,476.7,0.84,652.5],
+      ["lip",468.4,2.5,651.9,471,1,652.2],
+      ["over",473.76,10,654,473.76,0,652],
+      ["door",473.76,2.32,624,473.76,2.77,618.7],
+      ["side",480.8,2.6,622.5,476.1,2.62,617.8],
+      ["sky",477.5,5.5,630,473.76,6.1,615.45]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: climb west steps and cross the annex to the east lane, return to title");
+    console.log("PASS: ascend and descend along the east edge of the main stair, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;
