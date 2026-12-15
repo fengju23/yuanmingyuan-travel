@@ -1988,3 +1988,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49649911637)通过。启动入园，沿 Z626.86 向东从 X467.14 走至 X480.66，起止脚高均为 0.072，查 base、rear、west，返回首页。
 
+### 绮春园 · 正觉寺三圣殿与抱厦按两顶翘角遮挡飘落
+
+乾隆三十八年建寺后至咸丰十年前。据[园方论文盛时图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=7)两顶关系，对照[前版 door、top](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49649911637)。正殿按横向缩放还原瓦面坐标，抱厦按自身脊高计算，两瓦坡交叠处取并集。翘角沿用游戏拟合，遮挡按连续曲面近似。首次误把 Z631.24 高 7.14 设作瓦下，保留该点并加测高 7.02。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49651648183)通过。启动入园，沿 X473.76 自抱厦入殿至 Z638.51，再北返至 Z630.54，查 roof、joins 及 17 点遮挡断言（日志末句误写 16，以 Entry probes 为准），返回首页。
+

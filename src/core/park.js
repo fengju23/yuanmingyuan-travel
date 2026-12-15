@@ -1230,11 +1230,25 @@ function buildSanHall(T,scene,units){
   const p=courtBuilder(T,root),{box,bar,finish}=p;
   const red=0x9a392b,stone=0xcac1b1,green=0x27544f;
   const t=sanTerrace;
-  for(const [w,d,z] of [[2*h.half,2*h.depth,0],[2*t.half,t.depth,h.depth+t.depth/2]]){
-    box(0x958d81,0,.51,z,w-.15,.99,d-.08);
-    box(stone,0,1.03,z,w,.18,d);
+  box(0x958d81,0,.51,0,2*h.half-.15,.99,2*h.depth-.08);
+  box(stone,0,1.03,0,2*h.half,.18,2*h.depth);
+  const midZ=h.depth+t.depth/2,lip=h.top-.18;
+  // 月台台身向北抵殿座，正阶口向南贴首级。两边石缝随栏板分段。
+  box(0x958d81,0,lip/2,midZ-.04,2*t.half-.15,lip,t.depth);
+  box(0x958d81,0,lip/2,sanLip-.02,2*(t.clear+sanStrip-.016),lip,.04);
+  box(stone,0,lip+.09,midZ-.18,2*t.half,.18,t.depth-.36);
+  const edge=t.clear+sanStrip,pitch=(t.half-edge)/3;
+  box(stone,0,lip+.09,sanLip-.18,2*edge,.18,.36);
+  for(const s of [-1,1]){
+    for(let i=0;i<3;i++){
+      const u=s*(edge+(i+.5)*pitch);
+      box(stone,u,lip+.09,sanLip-.18,pitch-.009,.18,.36);
+      box(0xa49b8e,u,.117,sanLip-.031,pitch-.012,.214,.036);
+    }
+    const x=s*t.railX/h.scaleX,rise=sanCheekHeight(0)-h.top;
+    box(0xd7cebd,x,h.top+rise/2,sanLip-.15,sanStrip,rise,.30);
+    sanCheek(T,root,x,sanLip,-Math.PI/2,sanStrip);
   }
-  for(const s of [-1,1])sanCheek(T,root,s*t.railX/h.scaleX,sanLip,-Math.PI/2,sanStrip);
   for(let j=0;j<t.count;j++){
     const top=h.top-.15*j,z=sanLip+t.step*(j+.5);
     box(0xaca394,0,(top-.064)/2,z,2*t.clear,top-.064,t.step);
@@ -2550,7 +2564,7 @@ function layoutSanRails(){
   const end=a.back+.15,wing=a.half-a.strip/2;
   const run=(x,z,u,v,n,stairEnd=-1)=>sanRails.push({x,z,u,v,n,stairEnd});
   for(const s of [-1,1]){
-    run(sanTerrace.railX*s,lip,terrace*s,lip,3);
+    run(sanTerrace.railX*s,lip,terrace*s,lip,3,0);
     run(terrace*s,lip,terrace*s,front,Math.ceil(sanTerrace.depth/2.2));
     run(terrace*s,front,edge*s,front,2);
     run(edge*s,front,edge*s,back,8);
