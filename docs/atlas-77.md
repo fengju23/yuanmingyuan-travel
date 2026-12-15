@@ -1214,3 +1214,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49460347800)通过。启动入园，从(528.33,704)按键北穿横门，Z690.48附近西转至X516.99，再北行至院内Z683.94，核 east、door、turn、wall、wing，返回首页。
 
+### 绮春园 · 正觉寺横门以东收墙至水湾，岸路留口
+
+乾隆三十八年建寺后至咸丰十年前。[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)东南双格北边的线伸向水口，跨水白带与南侧石路红桥画法不同。对比[前版 bank](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49460347800)，暂以短墙收至X542.03，移松让出土路。墙线解释、柱脚、断口均属推定，留口服务游戏通行，未另架桥或填水。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49461081118)通过。启动入园，从石路沿X536.85自Z711按键北行穿过墙口至Z691.48，核 east、road、outside、land，ridge 被树冠遮挡，返回首页。
+
