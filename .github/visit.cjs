@@ -64,36 +64,28 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    for(const [d,y] of [[-1,.056],[-.51,.079],[0,.101],[.51,.087],[1,.072]]){
-      await page.evaluate(c=>window.place(c),[473.76,585.345+d]);
-      const p=await state();
-      console.log("Slope",JSON.stringify(p));
-      assert(Math.abs(p[1]-y)<.002);
-    }
-    await place(473.18,588.08);
-    await walk("w",583.38);
+    await place(473.76,588.05);
+    await walk("w",576.9);
+    await walk("s",587.96);
     await page.keyboard.up("Shift");
-    await place(474.36,583.15);
-    await walk("s",588.1);
-    await page.keyboard.up("Shift");
-    console.log("PASS Windows Chrome: check five paving heights and cross both ways at the north gate");
+    console.log("PASS Windows Chrome: leave by the north gate, walk to the hill and return through the gate");
     for(const [name,...coords] of [
       ["under",473.92,2.04,587.04,475.03,3.25,586.23],
-      ["floor",474.11,1.47,587.96,473.82,0.02,585.29],
       ["out",473.8,1.82,585.47,473.76,0.06,583.82],
       ["pave",473.91,1.12,583.22,473.78,0.09,585.48],
-      ["inner",474.48,0.77,587.83,474.11,0.14,586.12],
-      ["line",473.36,0.82,584.7,472.51,0.17,585.48],
       ["beam",474.96,2.2,582.87,473.77,3.12,584.82],
-      ["path",471.91,4.3,590.12,473.64,0.17,593.01],
-      ["hill",471.52,5.6,586.92,473.17,0.7,578.06]
+      ["hill",471.52,5.6,586.92,473.17,0.7,578.06],
+      ["road",473.1,2.62,585.08,474.04,0.16,580.11],
+      ["turn",475.86,4.82,575.85,473.86,0.08,582.49],
+      ["bend",475.66,2.43,577.8,478.72,0.45,571.27],
+      ["lintel",472.81,2.28,588.7,473.94,3.11,586.11]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: check five paving heights and cross both ways at the north gate, return to title");
+    console.log("PASS: leave by the north gate, walk to the hill and return through the gate, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;

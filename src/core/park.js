@@ -64,6 +64,12 @@ function templePassX(z){
   const t=Math.max(0,Math.min(1,(581-z)/20));
   return zhengTemple.x+(484-zhengTemple.x)*t*t*(3-2*t);
 }
+// 北门石边给草叶留空。仅接到原有山口，不向北池延长。
+function onTemplePass(x,z){
+  if(z<574||z>rearPath.start+.32||Math.abs(x-zhengTemple.x)>5.5)return false;
+  if(z>=zhengTemple.north-rearSill.depth-.32)return Math.abs(x-zhengTemple.x)<rearSill.half+.32;
+  return Math.abs(x-templePassX(z))<1.38+.11*Math.sin(2*z);
+}
 function raiseTempleHill(x,z,y){
   const b=templeHill;
   if(x<=b.west||x>=b.east||z<=b.north||z>=b.south||y<0)return y;
@@ -5007,6 +5013,16 @@ function re(j,W,me,le,xe){let Me=(me-6)*i/24,Se=Math.sin(Me),G=o(-.17,.15,Se),oe
     float band=smoothstep(533.,537.,groundP.x)*(1.-smoothstep(543.,546.,groundP.x));
     vec3 mineral=mix(vec3(.136,.126,.105),vec3(.45,.43,.37),ore.g);
     diffuseColor.rgb=mix(diffuseColor.rgb,mineral*(.56+.44*smoothstep(.01,.13,seam)),slope*band);
+  }
+  // 北门外土色顺 templePassX 收进现有山口，坡、水岸不变。
+  if(groundP.y>573.&&groundP.y<584.2&&groundP.x>470.&&groundP.x<481.){
+    float z=groundP.y;
+    float mid=mix(484.,473.76,smoothstep(561.,581.,z));
+    vec3 dust=texture2D(terrainFibres,groundP*.46).rgb;
+    float edge=abs(groundP.x-mid)+.43*(dust.r-.5)-.11*sin(2.*z);
+    float worn=smoothstep(573.,579.,z)*(1.-smoothstep(583.97,584.19,z));
+    vec3 earth=mix(vec3(.35,.284,.169),vec3(.54,.449,.287),dust.g);
+    diffuseColor.rgb=mix(diffuseColor.rgb,earth,worn*(1.-smoothstep(.79,1.79,edge)));
   }
   // 正觉寺西墙外的空带。两条原斜路转入山脚，南接横路，均为游园接线。
   if(groundP.x>425.&&groundP.x<434.5&&groundP.y>605.&&groundP.y<672.){
