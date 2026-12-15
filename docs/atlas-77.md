@@ -1196,3 +1196,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49455200468)通过。启动入园，原起点 X419.4、Z694 按键北行复测至台明 Z685.93、高0.68，核 house、front，corner 受树冠遮挡，返回首页。
 
+### 绮春园 · 正觉寺西南斜墙与横门接寺角
+
+乾隆三十八年建寺后至咸丰十年前。[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)西南角(558,817)斜出至横矩形(477,863)，参[盛时图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=7)短墙小门。对照[前版 south](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49455200468)，试设门心(416.62,699.78)，斜接寺角，区别于山门两角门。门式、墙高、开放玩法为推定。[初测](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49455810126)见枝干穿墙，移松榆后[复测](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49456405908)启动失败，已消除与山门八字墙的函数重名。局部树冠仍遮墙。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49457079189)通过。启动入园，沿 X416.62 从 Z712 按键穿门至 Z689.21，核 wall、door、inside 及 entry 中原山门与角门，返回首页。
+

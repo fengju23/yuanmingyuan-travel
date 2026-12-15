@@ -1887,11 +1887,23 @@ function buildWestHut(T,scene,trees,land){
 const templeWings=[
   {x:416.62,z:699.78,base:.105,side:1,endX:434.91,endZ:689.295},
 ];
+// 盛时平面图西南横门外先急折，再顺石路向西南；图框以外不延伸。
+const westReturns=[[413.04,699.78],[410.4,703.05],[405.3,706.17],[392.2,710.6]];
+function templeWallPier(p,x){
+  p.box(0x90382b,x,1.4,0,.73,2.85,.73);
+  p.box(0x79766d,x,.17,0,.82,.68,.82);
+  p.box(0x46484b,x,2.88,0,.89,.19,.89);
+}
+function nearTempleWall(x,z,a,b,u,v){
+  const dx=u-a,dz=v-b,t=Math.max(0,Math.min(1,((x-a)*dx+(z-b)*dz)/(dx*dx+dz*dz)));
+  return Math.hypot(x-a-t*dx,z-b-t*dz)<.39;
+}
 function buildTempleOuterGates(T,scene,trees,land){
   // 留出门扇、墙帽和石路；沿用原树的种类、大小和朝向。
   for(const [group,x,z,toX,toZ] of [
     [trees.pine,413.6,699.36,407.4,698.5],[trees.pine,419.24,703.12,426.8,704.2],
-    [trees.elm,421.12,702.18,432.1,699.7]
+    [trees.elm,421.12,702.18,432.1,699.7],
+    [trees.elm,406.08,707.82,402,701],[trees.pine,411.72,707.82,395,703]
   ]){
     const tree=group.find(t=>Math.abs(t[0]-x)<.1&&Math.abs(-t[1]-z)<.1);
     if(tree){tree[0]=toX;tree[1]=-toZ;tree[2]=land(toX,toZ)-.16}
@@ -1904,19 +1916,26 @@ function buildTempleOuterGates(T,scene,trees,land){
     templeScreenWall(p,1.5,3.66);
     templeWallDoor(p);
     // 墙脚埋到原坡下，斜接处用柱收头。
-    for(const s of [-1,1]){
-      p.box(0x90382b,s*3.58,1.4,0,.73,2.85,.73);
-      p.box(0x79766d,s*3.58,.17,0,.82,.68,.82);
-      p.box(0x46484b,s*3.58,2.88,0,.89,.19,.89);
-    }
+    for(const s of [-1,1])templeWallPier(p,s*3.58);
     const start=x+side*3.58,dx=endX-start,dz=endZ-z,len=Math.hypot(dx,dz);
     p.pivot(start,0,z,Math.atan2(-dz,dx));
     templeScreenWall(p,0,len);
   }
+  for(let i=1;i<westReturns.length;i++){
+    const [x,z]=westReturns[i-1],[u,v]=westReturns[i];
+    const len=Math.hypot(u-x,v-z);
+    p.pivot(x,.105,z,Math.atan2(z-v,u-x));
+    templeScreenWall(p,0,len);
+    templeWallPier(p,len);
+  }
   p.finish();
 }
 function templeWingHeight(x,z){
-  if(z<688||z>701)return null;
+  if(z<688||z>711.2)return null;
+  if(x<414&&z>699)for(let i=1;i<westReturns.length;i++){
+    if(nearTempleWall(x,z,...westReturns[i-1],...westReturns[i]))return 2.975;
+  }
+  if(z>701)return null;
   for(const g of templeWings){
     const u=x-g.x,v=z-g.z;
     if(Math.abs(u)<=4&&Math.abs(v)<=1.1){
@@ -1924,9 +1943,7 @@ function templeWingHeight(x,z){
       if(door!==null)return g.base+door;
       if(Math.abs(u)>=1.5&&Math.abs(v)<.41)return g.base+2.87;
     }
-    const start=g.x+g.side*3.58,dx=g.endX-start,dz=g.endZ-g.z;
-    const t=Math.max(0,Math.min(1,((x-start)*dx+v*dz)/(dx*dx+dz*dz)));
-    if(Math.hypot(x-start-t*dx,v-t*dz)<.36)return 2.87;
+    if(nearTempleWall(x,z,g.x+g.side*3.58,g.z,g.endX,g.endZ))return 2.87;
   }
   return null;
 }
