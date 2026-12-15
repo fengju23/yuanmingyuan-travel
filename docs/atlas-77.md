@@ -1682,3 +1682,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49555994486)通过。启动入园，东门偏东沿 X492.65 北行至 Z639.05，西门沿 X455.51 南行至 Z646.64，查 slab、back、leaves、peak，返回首页。
 
+### 绮春园 · 正觉寺三圣殿横墙石脚通长，折墙分层收口
+
+乾隆三十八年建寺后至咸丰十年前。据[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)约纵416的横墙及北侧折线，对照[前版 turn、west](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49555994486)。两侧交点保留通长横墙，折墙朱墙、压石、下碱各按横墙对应层外沿退收，横墙石脚与压石错缝。保留原门位与游廊，石料尺寸和接法依游戏推拟。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49557661939)通过。启动入园，沿 Z636.14 出东折墙门，转南至 X503.40、Z642.03，查 east、inside、west、low，返回首页。
+

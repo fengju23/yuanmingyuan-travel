@@ -2792,14 +2792,50 @@ function sanWallBase(p,start,end,join){
   course(.437,.087,.697,[0xb7ad9b,0xbdb3a1],1.35,.63);
   p.box(0x9e3a2c,(start+end-join*.245)/2,1.53,0,end-start-Math.abs(join)*.245,2.13,.49);
 }
-function templeScreenWall(p,start,end,greyCap=false,join=null){
-  const x=(start+end)/2,w=end-start;
-  if(join!==null)sanWallBase(p,start,end,join);
-  else{
-    p.box(0x8e8378,x,.21,0,w,.43,.65);
-    p.box(0xb7ad9b,x,.437,0,w,.087,.697);
-    p.box(0x9e3a2c,x,1.53,0,w,2.13,.49);
+// 丁字口两脊等高，斜交线在平面上各取 45°。横墙仅北坡开口，南坡不断。
+function sanWallJoint(T,root,p,start,end,join,north){
+  sanWallBase(p,start,end,join);
+  const j=join?(join>0?end:start):sanReturn.offset,vertices=[];
+  const level=d=>2.872-.434*d;
+  function quad(a,b,c,d){vertices.push(...a,...b,...c,...a,...c,...d)}
+  function slope(s,a,b,left,right){
+    const A=[a,level(0),0],B=[b,level(0),0];
+    const C=[right,level(.5),s*.5],D=[left,level(.5),s*.5];
+    const down=([x,y,z])=>[x,y-.134,z];
+    quad(A,B,C,D);quad(down(D),down(C),down(B),down(A));
+    quad(D,C,down(C),down(D));
+    if(a===left&&a===start)quad(A,D,down(D),down(A));
+    if(b===right&&b===end)quad(B,C,down(C),down(B));
   }
+  const a=start+(join<0?.3375:0),b=end-(join>0?.3375:0);
+  for(const s of [-1,1]){
+    const split=!join&&s===north;
+    p.box(0x6b433a,(a+b)/2,2.545,s*.271,b-a,.122,.133);
+    if(split){
+      slope(s,start,j,start,j-.5);slope(s,j,end,j+.5,end);
+      for(const f of [-1,1])
+        p.bar(0x4d5356,.036,[j,level(0),0],[j+f*.5,level(.5),s*.5]);
+    }else slope(s,start,end,start+(join<0?.5:0),end-(join>0?.5:0));
+    const n=Math.ceil((end-start)/.225);
+    for(let i=0;i<n;i++){
+      const u=start+(i+.5)*(end-start)/n;
+      const run=join||split?Math.min(.5,Math.abs(u-j)-.046):.5;
+      if(run>.095)p.bar(0x596066,.046,[u,2.878,0],[u,level(run)+.006,s*run]);
+    }
+  }
+  const l=start+(join<0?.095:0),r=end-(join>0?.095:0);
+  p.box(0x424548,(l+r)/2,2.874,0,r-l,.13,.19);
+  const g=new T.BufferGeometry();
+  g.setAttribute('position',new T.Float32BufferAttribute(vertices,3));
+  g.applyMatrix4(p.group.matrix);g.computeVertexNormals();
+  const roof=new T.Mesh(g,new T.MeshStandardMaterial({color:0x42494c,side:T.DoubleSide}));
+  roof.castShadow=roof.receiveShadow=true;root.add(roof);
+}
+function templeScreenWall(p,start,end,greyCap=false){
+  const x=(start+end)/2,w=end-start;
+  p.box(0x8e8378,x,.21,0,w,.43,.65);
+  p.box(0xb7ad9b,x,.437,0,w,.087,.697);
+  p.box(0x9e3a2c,x,1.53,0,w,2.13,.49);
   // 东墙残段记一层拨檐砖、青灰抹顶。只试用于跨院最外侧，内隔墙仍用瓦。
   if(greyCap){
     const count=Math.ceil(w/.49),step=w/count;
@@ -2856,7 +2892,7 @@ function buildSanCourt(T,scene){
   for(const s of [-1,1]){
     p.pivot(0,0,0,s===1?0:Math.PI);
     templeScreenWall(p,h.start,h.door-h.half);
-    templeScreenWall(p,h.door+h.half,h.end,false,0);
+    sanWallJoint(T,root,p,h.door+h.half,h.end,0,-s);
     p.pivot(s*h.door,0,0);
     templeWallDoor(p,{T,root});
   }
@@ -2993,8 +3029,8 @@ function buildSanReturns(T,scene){
     p.pivot(zhengTemple.x+s*h.offset,0,h.door,-s*Math.PI/2);
     templeWallDoor(p,{T,root});
     const u=s*(end-.065-h.door),v=s*(sanCourt.z-h.door);
-    templeScreenWall(p,Math.min(u,v),-1.5,false,s<0?-1:null);
-    templeScreenWall(p,1.5,Math.max(u,v),false,s>0?1:null);
+    templeScreenWall(p,Math.min(u,-1.5*s),Math.max(u,-1.5*s));
+    sanWallJoint(T,root,p,Math.min(v,1.5*s),Math.max(v,1.5*s),s,0);
   }
   p.finish();
 }

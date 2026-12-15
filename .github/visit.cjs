@@ -63,27 +63,27 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(496.32,636.14);
-    await walk("d",502.57);
-    await walk("s",641.53);
+    await place(492.01,645.6);
+    await walk("w",640.58);
+    await walk("d",498.1);
     await page.keyboard.up("Shift");
-    console.log("PASS Windows Chrome: walk through east return gate and south to the stone joint");
+    console.log("PASS Windows Chrome: turn east inside the cross wall gate and approach the tiled junction");
     for(const [name,...coords] of [
-      ["east",502.5,1.13,640.8,499.52,0.46,642.95],
-      ["inside",496.2,0.93,640.6,499.32,0.35,642.81],
-      ["west",451.23,1.28,640.7,448,0.51,642.79],
-      ["low",445.93,0.65,640.97,448.06,0.3,642.95],
       ["turn",495.2,2.92,640.14,499.47,2.61,643.02],
       ["top",499.27,5,642.26,499.48,2.74,643.04],
       ["tile",447.21,3.53,641.76,448.04,2.72,643],
-      ["court",490,9.25,635.1,496,1.66,642.6]
+      ["court",490,9.25,635.1,496,1.66,642.6],
+      ["north",499.7,3.48,640.91,499.48,2.69,643.01],
+      ["south",498.14,3.31,645.46,499.24,2.69,643.03],
+      ["edge",450.12,2.41,641.76,448.19,2.68,642.68],
+      ["westdoor",455.31,2.5,644.98,455.44,3.06,643.12]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: walk through east return gate and south to the stone joint, return to title");
+    console.log("PASS: turn east inside the cross wall gate and approach the tiled junction, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;
