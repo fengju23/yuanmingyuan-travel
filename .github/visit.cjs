@@ -63,29 +63,28 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(501.22,592.6);
-    await walk("s",605);
+    await place(451.76,618);
+    await walk("s",632);
     await page.keyboard.up("Shift");
-    await place(446.30,605);
-    await walk("w",593.6);
+    await place(495.76,632);
+    await walk("w",618);
     await page.keyboard.up("Shift");
-    console.log("PASS Windows Chrome: corner roof seams and rear lanes");
+    console.log("PASS Windows Chrome: west and east side room fronts");
     for(const [name,...coords] of [
-      ["back",472,90,615,473,0,601],
-      ["east",497,12,609,502,3,600],
-      ["west",446.3,2,604,446.3,2,597],
-      ["outer",509,8,590,501,3,599],
-      ["inside",501.2,2,594,501,2,602],
-      ["side",449,17,615,446,0,607],
-      ["seam",504,6.6,608,503,4.3,603],
-      ["valley",445,10,608,444,4,600]
+      ["top",473,86,634,473,0,621],
+      ["west",457,4,625,445,2,625.5],
+      ["east",490,3,625,502,2,625],
+      ["joint",453,9,631,446,2,622],
+      ["lane",495,2,632,497,2,618],
+      ["bend",509,12,632,499,1,625],
+      ["end",450,4.6,638,447,2,628]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: corner roof seams and rear lanes, return to title");
+    console.log("PASS: west and east side room fronts, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;
