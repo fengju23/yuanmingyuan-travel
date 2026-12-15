@@ -63,28 +63,32 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(484,605.05);
-    await walk("d",497.2);
+    await place(492.94,605.3);
+    assert((await walk("w",600.65))[1]>.6);
+    await walk("s",604.15);
     await page.keyboard.up("Shift");
-    console.log("PASS Windows Chrome: cross east wing approach below the gable");
+    await place(453,604.72);
+    assert((await walk("w",602.44))[1]>.53);
+    await walk("s",604.02);
+    await page.keyboard.up("Shift");
+    console.log("PASS Windows Chrome: climb east threshold and return, walk over west edge stone and back");
     for(const [name,...coords] of [
-      ["east",502.17,6.75,602.71,497.99,4.74,598.72],
-      ["west",445.21,6.37,600.06,449.04,5.26,598.72],
-      ["near",501.49,5.9,598.53,498.4,5.28,598.68],
-      ["wing",490,7.8,609,486.5,4.6,601],
-      ["gable",492.58,9.1,603.63,486.7,9.1,599.5],
       ["steps",492.94,2.05,605.88,492.94,0.66,602.45],
       ["south",492.94,3.1,610.55,492.94,2.7,601],
       ["map",492.94,15,605,492.94,0,601],
-      ["north",495,7.8,605.46,501.22,5.7,609.5],
-      ["pair",452,8,605,446.3,5.8,609.1]
+      ["edge",495.78,1.35,604.06,494.35,0.38,602.87],
+      ["west",451.26,1.85,604.44,454.58,0.55,602.92],
+      ["door",492.94,2.22,604.4,492.94,2.29,601.12],
+      ["inside",494.25,1.91,598.52,492.94,2.16,601.48],
+      ["roof",493.12,3.41,603.6,492.8,4.45,601.75],
+      ["main",477,1.73,607.1,474,0.7,605.3]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: cross east wing approach below the gable, return to title");
+    console.log("PASS: climb east threshold and return, walk over west edge stone and back, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;

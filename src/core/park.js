@@ -1718,9 +1718,11 @@ function summitEaves(p){
 }
 const summitSteps={half:2.11,tread:.344,count:5,strip:.28};
 const summitToe=summitHall.z+summitHall.depth+summitSteps.tread*summitSteps.count;
-function summitEdgeHeight(run){
-  const t=summitSteps;
-  return summitHall.top+.035-.15*(t.count-1)*run/(t.tread*t.count);
+function summitEdgeHeight(h,t,run){
+  return h.top+.035-.15*(t.count-1)*run/(t.tread*t.count);
+}
+function summitStepHeight(h,t,x,run){
+  return x<t.half-t.strip?h.top-.15*Math.floor(run/t.tread):summitEdgeHeight(h,t,run);
 }
 // 《成府村志》稿转录提到东西楼梯。试占两尽间，南起北落，未据此确定原级数。
 const summitFlight={axis:11.26,half:1.09,end:1.84,count:18,floor:4.825};
@@ -1957,17 +1959,7 @@ function buildSummitHall(T,scene){
   const stone=0xbfb7a6,red=0x95372a,jade=0x275950;
   box(0x978f81,0,.37,0,26.47,.71,9.03);
   box(stone,0,.75,0,2*h.half,.16,2*h.depth);
-  // 垂带中心对明间两柱，外边与横路接缝齐平。
-  const t=summitSteps,clear=t.half-t.strip,run=t.tread*t.count;
-  for(const s of [-1,1])stairCheek(T,root,s*(clear+t.strip/2),h.depth,-Math.PI/2,
-    t.strip,run,summitEdgeHeight(0),summitEdgeHeight(run));
-  for(let j=0;j<t.count;j++){
-    const top=h.top-.15*j,z=h.depth+t.tread*(j+.5);
-    box(0xa49c8f,0,(top-.075)/2,z,2*clear,top-.075,t.tread);
-    const mid=j%2?.79:.57;
-    box(0xcec5b5,0,top-.0375,z,2*mid-.008,.075,t.tread-.006);
-    for(const s of [-1,1])box(stone,s*(mid+clear)/2,top-.0375,z,clear-mid-.008,.075,t.tread-.006);
-  }
+  buildRearSteps(T,root,box,h,summitSteps,stone);
   buildSummitStairs(p);
   buildSummitLotus(p);
   buildUpperLotus(p);
@@ -2037,11 +2029,26 @@ function summitHeight(dx,z,walker){
     return h.top;
   }
   if(x<summitSteps.half&&d>=h.depth&&z<summitToe)
-    return x<summitSteps.half-summitSteps.strip?h.top-.15*Math.floor((d-h.depth)/summitSteps.tread):summitEdgeHeight(d-h.depth);
+    return summitStepHeight(h,summitSteps,x,d-h.depth);
   return null;
 }
 // 顺山殿同最上楼后缘相齐，南檐稍退，东西各三间。
 const summitWings={offset:19.18,z:598.68,half:5.86,depth:3.55,top:.68};
+const wingSteps={half:1.725,tread:.34,count:4,strip:.29};
+const wingToe=summitWings.z+summitWings.depth+wingSteps.tread*wingSteps.count;
+// 中楼与两翼按各自的台高和阶宽落脚，垂带外缘正接横路。
+function buildRearSteps(T,root,box,h,t,stone){
+  const clear=t.half-t.strip,run=t.tread*t.count;
+  for(const s of [-1,1])stairCheek(T,root,s*(clear+t.strip/2),h.depth,-Math.PI/2,
+    t.strip,run,summitEdgeHeight(h,t,0),summitEdgeHeight(h,t,run));
+  for(let j=0;j<t.count;j++){
+    const top=h.top-.15*j,z=h.depth+t.tread*(j+.5);
+    box(0xa49c8f,0,(top-.075)/2,z,2*clear,top-.075,t.tread);
+    const mid=(j%2?.79:.57)*clear/(summitSteps.half-summitSteps.strip);
+    box(0xcec5b5,0,top-.0375,z,2*mid-.008,.075,t.tread-.006);
+    for(const s of [-1,1])box(stone,s*(mid+clear)/2,top-.0375,z,clear-mid-.008,.075,t.tread-.006);
+  }
+}
 function buildSummitWings(T,scene,trees){
   const h=summitWings;
   for(const s of [-1,1]){
@@ -2054,10 +2061,7 @@ function buildSummitWings(T,scene,trees){
     const stone=0xbfb8aa,red=0x963828,jade=0x23554f;
     box(0x978f81,0,.29,0,h.half*2-.12,.56,h.depth*2-.1);
     box(stone,0,.61,0,h.half*2,.14,h.depth*2);
-    for(let j=0;j<4;j++){
-      const top=h.top-.15*j;
-      box(stone,0,top/2,h.depth+.34*(j+.5),3.45,top,.344);
-    }
+    buildRearSteps(T,root,box,h,wingSteps,stone);
     for(const dir of [-1,1]){
       const z=dir*2.83;
       box(red,dir*5.49,2.59,0,.22,3.82,5.83);
@@ -2085,7 +2089,7 @@ function wingHeight(offset,z){
     if(d>1.29&&d<2.87&&Math.abs(x-1.59)<.17)return 4.08;
     return h.top;
   }
-  if(x<1.73&&d>=h.depth&&d<h.depth+1.36)return h.top-.15*Math.floor((d-h.depth)/.34);
+  if(x<=wingSteps.half&&d>=h.depth&&z<wingToe)return summitStepHeight(h,wingSteps,x,d-h.depth);
   return null;
 }
 // 盛时平面图最上楼两端折向南。转角房靠游廊一侧，原北院甬道从檐下穿过。
@@ -2191,7 +2195,7 @@ const rearPath={start:zhengTemple.north+1.29,cross:593.1,side:27.46,end:606.12,h
 // 楼与顺山殿南沿不齐。沿楼座收窄横路，在两翼中阶前补齐阶口。
 function rearPavingEdge(x){
   if(x<summitHall.half)return summitHall.z+summitHall.depth;
-  if(Math.abs(x-summitWings.offset)<=1.725)return summitWings.z+summitWings.depth+1.36;
+  if(Math.abs(x-summitWings.offset)<=wingSteps.half)return wingToe;
   return rearPath.end-2*rearPath.half;
 }
 function buildRearPath(T,scene){
@@ -2214,7 +2218,7 @@ function buildRearPath(T,scene){
   strip(-h.side-h.half,h.cross,2*(h.side+h.half),true);
   for(const s of [-1,1]){
     strip(h.side*s,h.cross+h.half,h.end-h.cross-h.half,false);
-    const cuts=[summitSteps.half,summitHall.half,summitWings.offset-1.725,summitWings.offset+1.725,h.side-h.half];
+    const cuts=[summitSteps.half,summitHall.half,summitWings.offset-wingSteps.half,summitWings.offset+wingSteps.half,h.side-h.half];
     for(let i=1;i<cuts.length;i++){
       const a=cuts[i-1],b=cuts[i],n=Math.ceil((b-a)/1.17),step=(b-a)/n;
       const north=rearPavingEdge((a+b)/2),depth=h.end-north;
