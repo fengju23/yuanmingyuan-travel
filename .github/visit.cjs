@@ -37,7 +37,7 @@ const assert = require("node:assert/strict");
       window.stateGate=()=>[we.x,we.y,we.z,mt.ground(474,728),mt.ground(541,726),mt.ground(474,736)];
       window.viewGate=(x,y,z,u,v,w)=>{
         Kn.position.set(x,y,z);Kn.lookAt(u,v,w);Kn.updateMatrixWorld();
-        mt.update(Kn,Kt,0,Fn);di.render(an,Kn);
+        mt.update(Kn,Kt,0,Fn);stillWater.frame(rainLevel.value);di.render(an,Kn);
         return di.domElement.toDataURL('image/jpeg',.94);
       };
     `+mark));
