@@ -1689,10 +1689,15 @@ const wingRoof={half:5.49,depth:3.8,y:4.56,rise:2.16};
 function underSummitRoof(x,y,z){
   const dx=Math.abs(x-zhengTemple.x),wing=dx>summitRoof.half+.28;
   if(dx>cornerHouse.axis+cornerHouse.span)return false;
+  if(Math.abs(z-templePairs[0].z)<=northRoof.half+.28)
+    return underTempleGable(northRoof,Math.abs(dx-templePairs[0].offset),y);
   if(dx>=cornerHouse.start&&underCornerRoof(dx,y,z))return true;
   const r=wing?wingRoof:summitRoof;
   if(wing&&Math.abs(dx-summitWings.offset)>r.half+.28)return false;
   const d=Math.abs(z-(wing?summitWings.z:summitHall.z));
+  return underTempleGable(r,d,y);
+}
+function underTempleGable(r,d,y){
   if(d>r.depth||y>r.y+r.rise)return false;
   if(y<=r.y)return true;
   const t=1-d/r.depth;
@@ -2512,6 +2517,11 @@ function pairWallFoot(p,m,j){
 }
 // 7 号原型的踏面与垂带，均按缩放前局部坐标计。横路也用同一阶脚。
 const pairStair={scale:.9135,base:.052527,toe:6.047,run:.34,count:4,rise:.17,inner:1.96,outer:2.28,cap:.009};
+// 旋转后的北配殿沿世界 Z 排瓦，X 为进深。可见瓦面和飘落遮挡共用檐高与坡线。
+const northRoof=(()=>{
+  const row=templePairs[0],t=pairStair,depth=t.scale*row.depth*5.15;
+  return {half:t.scale*row.length*10.31,depth,y:t.base+5.32*t.scale*row.height+.065,rise:depth*.55};
+})();
 function pairTreads(p,m,j){
   const t=pairStair,half=t.inner*Math.abs(m[j+2]),sz=Math.abs(m[j+8]);
   for(let i=0;i<t.count;i++){
@@ -2563,6 +2573,14 @@ function northPairEaves(p,m,j,half,depth,ceiling){
   p.box(0x6c3528,0,ceiling-.25,0,half*2,.35,2*(inset-.13));
   p.box(0x2e534b,0,ceiling-.05,0,half*2+.18,.155,depth*1.81);
   for(const s of [-1,1]){
+    // 瓦口沿 templeGable 的垄距放样，末垄收在山面以内。
+    const n=Math.ceil(half/.31),pitch=half/n;
+    for(let i=-n;i<=n;i++){
+      const x=i*pitch;
+      p.bar(0x5c666b,.079,[x,ceiling+.14,s*depth],[x,ceiling+.14,s*(depth+.065)]);
+      p.bar(0x3d474c,.049,[x,ceiling+.14,s*(depth+.062)],[x,ceiling+.14,s*(depth+.071)]);
+      if(i<n)p.box(0x4f595e,x+pitch/2,ceiling+.049,s*(depth+.081),pitch-.056,.099,.048);
+    }
     const tail=s*(inset+.095),lip=s*(depth-.035);
     p.box(0x582e23,0,ceiling-.261,tail,2*half,.155,.128);
     p.box(0x773226,0,ceiling-.108,s*(depth-.12),2*half,.109,.105);
@@ -2670,10 +2688,9 @@ function placeTemplePairs(T,scene,units){
       pairTreads(p,m,j);
       pairEdgeStones(p,m,j);
       if(!north)return;
-      const half=Math.abs(m[j+2])*10.31,depth=Math.abs(m[j+8])*5.15;
-      const ceiling=m[j+13]+5.32*m[j+5];
-      northPairEaves(p,m,j,half,depth,ceiling);
-      templeGable(T,root,p,half,depth,ceiling+.065,depth*.55);
+      const {half,depth,y,rise}=northRoof;
+      northPairEaves(p,m,j,half,depth,y-.065);
+      templeGable(T,root,p,half,depth,y,rise);
     });
     p.finish();
     units.push({lods,counts,ms,num:slots.length,ctr:slots.map(i=>unit.ctr[i]),tree:false});

@@ -29,12 +29,41 @@ const assert = require("node:assert/strict");
     };
     await start("index.html");
     await key("w");await home();
-    const src=fs.readFileSync("dist/index.html","utf8");
+    const src=fs.readFileSync("dist/index.html","utf8").replace("weather(k,Kt,Kn.position,rainLevel.value,n);","window.qaAir=weather;weather(k,Kt,Kn.position,rainLevel.value,n);");
     const mark="queueMicrotask(() => a_()";
     assert.equal(src.split(mark).length,2);
     fs.writeFileSync("dist/qa.html",src.replace(mark,`
       window.place=([x,z])=>df(x,z,0);
       window.stateGate=()=>[we.x,we.y,we.z,mt.ground(474,728),mt.ground(541,726),mt.ground(474,736)];
+      window.checkCover=(side)=>{
+        const sheet=an.getObjectByName("风物 · 雨雪与花信");
+        const hit=(x,y,z)=>underSummitRoof(473.76+side*x,y,z);
+        const probes=[hit(23.84,3,615.45),hit(23.91,3,615.45),hit(27.46,6.14,615.45),
+          hit(27.46,6.22,615.45),hit(30.98,3,615.45),hit(31.09,3,615.45),
+          hit(25.81,4.95,609.42),hit(25.81,4.95,609.2)];
+        const counts=[0,2,3].map(k=>{
+          window.qaAir(k,12,{x:473.76+side*27.46,y:2.4,z:615.45},k===0?0:.8,0);
+          let inside=0,outside=0;
+          function sample(x,y,z){
+            if(y<-1)return;
+            const a=side*(x-473.76);
+            if(y<4.18&&a>23.91&&a<31.01&&z>609.26&&z<621.64)inside++;
+            else outside++;
+          }
+          for(const o of sheet.children){
+            if(!o.visible)continue;
+            if(k===2&&o.isLineSegments){
+              const a=o.geometry.attributes.position.array;
+              for(let i=0;i<o.geometry.drawRange.count*3;i+=3)sample(a[i],a[i+1],a[i+2]);
+            }else if(k!==2&&o.isInstancedMesh){
+              const m=o.instanceMatrix.array;
+              for(let i=12;i<o.count*16;i+=16)sample(m[i],m[i+1],m[i+2]);
+            }
+          }
+          return [inside,outside];
+        });
+        return {probes,counts};
+      };
       window.viewGate=(x,y,z,u,v,w)=>{
         Kn.position.set(x,y,z);Kn.lookAt(u,v,w);Kn.updateMatrixWorld();
         mt.update(Kn,Kt,0,Fn);stillWater.frame(rainLevel.value);di.render(an,Kn);
@@ -63,36 +92,33 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    for(const [x,z,dir] of [[496,615.45,1],[450.34,654.84,-1]]){
-      await place(x,z);
-      await walk(dir>0?"d":"a",dir>0?498.15:448.34);
-      await page.keyboard.down(dir>0?"d":"a");
-      await page.waitForTimeout(2500);
-      await page.keyboard.up(dir>0?"d":"a");
-      const [u,v]=await state();
-      console.log("Crossing sill stop",u,v);
-      assert(v>.5&&v<.68&&(dir>0?u<499.12:u>447.51));
-      await walk(dir>0?"a":"d",dir>0?496.93:449.91);
-      await page.keyboard.up("Shift");
+    await place(498.755,612.76);
+    await walk("s",618.78);
+    await page.keyboard.up("Shift");
+    await page.screenshot({path:"dist/qa-play.jpg"});
+    for(const side of [-1,1]){
+      const {counts,probes}=await page.evaluate(s=>window.checkCover(s),side);
+      console.log("Crossing "+side,JSON.stringify({counts,probes}));
+      assert.deepEqual(probes,[false,true,true,false,true,false,true,false]);
+      assert(counts.every(([a,b])=>a===0&&b>0));
     }
-    console.log("PASS Windows Chrome: reach closed doors in both courts and return to paving");
+    console.log("PASS Windows Chrome: walk east porch and check both gabled roofs for petals rain and snow");
     for(const [name,...coords] of [
-      ["front",495,2.5,609.22,501.22,2.8,615.35],
-      ["doors",497.51,1.73,615.48,499.16,1.91,615.45],
+      ["beam",497.02,3.21,610,498.34,3.96,615],
       ["aisle",498.69,1.79,610.11,498.66,1.5,619.98],
-      ["openwork",498.3,2.36,615.19,499.11,1.91,615.38],
-      ["center",494.08,2.02,615.45,501.22,1.97,615.45],
-      ["west",450.43,1.52,654.57,447.15,1.14,654.84],
-      ["base",449.52,0.95,649.03,448.21,0.78,652.12],
-      ["entrance",495.22,2.02,654.84,500,2,654.84],
-      ["window",498.88,1.9,654.83,499.88,1.98,654.84]
+      ["ends",497,3.44,615,498.28,3.97,615.97],
+      ["far",488.54,3.5,615.45,501.22,2.6,615.45],
+      ["cap",496.39,4.62,614.8,497.71,4.12,615.66],
+      ["roof",491.24,10.42,609.51,501.22,3.82,615.45],
+      ["hip",494.2,8.43,646.29,502.1,3.63,654.84],
+      ["south",498.55,2.27,650,499.27,3.97,654.84]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: reach closed doors in both courts and return to paving, return to title");
+    console.log("PASS: walk east porch and check both gabled roofs for petals rain and snow, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;
