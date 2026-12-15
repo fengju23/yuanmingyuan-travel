@@ -67,17 +67,17 @@ const assert = require("node:assert/strict");
     };
     const cover=await page.evaluate(()=>[
       [0,7.88,629.99],[0,7.92,629.99],[6.42,6.14,626.86],[-6.42,6.31,626.86],
-      [0,6.11,626.86],[6.51,2,629.99],[0,2,626.74],[0,7.14,631.24],
+      [0,6.11,626.86],[6.51,2,629.99],[0,2,626.74],[0,7.14,631.24],[0,7.02,631.24],
       [0,11.98,639.5],[0,12.1,639.5],[13.41,7.56,647.77],[-13.49,2,639.5],
       [0,7.39,647.74],[-13.38,7.33,639.5],[0,2,647.88],[0,7.21,633.05]
     ].map(([x,y,z])=>window.probeRoof(473.76+x,y,z)));
     console.log("Entry probes",JSON.stringify(cover));
-    assert.deepEqual(cover,[true,false,true,false,false,false,false,true,true,false,true,false,false,false,false,true]);
+    assert.deepEqual(cover,[true,false,true,false,false,false,false,false,true,true,false,true,false,false,false,false,true]);
     await place(473.76,630.44);
     await walk("s",638.18);
     await walk("w",631.21);
     await page.keyboard.up("Shift");
-    console.log("PASS Windows Chrome: check both hip roofs at sixteen points and enter the hall from the annex and back");
+    console.log("PASS Windows Chrome: check both hip roofs at seventeen points and enter the hall from the annex and back");
     for(const [name,...coords] of [
       ["door",484.22,3.07,629.71,478.06,3.36,630.51],
       ["top",475.56,3.07,630.38,479.33,4.37,630.47],
