@@ -63,25 +63,26 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(460,678.9);
-    await walk("a",454.58);
+    await place(487.6,678.9);
+    await walk("d",492.98);
     await page.keyboard.up("Shift");
-    console.log("PASS Windows Chrome: walk up the west drum tower steps and inspect the drum");
+    console.log("PASS Windows Chrome: approach the east bell tower and reach the top landing");
     for(const [name,...coords] of [
-      ["drum",455.4,6.95,679,450.74,6.49,678.9],
       ["bell",492,6.98,679,496.78,6.4,678.9],
-      ["tower",462,4.5,683,450.74,4.6,678.9],
-      ["steps",490,2,678.9,494,1,678.9],
-      ["angle",453.7,7.23,680.96,450.74,6.52,678.9],
-      ["stand",451.2,6.1,681.65,450.74,6.34,678.9],
-      ["bellside",494,7,681.1,496.78,6.4,678.9]
+      ["bellside",494,7,681.1,496.78,6.4,678.9],
+      ["mouth",495.7,5.38,679,496.78,5.97,678.9],
+      ["beam",495.55,7.57,679.51,496.78,7.428,678.9],
+      ["tower",486.2,4.5,683,496.78,4.6,678.9],
+      ["back",483,10,669,496.78,4,678.9],
+      ["walk",485,4,672,489,2,669],
+      ["lane",490,11,665,495,0,655]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: walk up the west drum tower steps and inspect the drum, return to title");
+    console.log("PASS: approach the east bell tower and reach the top landing, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;
