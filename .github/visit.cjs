@@ -63,26 +63,29 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(473.76,679.4);
-    const end=await walk("w",661.4);
-    await page.keyboard.up("Shift");
-    assert(end[2]<661.5&&end[1]<.4&&Math.abs(end[0]-473.76)<.3);
-    console.log("PASS Windows Chrome: king hall crossing from towers to main court");
+    for(const x of [457.80,489.72]){
+      await place(x,673.7);
+      const end=await walk("w",664.4);
+      await page.keyboard.up("Shift");
+      assert(end[2]<664.4&&Math.abs(end[0]-x)<.3);
+    }
+    console.log("PASS Windows Chrome: both king court gates");
     for(const [name,...coords] of [
       ["south",473.76,49,697,473.76,0,670],
-      ["map",473.76,65,681,473.76,0,668],
-      ["court",473.76,92,654,473.76,0,637],
-      ["axis",473.76,2.2,680,473.76,2.8,669],
-      ["side",460,4,675,474,3,668],
-      ["steps",478,1.2,676,475,1.1,673],
-      ["rear",473.76,2.4,650.7,473.76,3,669]
+      ["axis",473.76,3,681,473.76,2.5,669],
+      ["east",489.72,2.1,676,489.72,2,669],
+      ["west",457.8,2.5,661,457.8,1.9,669],
+      ["link",444,3,665,447,2,669],
+      ["rear",473.76,2.4,650.7,473.76,3,669],
+      ["north",473.76,44,627,473.76,0,617],
+      ["flank",462,2.3,617.37,448,2.7,617.37]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: king hall crossing from towers to main court, return to title");
+    console.log("PASS: both king court gates, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;
