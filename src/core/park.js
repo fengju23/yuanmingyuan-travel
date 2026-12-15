@@ -1464,6 +1464,11 @@ function sanReturnHeight(x,z){
 }
 // 配殿各口、阶脚有据。铺装与走法为游园推定。每段为起止、轴线、半宽、横向。
 const templeLanes=[
+  // 掖门与三圣殿侧门不在同一直线上，各自止于南配殿中阶横路。
+  [kingHall.z+1.53,templeTower.z-1.44,kingCourt.gate,1,false],
+  [templePairs[1].z+1.15,kingHall.z-1.53,kingCourt.gate,1,false],
+  [3.57,templePairs[1].offset-6.047*templePairs[1].depth,templePairs[1].z,1.15,true],
+  [sanCourt.z+.85,templePairs[1].z-1.15,sanCourt.door,1,false],
   [rearPath.end,sanCourt.z-.85,sanCourt.door,1,false],
   [sanCourt.door+1,templePairs[0].offset-6.047*templePairs[0].depth,templePairs[0].z,1.1,true],
   [sanAnnex.half+2.38,sanCourt.door-1,sanAnnex.door,1.1,true],
@@ -1475,13 +1480,13 @@ function buildTempleLanes(T,scene){
   root.name='正觉寺 · 两侧院路';root.position.x=zhengTemple.x;scene.add(root);
   for(const s of [-1,1])for(const [from,to,line,half,cross] of templeLanes){
     const n=Math.ceil((to-from)/1.05),step=(to-from)/n;
-    const edges=templeLanes.filter(a=>a[4]&&(a[0]===line+half||a[1]===line-half));
+    const edges=templeLanes.filter(a=>a[4]!==cross&&(a[0]===line+half||a[1]===line-half));
     for(let j=0;j<n;j++){
       const t=from+(j+.5)*step;
       p.pivot(s*(cross?t:line),0,cross?line:t,cross?Math.PI/2:0);
       p.box(0x938c80,0,.023,0,2*half,.076,step);
       for(const f of [-1,1]){
-        const join=!cross&&edges.some(a=>Math.abs(t-a[2])<a[3]&&(a[0]>line?1:-1)===s*f);
+        const join=edges.some(a=>Math.abs(t-a[2])<a[3]&&(a[0]>line?1:-1)===(cross?-f:s*f));
         const w=half-(join?0:.14);
         p.box([0xc1b9aa,0xcac3b4,0xc5beaf][(j+f+2)%3],f*w/2,.063,0,w-.012,.018,step-.01);
         if(!join)p.box(0xa79f92,f*(half-.07),.063,0,.136,.018,step-.01);
@@ -1491,7 +1496,7 @@ function buildTempleLanes(T,scene){
   p.finish();
 }
 function templeLaneHeight(x,z){
-  if(x<8||x>33||z<605||z>644)return null;
+  if(x<3.57||x>33||z<605||z>678)return null;
   for(const [from,to,line,half,cross] of templeLanes){
     const t=cross?x:z;
     if(t>=from&&t<=to&&Math.abs((cross?z:x)-line)<=half)return .072;

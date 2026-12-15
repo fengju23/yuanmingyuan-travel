@@ -1046,3 +1046,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49430889364)通过。启动入园，从西门以南 Z645.30 持续向北，经后楼横路上西顺山殿台明 Z601.71，核 top、route、turn、annex、side、rear，返回首页。
 
+### 绮春园 · 南院石路接天王殿掖门与南配殿中阶
+
+乾隆三十八年建寺后至咸丰十年前。按[园方盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)前后门错位及[北院路完成后](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49430889364)的实机位置，掖门通向钟鼓楼横路，向北抵南配殿中阶横路，平移至三圣殿侧门轴再接北院甬道。中间保留原中路，短段石材、宽度和走向为游园设计，未据此判定历史铺地。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49431724086)通过。启动入园，从东掖门南按键向北至配殿横路，另从横路向东上中阶，核 map、south、east、west、turn，返回首页。
+
