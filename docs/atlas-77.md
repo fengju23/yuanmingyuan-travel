@@ -1760,3 +1760,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49575081164)通过。启动入园，沿 X519.39 北行至 Z609.47，八座各查八处屋面边界，四组抽样的檐下花叶、雨线及雪片均为零，外部有飘落，查 play、cap、gap、east，返回首页。
 
+### 绮春园 · 正觉寺东跨院僧房墙脚转过两山与错台分石
+
+乾隆三十八年建寺后至咸丰十年前。依[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)四组房列的错进，对照[前版 base、side](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49575081164)。八座背墙下碱转至两侧角柱，台明两端按各自进深分石，留出相邻短座间隙，保留末座南行绕至夹道的空地。下碱高度、石料尺寸及出挑推拟。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49576324581)通过。启动入园，沿 Z626.99 东行至 X523.81，沿 Z675.31 西行至 X517.04，查 jog、turn、south、line，返回首页。
+
