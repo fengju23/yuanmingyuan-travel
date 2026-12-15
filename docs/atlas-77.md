@@ -1742,3 +1742,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49571507918)通过。启动入园，沿 Z658.8075 和 Z671.195 登偏阶，持续向东止于 X521.367 和 X521.597，脚高均 0.60，西退至院地，查 foot、latch、offset、south，返回首页。
 
+### 绮春园 · 正觉寺东跨院僧房槛窗随开间分格与台明净距
+
+乾隆三十八年建寺后至咸丰十年前。依[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)房列长短沿用各座拟分间数，对照[前版 window、edge](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49571507918)。槛窗一间两扇，窄间每扇两列，宽间三列。窗台外挑从 0.22 收至 0.18，通行边界按实际槛宽及出挑计算。窗式与净距均为游戏推定。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49572519924)通过。启动入园，沿 X519.318 南行至 Z618.75，X519.998 北行至 Z635.64，起止脚高 0.60，查 narrow、wide、lane、edge，返回首页。
+

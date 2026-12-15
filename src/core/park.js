@@ -3097,21 +3097,26 @@ function roomPlinth(p,w,d,side){
   p.box(0xbdb4a5,-side*(w/2+.022),.541,-d/2+length/2,.032,.118,length);
   p.box(0x8e877d,-side*(w/2+.009),.243,-d/2+length/2,.018,.466,length);
 }
-// 只在北配殿的两座南附房做短椽。按各自三间排椽，前檐承在柱上，后檐承在背墙上。
-function roomEaves(p,w,face,run){
-  const bay=w/3,n=Math.ceil(bay/.214),roof=roomRoof;
+// 附房与东跨院按各自开间排短椽。前檐承在柱上，后檐承在背墙上。
+function roomEaves(p,w,face,run,count,monk){
+  const bay=w/count,n=Math.ceil(bay/.214),roof=roomRoof;
   const y=z=>roof.eave+(run-z)*roof.pitch-.106;
   p.box(0x455448,0,3.06,face+.17,w,.18,.112);
   for(const s of [-1,1]){
     const z=s*(face+.132);
-    for(let i=0;i<=3;i++){
-      const x=i*bay-w/2;
-      p.box(0x752e21,x,3.212,z,.187,.127,.274);
-      p.box(0x873628,x,3.279,z,.292,.071,.313);
+    for(let i=0;i<=count;i++){
+      // 僧房两山间最窄仅 .10，端头承木止于各自瓦边以内。
+      const x=i*bay-w/2,end=monk?(i===0?-1:i===count?1:0):0;
+      for(const [color,y,width,height,depth] of [
+        [0x752e21,3.212,.187,.127,.274],[0x873628,3.279,.292,.071,.313]
+      ]){
+        const cut=end?width/2-.029:0;
+        p.box(color,x-end*cut/2,y,z,width-cut,height,depth);
+      }
     }
     p.box(0x612c22,0,3.377,z,w+.044,.14,.174);
     const a=face+.089,b=run-.033;
-    for(let j=0;j<3*n;j++){
+    for(let j=0;j<count*n;j++){
       const x=(j+.5)*bay/n-w/2;
       p.bar(0x873524,.036,[x,y(a),s*a],[x,y(b),s*b]);
     }
@@ -3687,7 +3692,7 @@ function buildTempleBays(p,w,d,count,door,options){
   }
   // 两坡灰瓦，房间错进处露出山面。
   const run=detail?roomRoof.run:d/2+.31,rise=run*roomRoof.pitch;
-  if(detail)roomEaves(p,w,face,run);
+  if(options)roomEaves(p,w,face,run,count,options.monk);
   else box(0x455448,0,3.059,face+.095,w,.18,.21);
   if(options)roomGables(options.T,options.root,p,w,face,run,rise);
   else for(let i=0;i<14;i++)box(red,0,3.32+rise*(i+.5)/14,0,w-.14,rise/14+.005,2*face*(1-i/14));

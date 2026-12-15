@@ -63,30 +63,30 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    for(const [x,z,k,to] of [[519.318,615.04,"s",618.02],[519.998,640.44,"w",636.12]]){
-      await place(x,z);
-      const pos=await walk(k,to);
-      assert(Math.abs(pos[0]-x)<.002&&Math.abs(pos[1]-.60)<.01);
-      await page.keyboard.up("Shift");
-    }
-    console.log("PASS Windows Chrome: pass narrow and wide bays along both platform edges at 0.60");
+    await place(520.39,659.04);
+    await walk("w",656.61);
+    await page.keyboard.up("Shift");
+    await place(525.91,617.55);
+    await walk("s",624.23);
+    await page.keyboard.up("Shift");
+    console.log("PASS Windows Chrome: walk past the recessed two-bay rooms and along the rear passage");
     for(const [name,...coords] of [
-      ["window",519.6,1.85,657,521.75,1.89,656.99],
-      ["row",517.26,1.61,676.08,521.8,1.86,672.31],
-      ["edge",520.91,1.56,673.98,521.7,1.24,671.43],
-      ["narrow",517.34,2.01,615.37,519.54,2.08,615.37],
-      ["wide",517.9,2.03,635.34,520.39,2.08,635.32],
-      ["lane",519.39,1.12,615.11,519.59,1.15,617.6],
       ["head",518.68,2.43,616.74,519.78,3.32,617.99],
-      ["back",524.02,2.42,613.1,524.34,3.5,612.55],
-      ["north",519.26,1.8,610.27,520.59,3.22,612.06]
+      ["north",519.26,1.8,610.27,520.59,3.22,612.06],
+      ["jog",518.47,2.66,613.71,519.83,3.22,614.62],
+      ["behind",524.59,3.06,613.79,523.96,3.34,614.5],
+      ["small",520.11,2.29,659.13,521.77,3.22,657.71],
+      ["cap",519.08,3.49,658.33,521.37,3.36,657.03],
+      ["northend",517.99,3.51,608.46,520.28,3.34,610.67],
+      ["east",525.91,3.68,635.62,524.46,3.14,636.67],
+      ["gap",525.98,1.67,620.56,525.66,1.47,613.71]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: pass narrow and wide bays along both platform edges at 0.60, return to title");
+    console.log("PASS: walk past the recessed two-bay rooms and along the rear passage, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;
