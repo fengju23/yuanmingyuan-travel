@@ -2018,3 +2018,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49658993410)通过。启动入园，沿 Z626.86 自 X470.42 东行至 X476.86，另沿 Z630.50 登东阶穿门至 X477.65，查 rear、under、edge，返回首页。
 
+### 绮春园 · 正觉寺抱厦两侧檐椽与北角梁相接
+
+乾隆三十八年建寺后至咸丰十年前。依[盛时图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=7)正殿后出厦的屋面关系，对照[前版 edge、west、door](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49658993410)。东西檐沿侧门上方排椽，向北接斜角梁，南端收至大殿檐下。角梁、承托和椽距依现有瓦面试拟。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49660106635)通过。启动入园，沿 Z630.50 自 X466.34 登西阶穿门至 X470.05，另从 X477.67 东下至 X482.47，查 edge、west、door，返回首页。
+
