@@ -1687,6 +1687,7 @@ const summitRoof={half:12.97,depth:4.63,y:8.62,rise:3.12};
 const wingRoof={half:5.49,depth:3.8,y:4.56,rise:2.16};
 // 用同一组举折拦住瓦下的四季粒子，保留屋顶上方和檐外的飘落。
 function underSummitRoof(x,y,z){
+  if(x>eastYard.west)return underMonkRoof(x,y,z);
   const dx=Math.abs(x-zhengTemple.x),wing=dx>summitRoof.half+.28;
   if(y<=courtRoof.high&&z>634&&z<645){
     if(underCourtGate(Math.abs(dx-sanCourt.door),Math.abs(z-sanCourt.z),y)||
@@ -3643,10 +3644,28 @@ const monkRows=[
   [662.90,669.98,520.32,3,1],
   [670.10,674.48,521.55,2,0],
 ];
+// 后檐沿夹道对齐，前檐逐座错进。各座只挡两坡与脊下，不连盖山缝及横门。
+const monkBack=yardSpine-.32;
+const monkRoofs=monkRows.map(([a,b,front])=>({
+  north:a-.035,south:b+.035,x:(front+monkBack)/2,run:(monkBack-front)/2+.31
+}));
+const monkWestEave=Math.min(...monkRoofs.map(r=>r.x-r.run))-.081;
+function underMonkRoof(x,y,z){
+  if(x<monkWestEave||x>monkBack+.4||y>5)return false;
+  for(const roof of monkRoofs){
+    if(z<roof.north)return false;
+    if(z>roof.south)continue;
+    const d=Math.abs(x-roof.x),depth=roof.run-d;
+    if(depth<-.081)return false;
+    if(d<=.096)return y<=roomRoof.eave+.228+roof.run*roomRoof.pitch;
+    return y<=roomRoof.eave+.079+Math.max(0,depth)*roomRoof.pitch;
+  }
+  return false;
+}
 // 僧房保留较窄的板门，石脚收在相邻檐柱以内。两间房的进门位置取门所在间。
 const monkEntry={half:.67,sill:.16,foot:.168};
 function buildMonkRoom(T,root,p,[a,b,front,count,door]){
-  const back=yardSpine-.32;
+  const back=monkBack;
   p.pivot((front+back)/2,0,(a+b)/2,-Math.PI/2);
   buildTempleBays(p,b-a,back-front,count,door,{T,root,monk:true});
   // 各座山面随本座进深起坡，错进处两道封檐各收在本座瓦边内。
@@ -3698,15 +3717,16 @@ function buildTempleBays(p,w,d,count,door,options){
   else for(let i=0;i<14;i++)box(red,0,3.32+rise*(i+.5)/14,0,w-.14,rise/14+.005,2*face*(1-i/14));
   for(const s of [-1,1]){
     box(0x454748,0,3.32+rise/2,s*run/2,w+.07,.143,Math.hypot(run,rise),s*Math.atan2(rise,run));
-    const n=Math.ceil(w/.23);
+    // 相邻僧房端垄内收，留出两座之间的瓦头净距。
+    const span=options?.monk?w-.04:w,n=Math.ceil(span/.23);
     for(let i=0;i<=n;i++){
-      const x=w*(i/n-.5);
+      const x=span*(i/n-.5);
       bar(0x606366,.047,[x,3.41+rise,0],[x,3.41,s*run]);
-      if(detail){
+      if(options){
         const y=roomRoof.eave+.077;
         bar(0x586064,.063,[x,y,s*(run-.013)],[x,y-.018,s*(run+.081)]);
         bar(0x3d454b,.039,[x,y-.018,s*(run+.078)],[x,y-.018,s*(run+.089)]);
-        if(i<n)box(0x4f5759,x+w/(2*n),y-.076,s*(run+.061),w/n-.041,.084,.041);
+        if(i<n)box(0x4f5759,x+span/(2*n),y-.076,s*(run+.061),span/n-.041,.084,.041);
       }
     }
     box(0x343c40,0,3.29,s*run,w+.08,.154,.11);
