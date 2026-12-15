@@ -202,7 +202,7 @@ function createMeadow(T){
       seed=Math.imul(tx,1597334677)^Math.imul(tz,3812015801);
       const x=(tx+rand()-.5)*delta,z=(tz+rand()-.5)*delta;
       const y=mt.land(x,z);
-      if(westTemplePath(x,z)||westHutStone(x,z)||eastRock(x,z,y))continue;
+      if(onTemplePass(x,z)||westTemplePath(x,z)||westHutStone(x,z)||eastRock(x,z,y))continue;
       if(y< -1.01||mt.building(x,z)>-4.9||inRiceBed(x,z))continue;
       if(x>482&&x<550&&z< -766&&z> -862)continue;
       const drift=Math.sin(x*.64+Math.cos(z*.5))*.36+Math.cos(z*.48+x*.27)*.37;
