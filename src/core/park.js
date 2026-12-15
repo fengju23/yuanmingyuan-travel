@@ -3028,23 +3028,24 @@ function roomDoor(p,x,z){
     p.add('ring',metal,bolt,1.575,z+.139,.056,.063,.062);
   }
 }
-function roomStones(p,w,d){
+// 东跨院两间房的门不在屋心，踏石和台明边石都随门所在间平移。
+function roomStones(p,w,d,entry=0){
   const t=roomStep,clear=t.half-t.strip;
   for(let i=0;i<t.count;i++){
     const y=t.rise*(i+1),z=d/2+t.tread*(t.count-i-.5);
-    p.box(0x918779,0,(y-.054)/2,z,clear*2,y-.054,t.tread);
+    p.box(0x918779,entry,(y-.054)/2,z,clear*2,y-.054,t.tread);
     const mid=i?.257:.352;
-    p.box(0xcabfac,0,y-.028,z,2*mid-.006,.056,t.tread-.002);
+    p.box(0xcabfac,entry,y-.028,z,2*mid-.006,.056,t.tread-.002);
     for(const s of [-1,1]){
-      p.box(0xb7ae9e,s*(mid+clear)/2,y-.028,z,clear-mid-.007,.056,t.tread-.002);
-      p.box(0xbbb3a3,s*(t.half-t.strip/2),y/2,z,t.strip,y,t.tread);
+      p.box(0xb7ae9e,entry+s*(mid+clear)/2,y-.028,z,clear-mid-.007,.056,t.tread-.002);
+      p.box(0xbbb3a3,entry+s*(t.half-t.strip/2),y/2,z,t.strip,y,t.tread);
     }
   }
   for(const s of [-1,1]){
-    const end=w/2+.03;
-    p.box(0xbdb4a5,s*(end+t.half)/2,.54,d/2+.025,end-t.half-.008,.119,.027);
+    const end=w/2+.03,edge=t.half+s*entry;
+    p.box(0xbdb4a5,s*(end+edge)/2,.54,d/2+.025,end-edge-.008,.119,.027);
   }
-  p.box(0xcabfac,0,.54,d/2+.025,2*t.half,.12,.027);
+  p.box(0xcabfac,entry,.54,d/2+.025,2*t.half,.12,.027);
 }
 // 沿瓦底裁出完整山尖。檐口在墙面之外，山墙两肩应高于出檐处。
 function roomGables(T,root,p,w,face,run,rise){
@@ -3643,10 +3644,10 @@ function buildTempleBays(p,w,d,count,door,options){
   const bay=w/count,face=d/2-.42,red=0x963428,timber=0x742c21;
   box(0x766f65,0,.24,0,w,.58,d);
   box(0xafa38e,0,.54,0,w+.06,.12,d+.04);
-  if(detail)roomStones(p,w,d);
-  else if(door>=0){
+  if(door>=0){
     const entry=(door+.5)*bay-w/2;
-    for(let i=0;i<2;i++)box(0xb6ac99,entry,.1+.1*i,d/2+.51-i*.34,1.49,.2+.2*i,.35);
+    if(options)roomStones(p,w,d,entry);
+    else for(let i=0;i<2;i++)box(0xb6ac99,entry,.1+.1*i,d/2+.51-i*.34,1.49,.2+.2*i,.35);
   }
   box(red,0,1.96,0,w-.13,2.72,2*face);
   for(let i=0;i<=count;i++){
@@ -3808,7 +3809,9 @@ function monkFloor(x,z){
     const dist=front-x;
     if(dist<-.32)return 3.32;
     if(dist<=0)return .6;
-    if(dist<.68&&Math.abs(z-a-(door+.5)*(b-a)/count)<.75)return dist<.34?.4:.2;
+    const t=roomStep,center=a+(door+.5)*(b-a)/count;
+    if(dist<t.count*t.tread&&Math.abs(z-center)<=t.half)
+      return (t.count-Math.floor(dist/t.tread))*t.rise;
   }
   return null;
 }
