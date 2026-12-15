@@ -63,28 +63,25 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(508,719);
-    const bank=await walk("d",520);
+    await place(538.9,712.72);
+    const east=await walk("d",562.1);
     await page.keyboard.up("Shift");
-    assert(bank[2]<721);
-    const river=await page.evaluate(()=>window.stateGate().slice(3,6));
-    console.log("Crossing river",JSON.stringify(river));
-    assert(river[0]<-1&&river[1]<-1&&river[2]>-.2);
-    console.log("PASS Windows Chrome: temple river and north bank");
+    assert(east[0]>562);
+    console.log("PASS Windows Chrome: temple east bridge to dry bank");
     for(const [name,...coords] of [
-      ["wide",473.76,140,728,473.76,0,711],
-      ["bank",512,3.5,722,500,0,728],
-      ["turn",473.76,6.5,716,473.76,1,702],
       ["east",547,50,741,546,0,715],
-      ["west",421,50,755,426,0,728],
-      ["shore",460,2.3,734.5,473,1.1,719]
+      ["top",550,30,715,550,0,713],
+      ["west",535,2.3,712.72,551,0.3,712.72],
+      ["side",551,1.2,698,551,0,713],
+      ["far",568,3,716,548,0.2,713],
+      ["turn",474,4,714.35,474,2,701]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: temple river and north bank, return to title");
+    console.log("PASS: temple east bridge to dry bank, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;

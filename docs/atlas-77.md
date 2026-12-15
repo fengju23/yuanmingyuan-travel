@@ -1070,3 +1070,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49436586304)通过。启动入园，从 X465.4 沿横路向东过丁字口到 X487.10，核 wide、mouth、entry、west、east，turn 机位被挡，返回首页。
 
+### 绮春园 · 正觉寺南河西弯与东湾通水
+
+乾隆三十八年建寺后至咸丰十年前。[园方记南临河](https://www.yuanmingyuanpark.cn/ymyyj/yj005/201012/t20101223_229313.html)，[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)河在石路南，西端斜折，东端向北。对照[前版 wide、mouth](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49436586304)，原水湾在 Z728 附近闭合。保留原南垣（约 Z738）及坡脊，缩窄河面，在 Z728 左右挖槽接东湾，地形和行走格同步。墙河关系未按实测校准，西端 X402 暂收，河深、弯道与岸形推定。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49437311633)通过。启动入园，按键沿北岸从 X508 至520.43，河心与弯口地形均为−1.80，墙前0.03。核 wide、east、west、shore、bank，turn 被树冠遮挡，返回首页。
+
