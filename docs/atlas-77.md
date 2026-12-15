@@ -1628,3 +1628,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49531713032)通过。启动入园，沿东殿柱内侧 X498.755 自 Z612.76 南行至 619.20。两侧各核八处屋面内外点，檐下范围抽样花瓣、雨线端点、雪片均为零，范围外均有，核对 cap、play，返回首页。
 
+### 绮春园 · 正觉寺三圣殿配殿瓦头随翘角起伏，按歇山瓦面遮挡雨雪
+
+乾隆三十八年建寺后至咸丰十年前。据[园方记述](https://www.yuanmingyuanpark.cn/ymyyj/yj005/201012/t20101223_229313.html)保留五间歇山，对照[前版 hip、south](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49531713032)。由缩檐后的两组瓦面三角形插值布置前后瓦头，并用于游戏飘落遮挡。[初测](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49532811685)漏取一侧撒头，[补面后](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49533445352)东侧仍检出两个雨线端点，瓦口内增设最低檐高下限。瓦头、檐距和接缝处理为推定。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49534125923)通过。启动入园，沿西殿 X447.885 从 Z657.86 北行至 650.33，核对 curve、eaves、play。两殿各八个檐内外和坡面采样点通过，檐下抽样花瓣、雨线端点、雪片均为零，范围外均有，返回首页。
+

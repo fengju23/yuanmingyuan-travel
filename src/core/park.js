@@ -2840,13 +2840,33 @@ const sideRooms={
   front:sanReturn.offset-.42,back:31.36,
   end:side=>side<0?629.46:628.55
 };
+// 两侧三格各以明间定阶心，阶口与短路等宽。上一级为台明边石。
+const roomStep={half:.745,tread:.34,rise:.2,count:2,strip:.117};
+function roomStones(p,w,d){
+  const t=roomStep,clear=t.half-t.strip;
+  for(let i=0;i<t.count;i++){
+    const y=t.rise*(i+1),z=d/2+t.tread*(t.count-i-.5);
+    p.box(0x918779,0,(y-.054)/2,z,clear*2,y-.054,t.tread);
+    const mid=i?.257:.352;
+    p.box(0xcabfac,0,y-.028,z,2*mid-.006,.056,t.tread-.002);
+    for(const s of [-1,1]){
+      p.box(0xb7ae9e,s*(mid+clear)/2,y-.028,z,clear-mid-.007,.056,t.tread-.002);
+      p.box(0xbbb3a3,s*(t.half-t.strip/2),y/2,z,t.strip,y,t.tread);
+    }
+  }
+  for(const s of [-1,1]){
+    const end=w/2+.03;
+    p.box(0xbdb4a5,s*(end+t.half)/2,.54,d/2+.025,end-t.half-.008,.119,.027);
+  }
+  p.box(0xcabfac,0,.54,d/2+.025,2*t.half,.12,.027);
+}
 function buildSanReturns(T,scene){
   const h=sanReturn,r=sideRooms,root=new T.Group(),p=courtBuilder(T,root);
   root.name='正觉寺 · 北配殿南附房与折墙';scene.add(root);
   for(const s of [-1,1]){
     const end=r.end(s),angle=-s*Math.PI/2;
     p.pivot(zhengTemple.x+s*(r.front+r.back)/2,0,(r.start+end)/2,angle);
-    buildTempleBays(p,end-r.start,r.back-r.front,3,1);
+    buildTempleBays(p,end-r.start,r.back-r.front,3,1,roomStones);
     p.pivot(zhengTemple.x+s*h.offset,0,h.door,-s*Math.PI/2);
     templeWallDoor(p);
     const u=s*(end-h.door),v=s*(sanCourt.z-h.door);
@@ -2864,7 +2884,9 @@ function sanReturnHeight(dx,z){
     if(x>r.back)return null;
     if(dist<-.32)return 3.32;
     if(dist<=0)return .6;
-    if(dist<.68&&Math.abs(z-(r.start+end)/2)<.75)return dist<.34?.4:.2;
+    const t=roomStep;
+    if(dist<t.count*t.tread&&Math.abs(z-(r.start+end)/2)<=t.half)
+      return (t.count-Math.floor(dist/t.tread))*t.rise;
     return null;
   }
   if(Math.abs(d)>1.11)return null;
@@ -2909,7 +2931,7 @@ const commonLanes=[
 // 两列附房长短有别，支路各自对准中阶。窄于五间配殿前路，止于第一步。
 const courtLanes=[-1,1].map(side=>[
   ...commonLanes,
-  [sanCourt.door+1,sideRooms.front-.68,(sideRooms.start+sideRooms.end(side))/2,.745,true]
+  [sanCourt.door+1,sideRooms.front-roomStep.count*roomStep.tread,(sideRooms.start+sideRooms.end(side))/2,roomStep.half,true]
 ]);
 // 中路沿用97/0的底面。月台阶外收边，天王殿阶前放宽，横路交口不断石。
 const sanWalk={
@@ -3351,12 +3373,13 @@ function buildMonkRoom(p,[a,b,front,count,door]){
   p.pivot((front+back)/2,0,(a+b)/2,-Math.PI/2);
   buildTempleBays(p,b-a,back-front,count,door);
 }
-function buildTempleBays(p,w,d,count,door){
+function buildTempleBays(p,w,d,count,door,steps){
   const {box,bar}=p;
   const bay=w/count,face=d/2-.42,red=0x963428,timber=0x742c21;
   box(0x766f65,0,.24,0,w,.58,d);
   box(0xafa38e,0,.54,0,w+.06,.12,d+.04);
-  if(door>=0){
+  if(steps)steps(p,w,d);
+  else if(door>=0){
     const entry=(door+.5)*bay-w/2;
     for(let i=0;i<2;i++)box(0xb6ac99,entry,.1+.1*i,d/2+.51-i*.34,1.49,.2+.2*i,.35);
   }
