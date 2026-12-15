@@ -558,6 +558,15 @@ function templeShell(T,scene,units,z,width,name,plan=1){
   const verts=xyz.clone(),indices=[],counts=[];
   const roof=i=>xyz.getY(i)*m.elements[5]+m.elements[13]>=5.03;
   if(width!==1)for(let i=232;i<xyz.count;i++)if(roof(i))verts.setX(i,xyz.getX(i)*width);
+  // 0/30 的南面五步、踏面与两条垂带。只让净宽对准门前石路，垂带保留原厚。
+  if(z===zhengTemple.south){
+    const ratio=templeStreet.stem/Math.abs(xyz.getX(40)*m.elements[0]);
+    for(let i=40;i<120;i++)verts.setX(i,xyz.getX(i)*ratio);
+    for(let i=120;i<136;i++){
+      const x=xyz.getX(i);
+      verts.setX(i,x-Math.sign(x)*Math.abs(xyz.getX(40))*(1-ratio));
+    }
+  }
   // 台基止于232号顶点之前。按原索引分档，剔除五间隔扇和旧柱网。
   for(let i=0;i<unit.counts[2];i+=3){
     const a=index.getX(i),b=index.getX(i+1),c=index.getX(i+2);
@@ -2612,6 +2621,13 @@ function qichunEntryHeight(x,z,ground){
     }
     if(dist<1.15&&d<0)return .065;
     if(Math.abs(d)<.61&&offset>w.outer)return 0;
+  }
+  if(fromGate>=5.35&&fromGate<=7.12&&offset<6.2){
+    // 退出原宽阶的两翼碰撞。垂带随阶坡，中央沿用五级踏面高度。
+    if(offset>templeStreet.stem+.28)return ground(x,z);
+    const t=Math.max(0,(fromGate-5.355)/.331);
+    if(offset>templeStreet.stem)return Math.max(.05,.84-.157*t);
+    return t<5?.78-.145*Math.floor(t):ground(x,z);
   }
   if(offset<10.47&&Math.abs(fromGate)<5.35){
     if(offset>6.77&&offset<7.32&&Math.abs(fromGate)<4.15)return 5.16;
