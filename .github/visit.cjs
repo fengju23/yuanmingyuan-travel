@@ -63,23 +63,23 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(419.4,694);
-    await walk("w",686.24);
+    await place(416.62,712);
+    await walk("w",690);
     await page.keyboard.up("Shift");
-    console.log("PASS Windows Chrome: west hut front step");
+    console.log("PASS Windows Chrome: temple outer southwest gate");
     for(const [name,...coords] of [
-      ["house",421,37,694,421,0,685],
-      ["front",419.4,2.2,690,419.4,1.9,684],
-      ["corner",412,4,692,423,2,684],
       ["south",438,69,709,440,0,692],
-      ["east",544,73,718,543,0,691]
+      ["wall",424,23,707,425,0,696],
+      ["door",416.6,2.4,705,416.6,1.6,698],
+      ["inside",417,3,691,417,2,700],
+      ["track",408,32,712,408,0,707]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: west hut front step, return to title");
+    console.log("PASS: temple outer southwest gate, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;

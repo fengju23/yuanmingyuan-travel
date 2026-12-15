@@ -1883,6 +1883,45 @@ function buildWestHut(T,scene,trees,land){
     tree[0]+=6.2;tree[2]=land(tree[0],-tree[1])-.17;
   }
 }
+// 山门外斜墙与横置小矩形。门式拟设，区别于山门本身的左右角门。
+const templeWings=[
+  {x:416.62,z:699.78,base:.105,side:1,endX:434.91,endZ:689.295},
+];
+function buildTempleWings(T,scene){
+  const root=new T.Group(),p=courtBuilder(T,root);
+  root.name='正觉寺 · 门外斜墙';scene.add(root);
+  for(const {x,z,base,side,endX,endZ} of templeWings){
+    p.pivot(x,base,z);
+    templeScreenWall(p,-3.66,-1.5);
+    templeScreenWall(p,1.5,3.66);
+    templeWallDoor(p);
+    // 墙脚埋到原坡下，斜接处用柱收头。
+    for(const s of [-1,1]){
+      p.box(0x90382b,s*3.58,1.4,0,.73,2.85,.73);
+      p.box(0x79766d,s*3.58,.17,0,.82,.68,.82);
+      p.box(0x46484b,s*3.58,2.88,0,.89,.19,.89);
+    }
+    const start=x+side*3.58,dx=endX-start,dz=endZ-z,len=Math.hypot(dx,dz);
+    p.pivot(start,0,z,Math.atan2(-dz,dx));
+    templeScreenWall(p,0,len);
+  }
+  p.finish();
+}
+function templeWingHeight(x,z){
+  if(z<688||z>701)return null;
+  for(const g of templeWings){
+    const u=x-g.x,v=z-g.z;
+    if(Math.abs(u)<=4&&Math.abs(v)<=1.1){
+      const door=templeWallHeight(u,v);
+      if(door!==null)return g.base+door;
+      if(Math.abs(u)>=1.5&&Math.abs(v)<.41)return g.base+2.87;
+    }
+    const start=g.x+g.side*3.58,dx=g.endX-start,dz=g.endZ-g.z;
+    const t=Math.max(0,Math.min(1,((x-start)*dx+v*dz)/(dx*dx+dz*dz)));
+    if(Math.hypot(x-start-t*dx,v-t*dz)<.36)return 2.87;
+  }
+  return null;
+}
 function westHutHeight(x,z){
   const h=westHut,dx=Math.abs(x-h.x),front=z-h.z-h.d/2;
   if(dx>h.w/2||front< -h.d)return null;
@@ -1962,6 +2001,7 @@ function eastYardHeight(x,z){
   return null;
 }
 function qichunEntryHeight(x,z,ground){
+  const outer=templeWingHeight(x,z);if(outer!==null)return outer;
   const hut=westHutHeight(x,z);if(hut!==null)return hut;
   const yard=eastYardHeight(x,z);if(yard!==null)return yard;
   if(x<templeStreet.west&&x>=templeStreet.west-westRun&&Math.abs(z-templeStreet.z-westBend(x))<=templeStreet.half)
@@ -2899,6 +2939,7 @@ function re(j,W,me,le,xe){let Me=(me-6)*i/24,Se=Math.sin(Me),G=o(-.17,.15,Se),oe
       dressTempleWalls(Mr,s,v[97]);
       buildEastYard(Mr,s,d,c);
       buildWestHut(Mr,s,d,c);
+      buildTempleWings(Mr,s);
       buildTempleStreet(Mr,s,c);
       buildStreetBridge(Mr,s,streetBridge);
       buildStreetBridge(Mr,s,bendBridge);

@@ -1190,3 +1190,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49453926697)通过。启动入园，自 (430.6,651) 南行至 Z667.79 再向西转至 X413.26，核 foot、low、cross，返回首页。
 
+### 绮春园 · 正觉寺西南角外三格小屋
+
+乾隆三十八年建寺后至咸丰十年前。[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)150%截图以西南角(558,817)为基准，独立三格中心约(490,794)，宽约36格。参[前版 house](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49453926697)，按门距折至(419.4,684.05)，借用小房构件试排三间，朝向、门窗、灰瓦与台阶均为推定，不认定用途，不计入僧房。两榆移至东侧。[初测](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49454486658)被树挡在 Z692.32，已把中阶前树移至屋西。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49455200468)通过。启动入园，原起点 X419.4、Z694 按键北行复测至台明 Z685.93、高0.68，核 house、front，corner 受树冠遮挡，返回首页。
+
