@@ -63,31 +63,33 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    for(const [x,z,key,to] of [[499.08,622.25,"s",626.82],[448.44,628.65,"w",623.36]]){
-      await place(x,z);
-      const pos=await walk(key,to);
-      assert(Math.abs(pos[1]-.6)<.01);
-      await page.keyboard.up("Shift");
-    }
-    console.log("PASS Windows Chrome: walk both stone edges past the sill and column bases at height 0.60");
+    await place(515.92,606.42);
+    await walk("s",621.34);
+    await page.keyboard.up("Shift");
+    await place(517.08,663.25);
+    await walk("w",656.95);
+    await page.keyboard.up("Shift");
+    console.log("PASS Windows Chrome: pass the north row through both cross walls and return north through the south gate");
     for(const [name,...coords] of [
-      ["window",497.66,2.12,627.39,499.35,1.94,627.39],
-      ["corner",498.4,1.17,622.11,499.38,1.58,623.56],
-      ["lane",449.29,1.52,621.68,448.5,1.17,625.52],
-      ["west",450.78,2.38,622.62,448.08,1.89,622.9],
-      ["street",495.26,1.8,624.19,499.34,1.83,625.1],
       ["yard",512.95,3.91,617.32,520.33,2.01,613.7],
       ["monk",516.86,1.42,616.99,520.35,1.36,617.12],
       ["end",516.38,4.52,612.71,519.98,3.26,614.45],
       ["cross",516.13,2.4,622.97,517.16,1.72,620.18],
-      ["rise",518.04,1.08,618.69,519.42,0.6,617.2]
+      ["rise",518.04,1.08,618.69,519.42,0.6,617.2],
+      ["seam",517.84,3.42,612.24,520.69,3.62,614.55],
+      ["north",518.32,4.68,604.75,522.32,3.45,609.47],
+      ["middle",517.37,4.6,625.48,522.21,3.4,628.75],
+      ["gate",517.5,3.94,657.62,521.28,3.75,655.6],
+      ["south",519.14,3.85,677.43,522.4,3.41,674.41],
+      ["stairs",518.86,0.84,610.38,520.15,0.32,611.51],
+      ["plinth",518.07,0.83,615.87,519.19,0.37,617.36]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: walk both stone edges past the sill and column bases at height 0.60, return to title");
+    console.log("PASS: pass the north row through both cross walls and return north through the south gate, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;

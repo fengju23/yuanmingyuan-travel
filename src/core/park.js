@@ -3111,7 +3111,7 @@ function buildSanReturns(T,scene){
   for(const s of [-1,1]){
     const end=r.end(s),angle=-s*Math.PI/2;
     p.pivot(zhengTemple.x+s*(r.front+r.back)/2,0,(r.start+end)/2,angle);
-    buildTempleBays(p,end-r.start,r.back-r.front,3,1,{T,root,steps:roomStones});
+    buildTempleBays(p,end-r.start,r.back-r.front,3,1,{T,root,sideRoom:true});
     roomPlinth(p,end-r.start,r.back-r.front,s);
     p.pivot(zhengTemple.x+s*h.offset,0,h.door,-s*Math.PI/2);
     templeWallDoor(p,{T,root});
@@ -3626,17 +3626,24 @@ const monkRows=[
   [662.90,669.98,520.32,3,1],
   [670.10,674.48,521.55,2,0],
 ];
-function buildMonkRoom(p,[a,b,front,count,door]){
+function buildMonkRoom(T,root,p,[a,b,front,count,door]){
   const back=yardSpine-.32;
   p.pivot((front+back)/2,0,(a+b)/2,-Math.PI/2);
-  buildTempleBays(p,b-a,back-front,count,door);
+  buildTempleBays(p,b-a,back-front,count,door,{T,root});
+  // 各座山面随本座进深起坡，错进处两道封檐各收在本座瓦边内。
+  const run=(back-front)/2+.31,rise=run*roomRoof.pitch;
+  for(const end of [-1,1])for(const s of [-1,1]){
+    p.box(0x573931,end*((b-a)/2-.042),roomRoof.eave+rise/2-.119,s*run/2,
+      .078,.128,Math.hypot(run,rise),s*Math.atan2(rise,run));
+  }
 }
-function buildTempleBays(p,w,d,count,door,detail){
+function buildTempleBays(p,w,d,count,door,options){
   const {box,bar}=p;
+  const detail=options?.sideRoom;
   const bay=w/count,face=d/2-.42,red=0x963428,timber=0x742c21;
   box(0x766f65,0,.24,0,w,.58,d);
   box(0xafa38e,0,.54,0,w+.06,.12,d+.04);
-  if(detail?.steps)detail.steps(p,w,d);
+  if(detail)roomStones(p,w,d);
   else if(door>=0){
     const entry=(door+.5)*bay-w/2;
     for(let i=0;i<2;i++)box(0xb6ac99,entry,.1+.1*i,d/2+.51-i*.34,1.49,.2+.2*i,.35);
@@ -3666,13 +3673,10 @@ function buildTempleBays(p,w,d,count,door,detail){
   }
   // 两坡灰瓦，房间错进处露出山面。
   const run=detail?roomRoof.run:d/2+.31,rise=run*roomRoof.pitch;
-  if(detail){
-    roomGables(detail.T,detail.root,p,w,face,run,rise);
-    roomEaves(p,w,face,run);
-  }else{
-    box(0x455448,0,3.059,face+.095,w,.18,.21);
-    for(let i=0;i<14;i++)box(red,0,3.32+rise*(i+.5)/14,0,w-.14,rise/14+.005,2*face*(1-i/14));
-  }
+  if(detail)roomEaves(p,w,face,run);
+  else box(0x455448,0,3.059,face+.095,w,.18,.21);
+  if(options)roomGables(options.T,options.root,p,w,face,run,rise);
+  else for(let i=0;i<14;i++)box(red,0,3.32+rise*(i+.5)/14,0,w-.14,rise/14+.005,2*face*(1-i/14));
   for(const s of [-1,1]){
     box(0x454748,0,3.32+rise/2,s*run/2,w+.07,.143,Math.hypot(run,rise),s*Math.atan2(rise,run));
     const n=Math.ceil(w/.23);
@@ -3835,7 +3839,7 @@ function buildEastYard(T,scene,trees,land){
   templeScreenWall(p,west-annexDoor.x,-1.5);
   templeScreenWall(p,1.5,yardSpine-annexDoor.x);
   templeWallDoor(p);
-  for(const row of monkRows)buildMonkRoom(p,row);
+  for(const row of monkRows)buildMonkRoom(T,root,p,row);
   p.finish();
   // 移开压墙与第二组房基的树，保持北侧水口和门道通畅。
   for(const group of [trees.elm,trees.pine])for(const tree of group){
