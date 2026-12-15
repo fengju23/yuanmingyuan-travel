@@ -1358,3 +1358,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49479485081)通过。启动入园，从Z695.20按键北行穿中券至684.95，核 entry、bay、close、inner、steps，返回首页。
 
+### 绮春园 · 正觉寺山门南阶对齐石路、撤去宽阶旧碰撞
+
+乾隆三十八年建寺后至咸丰十年前。据[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)山门中路与[约1880年正面旧照](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=5)中券前集中踏跺，对照[前版 steps、bay](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49479485081)。南阶从通用五间原型净宽11.46收至门路净宽3.68，两条垂带平移，原两翼退回草地。五级、宽深为游戏推定，旧照不作清代实测，北阶未改。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49480122416)通过。启动入园，沿Z693.24向西穿过原阶东翼至X477.19、高0，再从Z690.35按键南下至696.79，核 edge、steps、entry、map，远望正殿的 hall 机位被挡，返回首页。
+
