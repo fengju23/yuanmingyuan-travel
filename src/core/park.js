@@ -1466,6 +1466,12 @@ function wenshuSides(T,root,r){
     p.box(0xaaa291,0,.728,r,2.53,.096,.254);
     p.box(wood,0,1.584,r,2.54,.125,.246);
     for(const s of [-1,1])p.box(red,1.204*s,2.24,r,.114,3.12,.23);
+    // 榫接处在两扇边框背后压条，封住棂框间可直望院外的细缝。
+    for(let k=-2;k<=2;k++)p.box(wood,k*.572,2.415,r,.039,1.412,.088);
+    for(const s of [-1,1]){
+      p.box(wood,s*.381,3.55,r,.026,.51,.083);
+      p.box(wood,0,2.415+s*.667,r,2.32,.042,.089);
+    }
     for(let k=0;k<4;k++){
       const x=(k-1.5)*.572;
       wenshuLight(p,x,2.415,r,.51,1.30,.163);
@@ -1476,7 +1482,7 @@ function wenshuSides(T,root,r){
     }
     p.box(wood,0,3.242,r,2.44,.116,.19);
     for(const k of [-1,0,1])wenshuLight(p,k*.762,3.55,r,.709,.463);
-    p.box(wood,0,3.80,r,2.44,.055,.189);
+    p.box(wood,0,3.80,r,2.44,.067,.189);
   }
   p.finish();
 }
