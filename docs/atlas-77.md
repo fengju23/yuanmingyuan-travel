@@ -1994,3 +1994,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49651648183)通过。启动入园，沿 X473.76 自抱厦入殿至 Z638.51，再北返至 Z630.54，查 roof、joins 及 17 点遮挡断言（日志末句误写 16，以 Entry probes 为准），返回首页。
 
+### 绮春园 · 正觉寺三圣殿南月台台身接殿座与正阶垂带
+
+乾隆三十八年建寺后至咸丰十年前。据[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)月台前出范围和[园方转录](https://www.yuanmingyuanpark.cn/ymyyj/yj005/201012/t20101223_229313.html)石砌高台记述，对照[前版 porch、south](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49651648183)。台身向北补至殿座，南抵正阶首级，柱座下补方石接垂带，两边各三块阶条石。收口与分缝推定。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49652871741)通过。启动入园，沿 X476.39 北登至 Z650.17 高 1.12，另沿 X471.13 南下至 Z654.93 高 0.072，查 porch、joint、base，返回首页。
+

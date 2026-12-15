@@ -1236,14 +1236,29 @@ function buildSanHall(T,scene,units){
   // 月台台身向北抵殿座，正阶口向南贴首级。两边石缝随栏板分段。
   box(0x958d81,0,lip/2,midZ-.04,2*t.half-.15,lip,t.depth);
   box(0x958d81,0,lip/2,sanLip-.02,2*(t.clear+sanStrip-.016),lip,.04);
-  box(stone,0,lip+.09,midZ-.18,2*t.half,.18,t.depth-.36);
+  const cap=.36/h.scaleX;
+  box(stone,0,lip+.09,midZ-.18,2*(t.half-cap),.18,t.depth-.36);
   const edge=t.clear+sanStrip,pitch=(t.half-edge)/3;
   box(stone,0,lip+.09,sanLip-.18,2*edge,.18,.36);
   for(const s of [-1,1]){
     for(let i=0;i<3;i++){
       const u=s*(edge+(i+.5)*pitch);
       box(stone,u,lip+.09,sanLip-.18,pitch-.009,.18,.36);
-      box(0xa49b8e,u,.117,sanLip-.031,pitch-.012,.214,.036);
+      const trim=i===2?.044:0;
+      box(0xa49b8e,u-s*trim/2,.117,sanLip-.031,pitch-trim-.012,.214,.036);
+    }
+    // 角石沿月台转北至正殿台身，底脚比中层挑出，顶层石缝对准两段栏板。
+    const joint=h.depth-.04,len=t.depth-.009;
+    for(let j=0;j<2;j++){
+      box(0xa49b8e,s*(t.half-.053),.117,joint+len*(j+.5)/2,.044,.214,len/2-.008);
+      box(stone,s*(t.half-cap/2),lip+.09,h.depth+(t.depth-.36)*(j+.5)/2,
+        cap-.008,.18,(t.depth-.36)/2-.009);
+    }
+    for(let row=0;row<2;row++){
+      const span=t.depth/(3+row);
+      for(let j=0;j<3+row;j++)
+        box(row?0x9b9388:0x958c80,s*(t.half-.063),.403+row*.358,joint+span*(j+.5),
+          .024,.35,span-.009);
     }
     const x=s*t.railX/h.scaleX,rise=sanCheekHeight(0)-h.top;
     box(0xd7cebd,x,h.top+rise/2,sanLip-.15,sanStrip,rise,.30);
