@@ -1154,3 +1154,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49449203271)通过。启动入园，沿 X517.08 从 Z645 按键向南穿横门至 Z664.52，核 pair、door、turn、back，返回首页。
 
+### 绮春园 · 正觉寺东跨院南组僧房与夹道南口
+
+乾隆三十八年建寺后至咸丰十年前。[平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)第四组纵约855–956，近917处南座退进。对比[前版 next](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49449203271)，在横门南试排三间、两间各一座，止于 Z674.48，留出绕至夹道的空地。四组依次试取六、六、五、五间，合[园方所记](https://www.yuanmingyuanpark.cn/ymyyj/yj005/201012/t20101223_229313.html)八座二十二间。此为按房列长短拟分，未证实各座间数和门位，未计入主院廊房。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49449886628)通过。启动入园，沿 X517.08 从 Z678 按键经南组北穿横门至 Z655.21，核 map、south、steps、lane、gate，返回首页。
+
