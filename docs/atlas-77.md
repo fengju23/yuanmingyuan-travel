@@ -1592,3 +1592,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49523180194)通过。启动入园，东侧由 X501.22、Z604.88 南行再西转至 X492.06、Z608.15，西侧沿 Z608.26 东行到 X455.46，终点均高 0.072，检查 route、steps、high、east、west、bend，返回首页。
 
+### 绮春园 · 正觉寺文殊亭院两配殿中阶分石与逐级脚高
+
+乾隆三十八年建寺后至咸丰十年前。据[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)及[配殿记述](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=7)保留亭两侧各五间。对照[前版 low](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49523180194)，7/118、120 中阶按现有四级踏面错缝分石，阶脚与横路共用定位。旧地面格让东侧首级前沿低于路面、西侧第三级提早升高，改按踏面与斜垂带分别取高。级数、分石与铺装均为游戏推定。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49525925346)通过。启动入园，从 X492.01 沿纵路南行，转东登阶至 X498.45，脚高由 0.072 至 0.596，退回横路降至 0.072，核对 side、west，返回首页。
+

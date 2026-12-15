@@ -2510,6 +2510,25 @@ function pairWallFoot(p,m,j){
   p.box(0xaca797,0,y,-2.89*sz,17.66*sx,.09*sy,.42*sz);
   for(const side of [-1,1])p.box(0xaca797,side*8.62*sx,y,.1075*sz,.42*sx,.09*sy,5.575*sz);
 }
+// 7 号原型的踏面与垂带，均按缩放前局部坐标计。横路也用同一阶脚。
+const pairStair={scale:.9135,base:.052527,toe:6.047,run:.34,count:4,rise:.17,inner:1.96,outer:2.28,cap:.009};
+function pairTreads(p,m,j){
+  const t=pairStair,half=t.inner*Math.abs(m[j+2]),sz=Math.abs(m[j+8]);
+  for(let i=0;i<t.count;i++){
+    const top=m[j+13]+(i+1)*t.rise*m[j+5]+t.cap;
+    const z=(t.toe-(i+.5)*t.run)*sz,mid=half*(i%2?.64:.45);
+    p.box(0xd1c7b5,0,top-.024,z,2*mid-.009,.048,t.run*sz-.002);
+    for(const s of [-1,1])p.box(0xbdb4a4,s*(half+mid)/2,top-.024,z,half-mid-.009,.048,t.run*sz-.002);
+  }
+}
+function pairStairHeight(row,front,along){
+  const t=pairStair,f=front/t.scale,u=Math.abs(along)/t.scale,sy=t.scale*row.height;
+  if(u>t.outer||f<t.toe-t.count*t.run)return null;
+  if(u>=t.inner&&f<=6.09)return t.base+sy*(.201+.545*Math.min(1,(6.09-f)/1.36));
+  if(f>t.toe)return null;
+  const step=Math.min(t.count,1+Math.floor((t.toe-f)/t.run));
+  return t.base+sy*t.rise*step+t.cap;
+}
 function placeTemplePairs(T,scene,units){
   const unit=units[7],m=unit.ms,slots=[];
   if(unit.counts.join(',')!=='13434,19722,132408')return;
@@ -2574,6 +2593,7 @@ function placeTemplePairs(T,scene,units){
       p.pivot(m[j+12],0,m[j+14],Math.atan2(m[j+8],m[j+10]));
       pairWallFoot(p,m,j);
       if(!north)return;
+      pairTreads(p,m,j);
       const half=Math.abs(m[j+2])*10.31,depth=Math.abs(m[j+8])*5.15;
       const ceiling=m[j+13]+5.32*m[j+5];
       p.box(0x6c3528,0,ceiling-.25,0,half*2,.35,depth*1.77);
@@ -2589,6 +2609,10 @@ function templePairHeight(x,z,original){
   const dx=x-zhengTemple.x,offset=Math.abs(dx),s=Math.sign(dx);
   for(const row of templePairs){
     const front=(row.offset-offset)/row.depth,along=(z-row.z)/row.length;
+    if(row===templePairs[0]){
+      const stair=pairStairHeight(row,front,along);
+      if(stair!==null)return stair;
+    }
     // 反算到原碰撞格，保留台阶、柱脚与门槛。范围止于原大殿残留高度之前。
     if(front>=-4.37&&front<=5.64&&Math.abs(along)<=9.68){
       const y=original(zhengTemple.x+s*(26.25-front),row.oldZ+along);
@@ -2707,8 +2731,8 @@ function sanReturnHeight(dx,z){
 }
 // 7/117–120 原矩阵已缩至 .9135，阶底和两侧垂带还要分别乘进深与面阔比例。
 function pairApproach(row,from,half){
-  const scale=.9135,to=row.offset-6.047*scale*row.depth;
-  const edge=2.28*scale*row.length;
+  const t=pairStair,to=row.offset-t.toe*t.scale*row.depth;
+  const edge=t.outer*t.scale*row.length;
   return [
     [from,to-.96,row.z,half,true],
     [to-.96,to,row.z,edge,true]
