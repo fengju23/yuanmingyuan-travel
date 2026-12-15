@@ -1160,3 +1160,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49449886628)通过。启动入园，沿 X517.08 从 Z678 按键经南组北穿横门至 Z655.21，核 map、south、steps、lane、gate，返回首页。
 
+### 绮春园 · 正觉寺西山中段顺岸回折
+
+乾隆三十八年建寺后至咸丰十年前。[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)寺西山带顺水湾向西南展，参[盛时图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=7)林坡。对比[前版 west、bank](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49449886628)，Z593 旧水湾距墙仅约4，暂不填水。仅在 X393–427、Z626–660 的原坡上抬高中脊，随坡调整树根和行走高度，保留墙边空地及岸路。山形、坡高为游戏推定，北段水岸尚不合图。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49450645820)通过。启动入园，沿 X429 从 Z647 按键北行至 Z636.20，核 west、bank、path、bend，返回首页。
+

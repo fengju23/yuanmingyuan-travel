@@ -63,22 +63,23 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(429,647);
-    await walk("w",637);
+    await place(432,633);
+    await walk("w",618);
     await page.keyboard.up("Shift");
-    console.log("PASS Windows Chrome: west hill wall lane");
+    console.log("PASS Windows Chrome: north shoulder inside diagonal tracks");
     for(const [name,...coords] of [
       ["west",415,123,639,415,0,633],
       ["bank",386,27,610,433,3,628],
-      ["path",429,3,651,425,2,635],
-      ["bend",413,12,623,414,1,648]
+      ["spur",420,42,626,420,0,622],
+      ["wall",432,2.4,637,429,1.4,619],
+      ["north",427,7,611,423,1,632]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: west hill wall lane, return to title");
+    console.log("PASS: north shoulder inside diagonal tracks, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;
