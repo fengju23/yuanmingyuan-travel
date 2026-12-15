@@ -1891,6 +1891,8 @@ const templeWings=[
 ];
 // 盛时平面图西南横门外先急折，再顺石路向西南；图框以外不延伸。
 const westReturns=[[413.04,699.78],[410.4,703.05],[405.3,706.17],[392.2,710.6]];
+// 图中双格北缘向东达水边。岸路是游戏原路，断墙让行，不推定水上白带的构造。
+const eastReturns=[[531.91,534.32,false],[539.56,542.03,true]],eastLine=697.04;
 function templeWallPier(p,x){
   p.box(0x90382b,x,1.4,0,.73,2.85,.73);
   p.box(0x79766d,x,.17,0,.82,.68,.82);
@@ -1908,7 +1910,7 @@ function buildTempleOuterGates(T,scene,trees,land){
     [trees.elm,406.08,707.82,402,701],[trees.pine,411.72,707.82,395,703],
     // 石路西弯原会把此榆移到墙前狭带，改植在路南干地。
     [trees.elm,402.32,716.28,398,723.8],
-    [trees.pine,528.28,694.66,535.7,689.3],[trees.pine,532.98,698.42,534.8,704.6],
+    [trees.pine,528.28,694.66,535.7,689.3],[trees.pine,532.98,698.42,531.3,705.3],
     [trees.elm,528.28,704.06,519.1,704.5]
   ]){
     const tree=group.find(t=>Math.abs(t[0]-x)<.1&&Math.abs(-t[1]-z)<.1);
@@ -1934,6 +1936,13 @@ function buildTempleOuterGates(T,scene,trees,land){
     templeScreenWall(p,0,len);
     templeWallPier(p,len);
   }
+  p.pivot(0,0,eastLine);
+  for(const [a,b,startPier] of eastReturns){
+    templeScreenWall(p,a,b);
+    if(startPier)templeWallPier(p,a);
+    templeWallPier(p,b);
+    p.box(0x777468,(a+b)/2,-.18,0,b-a+.14,.4,.68);
+  }
   p.finish();
 }
 function templeWingHeight(x,z){
@@ -1942,6 +1951,9 @@ function templeWingHeight(x,z){
     if(nearTempleWall(x,z,...westReturns[i-1],...westReturns[i]))return 2.975;
   }
   if(z>701)return null;
+  if(x>531&&Math.abs(z-eastLine)<.42){
+    for(const [a,b] of eastReturns)if(x>=a-.41&&x<=b+.41)return 2.87;
+  }
   for(const g of templeWings){
     const u=x-g.x,v=z-g.z;
     if(Math.abs(u)<=4&&Math.abs(v)<=1.1){

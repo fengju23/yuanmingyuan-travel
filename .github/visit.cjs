@@ -63,26 +63,24 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(528.33,704);
-    await walk("w",691.05);
-    await walk("a",517.62);
-    await walk("w",684.4);
+    await place(536.85,711);
+    await walk("w",691.8);
     await page.keyboard.up("Shift");
-    console.log("PASS Windows Chrome: southeast gate and turn into annex");
+    console.log("PASS Windows Chrome: east bank track across wall opening");
     for(const [name,...coords] of [
       ["east",530,48,709,530,0,692],
-      ["door",528.33,2,703,528.33,1.5,696],
-      ["turn",528.3,2,690.68,517,1.5,690.7],
-      ["wall",519,17,699,520,1,692],
       ["bank",545,14,712,538,1,693],
-      ["wing",517.08,2,683,517.08,1,691]
+      ["road",536.85,2.2,703,537,1.6,690],
+      ["outside",550,2.5,699,540,1,697],
+      ["land",537,18,698,537,0,697],
+      ["ridge",551,8,673,536,2,669]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: southeast gate and turn into annex, return to title");
+    console.log("PASS: east bank track across wall opening, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;
