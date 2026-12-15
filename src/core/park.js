@@ -1737,7 +1737,38 @@ function buildStreetBridge(T,scene,b){
   for(const v of [-1,0,1])box(0x71695e,0,-.031,v*(b.half-.42),1.26*b.run,.354+(b.fall||0),.33);
   finish();
 }
+// 正觉寺盛时平面图，东跨院北端止于后楼一带。南墙缺口仅供游园。
+const eastYard={west:512.61,east:527.08,north:594.32,south:689.295,entry:517.08};
+function buildEastYard(T,scene,trees,land){
+  const root=new T.Group(),p=courtBuilder(T,root);
+  root.name='正觉寺 · 东跨院';scene.add(root);
+  const {west,east,north,south,entry}=eastYard;
+  p.pivot(0,0,north);
+  templeScreenWall(p,west,east);
+  p.pivot(0,0,south);
+  templeScreenWall(p,west,entry-1.4);
+  templeScreenWall(p,entry+1.4,east);
+  p.pivot(east,0,0,-Math.PI/2);
+  templeScreenWall(p,north,south);
+  p.finish();
+  // 只挪开压墙的两株树，避开东北水口。
+  for(const group of [trees.elm,trees.pine])for(const tree of group){
+    const x=tree[0],z=-tree[1];
+    if(x<west||x>east+1.6||z<north-1.6||z>south)continue;
+    if(Math.abs(z-north)<1.6)tree[1]=-(north-4.5);
+    else if(Math.abs(x-east)<1.6)tree[0]=east-4.1;
+    else continue;
+    tree[2]=land(tree[0],-tree[1])-.13;
+  }
+}
+function eastYardHeight(x,z){
+  const {west,east,north,south,entry}=eastYard;
+  if(x<west||x>east+.36||z<north-.36||z>south+.36)return null;
+  if(x>=east-.36||z<north+.36||z>south-.36&&Math.abs(x-entry)>1.4)return 2.87;
+  return null;
+}
 function qichunEntryHeight(x,z,ground){
+  const yard=eastYardHeight(x,z);if(yard!==null)return yard;
   if(x<templeStreet.west&&x>=templeStreet.west-westRun&&Math.abs(z-templeStreet.z-westBend(x))<=templeStreet.half)
     return ground(x,z)+.103;
   const bend=crossingHeight(bendBridge,z-bendBridge.z,x-bendBridge.x);
@@ -2632,6 +2663,7 @@ function re(j,W,me,le,xe){let Me=(me-6)*i/24,Se=Math.sin(Me),G=o(-.17,.15,Se),oe
       openZhengNorth(Mr,s,v[97]);
       buildTempleWings(Mr,s,v[97]);
       dressTempleWalls(Mr,s,v[97]);
+      buildEastYard(Mr,s,d,c);
       buildTempleStreet(Mr,s,c);
       buildStreetBridge(Mr,s,streetBridge);
       buildStreetBridge(Mr,s,bendBridge);
