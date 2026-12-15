@@ -63,31 +63,25 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(492.94,607.3);
-    await walk("w",600.6);
+    await place(525.86,669.2);
+    await walk("w",657.5);
     await page.keyboard.up("Shift");
-    await place(454.58,599.9);
-    await walk("s",605.18);
-    await walk("d",466.1);
-    await page.keyboard.up("Shift");
-    console.log("PASS Windows Chrome: east wing ascent and west wing descent onto the rear cross path");
+    console.log("PASS Windows Chrome: east boundary wall and inner alley");
     for(const [name,...coords] of [
-      ["far",491,8.3,619,501,2,607],
-      ["east",492.94,4.3,610,492.94,0,603],
-      ["west",455,6,610,455,0,604],
-      ["step",490,2,606,493,0,603.5],
-      ["path",469,2,605,455,0.65,605],
-      ["hall",482,7,612,487,0,604],
-      ["top",473,62,613,473,0,606],
-      ["pool",473,118,554,473,0,550],
-      ["north",473,22,579,470,0,547]
+      ["cap",525.9,3.42,662,527.08,2.71,660],
+      ["lane",525.86,1.9,666,526,2,655],
+      ["side",531,4.2,647,527,2.4,653],
+      ["outer",534,10,678,527,1.3,651],
+      ["north",529,6,602,527,2.1,596],
+      ["top",527,19,665,523,0,663],
+      ["pool",473,91,551,473,0,550]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: east wing ascent and west wing descent onto the rear cross path, return to title");
+    console.log("PASS: east boundary wall and inner alley, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;

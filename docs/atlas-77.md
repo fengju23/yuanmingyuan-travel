@@ -1256,3 +1256,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49465308078)通过。启动入园，自东侧檐下南行再西转至X491.51，西侧由横路西行再北转至Z598.60，核 east、west、join、elbow、lane，far 落在檐内，返回首页。
 
+### 绮春园 · 正觉寺最上楼横路收至台明，接东西顺山殿中阶
+
+乾隆三十八年建寺后至咸丰十年前。依[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)后楼与两翼南沿错进的关系，对照[前版 top、lane](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49465308078)，横路原北边Z603.98，楼前收至Z604.29，东西中阶各伸至Z603.59，按同一边界校正行走高度。按现有台明配路，路宽、石缝与阶口均推定。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49465985957)通过。启动入园，沿X492.94北上东阶到Z600.32，高0.68，另沿X454.58南下西阶到Z605.79，高0.072，再东行至X466.47，核 step、east、path、hall、far，west 机位受遮挡，返回首页。
+

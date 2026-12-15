@@ -1605,11 +1605,27 @@ function templePairHeight(x,z,original){
 }
 // 盛时平面图上三圣殿两腋横墙比殿心偏南，墙上小矩形试作门口。
 const sanCourt={z:643.02,door:18.25,half:1.5,start:sanHall.half*sanHall.scaleX,end:kingCourt.end};
-function templeScreenWall(p,start,end){
+function templeScreenWall(p,start,end,greyCap=false){
   const x=(start+end)/2,w=end-start;
   p.box(0x8e8378,x,.21,0,w,.43,.65);
   p.box(0xb7ad9b,x,.437,0,w,.087,.697);
   p.box(0x9e3a2c,x,1.53,0,w,2.13,.49);
+  // 东墙残段记一层拨檐砖、青灰抹顶。只试用于跨院最外侧，内隔墙仍用瓦。
+  if(greyCap){
+    const count=Math.ceil(w/.49),step=w/count;
+    p.box(0x787776,x,2.65,0,w,.15,.684);
+    for(let j=0;j<count;j++){
+      const tone=[0x656460,0x6b6b68,0x626464][j%3];
+      p.box(tone,start+step*(j+.5),2.65,0,step-.009,.14,.72);
+    }
+    const rise=.145,run=.383,angle=Math.atan2(rise,run);
+    for(let i=0;i<8;i++)p.box(0x687173,x,2.714+rise*(i+.5)/8,0,w,rise/8+.005,.72*(1-i/8));
+    for(const s of [-1,1]){
+      p.box(0x687173,x,2.754+rise/2,s*run/2,w,.093,Math.hypot(rise,run)+.014,s*angle);
+    }
+    p.box(0x687173,x,2.89,0,w,.093,.069);
+    return;
+  }
   for(const s of [-1,1]){
     p.box(0x6b433a,x,2.545,s*.271,w,.122,.133);
     p.box(0x42494c,x,2.694,s*.24,w,.125,.54,s*.424);
@@ -2136,7 +2152,7 @@ function buildEastYard(T,scene,trees,land){
   templeScreenWall(p,west,entry-1.4);
   templeScreenWall(p,entry+1.4,east);
   p.pivot(east,0,0,-Math.PI/2);
-  templeScreenWall(p,north,south);
+  templeScreenWall(p,north,south,true);
   p.pivot(yardSpine,0,0,-Math.PI/2);
   templeScreenWall(p,monkCourt.walls[0],675.84);
   for(const z of monkCourt.walls){
