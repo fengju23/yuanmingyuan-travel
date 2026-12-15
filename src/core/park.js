@@ -1390,6 +1390,28 @@ function annexFrame(box,x,z){
     box(wood,x,4.76,z+k*half/6,k%4?.13:.22,.92,k%4?.032:.076);
   for(const h of [4.46,5.06])box(wood,x,h,z,.148,.043,2*half);
 }
+// 三间柱距控制檐椽分排。靠角的椽头向外撒开，沿瓦边同一条起翘曲线落位。
+function annexNorthEaves(p,rear){
+  const a=sanAnnex,r=annexRoof,xs=[-a.post,-1.84,1.84,a.post];
+  const edge=x=>r.y-.16+hipLift(r.rise,0,x/r.w);
+  for(const x of xs){
+    p.box(0x22524b,x,5.54,rear,.52,.27,1.36);
+    p.box(0x8a492e,x,5.63,rear-.71,.42,.13,.35);
+    p.box(0x26635c,x,5.735,rear-.74,.74,.12,.32);
+  }
+  p.box(0x573124,0,5.705,rear-.83,11.53,.155,.126);
+  for(let i=1;i<xs.length;i++){
+    const l=xs[i-1],span=xs[i]-l,n=Math.ceil(span/.253);
+    const end=x=>x+(r.w-.14-a.post)*Math.sign(x)*Math.max(0,(Math.abs(x)-1.84)/(a.post-1.84));
+    for(let j=0;j<n;j++){
+      const x=l+span*(j+.5)/n,u=end(x),y=edge(u);
+      p.bar(0x9b412e,.067,[x,5.75,rear-.61],[u,y,-r.d+.06]);
+      p.bar(0xc19350,.057,[u,y,-r.d+.066],[u,y,-r.d+.026]);
+      const v=end(x-span/(2*n)),w=end(x+span/(2*n));
+      p.bar(0x703225,.066,[v,edge(v)+.058,-r.d+.14],[w,edge(w)+.058,-r.d+.14]);
+    }
+  }
+}
 function buildSanAnnex(T,scene){
   const a=sanAnnex,h=sanHall,root=new T.Group();
   const front=h.z-5.74,mid=annexCenter;
@@ -1401,13 +1423,13 @@ function buildSanAnnex(T,scene){
   box(red,0,3.25,rear,3.64,4.26,.24);
   box(jade,0,5.6,rear,11.68,.57,.52);
   box(0x936938,0,5.32,rear,11.45,.07,.55);
+  annexNorthEaves(parts,rear);
   for(const s of [-1,1]){
     const x=s*a.post;
     templeLattice(parts,s*3.535,rear,3.16,h.top,5.28,false);
     for(const u of [x,s*1.84]){
       bar(stone,.27,[u,h.top,rear],[u,1.41,rear]);
       bar(red,.19,[u,1.41,rear],[u,5.49,rear]);
-      box(jade,u,5.54,rear,.64,.3,1.29);
     }
     box(jade,x,5.61,(inner+rear)/2,.51,.51,inner-rear+.52);
     const left=a.door-mid-1.03,right=a.door-mid+1.03;

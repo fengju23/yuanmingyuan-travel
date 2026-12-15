@@ -2006,3 +2006,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49653987136)通过。启动入园，东侧沿 X483.31 北行至 Z647.92，西侧沿 X464.21 南行至 Z652.91，起止均在院地，查 base、west、under、deck，返回首页。
 
+### 绮春园 · 正觉寺抱厦东西侧门石脚、抱框与三格横披
+
+乾隆三十八年建寺后至咸丰十年前。以[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)三圣殿后出抱厦和[前版 door、top](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49653987136)的两侧阶口为约束。侧门改用落石脚的抱框，横披分三格，门下仍平接台面。位置、形式和用色均为游戏推拟，开放为游园需要。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49655290293)通过。启动入园，沿 Z630.50 自东侧 X480.24 和西侧 X467.12 分别穿门，脚高均从 0.82 至 1.12，查 door、inner、top、foot，返回首页。
+
