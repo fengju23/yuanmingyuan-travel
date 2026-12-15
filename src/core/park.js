@@ -1769,6 +1769,65 @@ const eastYard={west:512.61,east:527.08,north:594.32,south:689.295,entry:517.08}
 const yardSpine=524.64,annexDoor={x:517.08,z:660.18};
 // 北配殿对面两道横隔，靠主院一侧留出游园通道，图中未明示门式。
 const monkCourt={walls:[608.42,620.18],walk:515.92,half:1.07};
+// 贴东夹道西墙，面西。每项为北沿、南沿、台明前沿、试拟间数、门所在间。
+const monkRows=[
+  [608.86,614.39,520.26,3,1],
+  [614.49,619.74,519.29,3,1],
+];
+function buildMonkRoom(p,[a,b,front,count,door]){
+  const {box,bar}=p,back=yardSpine-.32,w=b-a,d=back-front;
+  const bay=w/count,face=d/2-.42,red=0x963428,timber=0x742c21;
+  p.pivot((front+back)/2,0,(a+b)/2,-Math.PI/2);
+  box(0x766f65,0,.24,0,w,.58,d);
+  box(0xafa38e,0,.54,0,w+.06,.12,d+.04);
+  const entry=(door+.5)*bay-w/2;
+  for(let i=0;i<2;i++)box(0xb6ac99,entry,.1+.1*i,d/2+.51-i*.34,1.49,.2+.2*i,.35);
+  box(red,0,1.96,0,w-.13,2.72,2*face);
+  for(let i=0;i<=count;i++){
+    const x=i*bay-w/2;
+    box(timber,x,1.95,face+.06,.13,2.72,.16);
+    box(0x958d80,x,.71,face+.06,.17,.23,.19);
+    if(i===count)break;
+    const center=x+bay/2;
+    if(i===door){
+      box(0x542a20,center,1.73,face+.036,1.34,2.26,.08);
+      for(const s of [-1,1]){
+        box(0x893527,center+s*.292,1.67,face+.086,.56,2.08,.045);
+        box(0x40362a,center+s*.087,1.53,face+.13,.074,.12,.052);
+      }
+    }else{
+      box(timber,center,2.15,face+.06,bay-.29,1.42,.11);
+      box(0xddd1af,center,2.15,face+.122,bay-.42,1.25,.025);
+      for(let j=-2;j<=2;j++)box(red,center+j*(bay-.41)/6,2.15,face+.146,.04,1.28,.038);
+      for(const h of [1.84,2.16,2.48])box(timber,center,h,face+.148,bay-.39,.04,.04);
+      box(0x876455,center,1.418,face+.105,bay-.19,.098,.23);
+    }
+  }
+  box(0x455448,0,3.059,face+.095,w,.18,.21);
+  // 两坡灰瓦，房间错进处露出山面。
+  const run=d/2+.31,rise=run*.427;
+  for(let i=0;i<14;i++)box(red,0,3.32+rise*(i+.5)/14,0,w-.14,rise/14+.005,2*face*(1-i/14));
+  for(const s of [-1,1]){
+    box(0x454748,0,3.32+rise/2,s*run/2,w+.07,.143,Math.hypot(run,rise),s*Math.atan2(rise,run));
+    const n=Math.ceil(w/.23);
+    for(let i=0;i<=n;i++){
+      const x=w*(i/n-.5);
+      bar(0x606366,.047,[x,3.41+rise,0],[x,3.41,s*run]);
+    }
+    box(0x343c40,0,3.29,s*run,w+.08,.154,.11);
+  }
+  box(0x393f42,0,3.45+rise,0,w+.09,.196,.192);
+}
+function monkFloor(x,z){
+  for(const [a,b,front,count,door] of monkRows){
+    if(z<a||z>b||x>yardSpine)continue;
+    const dist=front-x;
+    if(dist<-.32)return 3.32;
+    if(dist<=0)return .6;
+    if(dist<.68&&Math.abs(z-a-(door+.5)*(b-a)/count)<.75)return dist<.34?.4:.2;
+  }
+  return null;
+}
 function buildEastYard(T,scene,trees,land){
   const root=new T.Group(),p=courtBuilder(T,root);
   root.name='正觉寺 · 东跨院';scene.add(root);
@@ -1796,6 +1855,7 @@ function buildEastYard(T,scene,trees,land){
   templeScreenWall(p,west-annexDoor.x,-1.5);
   templeScreenWall(p,1.5,yardSpine-annexDoor.x);
   templeWallDoor(p);
+  for(const row of monkRows)buildMonkRoom(p,row);
   p.finish();
   // 只挪开压墙的两株树，避开东北水口。
   for(const group of [trees.elm,trees.pine])for(const tree of group){
@@ -1810,6 +1870,7 @@ function buildEastYard(T,scene,trees,land){
 function eastYardHeight(x,z){
   const {west,east,north,south,entry}=eastYard;
   if(x<west||x>east+.36||z<north-.36||z>south+.36)return null;
+  const room=monkFloor(x,z);if(room!==null)return room;
   if(x>=east-.36||z<north+.36||z>south-.36&&Math.abs(x-entry)>1.4)return 2.87;
   if(Math.abs(x-yardSpine)<.36&&z>=monkCourt.walls[0]&&z<=675.84)return 2.87;
   if(x<=yardSpine&&Math.abs(x-monkCourt.walk)>=monkCourt.half){
