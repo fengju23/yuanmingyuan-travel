@@ -1317,6 +1317,8 @@ function kingCourtHeight(x,z){
 }
 // 正觉寺东西配殿共用7号五间原型。只动核过中心的实例，保留三档与其余院落。
 const templePairs=[
+  // 北组在文殊亭两侧，留出殿北通向后楼的横道，与后楼顺山殿分开。
+  {slots:[118,120],oldZ:617.37,z:615.45,offset:27.46,length:.63,depth:.76,height:.84},
   {slots:[117,119],oldZ:647.82,z:654.84,offset:28.34,length:.67,depth:.76,height:.84}
 ];
 function placeTemplePairs(unit){
