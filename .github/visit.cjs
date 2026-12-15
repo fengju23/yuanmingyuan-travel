@@ -63,29 +63,28 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    for(const x of [457.80,489.72]){
-      await place(x,673.7);
-      const end=await walk("w",664.4);
+    for(const [key,sign] of [["a",-1],["d",1]]){
+      await place(473.76+sign*15,654.84);
+      const end=await walk(key,473.76+sign*24.95);
       await page.keyboard.up("Shift");
-      assert(end[2]<664.4&&Math.abs(end[0]-x)<.3);
+      assert(end[1]>.12&&end[1]<1);
     }
-    console.log("PASS Windows Chrome: both king court gates");
+    console.log("PASS Windows Chrome: five bay halls south pair");
     for(const [name,...coords] of [
-      ["south",473.76,49,697,473.76,0,670],
-      ["axis",473.76,3,681,473.76,2.5,669],
-      ["east",489.72,2.1,676,489.72,2,669],
-      ["west",457.8,2.5,661,457.8,1.9,669],
-      ["link",444,3,665,447,2,669],
-      ["rear",473.76,2.4,650.7,473.76,3,669],
-      ["north",473.76,44,627,473.76,0,617],
-      ["flank",462,2.3,617.37,448,2.7,617.37]
+      ["map",473.76,62,661,473.76,0,652],
+      ["west",457,2.4,654.84,445,2.9,654.84],
+      ["east",490,3,654.84,502,2.7,654.84],
+      ["lane",456,3,664,453,1,642],
+      ["court",473.76,92,654,473.76,0,637],
+      ["gap",449,4.7,643,439,2,647],
+      ["axis",473.76,2.3,664,473.76,3,646]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: both king court gates, return to title");
+    console.log("PASS: five bay halls south pair, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;
