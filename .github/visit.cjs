@@ -36,20 +36,18 @@ const assert = require("node:assert/strict");
       window.place=([x,z])=>df(x,z,0);
       window.stateGate=()=>[we.x,we.y,we.z,mt.ground(474,728),mt.ground(541,726),mt.ground(474,736)];
       window.checkCover=()=>{
-        const rows=[];
-        an.traverse(o=>{
-          if(!o.isPoints||o.geometry.attributes.position.count!==420)return;
-          const p=o.geometry.attributes.position;
-          let inside=0,masked=0,outside=0;
-          for(let i=0;i<o.geometry.drawRange.count&&i<420;i++){
-            const x=p.getX(i),y=p.getY(i),z=p.getZ(i);
-            if(y===-100)masked++;
-            else if(y>0&&y<8.5&&Math.abs(z-599.7)<4.6&&Math.abs(x-473.76)<13.2)inside++;
-            else if(y>0)outside++;
+        const cover=an.getObjectByName("风物 · 雨雪与花信");
+        let inside=0,outside=0;
+        for(const obj of cover.children){
+          if(!obj.visible||!obj.isInstancedMesh)continue;
+          const m=obj.instanceMatrix.array;
+          for(let i=12;i<obj.count*16;i+=16){
+            const x=m[i],y=m[i+1],z=m[i+2];
+            if(y<8.5&&Math.abs(z-599.7)<4.6&&Math.abs(x-473.76)<13.2)inside++;
+            else outside++;
           }
-          rows.push([inside,masked,outside]);
-        });
-        return rows;
+        }
+        return [inside,outside];
       };
       window.viewGate=(x,y,z,u,v,w)=>{
         Kn.position.set(x,y,z);Kn.lookAt(u,v,w);Kn.updateMatrixWorld();
@@ -82,6 +80,7 @@ const assert = require("node:assert/strict");
     const inspect=async(name)=>{
       const counts=await page.evaluate(()=>window.checkCover());
       console.log("Crossing "+name,JSON.stringify(counts));
+      assert(counts[0]===0&&counts[1]>0);
       await page.screenshot({path:"dist/qa-"+name+".jpg"});
     };
     await place(485.02,602.22);
