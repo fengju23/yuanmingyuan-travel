@@ -1503,6 +1503,36 @@ function templeLaneHeight(x,z){
   }
   return null;
 }
+// 盛时图的外围朱墙。97/0 还包含院坪与甬道，只改五段墙身和壁柱。
+// 北门东半墙共用颜色属性，南角门收墙后再依实际柱位落脚。
+function dressTempleWalls(T,scene,unit){
+  const {position:a,color}=unit.lods[0].geometry.attributes,m=unit.ms;
+  if(a.count!==1448)return;
+  const root=new T.Group();
+  root.name='正觉寺 · 寺墙柱脚';
+  root.position.set(m[12],0,m[14]);scene.add(root);
+  const {box,finish}=courtBuilder(T,root);
+  const byte=c=>Math.round(Math.sqrt(c)*255);
+  for(let i=0;i<a.count;i+=8){
+    const rgb=(byte(color.getX(i))<<16)|(byte(color.getY(i))<<8)|byte(color.getZ(i));
+    if(rgb!==0xe3dbc8&&rgb!==0xc2bba9)continue;
+    const pier=rgb===0xc2bba9;
+    const [r,g,b]=pier?[137,49,39]:[157,59,45];
+    let x0=Infinity,x1=-Infinity,z0=Infinity,z1=-Infinity;
+    for(let j=i;j<i+8;j++){
+      color.setXYZ(j,(r/255)**2,(g/255)**2,(b/255)**2);
+      const x=a.getX(j)*m[0],z=a.getZ(j)*m[10];
+      x0=Math.min(x0,x);x1=Math.max(x1,x);
+      z0=Math.min(z0,z);z1=Math.max(z1,z);
+    }
+    if(!pier)continue;
+    const cx=(x0+x1)/2,cz=(z0+z1)/2,w=x1-x0,d=z1-z0;
+    box(0x666b69,cx,.286,cz,w+.072,.602,d+.072);
+    box(0x96988d,cx,.646,cz,w+.118,.127,d+.118);
+  }
+  color.needsUpdate=true;
+  finish();
+}
 function qichunEntryHeight(x,z){
   const rear=Math.abs(z-zhengTemple.north),offset=Math.abs(x-zhengTemple.x);
   const lane=templeLaneHeight(offset,z);if(lane!==null)return lane;
@@ -2384,6 +2414,7 @@ function re(j,W,me,le,xe){let Me=(me-6)*i/24,Se=Math.sin(Me),G=o(-.17,.15,Se),oe
       openYingCorners(Mr,s,v[96]);
       openZhengNorth(Mr,s,v[97]);
       buildTempleWings(Mr,s,v[97]);
+      dressTempleWalls(Mr,s,v[97]);
       buildTempleTowers(Mr,s);
       buildTempleForecourt(Mr,s,v[15].plantings);
       for(const tree of d.pine||[]){

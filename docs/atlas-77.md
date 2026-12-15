@@ -1052,3 +1052,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49431724086)通过。启动入园，从东掖门南按键向北至配殿横路，另从横路向东上中阶，核 map、south、east、west、turn，返回首页。
 
+### 绮春园 · 正觉寺外围朱墙与石脚
+
+乾隆三十八年建寺后至咸丰十年前。据[盛时图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=7)山门、东侧和后楼以北的朱墙，对照[前版 front、entry](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49431724086)，将原97/0外墙墙身和壁柱分色，沿原石脚收柱座，保留墙线、角门和北门开口。西侧沿用同色，色泽、座脚推定。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49432972169)通过。启动入园，自后院 Z589.60 向北按键穿北门至 Z581.53，核 north、rear、front、corner、side、entry，返回首页。
+
