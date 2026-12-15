@@ -2806,7 +2806,8 @@ function templeWallDoor(p,fold){
   for(const s of [-1,1]){
     box(red,s*1.294,1.416,0,.441,2.84,.86);
     box(stone,s*1.29,.241,0,.46,.491,.995);
-    box(0x672c21,s*1.075,1.49,0,.178,2.79,.55);
+    if(fold)box(0x672c21,s*1.095,1.49,0,.138,2.79,.55);
+    else box(0x672c21,s*1.075,1.49,0,.178,2.79,.55);
     if(fold)returnDoorLeaf(p,s);
     else{
       box(red,s*.985,1.375,-.568,.104,2.48,1.04);
@@ -2841,7 +2842,7 @@ function templeWallHeight(x,z){
 // 北配殿五间段南端另见分格。按图中西长东短的关系试排三格，不计入东跨院。
 const sanReturn={offset:25.72,door:636.14,inner:.85,outer:1.12,half:.92};
 // 门枕顶 .13，门楣底 2.579。门扇离开上下枋，只有轴头入窝。
-const foldLeaf={axis:.953,hinge:.145,end:1.088,inside:.90};
+const foldLeaf={axis:.985,hinge:.145,end:1.088,inside:.932};
 function returnDoorLeaf(p,s){
   const l=foldLeaf,x=s*l.axis,z=-l.hinge,mid=-(l.hinge+l.end)/2;
   p.bar(0x6e2c21,.047,[x,.124,z],[x,2.604,z]);
@@ -2981,7 +2982,7 @@ function sanReturnHeight(dx,z){
   }
   if(d< -h.inner||d>h.outer)return null;
   const u=Math.abs(z-h.door);
-  if(u>=foldLeaf.inside-.007&&u<foldLeaf.axis+.047&&d>=foldLeaf.hinge-.052&&d<=foldLeaf.end)return 2.525;
+  if(u>=foldLeaf.inside-.007&&u<foldLeaf.axis+.052&&d>=foldLeaf.hinge-.052&&d<=foldLeaf.end)return 2.525;
   if(u>=h.half&&u<=1.52&&Math.abs(d)<=.498)return 2.77;
   if(u<h.half)return .11;
   return u>1.5&&Math.abs(d)<.34?2.72:null;
