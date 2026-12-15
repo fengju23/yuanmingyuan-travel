@@ -1088,3 +1088,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49439673066)通过。启动入园，从东岸 X571.60 向西过桥头至 X549.36，核 top、turn、apron、west、east，返回首页。
 
+### 绮春园 · 正觉寺南河西弯补南北向窄桥
+
+乾隆三十八年建寺后至咸丰十年前。[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)山门西约179格、南河西弯处另有桥形，方向与石路东端桥垂直。依[前版 south](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49439673066)及现有南垣留岸，桥心暂取(432.96,728.78)，长14.32，北端较南端高0.19。与北山后石桥分开。两桥共用试拟梁墩，形制和图上红色的含义均待证。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49440422286)通过。启动入园，自墙内 Z736.38 向北过桥至 Z720.13，核 both、south、span、walk、back，北桥头树干偏近，返回首页。
+

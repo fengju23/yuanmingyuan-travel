@@ -1575,6 +1575,18 @@ const templeStreet={start:694.20,z:712.72,half:2.05,stem:1.84,west:414.36,east:5
 function clearTempleStreet(trees,ground){
   const r=templeStreet;
   for(const group of Object.values(trees))for(const tree of group){
+    // 桥口及门前留草地，避免横路两侧避让时又把树移到桥轴上。
+    if(-tree[1]>=r.z&&-tree[1]<723){
+      if(Math.abs(tree[0]-bendBridge.x)<3.4){
+        tree[0]=bendBridge.x+5.48;tree[1]=-719.5;tree[2]=ground(tree[0],719.5);
+        continue;
+      }
+      if(Math.abs(tree[0]-zhengTemple.x)<4.4){
+        tree[0]=zhengTemple.x+(-tree[1]>719?8.04:-7.52);
+        tree[1]=-719.66;tree[2]=ground(tree[0],719.66);
+        continue;
+      }
+    }
     const x=tree[0],dz=-tree[1]-r.z;
     if(x<r.west-1||x>r.east+1||Math.abs(dz)>r.half+1.34)continue;
     const s=dz<0&&Math.abs(x-zhengTemple.x)>5 ? -1 : 1;
@@ -1658,6 +1670,8 @@ function crossingTop(b,u){
   return .103+.37*(1-(u/b.run)**2)+(b.fall||0)*.5*(1-u/b.run);
 }
 function crossingHeight(b,u,v){
+  if(b===bendBridge&&Math.abs(u)>b.run&&Math.abs(u)<=b.run+.83&&Math.abs(v)<=b.apron+.08)
+    return crossingTop(b,Math.sign(u)*b.run)-.033;
   if(Math.abs(u)>b.run)return null;
   const w=crossingWidth(b,u);
   if(Math.abs(v)>w+.05)return null;
@@ -1685,6 +1699,15 @@ function buildStreetBridge(T,scene,b){
   }
   for(const s of [-1,1]){
     const pier=s*b.run*.192;
+    // 两道桥口压岸石只落在桥头，不把平面图中留白处补作贯通石路。
+    if(south){
+      const y=crossingTop(b,s*b.run)-.033;
+      for(let i=0;i<2;i++){
+        const x=s*(b.run+.2075+i*.415),w=(b.apron+.08)*2/(4+i);
+        for(let j=0;j<4+i;j++)
+          box((i+j)%2?0xaea89d:0xb6afa2,x,y-.09,(j-(3+i)/2)*w,.407,.18,w-.01);
+      }
+    }
     box(0x817e75,pier,-.876,0,.59,1.986,2*b.half-.19);
     box(0xa19c8f,pier,.041,0,.82,.194,2*b.half-.02);
     for(let j=0;j<7;j++){
