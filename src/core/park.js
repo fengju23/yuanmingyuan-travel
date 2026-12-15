@@ -1676,6 +1676,39 @@ function summitEdgeHeight(run){
   const t=summitSteps;
   return summitHall.top+.035-.15*(t.count-1)*run/(t.tread*t.count);
 }
+// 《成府村志》稿转录提到东西楼梯。试占两尽间，南起北落，未据此确定原级数。
+const summitFlight={axis:11.26,half:1.09,end:1.84,count:18,floor:4.825};
+function buildSummitStairs(p){
+  const f=summitFlight,h=summitHall,inside=f.axis-f.half,outside=f.axis+f.half;
+  const tread=2*f.end/f.count,rise=(f.floor-h.top)/f.count;
+  const dark=0x642e1f,wood=0x804329,rail=0x932f23;
+  function deck(l,r,a,b){
+    p.box(0x70452e,(l+r)/2,f.floor-.105,(a+b)/2,r-l,.21,b-a);
+  }
+  deck(-inside,inside,-3.655,3.655);
+  for(const s of [-1,1]){
+    const x=s*f.axis;
+    deck(x-f.half,x+f.half,-3.655,-f.end);
+    deck(x-f.half,x+f.half,f.end,3.655);
+    deck(s*12.705-.355,s*12.705+.355,-3.655,3.655);
+    for(let j=0;j<f.count;j++){
+      const y=h.top+(j+1)*rise,d=f.end-(j+.5)*tread;
+      p.box(wood,x,y-.032,d,2*f.half,.064,tread+.015);
+      p.box(dark,x,y-rise/2,d+tread/2-.025,2*f.half,rise,.041);
+    }
+    for(const k of [-1,1]){
+      const u=x+k*(f.half-.05);
+      p.box(dark,u,(f.floor+h.top)/2,0,.117,f.floor-h.top,2*f.end);
+      for(let j=0;j<=6;j++){
+        const d=f.end-j*tread*3;
+        p.box(rail,u,f.floor+.412,d,.084,.88,.084);
+      }
+      for(const y of [.15,.82])p.box(rail,u,f.floor+y,0,.117,.09,2*f.end+.1);
+    }
+    for(const y of [.15,.82])p.box(rail,x,f.floor+y,f.end,2*f.half,.09,.117);
+    for(let j=-2;j<=2;j++)p.box(rail,x+j*.355,f.floor+.465,f.end,.052,.715,.052);
+  }
+}
 function buildSummitHall(T,scene){
   const root=new T.Group(),h=summitHall;
   root.name='正觉寺 · 最上楼';root.position.set(zhengTemple.x,0,h.z);scene.add(root);
@@ -1694,7 +1727,7 @@ function buildSummitHall(T,scene){
     box(0xcec5b5,0,top-.0375,z,2*mid-.008,.075,t.tread-.006);
     for(const s of [-1,1])box(stone,s*(mid+clear)/2,top-.0375,z,clear-mid-.008,.075,t.tread-.006);
   }
-  box(0x70452e,0,4.72,0,26.13,.21,7.31);
+  buildSummitStairs(p);
   box(0x744731,0,8.58,0,26.14,.17,8.12);
   for(const s of [-1,1]){
     const z=s*3.43;
@@ -1722,11 +1755,24 @@ function buildSummitHall(T,scene){
   templeGable(p,12.97,4.63,8.62,3.12);
   finish();
 }
-function summitHeight(x,z){
+function summitHeight(x,z,walker){
   const h=summitHall,d=z-h.z;
   if(x<h.half&&Math.abs(d)<h.depth){
+    const f=summitFlight,u=Math.abs(x-f.axis);
+    // 只在楼内按脚下标高分层，不写入存档。楼梯投影单独取踏步，不受切层影响。
+    const upper=walker&&walker.y>=f.floor-.42&&Math.abs(walker.x-zhengTemple.x)<13&&
+      Math.abs(walker.z-h.z)<3.43;
     if(Math.abs(x-12.97)<.26&&Math.abs(d)<3.7)return 8.62;
-    if(x<13.04&&(Math.abs(d+3.43)<.27||x>1.42&&Math.abs(d-3.43)<.27))return 4.5;
+    if(x<13.04&&(Math.abs(d+3.43)<.27||(upper||x>1.42)&&Math.abs(d-3.43)<.27))return 8.62;
+    if(u<=f.half+.05&&Math.abs(d)<=f.end+.045){
+      if(u>=f.half-.11)return f.floor+1.15;
+      if(upper&&d>f.end-.08)return f.floor+1.15;
+      if(d>=-f.end&&d<f.end){
+        const step=Math.min(f.count,1+Math.floor((f.end-d)*f.count/(2*f.end)));
+        return h.top+step*(f.floor-h.top)/f.count;
+      }
+    }
+    if(upper&&x<12.97&&Math.abs(d)<3.43)return f.floor;
     if(d>1.76&&d<3.44&&Math.abs(x-1.62)<.18)return 4.43;
     return h.top;
   }
@@ -2988,7 +3034,7 @@ function eastYardHeight(x,z){
   }
   return null;
 }
-function qichunEntryHeight(x,z,ground){
+function qichunEntryHeight(x,z,ground,walker){
   const outer=templeWingHeight(x,z);if(outer!==null)return outer;
   const hut=westHutHeight(x,z);if(hut!==null)return hut;
   const yard=eastYardHeight(x,z);if(yard!==null)return yard;
@@ -3017,7 +3063,7 @@ function qichunEntryHeight(x,z,ground){
   const corner=templeCornerHeight(offset,z);if(corner!==null)return corner;
   const rearWalk=rearPathHeight(offset,z);if(rearWalk!==null)return rearWalk;
   const wing=wingHeight(offset,z);if(wing!==null)return wing;
-  const summit=summitHeight(offset,z);if(summit!==null)return summit;
+  const summit=summitHeight(offset,z,walker);if(summit!==null)return summit;
   const pavilion=wenshuHeight(offset,z);if(pavilion!==null)return pavilion;
   if(atSanRail(x-zhengTemple.x,z))return sanHall.top+1;
   const annex=annexHeight(offset,z);if(annex!==null)return annex;
@@ -3789,7 +3835,7 @@ float pool9=1.-smoothstep(3.4,6.1,length((vLake.xz-vec2(-10.,-129.))*vec2(.92,1.
 function re(j,W,me,le,xe){let Me=(me-6)*i/24,Se=Math.sin(Me),G=o(-.17,.15,Se),oe=1-o(.02,.75,Se),Ce=Se<-.04?-1:1,Ee=o(.006,.105,Math.abs(Se+.04)),ge=f.uLight.value.set(Math.cos(Me)*Ce,.04+.73*Math.abs(Se)+.13*Ee,.49*Math.abs(Se)).normalize();f.uSail.value=cruise.active||moon.active?1:0;if(moon.active&&G<.36)ge.set(...(moon.wishing?[.92,.66,-.76]:[1.,.49,.22])).normalize();else if(cruise.active&&G<.36)ge.set(.18,.273,-1).normalize();f.uTime.value=W,f.uDay.value=G,f.uGold.value=oe,f.uVisibility.value=Ee,pe(f.uHaze.value,4413051,12771817,16761748,G,oe),pe(f.uZenith.value,463149,3637191,6847657,G,oe),pe(f.uCloud.value,3492211,16776432,16768949,G,oe),paintAir(G,oe),s.fog.color.copy(f.uHaze.value),s.fog.density=.0041*f.skyRain.value+(.00312+oe*47e-5)/(1+Math.max(0,le.position.y-38)*.0036),pe(y.color,10799103,16774364,16760441,G,oe),pe(v.color,9547761,14282495,16769737,G,oe),pe(v.groundColor,7892122,14138791,13934720,G,oe),v.intensity=.73+G*(1.02-.15*oe)+.4*(1-Ee),y.intensity=(.75+G*(1.93-.38*oe))*Ee,y.intensity*=1-.54*f.skyRain.value,v.intensity*=1+.074*f.skyRain.value,y.target.position.copy(xe),y.position.copy(xe).addScaledVector(ge,100),g.position.copy(le.position),E.visible=G>.18,$.distanceToSquared(xe)>160*160?$.copy(xe):$.lerp(xe,1-Math.exp(-.11*j)),E.visible&&w(W,$)}return{update:re,water:S,sun:y}}async function V8(s,e,t,n){const stream = await openParkStream(e);
   let r=await new Response(stream.pipeThrough(new DecompressionStream("gzip"))).arrayBuffer(),o=new Int16Array(r,t.ground,2800*2200),a=new Int32Array(110*140);qianhuGround(o);wulingGround(o);gaoGround(o);qichunMoonGround(o);a.fill(-1),t.tiles[0].forEach((C,O)=>a[C]=O*1e4);let l=new Uint8Array(r,t.tiles[1],t.tiles[0].length*1e4);function c(C,O){C+=1400,O+=1100;let H=Math.floor(C),$=Math.floor(O),pe=$*2800+H;return H<0||$<0||H>=2799||$>=2199?-9:(C-=H,O-=$,((o[pe]*(1-C)+o[pe+1]*C)*(1-O)+(o[pe+2800]*(1-C)+o[pe+2801]*C)*O)*.01)}function h(C,O){const boarding=cruise.deck(C,O);if(boarding!==null)return boarding;const gardenWest=west.height(C,O);if(gardenWest!==null)return gardenWest;const street=market.height(C,O);if(street!==null)return street;const deck=lake.height(C,O);if(deck!==null)return deck;const teaFloor=tea13.floor(C,O);if(teaFloor!==null)return teaFloor;
       const studioFloor=atelier.height(C,O);if(studioFloor!==null)return studioFloor;
-      const entry=qichunEntryHeight(C,O,c);if(entry!==null)return entry;
+      const entry=qichunEntryHeight(C,O,c,_t?null:we);if(entry!==null)return entry;
       const interior=palace.height(C,O);if(interior!==null)return interior;
       return templePairHeight(C,O,originalParkFloor)??originalParkFloor(C,O);
     }
