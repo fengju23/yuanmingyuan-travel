@@ -1748,3 +1748,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49572519924)通过。启动入园，沿 X519.318 南行至 Z618.75，X519.998 北行至 Z635.64，起止脚高 0.60，查 narrow、wide、lane、edge，返回首页。
 
+### 绮春园 · 正觉寺东跨院按两间三间分排短椽与山面承木
+
+乾隆三十八年建寺后至咸丰十年前。据[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)四组房列及[盛时图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=7)檐线，对照[前版 head、north、back](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49572519924)。各座按拟定开间分排前后短椽，檐枋移出柱头，相邻山面间最窄处仅 0.10，端承木裁至本座瓦边以内。柱头、用色与椽数为推拟。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49573532578)通过。启动入园，沿 X520.39 北行过偏门前，沿 X525.91 南行穿房后夹道至 Z624.53，查 head、jog、behind、gap，返回首页。
+
