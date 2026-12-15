@@ -132,7 +132,11 @@ function raiseEastRidge(x,z,y){
   const shoulder=Math.max(0,1-((x-axis)/width)**2);
   const t=Math.min(1,(z-b.north)/9,(b.south-z)/11);
   const crest=3.2+.51*Math.cos((z-607)*.23)+.33*Math.sin(z*.53)+.2*Math.cos(x*.87+z*.7);
-  return y+shoulder**2*t*t*(3-2*t)*crest;
+  // 临水坡几处露脊，顶面斜向岸边，以窄沟分开岩片。
+  const outcrop=Math.max(0,1-Math.abs(x-axis-2.36)/3.65);
+  const rib=Math.abs(Math.sin(.94*z+.51*x+.63*Math.sin(z*.65)));
+  const spur=Math.max(0,1-Math.abs(z-614)/11,1-Math.abs(z-640)/13,1-Math.abs(z-673)/16);
+  return y+t*t*(3-2*t)*(shoulder**2*crest+outcrop*spur*(.58+1.24*rib));
 }
 function plantEastRidge(trees,land){
   const b=eastRidge;
@@ -174,7 +178,7 @@ function refineQichunSlope(T,mesh,bounds,cut){
   }
   function facet(a,b,c,depth=0){
     const ab=length(a,b),bc=length(b,c),ca=length(c,a);
-    if(depth>=18||Math.max(ab,bc,ca)<1.44){faces.push(a,b,c);return}
+    if(depth>=18||Math.max(ab,bc,ca)<(bounds===eastRidge?.42:1.44)){faces.push(a,b,c);return}
     if(bc>ab&&bc>=ca)[a,b,c]=[b,c,a];
     else if(ca>ab&&ca>bc)[a,b,c]=[c,a,b];
     const key=Math.min(a,b)+':'+Math.max(a,b);
@@ -2600,6 +2604,16 @@ function re(j,W,me,le,xe){let Me=(me-6)*i/24,Se=Math.sin(Me),G=o(-.17,.15,Se),oe
     function originalParkFloor(C,O){let H=Math.round(C*5)+7e3,$=Math.round(O*5)+5500,pe=a[Math.floor($/100)*140+Math.floor(H/100)];if(pe>=0){let re=l[pe+H%100+$%100*100];if(re)return re*.05-1.8}return-5}function u(C,O){return Math.max(c(C,O),h(C,O))}let d={};for(let C of Object.keys(t.forest)){let[O,H]=t.forest[C],$=new Float32Array(r,H,O*6);d[C]=Array.from({length:O},(pe,re)=>$.subarray(re*6,re*6+6))}let f=new bo().load(document.getElementById("grass").src);f.colorSpace=Yt,f.anisotropy=4;let m=new qi({map:f,side:$t});m.onBeforeCompile=C=>{C.uniforms.woodlandShade=woodlandShade;C.uniforms.terrainFibres=terrainFibres;C.uniforms.moisture=rainLevel;C.uniforms.gardenSeason=garden.season;C.fragmentShader="uniform sampler2D terrainFibres,woodlandShade;uniform float moisture,gardenSeason;\n"+C.fragmentShader;C.fragmentShader=C.fragmentShader.replace("#include <map_fragment>",`
   #include <map_fragment>
   vec2 groundP=(vec2(vMapUv.x,1.-vMapUv.y)*vec2(1000.,759.)-vec2(495.,368.))*2.82;
+  // 顺东坡露岩，随坡度显出层理。岸路和墙内不着石色。
+  if(groundP.x>533.&&groundP.x<546.&&groundP.y>599.&&groundP.y<690.){
+    vec3 slopeNormal=inverseTransformDirection(normalize(vNormal),viewMatrix);
+    vec3 ore=texture2D(terrainFibres,groundP*vec2(.38,.13)).rgb;
+    float seam=abs(fract(.97*groundP.y+.49*groundP.x+.7*ore.r)-.5);
+    float slope=1.-smoothstep(.69,.93,slopeNormal.y+.21*(ore.g-.5));
+    float band=smoothstep(533.,537.,groundP.x)*(1.-smoothstep(543.,546.,groundP.x));
+    vec3 mineral=mix(vec3(.136,.126,.105),vec3(.45,.43,.37),ore.g);
+    diffuseColor.rgb=mix(diffuseColor.rgb,mineral*(.66+.34*smoothstep(.0,.16,seam)),slope*band);
+  }
   // 东墙原有横向土路止于院内，取同坡北侧草地替换穿墙段。
   vec2 annex=abs(groundP-vec2(531.2,653.7));
   if(annex.x<17.8&&annex.y<8.){

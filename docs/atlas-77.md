@@ -1124,3 +1124,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49445740925)通过。启动入园，沿岸自 Z661 向北至 Z645.30，核 map、ridge、gap、bank，返回首页。
 
+### 绮春园 · 正觉寺东山临水坡石脊
+
+乾隆三十八年建寺后至咸丰十年前。[盛时图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=7)院墙外山石向水面斜落，林木间露岩。对比[前版 ridge、hill](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49445740925)均匀草坡，在临水坡局部细分地形，三处起伏分出浅沟，按坡度混合石色。峰数、高度、纹理均为推定，近景岩面仍偏圆，杂草穿石待细化。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49446310498)通过。启动入园，沿 X548 南行从 Z662 至676.61，核 spur、first、over、ridge、south，返回首页。
+
