@@ -63,25 +63,25 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(538.9,712.72);
-    const east=await walk("d",562.1);
+    await place(571.6,713.5);
+    const mid=await walk("a",550);
     await page.keyboard.up("Shift");
-    assert(east[0]>562);
-    console.log("PASS Windows Chrome: temple east bridge to dry bank");
+    assert(mid[0]<550);
+    console.log("PASS Windows Chrome: east turn to bridge on foot");
     for(const [name,...coords] of [
       ["east",547,50,741,546,0,715],
-      ["top",550,30,715,550,0,713],
+      ["top",563,21,716,563,0,713],
+      ["apron",559,2,712.72,567,0.2,713],
       ["west",535,2.3,712.72,551,0.3,712.72],
-      ["side",551,1.2,698,551,0,713],
-      ["far",568,3,716,548,0.2,713],
-      ["turn",474,4,714.35,474,2,701]
+      ["turn",574,2.8,716,559,0.15,712.72],
+      ["south",433,37,737,433,0,725]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: temple east bridge to dry bank, return to title");
+    console.log("PASS: east turn to bridge on foot, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;
