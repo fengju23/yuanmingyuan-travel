@@ -1238,3 +1238,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49463402091)通过。启动入园，分别沿东西甬道按键南行至Z605.58、北行至Z593.11，核 east、outer、seam、valley、inside，返回首页。
 
+### 绮春园 · 正觉寺北配殿南附房依图分段接折墙
+
+乾隆三十八年建寺后至咸丰十年前。[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)文殊亭两侧五间段往南仍有分格，按南北门距447图格，西约35格、东约31格。对照[原折墙 bend](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49430135058)和[前版 back](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49463402091)，两侧从配殿台明南缘起分别试排至Z629.46和628.55，缩短折墙，保留小门和原游廊。三格、门窗、坡顶、台阶和进深均推定，未定房名及用途，未计入东跨院。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49464135915)通过。启动入园，西侧X451.76按键南行至Z632.61，东侧X495.76北行至Z617.39，核 top、east、joint、bend、end，west 受树冠遮挡，返回首页。
+

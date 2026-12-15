@@ -1629,27 +1629,41 @@ function templeWallHeight(x,z){
   if(Math.abs(x)>=.86&&Math.abs(x)<1.54&&z>=-1.1&&z<=.48)return 2.77;
   return null;
 }
-// 北配殿南山面至三圣殿横墙。图示房墙交界不清，暂不按格数增建附房。
+// 北配殿五间段南端另见分格。按图中西长东短的关系试排三格，不计入东跨院。
 const sanReturn={offset:25.72,door:636.14};
-function sanReturnStart(){
-  const h=templePairs[0];
-  return h.z+9.58*h.length;
-}
+const sideRooms={
+  start:templePairs[0].z+9.58*templePairs[0].length,
+  front:sanReturn.offset-.42,back:31.36,
+  end:side=>side<0?629.46:628.55
+};
 function buildSanReturns(T,scene){
-  const h=sanReturn,root=new T.Group(),p=courtBuilder(T,root);
-  root.name='正觉寺 · 北配殿南折墙';scene.add(root);
+  const h=sanReturn,r=sideRooms,root=new T.Group(),p=courtBuilder(T,root);
+  root.name='正觉寺 · 北配殿南附房与折墙';scene.add(root);
   for(const s of [-1,1]){
+    const end=r.end(s),angle=-s*Math.PI/2;
+    p.pivot(zhengTemple.x+s*(r.front+r.back)/2,0,(r.start+end)/2,angle);
+    buildTempleBays(p,end-r.start,r.back-r.front,3,1);
     p.pivot(zhengTemple.x+s*h.offset,0,h.door,-s*Math.PI/2);
     templeWallDoor(p);
-    const u=s*(sanReturnStart()-h.door),v=s*(sanCourt.z-h.door);
+    const u=s*(end-h.door),v=s*(sanCourt.z-h.door);
     templeScreenWall(p,Math.min(u,v),-1.5);
     templeScreenWall(p,1.5,Math.max(u,v));
   }
   p.finish();
 }
-function sanReturnHeight(x,z){
-  const h=sanReturn,d=x-h.offset;
-  if(Math.abs(d)>1.11||z<sanReturnStart()||z>sanCourt.z)return null;
+function sanReturnHeight(dx,z){
+  const h=sanReturn,r=sideRooms,x=Math.abs(dx),d=x-h.offset;
+  if(z<r.start||z>sanCourt.z)return null;
+  const end=r.end(dx);
+  if(z<=end){
+    const dist=r.front-x;
+    if(x>r.back)return null;
+    if(dist<-.32)return 3.32;
+    if(dist<=0)return .6;
+    if(dist<.68&&Math.abs(z-(r.start+end)/2)<.75)return dist<.34?.4:.2;
+    return null;
+  }
+  if(Math.abs(d)>1.11)return null;
   const door=templeWallHeight(z-h.door,-d);
   if(door!==null)return door;
   return Math.abs(z-h.door)>1.5&&Math.abs(d)<.34?2.72:null;
@@ -2157,7 +2171,7 @@ function qichunEntryHeight(x,z,ground){
   if(offset<=templeStreet.stem&&z>=templeStreet.start&&z<=templeStreet.z-templeStreet.half)
     return ground(x,z)+.103;
   const lane=templeLaneHeight(offset,z);if(lane!==null)return lane;
-  const returns=sanReturnHeight(offset,z);if(returns!==null)return returns;
+  const returns=sanReturnHeight(x-zhengTemple.x,z);if(returns!==null)return returns;
   if(offset>=sanCourt.start&&offset<=sanCourt.end&&Math.abs(z-sanCourt.z)<1.14){
     const d=offset-sanCourt.door;
     const door=templeWallHeight(d,z-sanCourt.z);
