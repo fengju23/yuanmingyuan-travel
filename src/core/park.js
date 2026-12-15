@@ -2140,7 +2140,7 @@ function buildTempleCorners(T,scene){
     for(const a of [h.back,front])box(red,mid,2.37,a,h.outer-h.inner,3.6,.22);
     // 低檐段退入半个檐口，补齐两段墙身之间的折角。只调此处，不改共用房型。
     const rear=link.back-.42,elbow=link.north+.13,stop=link.south-.065;
-    box(red,(h.outer+rear)/2,2.01,(front+elbow)/2,h.outer-rear+.18,2.82,elbow-front);
+    box(red,(h.outer+rear)/2,2.19,(front+elbow)/2,h.outer-rear+.18,2.46,elbow-front);
     box(green,rear+.043,3.21,(stop+elbow)/2,.176,.19,stop-elbow);
     // 下碱跟随临廊背墙退进，两段压顶在转弯处相接。
     for(const [tone,y,height,projection] of [[0x6b7170,.763,.36,.156],[0xafa999,.976,.076,.19]]){
