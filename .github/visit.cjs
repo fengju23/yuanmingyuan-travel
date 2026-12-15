@@ -63,26 +63,25 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(476.38,655.4);
-    assert((await walk("w",650.5))[1]>1);
-    assert((await walk("s",654.2))[1]<.18);
+    await place(473.76,622.6);
+    assert(Math.abs((await walk("w",618.06))[1]-.38)<.02);
+    assert((await walk("s",621.8))[1]<.18);
     await page.keyboard.up("Shift");
-    console.log("PASS Windows Chrome: ascend and descend along the east edge of the main stair");
+    console.log("PASS Windows Chrome: enter Wenshu through the central leaves and walk back down");
     for(const [name,...coords] of [
-      ["main",474,3.1,661,473.76,1,650],
-      ["slope",479,1.2,654.5,476.7,0.84,652.5],
-      ["lip",468.4,2.5,651.9,471,1,652.2],
-      ["over",473.76,10,654,473.76,0,652],
-      ["door",473.76,2.32,624,473.76,2.77,618.7],
+      ["door",473.76,2.32,624,473.76,2.23,618.7],
       ["side",480.8,2.6,622.5,476.1,2.62,617.8],
-      ["sky",477.5,5.5,630,473.76,6.1,615.45]
+      ["panel",472.83,1.96,620.96,473.14,1.93,618.7],
+      ["inside",473.76,1.86,617,473.76,1.94,619],
+      ["tier",479,6.1,623,474,5.3,616],
+      ["top",473.76,4,626,473.76,4.7,615.45]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: ascend and descend along the east edge of the main stair, return to title");
+    console.log("PASS: enter Wenshu through the central leaves and walk back down, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;

@@ -1400,3 +1400,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49486024414)通过。启动入园，沿Z630.50从X464.25向东登西阶至X469.60、高1.12，横穿抱厦下东阶至X482.68、高0.072，核 west、step、corner、over，返回首页。
 
+### 绮春园 · 正觉寺三圣殿正阶两边垂带与月台栏端
+
+乾隆三十八年建寺后至咸丰十年前。据[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)月台中轴、[园方所记高台白石栏](https://www.yuanmingyuanpark.cn/ymyyj/yj005/201012/t20101223_229313.html)核[前版 main、slope](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49486024414)，正阶以栏端望柱为两侧垂带中线，修正殿身横向缩放差，踏石分三段错缝，接原横路。保留净宽约6.17。阶数、垂带坡度与分石推定，图未示构造。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49486991417)通过。启动入园，在X476.38靠东缘从Z655.4登台至Z650.05、高1.12，再下至Z654.75、高0.072，核 main、lip、slope、over，返回首页。
+
