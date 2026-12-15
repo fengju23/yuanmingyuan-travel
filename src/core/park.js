@@ -2869,9 +2869,9 @@ function roomGables(T,root,p,w,face,run,rise){
     const x=s*half;
     for(const z of [-face,face]){
       quad([x,3.32,z],[x,3.32,0],[x,peak,0],[x,shoulder,z]);
-      quad([-half,3.32,z],[half,3.32,z],[half,shoulder,z],[-half,shoulder,z]);
     }
     const z=s*face;
+    quad([-half,3.32,z],[half,3.32,z],[half,shoulder,z],[-half,shoulder,z]);
     quad([-half,peak,0],[half,peak,0],[half,shoulder,z],[-half,shoulder,z]);
     p.box(0x6e3427,0,shoulder-.08,z+s*.049,w-.116,.15,.104);
   }
@@ -2881,6 +2881,17 @@ function roomGables(T,root,p,w,face,run,rise){
   const wall=new T.Mesh(g,new T.MeshStandardMaterial({color:0x963428,roughness:.8,side:T.DoubleSide}));
   wall.castShadow=wall.receiveShadow=true;root.add(wall);
 }
+// 背墙在台明内退 .42。南山面只余 .065，压顶石在折墙处停住，避开窗柱。
+function roomPlinth(p,w,d,side){
+  const half=w/2-.065,face=d/2-.42;
+  for(const [color,y,height,depth,lip] of [
+    [0x6b7170,.764,.328,.147,.06],[0xafa999,.964,.072,.184,.086]
+  ]){
+    p.box(color,0,y,-face-depth/2,2*half,height,depth);
+    const start=-face-depth,stop=face-.245;
+    p.box(color,side*(half+lip/2),y,(start+stop)/2,lip,height,stop-start);
+  }
+}
 function buildSanReturns(T,scene){
   const h=sanReturn,r=sideRooms,root=new T.Group(),p=courtBuilder(T,root);
   root.name='正觉寺 · 北配殿南附房与折墙';scene.add(root);
@@ -2888,9 +2899,10 @@ function buildSanReturns(T,scene){
     const end=r.end(s),angle=-s*Math.PI/2;
     p.pivot(zhengTemple.x+s*(r.front+r.back)/2,0,(r.start+end)/2,angle);
     buildTempleBays(p,end-r.start,r.back-r.front,3,1,{T,root,steps:roomStones});
+    roomPlinth(p,end-r.start,r.back-r.front,s);
     p.pivot(zhengTemple.x+s*h.offset,0,h.door,-s*Math.PI/2);
     templeWallDoor(p);
-    const u=s*(end-h.door),v=s*(sanCourt.z-h.door);
+    const u=s*(end-.065-h.door),v=s*(sanCourt.z-h.door);
     templeScreenWall(p,Math.min(u,v),-1.5);
     templeScreenWall(p,1.5,Math.max(u,v));
   }
