@@ -63,30 +63,30 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(451.3,615.45);
-    const top=await walk("a",449.47);
-    assert(top[1]>.5);
-    const road=await walk("d",450.55);
-    assert(road[1]<.12);
+    await place(449.507,610.45);
+    const west=await walk("s",619.21);
     await page.keyboard.up("Shift");
-    console.log("PASS Windows Chrome: west hall from path up to porch and down");
+    await place(498.013,620.29);
+    const east=await walk("w",611.58);
+    await page.keyboard.up("Shift");
+    assert([west,east].every(p=>Math.abs(p[1]-.583)<.015));
+    console.log("PASS Windows Chrome: walk front edges of west and east platforms at stone height");
     for(const [name,...coords] of [
-      ["front",495,2.5,609.22,501.22,2.8,615.35],
-      ["low",495.21,1.4,615.45,500.21,0.75,615.45],
-      ["up",497.58,1.73,615.46,498.28,3.82,613.33],
-      ["beam",497.02,3.21,610,498.34,3.96,615],
-      ["doors",497.51,1.73,615.48,499.16,1.91,615.45],
-      ["aisle",498.69,1.79,610.11,498.66,1.5,619.98],
-      ["back",505.86,2.9,611.39,503.87,4.06,615.45],
-      ["ends",497,3.44,615,498.28,3.97,615.97],
-      ["far",488.54,3.5,615.45,501.22,2.6,615.45]
+      ["line",449.87,1.16,610.01,449.45,0.6,616.58],
+      ["face",450.48,1.46,615.45,448.3,1.88,615.45],
+      ["stone",497.04,0.95,617.9,498.02,0.51,615.45],
+      ["porch",498.77,1.41,620.38,498.3,0.9,615.45],
+      ["south",492,5,644,502,2.3,654.8],
+      ["court",490.4,3,654.84,502,2.8,654.84],
+      ["stair",496.27,1.3,655.33,499,1,654.84],
+      ["sill",498.41,1.27,654.8,499.99,1.97,654.84]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: west hall from path up to porch and down, return to title");
+    console.log("PASS: walk front edges of west and east platforms at stone height, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;

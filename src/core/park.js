@@ -2529,6 +2529,17 @@ function pairStairHeight(row,front,along){
   const step=Math.min(t.count,1+Math.floor((t.toe-f)/t.run));
   return t.base+sy*t.rise*step+t.cap;
 }
+// 台明外缘在柱础之前，旧地面格在西侧提前落到院坪。
+const pairLip={back:4.445,front:4.685,half:10.49};
+function pairEdgeStones(p,m,j){
+  const e=pairLip,t=pairStair,sx=Math.abs(m[j+2]),sz=Math.abs(m[j+8]);
+  const y=m[j+13]+t.count*t.rise*m[j+5]+t.cap,z=(e.back+e.front)*sz/2;
+  const cuts=[-e.half,-8.65,-5.47,-t.outer,t.outer,5.47,8.65,e.half];
+  for(let i=1;i<cuts.length;i++){
+    const a=cuts[i-1],b=cuts[i],x=(a+b)*sx/2,w=(b-a)*sx-.008;
+    p.box(i===4?0xd1c7b5:0xc9bfad,x,y-.033,z+.005,w,.066,(e.front-e.back)*sz+.01);
+  }
+}
 function northPairEaves(p,m,j,half,depth,ceiling){
   // 沿用原型的五间柱距和两端回廊。封板退到柱头后，露出原有枋上承木。
   const sx=Math.abs(m[j+2]),inset=4.16*Math.abs(m[j+8]);
@@ -2614,6 +2625,7 @@ function placeTemplePairs(T,scene,units){
       pairWallFoot(p,m,j);
       if(!north)return;
       pairTreads(p,m,j);
+      pairEdgeStones(p,m,j);
       const half=Math.abs(m[j+2])*10.31,depth=Math.abs(m[j+8])*5.15;
       const ceiling=m[j+13]+5.32*m[j+5];
       northPairEaves(p,m,j,half,depth,ceiling);
@@ -2631,6 +2643,9 @@ function templePairHeight(x,z,original){
     if(row===templePairs[0]){
       const stair=pairStairHeight(row,front,along);
       if(stair!==null)return stair;
+      const e=pairLip,t=pairStair;
+      if(Math.abs(along)<=e.half*t.scale&&front>=e.back*t.scale&&front<=e.front*t.scale)
+        return t.base+t.count*t.rise*row.height*t.scale+t.cap;
     }
     // 反算到原碰撞格，保留台阶、柱脚与门槛。范围止于原大殿残留高度之前。
     if(front>=-4.37&&front<=5.64&&Math.abs(along)<=9.68){
