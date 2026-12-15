@@ -2567,6 +2567,12 @@ function re(j,W,me,le,xe){let Me=(me-6)*i/24,Se=Math.sin(Me),G=o(-.17,.15,Se),oe
       buildStreetBridge(Mr,s);
       clearTempleStreet(d,c);
       clearTempleRiver(d,c);
+      // 原东岸石正好穿过桥面，顺岸挪到桥头以北，仍参与近景碰撞。
+      for(const rock of d.rock||[]){
+        if(Math.abs(rock[0]-557.42)<.05&&Math.abs(rock[1]+712.52)<.05){
+          rock[0]=566;rock[1]=-707;rock[2]=c(566,707);
+        }
+      }
       buildTempleTowers(Mr,s);
       buildTempleForecourt(Mr,s,v[15].plantings);
       for(const tree of d.pine||[]){
