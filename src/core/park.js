@@ -1270,6 +1270,8 @@ function wingHeight(offset,z){
 }
 // 盛时平面图最上楼两端折向南。转角房靠游廊一侧，原北院甬道从檐下穿过。
 const cornerHouse={axis:29.22,span:2.8,end:604.92,inner:28.96,outer:31.61,back:596.26};
+// 图中转角以下的分格止于北配殿。沿原甬道外缘补窄段，低檐让出两端山面。
+const cornerLink={north:cornerHouse.end-.32,south:609.41,front:28.75,back:31.79};
 function buildTempleCorners(T,scene){
   const h=cornerHouse,z=summitWings.z,x=h.axis,edge=summitWings.offset+summitWings.half;
   const eave=4.25,tile=0x485057,ridge=0x62696c,red=0x953b2b,green=0x27554e;
@@ -1278,6 +1280,10 @@ function buildTempleCorners(T,scene){
     root.name=side<0?'正觉寺 · 西转角房':'正觉寺 · 东转角房';
     root.position.x=zhengTemple.x;root.scale.x=side;scene.add(root);
     const mid=(h.inner+h.outer)/2,front=h.end-.42,length=front-h.back,cz=(h.back+front)/2;
+    const link=cornerLink;
+    p.pivot((link.front+link.back)/2,0,(link.north+link.south)/2,-Math.PI/2);
+    buildTempleBays(p,link.south-link.north,link.back-link.front,2,-1);
+    p.pivot();
     box(0x978c7a,mid,.23,cz,3,.46,length+.54);
     box(0xc0b8a6,mid,.52,cz,3.11,.13,length+.66);
     box(red,h.outer,2.37,cz,.23,3.6,length);
@@ -1351,7 +1357,10 @@ function buildTempleCorners(T,scene){
   }
 }
 function templeCornerHeight(x,z){
-  const h=cornerHouse;
+  const h=cornerHouse,r=cornerLink;
+  if(z>=r.north&&z<=r.south&&x>=r.front&&x<=r.back){
+    return x<r.front+.29||x>r.back-.32?.6:3.32;
+  }
   if(z<h.back-.34||z>h.end||x<25.2||x>h.outer+.24)return null;
   if(Math.abs(x-25.48)<.24&&Math.abs(Math.abs(z-summitWings.z)-2.42)<.24)return 3.91;
   if(x<h.inner-.23)return null;
@@ -1942,8 +1951,10 @@ function buildTempleBays(p,w,d,count,door){
   const bay=w/count,face=d/2-.42,red=0x963428,timber=0x742c21;
   box(0x766f65,0,.24,0,w,.58,d);
   box(0xafa38e,0,.54,0,w+.06,.12,d+.04);
-  const entry=(door+.5)*bay-w/2;
-  for(let i=0;i<2;i++)box(0xb6ac99,entry,.1+.1*i,d/2+.51-i*.34,1.49,.2+.2*i,.35);
+  if(door>=0){
+    const entry=(door+.5)*bay-w/2;
+    for(let i=0;i<2;i++)box(0xb6ac99,entry,.1+.1*i,d/2+.51-i*.34,1.49,.2+.2*i,.35);
+  }
   box(red,0,1.96,0,w-.13,2.72,2*face);
   for(let i=0;i<=count;i++){
     const x=i*bay-w/2;
