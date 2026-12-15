@@ -64,31 +64,31 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(514.08,595.26);
-    await walk("s",598.21);
+    await place(515.92,621.98);
+    await walk("w",618.72);
     await page.keyboard.up("Shift");
-    await place(514.09,607.54);
-    await walk("d",516.2);
+    await place(517.08,658.12);
+    await walk("s",661.78);
     await page.keyboard.up("Shift");
-    console.log("PASS Windows Chrome: walk beside the stepped stone returns at the north boundary and first partition");
+    console.log("PASS Windows Chrome: pass the middle partition northward and the courtyard gate southward");
     for(const [name,...coords] of [
       ["ne",515.97,6.58,597.84,512.61,2.87,594.32],
-      ["north",516.52,5.83,590.8,512.61,2.39,594.32],
-      ["foot",515.09,1.29,595.66,513.4,0.56,594.49],
-      ["outer",514.36,1.06,592.94,513.4,0.58,594.15],
-      ["lower",514.81,1.19,606.98,513.38,0.5,608.38],
-      ["step",514.91,1.31,621.56,513.38,0.56,620.28],
-      ["gate",515.33,1.26,658.52,513.38,0.53,660.19],
       ["eaves",514.33,3.52,593.37,513.14,2.68,594.29],
       ["bar",514.34,2.93,621.37,513.09,2.7,620.17],
-      ["far",516.98,7.68,588.44,512.61,2.69,585.34]
+      ["far",516.98,7.68,588.44,512.61,2.69,585.34],
+      ["front",514.06,3.49,607.15,513.44,2.8,608.41],
+      ["end",514.81,3.22,661.51,513.54,2.55,660.18],
+      ["inside",511.1,4.62,586.97,512.57,2.72,585.39],
+      ["nw",432.3,5.29,583.07,434.91,2.14,585.34],
+      ["base",514.57,1.1,583.83,512.55,0.54,585.37],
+      ["top",514.05,4.77,584.03,512.62,3.24,585.33]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: walk beside the stepped stone returns at the north boundary and first partition, return to title");
+    console.log("PASS: pass the middle partition northward and the courtyard gate southward, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;

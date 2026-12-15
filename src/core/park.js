@@ -2856,7 +2856,7 @@ function sanWallJoint(T,root,p,start,end,join,side,at=sanReturn.offset,bend=fals
   const roof=new T.Mesh(g,new T.MeshStandardMaterial({color:0x42494c,side:T.DoubleSide}));
   roof.castShadow=roof.receiveShadow=true;root.add(roof);
 }
-function templeScreenWall(p,start,end,greyCap=false,meetEast=false){
+function templeScreenWall(p,start,end,{greyCap=false,meetEast=false,abutWest=false}={}){
   // 跨院东墙通长，南北墙各层到东墙内皮止。其余院墙仍按原端点绘制。
   function course(color,y,height,depth){
     const half=depth/2;
@@ -2890,10 +2890,20 @@ function templeScreenWall(p,start,end,greyCap=false,meetEast=false){
   for(const s of [-1,1]){
     p.box(0x6b433a,x,2.545,s*.271,w,.122,.133);
     p.box(0x42494c,x,2.694,s*.24,w,.125,.54,s*.424);
-    const n=Math.ceil(w/.225);
+    // 主院东墙伸出的平檐下，灰带沿两坡贴墙，末垄筒瓦退到灰带之外。
+    const edge=abutWest ? .136 : 0;
+    if(abutWest){
+      p.box(0x74746d,start+.052,2.726,s*.247,.125,.175,.568,s*.424);
+      p.bar(0x545c5d,.041,[start+.116,2.923,0],[start+.116,2.695,s*.51]);
+    }
+    const n=Math.ceil((w-edge)/.225);
     for(let j=0;j<n;j++){
-      const u=start+(j+.5)*w/n;
+      const u=start+edge+(j+.5)*(w-edge)/n;
       p.bar(0x596066,.046,[u,2.878,0],[u,2.661,s*.5]);
+      if(abutWest){
+        p.bar(0x404849,.056,[u,2.667,s*.484],[u,2.65,s*.525]);
+        if(j)p.box(0x555d60,u-(w-edge)/(2*n),2.588,s*.498,.115,.048,.055,s*.424);
+      }
     }
   }
   if(meetEast){
@@ -4023,7 +4033,7 @@ function monkFloor(x,z){
 // 两块错台石将压石降至 .48，不沿主墙增设一排等距壁柱。
 function eastYardReturn(p,end,meetEast=false){
   const x=eastYard.west;
-  templeScreenWall(p,x+.4,end,false,meetEast);
+  templeScreenWall(p,x+.4,end,{meetEast,abutWest:true});
   let start=x+.46;
   for(const [width,depth,top] of [[.31,.734,.70],[.288,.71,.593]]){
     const mid=start+width/2;
@@ -4042,10 +4052,10 @@ function buildEastYard(T,scene,trees,land){
   // 南口只为游园通行，两侧墙身各退至压石边，保留原有净宽和斜墙外通路。
   const opening=eastYard.clear+monkEnd.width/2-monkEnd.inset;
   templeScreenWall(p,west,entry-opening);
-  templeScreenWall(p,entry+opening,east,false,true);
+  templeScreenWall(p,entry+opening,east,{meetEast:true});
   for(const s of [-1,1])monkWallEnd(p,entry+s*opening,s);
   p.pivot(east,0,0,-Math.PI/2);
-  templeScreenWall(p,north,south,true);
+  templeScreenWall(p,north,south,{greyCap:true});
   p.pivot(yardSpine,0,0,-Math.PI/2);
   // 夹道内墙沿南北通长。局部正面向西，北院南界与横门墙从西侧接入。
   const [first,second]=monkCourt.walls,mid=(second+annexDoor.z)/2;
