@@ -1268,6 +1268,22 @@ function sanOpenLeaf(p,dir,s){
   for(const y of [1.40,2.62,4.63,5.42])
     p.box(wood,x,y,mid,2*l.edge,.16,len-.28);
 }
+// 山墙下碱夹在南北两座方础之间。墙身在石面以上收至角柱。
+const sanWall={half:5.74-sanFoot,cap:.275};
+function sanSideWall(p,s){
+  const h=sanHall,x=h.posts[3]*s,w=sanWall,base=h.top;
+  const top=base+.54;
+  p.box(0x9a392b,x,(top+6.70)/2,0,.34,6.70-top,2*(5.74-.18));
+  for(const end of [-1,1])
+    p.box(0x9a392b,x,(top+base+.12)/2,end*(w.half+.09),.34,.42,.18);
+  p.box(0x9e968b,x,base+.225,0,.40,.45,2*w.half);
+  for(const [count,y,dy,width,c] of [[7,.074,.148,.50,0xb7ae9f],
+    [8,.297,.298,.46,0xc6bcac],[7,.495,.09,2*w.cap,0xd7cebe]]){
+    const span=2*w.half/count;
+    for(let i=0;i<count;i++)
+      p.box(c,x,base+y,span*(i+.5)-w.half,width,dy,span-.009);
+  }
+}
 function buildSanHall(T,scene,units){
   const h=sanHall,root=new T.Group();
   root.name='正觉寺 · 三圣殿';root.position.set(zhengTemple.x,0,h.z);scene.add(root);
@@ -1330,8 +1346,7 @@ function buildSanHall(T,scene,units){
     for(const s of [-1,1])box(j%2?0xcac1b1:0xc7beae,s*(mid+t.clear)/2,top-.032,z,t.clear-mid-.008,.064,t.step-.006);
   }
   for(const s of [-1,1]){
-    box(red,13.25*s,3.91,0,.34,5.58,11.55);
-    box(stone,13.25*s,1.39,0,.46,.54,11.7);
+    sanSideWall(p,s);
     box(green,13.25*s,6.65,0,.77,.55,12.84);
     const z=5.74*s;
     box(green,0,6.6,z,27.65,.68,.69);
@@ -1359,7 +1374,7 @@ function buildSanHall(T,scene,units){
 function sanHeight(worldOffset,z){
   const h=sanHall,d=z-h.z,offset=worldOffset/h.scaleX;
   if(offset<h.half&&Math.abs(d)<h.depth){
-    if(Math.abs(offset-13.25)<.36&&Math.abs(d)<5.94)return 6.5;
+    if(Math.abs(offset-h.posts[3])<sanWall.cap&&Math.abs(d)<sanWall.half)return 6.5;
     if(offset>h.posts[0]&&offset<h.posts[3]&&Math.abs(Math.abs(d)-5.74)<(offset<h.posts[1]?.127:.165))return 6.5;
     const l=sanLeaf,reach=5.74-l.inset-Math.abs(d);
     if(Math.abs(offset-l.axis)<l.edge&&reach>=0&&reach<=l.axis*h.scaleX||
