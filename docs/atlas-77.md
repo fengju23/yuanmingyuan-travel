@@ -1502,3 +1502,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49503251146)通过。启动入园，从 X467.60 沿 Z602.19 向西穿门，转北登西梯至 Z596.84、高4.825，核 panel、door、north、west，返回首页。
 
+### 绮春园 · 正觉寺最上楼西板墙前罗汉床
+
+乾隆三十八年建寺后至咸丰十年前。[故宫学刊](https://img.dpm.org.cn/Uploads/File/2022/03/09/u6228283859ac9.pdf#page=5)记一架，[《成府村志》稿转录](https://feng.ifeng.com/c/7yGr6eCDegZ)记西板墙。核[原 panel、south](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49503251146)，床沿墙南北向，靠南留出梯门，整床设通行阻挡。[清宫同类器](https://www.dpm.org.cn/Uploads/File/2020/08/20/u5f3df7b489b79.pdf#page=20)仅供长宽高比 200∶93∶108 参照，石心、五屏、色泽和具体摆位均试拟，东侧与莲台间隙不作通道。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49504112389)通过。启动入园，沿 Z600.91 抵床停于 X464.94，另沿 Z602.22 穿小门到西梯，沿 Z597.22 到经柜，核 seat、legs、south、door、north，返回首页。
+

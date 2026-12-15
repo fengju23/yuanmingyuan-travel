@@ -55,7 +55,8 @@ const garden = (function createGarden(T){
         const pz=eye.z+mod(j*j*.735+cos(t*.6+j)-eye.z,24)-12;
         let py=i===1?1.15+.56*sin(t+j):mod(j*3.47-t*(.62+.28*sin(j)),10)-1;
         if(indoor&&abs(abs(px)-7)<5.3&&abs(pz)<3.7)py=-2;else if(!indoor&&((abs(px-165)<6.91&&abs(pz+111)<5.32)||(abs(px-146)<6.4&&abs(pz+270)<8.2)))py=-100;else if(!indoor&&(palace.inDoor(px,pz)||market.covered(px,pz)||west.covered(px,pz)))py=-12;
-        positions.set([px,py+(indoor?0:eye.y),pz],j*3);
+        const y=indoor?py:py+eye.y;
+        positions.set([px,!indoor&&underSummitRoof(px,y,pz)?-100:y,pz],j*3);
       }
       geo.attributes.position.needsUpdate=true;
     };

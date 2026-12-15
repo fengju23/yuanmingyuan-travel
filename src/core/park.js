@@ -1639,8 +1639,9 @@ function wenshuHeight(x,z){
   return null;
 }
 // 最上楼与顺山殿的两坡顶：由檐至脊分折举升，山面随各段坡度封砌。
+const templeSlopes=[[0,0],[.27,.17],[.54,.41],[.79,.71],[1,1]];
 function templeGable(parts,half,depth,y,rise){
-  const {box,bar}=parts,rows=[[0,0],[.27,.17],[.54,.41],[.79,.71],[1,1]];
+  const {box,bar}=parts,rows=templeSlopes;
   const tile=0x444c51,grey=0x596268;
   for(const s of [-1,1]){
     for(let j=1;j<rows.length;j++){
@@ -1670,6 +1671,39 @@ function templeGable(parts,half,depth,y,rise){
   box(grey,0,y+rise+.1,0,half*2+.51,.29,.33);
 }
 const summitHall={z:599.7,half:13.32,depth:4.59,top:.83,posts:[1.97,5.84,9.55,12.97]};
+const summitRoof={half:12.97,depth:4.63,y:8.62,rise:3.12};
+// 用同一组举折拦住瓦下的四季粒子，保留屋顶上方和檐外的飘落。
+function underSummitRoof(x,y,z){
+  const r=summitRoof,d=Math.abs(z-summitHall.z);
+  if(d>r.depth||Math.abs(x-zhengTemple.x)>r.half+.28||y>r.y+r.rise)return false;
+  if(y<=r.y)return true;
+  const t=1-d/r.depth;
+  for(let i=1;i<templeSlopes.length;i++){
+    const [b,k]=templeSlopes[i];
+    if(t>b)continue;
+    const [a,h]=templeSlopes[i-1];
+    return y<=r.y+r.rise*(h+(k-h)*(t-a)/(b-a));
+  }
+  return false;
+}
+function summitEaves(p){
+  const r=summitRoof;
+  for(const s of [-1,1]){
+    // 屋面下收至上层顶枋。檐椽按柱间排布，沿用原檐口，不另出重檐。
+    p.box(0x713026,0,r.y-.183,s*3.43,2*r.half,.17,.44);
+    p.box(0x482d24,0,r.y-.245,s*4.04,2*r.half,.21,.19);
+    p.box(0x873c2b,0,r.y-.151,s*4.54,2*r.half,.113,.095);
+    const xs=[...summitHall.posts.map(x=>-x).reverse(),...summitHall.posts];
+    for(let i=1;i<xs.length;i++){
+      const span=xs[i]-xs[i-1],n=Math.ceil(span/.265);
+      for(let j=0;j<n;j++){
+        const x=xs[i-1]+span*(j+.5)/n;
+        p.bar(0x943e2b,.066,[x,r.y-.225,s*3.85],[x,r.y-.167,s*4.58]);
+        p.bar(0xb1834e,.052,[x,r.y-.167,s*4.578],[x,r.y-.166,s*4.595]);
+      }
+    }
+  }
+}
 const summitSteps={half:2.11,tread:.344,count:5,strip:.28};
 const summitToe=summitHall.z+summitHall.depth+summitSteps.tread*summitSteps.count;
 function summitEdgeHeight(run){
@@ -1951,7 +1985,8 @@ function buildSummitHall(T,scene){
     }
     box(0x6d3027,0,4.73,s*3.68,26.2,.17,.27);
   }
-  templeGable(p,12.97,4.63,8.62,3.12);
+  summitEaves(p);
+  templeGable(p,summitRoof.half,summitRoof.depth,summitRoof.y,summitRoof.rise);
   finish();
 }
 function summitHeight(dx,z,walker){
