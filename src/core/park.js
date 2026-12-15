@@ -1059,6 +1059,10 @@ function buildKingHall(T,scene,units){
 // 正觉寺：按图录中轴顺序分开各殿。以下尺寸以院宽拟合，非实测米数。
 // 盛时平面图南北门间约447格。三圣殿距北门约238格，台明宽约110格。
 const sanHall={z:639.5,scaleX:.86,half:14.75,depth:7.48,top:1.12,posts:[2.14,6.08,9.82,13.25]};
+// 盛时图纸上月台约宽87、前出23格，图未分出阶级。取近似比例，阶脚止于横路北沿。
+const sanTerrace={half:9.9,depth:4.33,step:.34,count:7};
+const sanLip=sanHall.depth+sanTerrace.depth;
+const sanToe=sanLip+sanTerrace.count*sanTerrace.step;
 const templeYellow=[0xc1842d,0xd99e40,0xb0792e];
 // 以檐口、四条垂脊和正脊放样。瓦垄从檐口上收，到相交的垂脊截止。
 function templeHip(T,root,parts,w,d,y,rise,ridge,palette=[0x41494d,0x515a5e,0x596166]){
@@ -1138,13 +1142,14 @@ function buildSanHall(T,scene,units){
   }
   const p=courtBuilder(T,root),{box,bar,finish}=p;
   const red=0x9a392b,stone=0xcac1b1,green=0x27544f;
-  for(const [w,d,z] of [[2*h.half,2*h.depth,0],[19.8,1.8,h.depth+.9]]){
+  const t=sanTerrace;
+  for(const [w,d,z] of [[2*h.half,2*h.depth,0],[2*t.half,t.depth,h.depth+t.depth/2]]){
     box(0x958d81,0,.51,z,w-.15,.99,d-.08);
     box(stone,0,1.03,z,w,.18,d);
   }
-  for(let j=0;j<7;j++){
+  for(let j=0;j<t.count;j++){
     const top=h.top-.15*j;
-    box(stone,0,top/2,9.28+.34*(j+.5),7.18,top,.345);
+    box(stone,0,top/2,sanLip+t.step*(j+.5),7.18,top,t.step+.005);
   }
   for(const s of [-1,1]){
     box(red,13.25*s,3.91,0,.34,5.58,11.55);
@@ -1181,8 +1186,8 @@ function sanHeight(worldOffset,z){
     if(Math.abs(offset-1.79)<.21&&Math.abs(d)>3.72&&Math.abs(d)<5.74)return 5.73;
     return h.top;
   }
-  if(offset<9.9&&d>=h.depth&&d<9.28)return h.top;
-  if(offset<3.59&&d>=9.28&&d<11.66)return h.top-.15*Math.floor((d-9.28)/.34);
+  if(offset<sanTerrace.half&&d>=h.depth&&d<sanLip)return h.top;
+  if(offset<3.59&&d>=sanLip&&d<sanToe)return h.top-.15*Math.floor((d-sanLip)/sanTerrace.step);
   // 仅清除原6/6台明、月台及三路踏跺的旧碰撞，不侵入两侧配殿。
   if(worldOffset<19.98&&z>603.88&&z<636.13||worldOffset<15.98&&z>=636.13&&z<639.5)
     return worldOffset<3.57 ? .04:.02;
@@ -1600,12 +1605,12 @@ const sanRails=[];
 function layoutSanRails(){
   const h=sanHall,a=sanAnnex,edge=h.half*h.scaleX-.15;
   const back=h.z-h.depth+.15,front=h.z+h.depth-.15;
-  const terrace=9.9*h.scaleX-.15,lip=h.z+9.28-.15;
+  const terrace=sanTerrace.half*h.scaleX-.15,lip=h.z+sanLip-.15;
   const end=a.back+.15,wing=a.half-.15;
   const run=(x,z,u,v,n)=>sanRails.push({x,z,u,v,n});
   for(const s of [-1,1]){
     run(3.26*s,lip,terrace*s,lip,3);
-    run(terrace*s,lip,terrace*s,front,1);
+    run(terrace*s,lip,terrace*s,front,Math.ceil(sanTerrace.depth/2.2));
     run(terrace*s,front,edge*s,front,2);
     run(edge*s,front,edge*s,back,8);
     run(edge*s,back,wing*s,back,4);
@@ -1652,7 +1657,7 @@ function buildSanRails(T,scene){
   finish();
 }
 function atSanRail(x,z){
-  if(Math.abs(x)>13||z<627.7||z>649)return false;
+  if(Math.abs(x)>13||z<627.7||z>sanHall.z+sanLip+.02)return false;
   return sanRails.some(r=>x>=Math.min(r.x,r.u)-.16&&x<=Math.max(r.x,r.u)+.16&&
     z>=Math.min(r.z,r.v)-.16&&z<=Math.max(r.z,r.v)+.16);
 }
@@ -1981,7 +1986,7 @@ const courtLanes=[-1,1].map(side=>[
 ]);
 // 中路沿用97/0的底面。月台阶外收边，天王殿阶前放宽，横路交口不断石。
 const sanWalk={
-  north:sanHall.z+11.66, south:kingHall.z-7.025*kingHall.plan,
+  north:sanHall.z+sanToe, south:kingHall.z-7.025*kingHall.plan,
   moon:3.59*sanHall.scaleX, king:5.73*kingHall.plan, half:3.57
 };
 function sanWalkWidth(z){
@@ -1990,12 +1995,12 @@ function sanWalkWidth(z){
 }
 function paveSanWalk(p){
   const w=sanWalk,cross=templePairs[1].z;
-  const cuts=[w.north,cross-1.15,cross+1.15,w.south-1.9,w.south];
+  const cuts=[w.north,cross+1.15,w.south-1.9,w.south];
   const stone=[0xc9c1b1,0xc4bcad,0xcec6b6];
   let row=0;
   for(let i=1;i<cuts.length;i++){
     const a=cuts[i-1],b=cuts[i],n=Math.ceil((b-a)/1.16),step=(b-a)/n;
-    const width=sanWalkWidth((a+b)/2),inner=i===2?width:w.moon;
+    const width=sanWalkWidth((a+b)/2),inner=i===1?width:w.moon;
     for(let j=0;j<n;j++,row++){
       const z=a+(j+.5)*step;
       p.box(0x918979,0,.023,z,2*width,.076,step);

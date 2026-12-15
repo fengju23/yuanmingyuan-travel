@@ -1364,3 +1364,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49480122416)通过。启动入园，沿Z693.24向西穿过原阶东翼至X477.19、高0，再从Z690.35按键南下至696.79，核 edge、steps、entry、map，远望正殿的 hall 机位被挡，返回首页。
 
+### 绮春园 · 正觉寺三圣殿月台依图前伸，移栏接横路
+
+乾隆三十八年建寺后至咸丰十年前。复量[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)175%画面，月台宽约87格，自殿基前出约23格，图未分阶级。对照[旧版 court、axis](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49476601834)，保持台宽17.03，前出1.8改4.33，南沿Z651.31，白石栏两侧各分两段，七级中阶止于配殿横路北沿Z653.69。将图中矩形当月台、阶数与接路位置均推定。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49480727211)通过。启动入园，沿X473.76从Z656.15北行上中阶至Z649.71，再向东横走至X479.65、高1.12，核 axis、court、edge、lip，返回首页。
+
