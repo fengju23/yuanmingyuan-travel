@@ -1244,3 +1244,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49464135915)通过。启动入园，西侧X451.76按键南行至Z632.61，东侧X495.76北行至Z617.39，核 top、east、joint、bend、end，west 受树冠遮挡，返回首页。
 
+### 绮春园 · 正觉寺附房前短路分接两侧中阶
+
+乾隆三十八年建寺后至咸丰十年前。对照[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)两侧分段及[前版 joint、east](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49464135915)，从原院路各引一条窄支路，以本侧附房中格为准，西Z625.47、东Z625.02，宽随踏跺，不套用五间配殿的路宽。石材、铺法与通行线均按游戏推定，图上未能确认原路面。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49464728684)通过。启动入园，从两侧甬道按键分别走上西阶X449.07和东阶X498.45的首级，高均为0.2，另沿Z636.14西穿小门至X442.53，核 west、east、junction、steps、pass，返回首页。
+

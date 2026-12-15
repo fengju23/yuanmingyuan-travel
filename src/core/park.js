@@ -1668,8 +1668,8 @@ function sanReturnHeight(dx,z){
   if(door!==null)return door;
   return Math.abs(z-h.door)>1.5&&Math.abs(d)<.34?2.72:null;
 }
-// 配殿各口、阶脚有据。铺装与走法为游园推定。每段为起止、轴线、半宽、横向。
-const templeLanes=[
+// 铺装与走法为游园推定。每段为起止、轴线、半宽、横向。
+const commonLanes=[
   // 掖门与三圣殿侧门不在同一直线上，各自止于南配殿中阶横路。
   [kingHall.z+1.53,templeTower.z-1.44,kingCourt.gate,1,false],
   [templePairs[1].z+1.15,kingHall.z-1.53,kingCourt.gate,1,false],
@@ -1681,12 +1681,17 @@ const templeLanes=[
   [sanCourt.door+1,sanReturn.offset-.85,sanReturn.door,.92,true],
   [sanReturn.offset+.85,32.8,sanReturn.door,.92,true]
 ];
+// 两列附房长短有别，支路各自对准中阶。窄于五间配殿前路，止于第一步。
+const courtLanes=[-1,1].map(side=>[
+  ...commonLanes,
+  [sanCourt.door+1,sideRooms.front-.68,(sideRooms.start+sideRooms.end(side))/2,.745,true]
+]);
 function buildTempleLanes(T,scene){
   const root=new T.Group(),p=courtBuilder(T,root);
   root.name='正觉寺 · 两侧院路';root.position.x=zhengTemple.x;scene.add(root);
-  for(const s of [-1,1])for(const [from,to,line,half,cross] of templeLanes){
+  for(const s of [-1,1])for(const [from,to,line,half,cross] of courtLanes[s>0?1:0]){
     const n=Math.ceil((to-from)/1.05),step=(to-from)/n;
-    const edges=templeLanes.filter(a=>a[4]!==cross&&(a[0]===line+half||a[1]===line-half));
+    const edges=courtLanes[s>0?1:0].filter(a=>a[4]!==cross&&(a[0]===line+half||a[1]===line-half));
     for(let j=0;j<n;j++){
       const t=from+(j+.5)*step;
       p.pivot(s*(cross?t:line),0,cross?line:t,cross?Math.PI/2:0);
@@ -1701,9 +1706,10 @@ function buildTempleLanes(T,scene){
   }
   p.finish();
 }
-function templeLaneHeight(x,z){
+function templeLaneHeight(dx,z){
+  const x=Math.abs(dx);
   if(x<3.57||x>33||z<605||z>678)return null;
-  for(const [from,to,line,half,cross] of templeLanes){
+  for(const [from,to,line,half,cross] of courtLanes[dx>0?1:0]){
     const t=cross?x:z;
     if(t>=from&&t<=to&&Math.abs((cross?z:x)-line)<=half)return .072;
   }
@@ -2170,7 +2176,7 @@ function qichunEntryHeight(x,z,ground){
     return ground(x,z)+.103;
   if(offset<=templeStreet.stem&&z>=templeStreet.start&&z<=templeStreet.z-templeStreet.half)
     return ground(x,z)+.103;
-  const lane=templeLaneHeight(offset,z);if(lane!==null)return lane;
+  const lane=templeLaneHeight(x-zhengTemple.x,z);if(lane!==null)return lane;
   const returns=sanReturnHeight(x-zhengTemple.x,z);if(returns!==null)return returns;
   if(offset>=sanCourt.start&&offset<=sanCourt.end&&Math.abs(z-sanCourt.z)<1.14){
     const d=offset-sanCourt.door;
