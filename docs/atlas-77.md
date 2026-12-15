@@ -1952,3 +1952,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49641753413)通过。启动入园，沿东横路北转登阶至脚高 .68，从西侧 X455.51 下阶南行至 Z609.77、脚高 .072，查 apron、toe、west、link，返回首页。
 
+### 绮春园 · 正觉寺文殊亭绕行铺石四角斜收接甬路
+
+乾隆三十八年建寺后至咸丰十年前。沿用[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)中亭与南北建筑关系，对照[前版 pav](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49641753413)。八角台明不变，四角铺石外两带逐渐收至甬路，南阶两端边石接阶条石。脚高范围随外棱收窄，裁石与尺度推拟。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49642814931)通过。启动入园，X477.10 南行过东北角再东转，X470.41 南行过西南角，两处脚高 .072，查 pav、outer、south、landing，返回首页。
+
