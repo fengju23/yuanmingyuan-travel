@@ -54,7 +54,7 @@ const assert = require("node:assert/strict");
         await page.waitForFunction(([k,t])=>{
           const [x,y,z]=window.stateGate();
           return k==="w"?z<t:k==="s"?z>t:k==="a"?x<t:x>t;
-        },[k,t],{timeout:265000});
+        },[k,t],{timeout:145000});
       }finally{
         await page.keyboard.up(k);
         console.log("Crossing "+k,JSON.stringify(await state()));
@@ -63,25 +63,30 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(455.51,645.3);
-    const end=await walk("w",605.94);
+    await place(489.72,675.4);
+    const north=await walk("w",655.7);
     await page.keyboard.up("Shift");
-    assert(end[2]<606&&Math.abs(end[0]-455.51)<.3);
-    console.log("PASS Windows Chrome: west lane to summit court");
+    assert(north[2]<655.8&&north[1]<.4);
+    await place(492.01,654.84);
+    const east=await walk("d",498.86);
+    await page.keyboard.up("Shift");
+    assert(east[0]>498.8&&east[1]>.1);
+    console.log("PASS Windows Chrome: east side gate to south hall paths");
     for(const [name,...coords] of [
-      ["top",473.76,61,632,473.76,0,623],
-      ["route",455.51,2.05,640,455.51,1.2,617],
-      ["rear",454,3.1,611,455,1,605],
-      ["turn",461,3,612,449.8,0.6,615.45],
-      ["side",492,2,635,499,0.8,636.14],
-      ["annex",454,3.2,627,465,0.8,630.5]
+      ["south",473.76,49,697,473.76,0,670],
+      ["map",473.76,62,661,473.76,0,652],
+      ["east",489.72,2.05,675,489.72,1,655],
+      ["west",455.51,2.2,646,455.51,1,655],
+      ["turn",485,3.6,656,500,1,655],
+      ["front",473.76,5.5,711,473.76,3.7,687],
+      ["entry",473.76,63,720,473.76,0,699]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: west lane to summit court, return to title");
+    console.log("PASS: east side gate to south hall paths, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;
