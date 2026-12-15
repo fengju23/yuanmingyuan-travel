@@ -1687,6 +1687,9 @@ const summitRoof={half:12.97,depth:4.63,y:8.62,rise:3.12};
 const wingRoof={half:5.49,depth:3.8,y:4.56,rise:2.16};
 // 用同一组举折拦住瓦下的四季粒子，保留屋顶上方和檐外的飘落。
 function underSummitRoof(x,y,z){
+  const hut=westHut;
+  if(Math.abs(x-hut.x)<=hut.w/2+.035&&Math.abs(z-hut.z)<=hut.d/2+.4)
+    return underRoomTiles(Math.abs(z-hut.z),y-hut.base,hut.d/2+.31);
   if(z>696&&z<701&&y<3.65){
     for(const g of templeWings){
       if(underCourtGate(Math.abs(x-g.x),Math.abs(z-g.z),y-g.base))return true;
@@ -3172,19 +3175,7 @@ function sanReturnHeight(dx,z){
   if(z<=end){
     const dist=r.front-x;
     if(x>r.back)return null;
-    const u=Math.abs(z-(r.start+end)/2),bay=(end-r.start)/3;
-    const post=Math.min(Math.abs(u-bay/2),Math.abs(u-1.5*bay));
-    if(dist<=-.42)return 3.32;
-    if(post<=.065&&dist<=roomFrame.post-.42)return 3.31;
-    if(post<=.085&&dist<=roomFrame.base-.42)return .825;
-    const inWindow=Math.abs(u-bay)<=bay/2-roomSill.margin;
-    const projection=u<=roomStep.half ? .16 : inWindow ? roomSill.depth : 0;
-    if(dist<=projection-.42)return 3.32;
-    if(dist<=0)return .6;
-    const t=roomStep;
-    if(dist<t.count*t.tread&&u<=t.half)
-      return (t.count-Math.floor(dist/t.tread))*t.rise;
-    return null;
+    return threeBayHeight(Math.abs(z-(r.start+end)/2),dist,(end-r.start)/3);
   }
   return courtDoorHeight(Math.abs(z-h.door),d);
 }
@@ -3697,15 +3688,17 @@ const monkRoofs=monkRows.map(([a,b,front])=>({
   north:a-.035,south:b+.035,x:(front+monkBack)/2,run:(monkBack-front)/2+.31
 }));
 const monkWestEave=Math.min(...monkRoofs.map(r=>r.x-r.run))-.081;
+function underRoomTiles(d,y,run){
+  if(d>run+.081)return false;
+  if(d<=.096)return y<=roomRoof.eave+.228+run*roomRoof.pitch;
+  return y<=roomRoof.eave+.079+Math.max(0,run-d)*roomRoof.pitch;
+}
 function underMonkRoof(x,y,z){
   if(x<monkWestEave||x>monkBack+.4||y>5)return false;
   for(const roof of monkRoofs){
     if(z<roof.north)return false;
     if(z>roof.south)continue;
-    const d=Math.abs(x-roof.x),depth=roof.run-d;
-    if(depth<-.081)return false;
-    if(d<=.096)return y<=roomRoof.eave+.228+roof.run*roomRoof.pitch;
-    return y<=roomRoof.eave+.079+Math.max(0,depth)*roomRoof.pitch;
+    return underRoomTiles(Math.abs(x-roof.x),y,roof.run);
   }
   return false;
 }
@@ -3723,12 +3716,6 @@ function buildMonkRoom(T,root,p,[a,b,front,count,door]){
       const z=depth*((i+.5)/n-.5);
       p.box(i%2?0xb2aa9b:0xbdb4a5,s*((b-a)/2+.035),.54,z,.016,.118,depth/n-.009);
     }
-  }
-  // 各座山面随本座进深起坡，错进处两道封檐各收在本座瓦边内。
-  const run=(back-front)/2+.31,rise=run*roomRoof.pitch;
-  for(const end of [-1,1])for(const s of [-1,1]){
-    p.box(0x573931,end*((b-a)/2-.042),roomRoof.eave+rise/2-.119,s*run/2,
-      .078,.128,Math.hypot(run,rise),s*Math.atan2(rise,run));
   }
 }
 function buildTempleBays(p,w,d,count,door,options){
@@ -3771,6 +3758,11 @@ function buildTempleBays(p,w,d,count,door,options){
   else box(0x455448,0,3.059,face+.095,w,.18,.21);
   if(options)roomGables(options.T,options.root,p,w,face,run,rise);
   else for(let i=0;i<14;i++)box(red,0,3.32+rise*(i+.5)/14,0,w-.14,rise/14+.005,2*face*(1-i/14));
+  // 独立小屋与错进僧房各按自己的进深收山，封檐止于瓦边内。
+  if(options?.monk||options?.hut)for(const end of [-1,1])for(const s of [-1,1]){
+    box(0x573931,end*(w/2-.042),roomRoof.eave+rise/2-.119,s*run/2,
+      .078,.128,Math.hypot(run,rise),s*Math.atan2(rise,run));
+  }
   for(const s of [-1,1]){
     box(0x454748,0,3.32+rise/2,s*run/2,w+.07,.143,Math.hypot(run,rise),s*Math.atan2(rise,run));
     // 相邻僧房端垄内收，留出两座之间的瓦头净距。
@@ -3795,7 +3787,8 @@ function buildWestHut(T,scene,trees,land){
   const root=new T.Group(),p=courtBuilder(T,root),h=westHut;
   root.name='正觉寺 · 西南角外三间房';scene.add(root);
   p.pivot(h.x,h.base,h.z);
-  buildTempleBays(p,h.w,h.d,3,1);
+  buildTempleBays(p,h.w,h.d,3,1,{T,root,hut:true});
+  roomWallFoot(p,h.w,h.d);
   p.finish();
   // 檐前两榆靠东移，中阶正对的树移到屋西，留出向南通道。
   for(const tree of trees.autumn){
@@ -3909,13 +3902,26 @@ function templeWingHeight(x,z){
   }
   return null;
 }
+// 三间居中设门的房屋，按距明间轴线和台明前沿的距离取脚高。
+function threeBayHeight(u,dist,bay){
+  const post=Math.min(Math.abs(u-bay/2),Math.abs(u-1.5*bay));
+  if(dist<=-.42)return 3.32;
+  if(post<=.065&&dist<=roomFrame.post-.42)return 3.31;
+  if(post<=.085&&dist<=roomFrame.base-.42)return .825;
+  const inWindow=Math.abs(u-bay)<=bay/2-roomSill.margin;
+  const projection=u<=roomStep.half ? .16 : inWindow ? roomSill.depth : 0;
+  if(dist<=projection-.42)return 3.32;
+  if(dist<=0)return .6;
+  const t=roomStep;
+  if(dist<t.count*t.tread&&u<=t.half)
+    return (t.count-Math.floor(dist/t.tread))*t.rise;
+  return null;
+}
 function westHutHeight(x,z){
   const h=westHut,dx=Math.abs(x-h.x),front=z-h.z-h.d/2;
   if(dx>h.w/2||front< -h.d)return null;
-  if(front<-.32)return h.base+3.32;
-  if(front<=0)return h.base+.6;
-  if(dx<.75&&front<.68)return h.base+(front<.34?.4:.2);
-  return null;
+  const y=threeBayHeight(dx,front,h.w/3);
+  return y===null?null:h.base+y;
 }
 function monkFloor(x,z){
   for(const [a,b,front,count,door] of monkRows){
