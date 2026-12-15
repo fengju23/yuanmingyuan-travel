@@ -64,31 +64,31 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(511.39,586.54);
-    await walk("a",508.19);
+    await place(474.45,587.61);
+    await walk("w",583.96);
     await page.keyboard.up("Shift");
-    await place(436.12,586.54);
-    await walk("d",439.27);
+    await place(473.07,583.52);
+    await walk("s",587.17);
     await page.keyboard.up("Shift");
-    console.log("PASS Windows Chrome: follow north wall inwards from the two corner piers");
+    console.log("PASS Windows Chrome: leave by the east leaf of the north gate and reenter beside the west leaf");
     for(const [name,...coords] of [
-      ["far",516.98,7.68,588.44,512.61,2.69,585.34],
-      ["inside",511.1,4.62,586.97,512.57,2.72,585.39],
-      ["nw",432.3,5.29,583.07,434.91,2.14,585.34],
-      ["base",514.57,1.1,583.83,512.55,0.54,585.37],
-      ["top",514.05,4.77,584.03,512.62,3.24,585.33],
-      ["west",433.47,1.25,583.81,434.91,0.47,585.35],
       ["gate",474.14,2.65,581.55,473.76,1.7,585.35],
       ["door",472.92,1.25,588.31,474.86,0.77,585.64],
       ["ridge",476.75,4.27,587.46,475.32,3.2,585.31],
-      ["gable",476.98,3.28,585.54,475.36,3.45,585.38]
+      ["foot",474.12,0.64,584.38,475.02,0.33,585.49],
+      ["pivot",473.9,2.37,586.35,475.02,2.69,585.47],
+      ["open",473.69,1.45,588.91,473.76,1.51,585.31],
+      ["leaf",473.63,1.67,585.92,472.51,1.45,585.87],
+      ["slope",476.45,4.52,584.33,475.42,3.51,585.33],
+      ["walk",473.93,2.61,583.81,473.76,0.17,586.08],
+      ["roof",473.6,6.3,581.62,473.73,3.2,585.35]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: follow north wall inwards from the two corner piers, return to title");
+    console.log("PASS: leave by the east leaf of the north gate and reenter beside the west leaf, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;
