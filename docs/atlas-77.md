@@ -1118,3 +1118,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49444552226)通过。启动入园，自 Z668 按键北穿门至 Z652.30，核 map、split、gate、lane、inside，返回首页。
 
+### 绮春园 · 正觉寺东跨院与水岸间补长山
+
+乾隆三十八年建寺后至咸丰十年前。[平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)东墙外狭长山体北止水口，南与院墙近齐，[盛时图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=7)见林石。参[前版 map、wall](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49444552226)，X529–546、Z597–691 分段起伏，留滨水路，按同坡草色收去穿墙土路，行走高程与网格同步。山形高度、松位暂拟。首测[俯视](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49445177181)留有前机位倒影，改测试拍摄同步刷新后同版复核。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49445740925)通过。启动入园，沿岸自 Z661 向北至 Z645.30，核 map、ridge、gap、bank，返回首页。
+

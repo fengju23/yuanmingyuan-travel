@@ -63,24 +63,24 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(550.7,661);
-    await walk("w",646);
+    await place(548,662);
+    await walk("s",676);
     await page.keyboard.up("Shift");
-    console.log("PASS Windows Chrome: east ridge shore path");
+    console.log("PASS Windows Chrome: east bank stone ridge");
     for(const [name,...coords] of [
       ["map",520,106,644,520,0,638],
       ["ridge",564,22,681,537,1,648],
-      ["bank",550,2.6,663,549,1.6,641],
-      ["gap",531,14,658,521,0,653],
-      ["end",548,31,589,538,1,605],
-      ["hill",547,5,640,537,2,651]
+      ["spur",547,3,676,539,2.4,670],
+      ["south",558,13,688,536,1,663],
+      ["over",546,21,643,539,0,638],
+      ["first",549,3,618,539,2,613]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: east ridge shore path, return to title");
+    console.log("PASS: east bank stone ridge, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;
