@@ -1652,3 +1652,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49549388357)通过。启动入园，在西侧沿 X451.76 从 Z620.88 南行至 Z632.77，复核 east、west、foot、return，返回首页。
 
+### 绮春园 · 正觉寺两侧折墙小门铺石随门扇接横路
+
+乾隆三十八年建寺后至咸丰十年前。依[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)约纵386处小门符号，沿用[前版 gate、approach](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49549388357)试定的两处门位。把整块门前石收至横路宽，分铺门内外石板，横石两端接门枕。廊侧铺过门扇端头，脚下高度与门扇阻挡同步。门向、门宽和铺法属游戏推定。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49550438469)通过。启动入园，东门沿 Z636.14 向东行至 X503.65，西门沿 Z636.69 向西行至 X443.39，查 sill、outer 和 leaf，返回首页。
+
