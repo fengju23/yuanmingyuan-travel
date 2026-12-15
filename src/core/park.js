@@ -2014,7 +2014,7 @@ function streetLevel(x,z,ground){
   return .103+ground(x,z)*t*t*(3-2*t);
 }
 // 南河西弯处另见南北向窄桥。北岸高于南岸，南端止于墙内。
-const bendBridge={x:432.96,z:728.78,run:7.16,half:1.28,apron:2.14,fall:.19};
+const bendBridge={x:432.96,z:728.78,run:7.16,half:1.04,apron:2.14,fall:.19};
 // 西端转向西南，取平面图边框内可辨的约77格。
 const westRun=17.6;
 function westBend(x){
@@ -2026,7 +2026,7 @@ function eastBend(x){
   return .016*d*d;
 }
 function crossingWidth(b,u){
-  const start=b===streetBridge ? 7/9 : .63;
+  const start=b===streetBridge ? 7/9 : 2/3;
   return b.half+(b.apron-b.half)*Math.max(0,(Math.abs(u)/b.run-start)/(1-start));
 }
 function crossingTop(b,u){
@@ -2040,7 +2040,7 @@ function crossingHeight(b,u,v){
   if(Math.abs(v)>w+.05)return null;
   return crossingTop(b,u)+(Math.abs(v)>w-.195 ? .17 : 0);
 }
-// 东桥桥头短促外撇。按每块铺石的四个角取桥宽和拱度，避免矩形石块露出锯齿。
+// 东桥短折，西弯桥外撇较长。按每块铺石的四角取宽度和拱度。
 function streetDeck(T,root,b,n){
   const pos=[],colors=[];
   function slab(a,c,left,right,top,bottom,tint){
@@ -2064,7 +2064,11 @@ function streetDeck(T,root,b,n){
     const a=i*dx-b.run,c=a+dx;
     slab(a,c,w=>-w,w=>w,-.104,-.31,0x837e73);
     for(const s of [-1,1])slab(a+.004,c-.004,w=>s*(w-.1)-.1,w=>s*(w-.1)+.1,.17,-.122,0x999588);
-    const cuts=i%2 ? [-1,-.75,-.25,.25,.75,1] : [-1,-.5,0,.5,1];
+    // 两岸桥台同样沿桥边斜收，外壁略退，不从挑边下穿出。
+    if(i<7||i>=n-7)slab(a,c,w=>.065-w,w=>w-.065,-.3,-2.65,0x8e897e);
+    const cuts=b===bendBridge
+      ? (i%2 ? [-1,-2/3,0,2/3,1] : [-1,-1/3,1/3,1])
+      : (i%2 ? [-1,-.75,-.25,.25,.75,1] : [-1,-.5,0,.5,1]);
     for(let j=1;j<cuts.length;j++)
       slab(a+.006,c-.006,w=>cuts[j-1]*(w-.2)+.006,w=>cuts[j]*(w-.2)-.006,0,-.106,
         [0xb4ad9e,0xaba799,0xbab4a9][(i+j)%3]);
@@ -2081,21 +2085,7 @@ function buildStreetBridge(T,scene,b){
   if(south)root.rotation.y=-Math.PI/2;
   root.name=south?'正觉寺 · 南河西弯桥':'正觉寺 · 石路东端过水';scene.add(root);
   const {box,finish}=courtBuilder(T,root);
-  const n=36,dx=2*b.run/n;
-  if(!south)streetDeck(T,root,b,n);
-  else for(let i=0;i<n;i++){
-    const u=(i+.5)*dx-b.run,w=crossingWidth(b,u),y=crossingTop(b,u);
-    const tilt=Math.atan2(crossingTop(b,u+dx/2)-crossingTop(b,u-dx/2),dx);
-    const row=(w-.19)/2;
-    box(0x837e73,u,y-.196,0,dx+.025,.23,2*w,0,0,tilt);
-    for(let j=0;j<4;j++)
-      box([0xb4ad9e,0xaba799,0xbab4a9][(i+j)%3],u,y-.053,(j-1.5)*row,dx-.009,.106,row-.012,0,0,tilt);
-    const dw=crossingWidth(b,u+dx/2)-crossingWidth(b,u-dx/2);
-    for(const s of [-1,1]){
-      const yaw=-s*Math.atan2(dw,dx);
-      box(0x999588,u,y+.019,s*(w-.093),Math.hypot(dx,dw)+.012,.302,.208,0,yaw,tilt);
-    }
-  }
+  streetDeck(T,root,b,36);
   for(const s of [-1,1]){
     const pier=s*b.run*.192;
     // 两道桥口压岸石只落在桥头，不把平面图中留白处补作贯通石路。
@@ -2109,11 +2099,6 @@ function buildStreetBridge(T,scene,b){
     }
     box(0x817e75,pier,-.876,0,.59,1.986,2*b.half-.19);
     box(0xa19c8f,pier,.041,0,.82,.194,2*b.half-.02);
-    for(let j=0;j<7;j++){
-      const u=b.run*(.613+.387*(j+.5)/7),w=crossingWidth(b,u);
-      const y=crossingTop(b,u)-.26;
-      box(0x8e897e,s*u,(y-1.95)/2,0,b.run*.387/7+.005,1.95+y,2*w-.09);
-    }
   }
   for(const v of [-1,0,1])box(0x71695e,0,-.031,v*(b.half-.42),1.26*b.run,.354+(b.fall||0),.33);
   finish();
