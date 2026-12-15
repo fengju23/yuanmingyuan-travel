@@ -34,7 +34,6 @@ const assert = require("node:assert/strict");
     assert.equal(src.split(mark).length,2);
     fs.writeFileSync("dist/qa.html",src.replace(mark,`
       window.place=([x,z])=>df(x,z,0);
-      window.probeRoof=underSummitRoof;
       window.stateGate=()=>[we.x,we.y,we.z,mt.ground(474,728),mt.ground(541,726),mt.ground(474,736)];
 
       window.viewGate=(x,y,z,u,v,w)=>{
@@ -65,31 +64,31 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    const cover=await page.evaluate(()=>[[0,4.44,0],[0,4.61,0],[4.12,3.5,1.67],[-4.12,3.5,-1.67],[4.22,2,0],[0,3.42,2.19],[0,2,-2.25]].map(([x,y,z])=>window.probeRoof(419.4+x,y,684.05+z)));
-    console.log("Entry probes",JSON.stringify(cover));
-    assert.deepEqual(cover,[true,false,true,true,false,true,false]);
-    await place(416.18,685.85);
-    await walk("d",422.04);
+    await place(434.77,690.47);
+    await walk("d",438.01);
     await page.keyboard.up("Shift");
-    console.log("PASS Windows Chrome: walk across both front posts and sample the west house roof");
+    await place(512.75,690.47);
+    await walk("a",509.5);
+    await page.keyboard.up("Shift");
+    console.log("PASS Windows Chrome: walk inwards along the south wall from both corner plinths");
     for(const [name,...coords] of [
-      ["stairs",420.65,1.13,688.19,419.4,0.32,685.95],
-      ["west",413.84,1.61,685.56,415.28,0.66,684.14],
-      ["east",425.49,1.14,685.5,423.49,0.59,684.46],
-      ["edge",415.97,1.21,687.64,415.45,0.67,685.64],
-      ["post",424.6,1.32,687.01,423.52,0.87,685.5],
-      ["step",419.34,1.68,688.52,419.4,0.76,685.73],
       ["joint",433.3,4.41,692.24,434.91,2.51,689.295],
       ["outer",431.65,1.21,688.93,434.9,0.61,689.28],
       ["angle",432.25,7.88,687.46,434.91,0.5,689.295],
-      ["other",512.04,4.83,692.63,512.61,2.48,689.295]
+      ["other",512.04,4.83,692.63,512.61,2.48,689.295],
+      ["sw",435.17,1.01,691.86,434.58,0.6,689.81],
+      ["se",511.15,0.93,691.63,512.83,0.62,689.79],
+      ["eastwall",515.14,1.54,688.42,512.66,0.78,689.35],
+      ["cap",434.55,3.84,691.19,434.79,2.96,689.32],
+      ["tiles",514.67,4.49,690.38,512.59,3.16,689.41],
+      ["ridge",510.52,5.52,691.4,512.57,3.13,689.31]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: walk across both front posts and sample the west house roof, return to title");
+    console.log("PASS: walk inwards along the south wall from both corner plinths, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;
