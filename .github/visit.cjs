@@ -63,31 +63,28 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(469.04,620.6);
-    assert(Math.abs((await walk("w",615.65))[1]-.072)<.02);
-    await walk("w",609.95);
-    await walk("d",473.33);
-    assert((await walk("w",603.73))[1]>.75);
+    await place(475.22,608.42);
+    assert((await walk("w",603.82))[1]>.8);
+    assert((await walk("s",607.2))[1]<.1);
     await page.keyboard.up("Shift");
-    console.log("PASS Windows Chrome: round Wenshu on the west and climb the rear hall stair");
+    console.log("PASS Windows Chrome: ascend and descend the south stair near the east edging");
     for(const [name,...coords] of [
-      ["west",465.5,2,610,470,0,615],
-      ["side",465.5,5.6,616,469.7,0,615],
-      ["heel",470,3.2,622,471,0.1,619],
-      ["east",482.1,4.8,615,477.8,0.1,615],
       ["north",473.76,12,614,473.76,0,605],
       ["court",474,23,620,474,0,609],
       ["entry",474,1.9,610.6,473.76,0.37,605.4],
       ["step",477,1.3,607,475.6,0.52,605],
-      ["back",470.6,2.38,607.9,473.76,0.15,611.6],
-      ["map",474,25,615,474,0,615.45]
+      ["inside",474,2.38,599.7,485,2.8,599.7],
+      ["hall",473.76,2.37,601.8,473.76,2.25,596],
+      ["east",480,2.5,602,485,2.61,599],
+      ["upper",473.76,6,600,484,6,600],
+      ["front",480,6,611,474,4.74,602]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: round Wenshu on the west and climb the rear hall stair, return to title");
+    console.log("PASS: ascend and descend the south stair near the east edging, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;

@@ -1448,3 +1448,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49494242863)通过。启动入园，从X473.76、Z601出楼下阶至Z609.62、高0.072，东转再南绕至X479.21、Z620.52，核 north、entry、back、map，east 机位受遮，返回首页。
 
+### 绮春园 · 正觉寺文殊亭两侧沿八角台明绕行
+
+乾隆三十八年建寺后至咸丰十年前。据[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)亭位及[整修后亭脚](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=11)对照[原 west、back](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49494242863)。保留南阶和北窗，沿台明侧边、斜边分裁两道铺石与边石，南接两条垂带。外缘距轴5.52，环行铺法与高差均为游戏推定。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49495167120)通过。启动入园，沿X469.04由Z620.60向北，过亭西Z615.25、高0.072，到Z609.26东折回中路，再登楼前台明至Z603.26、高0.83，核 side、back、east、heel、map。转弯经过院坪，返回首页。
+
