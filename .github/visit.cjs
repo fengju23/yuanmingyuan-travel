@@ -34,6 +34,7 @@ const assert = require("node:assert/strict");
     assert.equal(src.split(mark).length,2);
     fs.writeFileSync("dist/qa.html",src.replace(mark,`
       window.place=([x,z])=>df(x,z,0);
+      window.probeRoof=underSummitRoof;
       window.stateGate=()=>[we.x,we.y,we.z,mt.ground(474,728),mt.ground(541,726),mt.ground(474,736)];
 
       window.viewGate=(x,y,z,u,v,w)=>{
@@ -64,28 +65,31 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(416.27,682.24);
-    await walk("d",421.49);
-    await walk("a",417.52);
+    const cover=await page.evaluate(()=>[[0,4.44,0],[0,4.61,0],[4.12,3.5,1.67],[-4.12,3.5,-1.67],[4.22,2,0],[0,3.42,2.19],[0,2,-2.25]].map(([x,y,z])=>window.probeRoof(419.4+x,y,684.05+z)));
+    console.log("Entry probes",JSON.stringify(cover));
+    assert.deepEqual(cover,[true,false,true,true,false,true,false]);
+    await place(416.18,685.85);
+    await walk("d",422.04);
     await page.keyboard.up("Shift");
-    console.log("PASS Windows Chrome: follow the rear stone ledge east and west");
+    console.log("PASS Windows Chrome: walk across both front posts and sample the west house roof");
     for(const [name,...coords] of [
-      ["back",417.46,2.73,679.45,419.43,1.43,682.27],
       ["stairs",420.65,1.13,688.19,419.4,0.32,685.95],
-      ["nw",414.16,1.13,680.95,415.7,0.6,682.23],
-      ["ne",424.91,1.43,680.61,423.27,0.6,682.29],
       ["west",413.84,1.61,685.56,415.28,0.66,684.14],
       ["east",425.49,1.14,685.5,423.49,0.59,684.46],
-      ["roof",419.37,2.79,687.73,419.4,3.72,685.63],
-      ["rear",420.53,2.31,680.11,419.8,3.51,682.49],
-      ["edge",415.97,1.21,687.64,415.45,0.67,685.64]
+      ["edge",415.97,1.21,687.64,415.45,0.67,685.64],
+      ["post",424.6,1.32,687.01,423.52,0.87,685.5],
+      ["step",419.34,1.68,688.52,419.4,0.76,685.73],
+      ["joint",433.3,4.41,692.24,434.91,2.51,689.295],
+      ["outer",431.65,1.21,688.93,434.9,0.61,689.28],
+      ["angle",432.25,7.88,687.46,434.91,0.5,689.295],
+      ["other",512.04,4.83,692.63,512.61,2.48,689.295]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: follow the rear stone ledge east and west, return to title");
+    console.log("PASS: walk across both front posts and sample the west house roof, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;

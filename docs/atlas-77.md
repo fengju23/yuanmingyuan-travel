@@ -1844,3 +1844,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49608417953)通过。启动入园，沿 X424.58 从 Z687.37 向北过东山至 Z680.93，再南返至 Z687.81，查 top、east、north、stairs，俯视屋脊已露出，返回首页。
 
+### 绮春园 · 正觉寺西南三间小屋两山分石与背墙台明
+
+乾隆三十八年建寺后至咸丰十年前。沿用[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)西南独立三格的既有量读，对照[前版 back、stairs、low](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49608417953)。背面每间两段，山面各三段，两端压角。背墙下碱以北恢复台明脚高，未加后门。台明高低、下碱出墙和石缝均依游戏推拟，图中未标。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49621730054)通过。启动入园，沿 Z682.24 自 X416.27 东至 422.16 再西返 416.92，三次停步脚高均 .68，查 back、nw、ne、west、east，返回首页。
+
