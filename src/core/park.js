@@ -1315,6 +1315,39 @@ function kingCourtHeight(x,z){
   if(dx<k.half&&Math.abs(z)<.61||Math.abs(z)<.31)return 2.76;
   return null;
 }
+// 正觉寺东西配殿共用7号五间原型。只动核过中心的实例，保留三档与其余院落。
+const templePairs=[
+  {slots:[117,119],oldZ:647.82,z:654.84,offset:28.34,length:.67,depth:.76,height:.84}
+];
+function placeTemplePairs(unit){
+  const m=unit.ms;
+  for(const row of templePairs)for(const [i,slot] of row.slots.entries()){
+    const j=slot*16,s=i*2-1,x=zhengTemple.x+s*row.offset;
+    if(Math.abs(m[j+12]-zhengTemple.x-s*26.25)>.035||Math.abs(m[j+14]-row.oldZ)>.035)continue;
+    const sphere=unit.ctr[slot];
+    sphere.center.x+=x-m[j+12];sphere.center.z+=row.z-m[j+14];
+    for(let k=0;k<3;k++){
+      m[j+k]*=row.length;
+      m[j+4+k]*=row.height;
+      m[j+8+k]*=row.depth;
+    }
+    m[j+12]=x;m[j+14]=row.z;
+  }
+}
+function templePairHeight(x,z,original){
+  if(z<604||z>664||Math.abs(x-zhengTemple.x)>32)return null;
+  const dx=x-zhengTemple.x,offset=Math.abs(dx),s=Math.sign(dx);
+  for(const row of templePairs){
+    const front=(row.offset-offset)/row.depth,along=(z-row.z)/row.length;
+    // 反算到原碰撞格，保留台阶、柱脚与门槛。范围止于原大殿残留高度之前。
+    if(front>=-4.37&&front<=5.64&&Math.abs(along)<=9.68){
+      const y=original(zhengTemple.x+s*(26.25-front),row.oldZ+along);
+      return y>.05 ? .05+(y-.05)*row.height:.02;
+    }
+    if(offset>=20.55&&offset<=30.65&&Math.abs(z-row.oldZ)<=9.71)return .02;
+  }
+  return null;
+}
 function qichunEntryHeight(x,z){
   const rear=Math.abs(z-zhengTemple.north),offset=Math.abs(x-zhengTemple.x);
   const rearWalk=rearPathHeight(offset,z);if(rearWalk!==null)return rearWalk;
@@ -2084,7 +2117,10 @@ function re(j,W,me,le,xe){let Me=(me-6)*i/24,Se=Math.sin(Me),G=o(-.17,.15,Se),oe
   let r=await new Response(stream.pipeThrough(new DecompressionStream("gzip"))).arrayBuffer(),o=new Int16Array(r,t.ground,2800*2200),a=new Int32Array(110*140);qianhuGround(o);wulingGround(o);gaoGround(o);qichunMoonGround(o);a.fill(-1),t.tiles[0].forEach((C,O)=>a[C]=O*1e4);let l=new Uint8Array(r,t.tiles[1],t.tiles[0].length*1e4);function c(C,O){C+=1400,O+=1100;let H=Math.floor(C),$=Math.floor(O),pe=$*2800+H;return H<0||$<0||H>=2799||$>=2199?-9:(C-=H,O-=$,((o[pe]*(1-C)+o[pe+1]*C)*(1-O)+(o[pe+2800]*(1-C)+o[pe+2801]*C)*O)*.01)}function h(C,O){const boarding=cruise.deck(C,O);if(boarding!==null)return boarding;const gardenWest=west.height(C,O);if(gardenWest!==null)return gardenWest;const street=market.height(C,O);if(street!==null)return street;const deck=lake.height(C,O);if(deck!==null)return deck;const teaFloor=tea13.floor(C,O);if(teaFloor!==null)return teaFloor;
       const studioFloor=atelier.height(C,O);if(studioFloor!==null)return studioFloor;
       const entry=qichunEntryHeight(C,O);if(entry!==null)return entry;
-      const interior=palace.height(C,O);if(interior!==null)return interior;let H=Math.round(C*5)+7e3,$=Math.round(O*5)+5500,pe=a[Math.floor($/100)*140+Math.floor(H/100)];if(pe>=0){let re=l[pe+H%100+$%100*100];if(re)return re*.05-1.8}return-5}function u(C,O){return Math.max(c(C,O),h(C,O))}let d={};for(let C of Object.keys(t.forest)){let[O,H]=t.forest[C],$=new Float32Array(r,H,O*6);d[C]=Array.from({length:O},(pe,re)=>$.subarray(re*6,re*6+6))}let f=new bo().load(document.getElementById("grass").src);f.colorSpace=Yt,f.anisotropy=4;let m=new qi({map:f,side:$t});m.onBeforeCompile=C=>{C.uniforms.woodlandShade=woodlandShade;C.uniforms.terrainFibres=terrainFibres;C.uniforms.moisture=rainLevel;C.uniforms.gardenSeason=garden.season;C.fragmentShader="uniform sampler2D terrainFibres,woodlandShade;uniform float moisture,gardenSeason;\n"+C.fragmentShader;C.fragmentShader=C.fragmentShader.replace("#include <map_fragment>",`
+      const interior=palace.height(C,O);if(interior!==null)return interior;
+      return templePairHeight(C,O,originalParkFloor)??originalParkFloor(C,O);
+    }
+    function originalParkFloor(C,O){let H=Math.round(C*5)+7e3,$=Math.round(O*5)+5500,pe=a[Math.floor($/100)*140+Math.floor(H/100)];if(pe>=0){let re=l[pe+H%100+$%100*100];if(re)return re*.05-1.8}return-5}function u(C,O){return Math.max(c(C,O),h(C,O))}let d={};for(let C of Object.keys(t.forest)){let[O,H]=t.forest[C],$=new Float32Array(r,H,O*6);d[C]=Array.from({length:O},(pe,re)=>$.subarray(re*6,re*6+6))}let f=new bo().load(document.getElementById("grass").src);f.colorSpace=Yt,f.anisotropy=4;let m=new qi({map:f,side:$t});m.onBeforeCompile=C=>{C.uniforms.woodlandShade=woodlandShade;C.uniforms.terrainFibres=terrainFibres;C.uniforms.moisture=rainLevel;C.uniforms.gardenSeason=garden.season;C.fragmentShader="uniform sampler2D terrainFibres,woodlandShade;uniform float moisture,gardenSeason;\n"+C.fragmentShader;C.fragmentShader=C.fragmentShader.replace("#include <map_fragment>",`
   #include <map_fragment>
   if(gardenSeason>2.5) diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.78,.85,.90),.79);
   else if(gardenSeason>1.5) diffuseColor.rgb*=vec3(1.31,.91,.59);
@@ -2223,6 +2259,7 @@ function re(j,W,me,le,xe){let Me=(me-6)*i/24,Se=Math.sin(Me),G=o(-.17,.15,Se),oe
       const updateAxisDoors=openAxisHalls(Mr,s,v),updateLakeGate=openLakeGate(Mr,s,v);
       const updateHallDoors=openHallGeometry(Mr,s,v);
       buildWaitingHalls(Mr,s,v);
+      placeTemplePairs(v[7]);
       buildTempleGate(Mr,s,v);
       buildKingHall(Mr,s,v);
       buildKingCourt(Mr,s,v[15].plantings);

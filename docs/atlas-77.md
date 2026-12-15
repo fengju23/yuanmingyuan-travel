@@ -1010,3 +1010,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49426391356)通过。启动入园，从前院按键分穿西、东掖门，均到 Z664 附近。查 east、west、south、rear，返回首页。
 
+### 绮春园 · 正觉寺南院五间配殿移近天王殿，校正台明
+
+乾隆三十八年建寺后至咸丰十年前。对照[园方平面](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)、[盛时图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=7)与[前版 south](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49426391356)。南组两殿在天王殿与三圣殿之间，图上纵约438–496、离中线约125格，取 Z654.84、距轴28.34，五间台明长由19.16收至12.84。只变换7/117、119，沿用三档原型，按新比例反查踏跺和柱网高度，原址退为院坪。进深、通高按廊距试配，原型歇山与图上两坡端面尚有偏差，未取得可量读的清代旧照。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49427269537)通过。启动入园，按键分走东西配殿中阶，两侧均到高0.596。核 map、west、east、gap、lane，返回首页。
+
