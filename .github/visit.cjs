@@ -63,24 +63,24 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(453.42,654.84);
-    await walk("a",448.35);
+    await place(505.96,648.2);
+    await walk("s",659.45);
     await page.keyboard.up("Shift");
-    console.log("PASS Windows Chrome: ascend the west companion hall beside the raised terrace");
+    console.log("PASS Windows Chrome: walk south behind the eastern five bay hall along the gallery");
     for(const [name,...coords] of [
       ["side",493,4,645,503,2,651],
-      ["west",457,2.5,663,445,2,654],
-      ["far",472,39,681,473,0,642],
-      ["gap",506.04,12,657,506.04,0,656],
       ["rear",505.8,2.6,648.5,505.8,3.5,657],
-      ["north",489,5,613,501,3,615]
+      ["foot",505.96,1.55,648,504.36,0.94,650.5],
+      ["north",489,5,613,501,3,615],
+      ["entry",473.76,3.2,711,473.76,2.6,688],
+      ["bay",463,2.6,699,470,2.5,691]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: ascend the west companion hall beside the raised terrace, return to title");
+    console.log("PASS: walk south behind the eastern five bay hall along the gallery, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;

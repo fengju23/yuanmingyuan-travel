@@ -1706,6 +1706,24 @@ const templePairs=[
   {slots:[118,120],oldZ:617.37,z:615.45,offset:27.46,length:.63,depth:.76,height:.84},
   {slots:[117,119],oldZ:647.82,z:654.84,offset:28.34,length:.67,depth:.76,height:.84}
 ];
+// 盛时图见朱墙、浅窗、暗色檐枋。给四殿独立的颜色属性，不染其他院落的五间房。
+function pairFinish(source){
+  const c=source.attributes.color.clone(),byte=n=>Math.round(Math.sqrt(n)*255);
+  for(let k=0;k<c.count;k++){
+    const rgb=(byte(c.getX(k))<<16)|(byte(c.getY(k))<<8)|byte(c.getZ(k));
+    if(rgb===0xe3dbc8)c.setXYZ(k,(157/255)**2,(58/255)**2,(44/255)**2);
+    if(rgb===0xd4b47e)c.setXYZ(k,(223/255)**2,(211/255)**2,(188/255)**2);
+  }
+  return c;
+}
+function pairWallFoot(p,m,j){
+  const sx=Math.abs(m[j+2]),sy=m[j+5],sz=Math.abs(m[j+8]);
+  // 旧山面下碱止于后角。背墙沿五间接通，压顶石转至两面山墙，保留廊下净空。
+  const y=m[j+13]+1.22*sy;
+  p.box(0x6b7170,0,y-.27*sy,-2.89*sz,17.57*sx,.54*sy,.31*sz);
+  p.box(0xaca797,0,y,-2.89*sz,17.66*sx,.09*sy,.42*sz);
+  for(const side of [-1,1])p.box(0xaca797,side*8.62*sx,y,.1075*sz,.42*sx,.09*sy,5.575*sz);
+}
 function placeTemplePairs(T,scene,units){
   const unit=units[7],m=unit.ms,slots=[];
   if(unit.counts.join(',')!=='13434,19722,132408')return;
@@ -1730,11 +1748,12 @@ function placeTemplePairs(T,scene,units){
     for(let j=a*3;j<b*3;j++)body.push(source.index.getX(j));
     counts.push(body.length);
   }
+  const color=pairFinish(source);
   for(const row of templePairs){
     const selected=slots.filter(id=>row.slots.includes(id));
     if(!selected.length)continue;
     const north=row===templePairs[0];
-    const attrs={...source.attributes};
+    const attrs={...source.attributes,color};
     if(!north){
       // 只收南组长檐，避开13号两廊。下架与踏跺的顶点不参与。
       const a=attrs.position=source.attributes.position.clone();
@@ -1760,15 +1779,17 @@ function placeTemplePairs(T,scene,units){
       return part;
     });
     const ms=new Float32Array(16*slots.length),root=new T.Group();
-    if(north){root.name='正觉寺 · 北配殿灰瓦两坡';scene.add(root)}
+    root.name=north?'正觉寺 · 北配殿灰瓦两坡与墙脚':'正觉寺 · 南配殿墙脚';
+    scene.add(root);
     const p=courtBuilder(T,root);
     slots.forEach((id,i)=>{
       const j=id*16;
       ms.set(m.subarray(j,j+16),i*16);
+      p.pivot(m[j+12],0,m[j+14],Math.atan2(m[j+8],m[j+10]));
+      pairWallFoot(p,m,j);
       if(!north)return;
       const half=Math.abs(m[j+2])*10.31,depth=Math.abs(m[j+8])*5.15;
       const ceiling=m[j+13]+5.32*m[j+5];
-      p.pivot(m[j+12],0,m[j+14],Math.atan2(m[j+8],m[j+10]));
       p.box(0x6c3528,0,ceiling-.25,0,half*2,.35,depth*1.77);
       p.box(0x2e534b,0,ceiling-.05,0,half*2+.18,.155,depth*1.88);
       templeGable(p,half,depth,ceiling+.065,depth*.55);
