@@ -1604,3 +1604,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49526828593)通过。启动入园，由西殿前横路 X451.30 登至 X448.67、高 0.596，再退至 X451.23、高 0.072，核对 far、ends、back，返回首页。
 
+### 绮春园 · 正觉寺北配殿阶条石与檐柱、方础的通行边界
+
+乾隆三十八年建寺后至咸丰十年前。依[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)两座配殿范围，对照[前版 front、aisle](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49526828593)。沿台明外缘分铺阶条石，接中阶垂带。西侧旧格提前降至院坪，[初测](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49527771865)又在 Z612.24 被旧柱格挡住。按原型圆柱和方础分算净空，保留柱身阻挡。柱位、回廊和分石均推定。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49528674093)通过。启动入园，同线复测，沿西侧 X449.507 从 Z610.45 南行至 619.61，东侧 X498.013 从 Z620.29 北行至 611.13，起终点脚高均约 0.583，核对 line、stone，返回首页。
+
