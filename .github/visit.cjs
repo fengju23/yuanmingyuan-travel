@@ -64,28 +64,35 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(478.18,630.5);
-    await walk("a",473.85);
-    await walk("s",634.48);
+    await place(475.6,632.43);
+    await page.keyboard.down("s");
+    await page.waitForTimeout(19000);
+    await page.keyboard.up("s");
+    const hit=await state();
+    console.log("Crossing stop",JSON.stringify(hit));
+    assert(hit[2]>632.82&&hit[2]<633.43);
+    await walk("w",631.94);
     await page.keyboard.up("Shift");
-    console.log("PASS Windows Chrome: turn south under the junction of the annex and hall roofs");
+    await place(479.63,646.13);
+    await walk("d",484.36);
+    await page.keyboard.up("Shift");
+    console.log("PASS Windows Chrome: stop at the north column base and retreat then cross the south porch");
     for(const [name,...coords] of [
-      ["valley",482.55,9.62,629.54,477.52,7.25,631.53],
-      ["roof",483.37,12.76,621.41,475.45,6.73,630.25],
-      ["gap",481.41,5.08,630.04,479.12,6.45,633.53],
-      ["east",482.45,6.32,629.25,479.61,6.45,632.63],
-      ["neck",478.52,7.69,629.57,477.42,7.02,631.52],
-      ["west",468.71,8.18,629.74,469.54,6.94,631.52],
       ["column",477.39,2.3,648.77,475.75,1.32,645.26],
       ["walk",479.65,2.05,646.33,482.44,1.35,645.2],
-      ["side",486.05,2.59,642.37,484.82,1.36,644.86]
+      ["side",486.05,2.59,642.37,484.82,1.36,644.86],
+      ["base",474.11,2.24,631.52,475.65,1.24,633.76],
+      ["north",477.13,2.26,635.64,475.43,1.32,633.67],
+      ["out",484.01,2.54,633.05,481.76,1.16,633.76],
+      ["inner",475.97,3.54,630.53,476.75,2.02,633.69],
+      ["hall",473.64,3.3,639.38,473.76,3.92,645.21]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: turn south under the junction of the annex and hall roofs, return to title");
+    console.log("PASS: stop at the north column base and retreat then cross the south porch, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;

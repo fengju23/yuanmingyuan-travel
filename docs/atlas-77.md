@@ -2030,3 +2030,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49661162166)通过。启动入园，沿 X473.76 自 Z631.09 南入殿至 Z635.89，北返至 Z630.65，脚高均为 1.12，查 axis、end、back、gap，返回首页。
 
+### 绮春园 · 正觉寺三圣殿北檐瓦头避让抱厦两条斜脊
+
+乾隆三十八年建寺后至咸丰十年前。按[盛时图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=7)殿与后厦关系，对照[前版 neck、valley](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49661162166)。依两顶已有尺寸求北檐投到抱厦南坡的交线，垂脊止于交线，接缝改用连续瓦边，撤掉相撞的瓦头。交线及收口为游戏推算。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49662226966)通过。启动入园，从抱厦东侧 X478.18 西行转南，经两顶交接处进入正殿至 Z634.76，脚高 1.12，查 neck、west、valley、east，返回首页。
+

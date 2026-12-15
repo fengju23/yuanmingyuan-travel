@@ -1229,6 +1229,20 @@ function templeLattice(parts,x,z,width,bottom,top,door){
   for(const y of [sill,top-.5,top])box(wood,x,y,z,width,.093,.22);
   for(let j=0;j<4;j++)box(wood,x+step*(j-1.5),(bottom+sill)/2,z,step-.21,sill-bottom-.3,.217);
 }
+// 台上方础依世界坐标取方，补偿正殿根组的横向缩放。
+const sanFoot=.36;
+function sanPostSeat(p,x,z){
+  const h=sanHall,y=h.top;
+  p.box(0xbab1a2,x,y+.059,z,2*sanFoot/h.scaleX,.118,2*sanFoot);
+  p.bar(0xd7cebe,.337,[x,y+.118,z],[x,y+.172,z]);
+  p.bar(0xcac1b1,.299,[x,y+.172,z],[x,y+.30,z]);
+  p.bar(0xdad1bf,.31,[x,y+.30,z],[x,y+.34,z]);
+}
+function atSanFoot(x,z){
+  const h=sanHall;
+  return Math.abs(Math.abs(z-h.z)-5.74)<=sanFoot&&
+    h.posts.some(post=>Math.abs(x-post*h.scaleX)<=sanFoot);
+}
 function buildSanHall(T,scene,units){
   const h=sanHall,root=new T.Group();
   root.name='正觉寺 · 三圣殿';root.position.set(zhengTemple.x,0,h.z);scene.add(root);
@@ -1301,7 +1315,7 @@ function buildSanHall(T,scene,units){
     for(const dir of [-1,1]){
       for(const post of h.posts){
         const x=post*dir;
-        bar(stone,.32,[x,h.top,z],[x,1.46,z]);
+        sanPostSeat(p,x,z);
         bar(red,.238,[x,1.46,z],[x,6.43,z]);
         box(green,x,6.26,z,.9,.31,1.12);
         box(green,x,6.76,z,.62,.37,2.37);
@@ -4490,6 +4504,7 @@ function qichunEntryHeight(x,z,ground,walker){
   const summit=summitHeight(x-zhengTemple.x,z,walker);if(summit!==null)return summit;
   const pavilion=wenshuHeight(offset,z);if(pavilion!==null)return pavilion;
   if(atSanRail(x-zhengTemple.x,z))return sanHall.top+1;
+  if(atSanFoot(offset,z))return 6.5;
   const annex=annexHeight(offset,z);if(annex!==null)return annex;
   const san=sanHeight(offset,z);if(san!==null)return san;
   const ky=Math.abs(z-kingHall.z)/kingHall.plan,kx=offset/kingHall.plan;
