@@ -1946,3 +1946,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49640664378)通过。启动入园，Z605.32 处抽测 X502.39 和 X445.13 脚高均 .072，东侧南行转西、西侧西行转北，查 eastend、westend、stone、front，返回首页。
 
+### 绮春园 · 正觉寺顺山殿阶前横路错接院内纵路
+
+乾隆三十八年建寺后至咸丰十年前。依[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)最上楼及两翼位置，对照[前版 apron、step、slab](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49640664378)。阶心和纵路在游戏中横差 .93，横路北排石接两殿阶脚，南排分别向纵路及亭北路留口，停铺横截路口的边石。尺寸和分缝推定。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49641753413)通过。启动入园，沿东横路北转登阶至脚高 .68，从西侧 X455.51 下阶南行至 Z609.77、脚高 .072，查 apron、toe、west、link，返回首页。
+
