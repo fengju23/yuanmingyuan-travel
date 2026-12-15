@@ -636,6 +636,54 @@ function buildTempleGate(T,scene,units){
   const arches=new T.Mesh(g,new T.MeshStandardMaterial({side:T.DoubleSide,vertexColors:true,roughness:.9}));
   arches.castShadow=arches.receiveShadow=true;root.add(arches);finish();
 }
+// 《成府村志》稿记壁心卷莲缠枝团花。试作同色浅浮雕，仅朝山门外。
+function templeLotus(T){
+  const xyz=[],rgb=[],indices=[],tau=Math.PI*2;
+  // 每道曲面向墙面回落，花瓣与卷枝在同一面上连续起伏。
+  function strip(rows,cols,tint,at){
+    const base=xyz.length/3,c=new T.Color(tint);
+    for(let i=0;i<=rows;i++)for(let j=0;j<=cols;j++){
+      xyz.push(...at(i/rows,2*j/cols-1));rgb.push(c.r,c.g,c.b);
+      if(i&&j){
+        const a=base+i*(cols+1)+j,b=a-cols-1;
+        indices.push(b-1,b,a,a,a-1,b-1);
+      }
+    }
+  }
+  function around(angle,x,y,h){
+    const c=Math.cos(angle),s=Math.sin(angle);
+    return [x*c-y*s,x*s+y*c,h];
+  }
+  function petal(angle,r,len,width,lift,tint){
+    strip(10,6,tint,(t,u)=>{
+      const fold=Math.sin(Math.PI*t),w=width*fold**.72;
+      return around(angle,r+len*t,w*u,.002+lift*fold*(1-u*u)*(.86+.14*Math.cos(2*Math.PI*u)));
+    });
+  }
+  for(const r of [.733,.783]){
+    strip(80,6,0xba6448,(t,u)=>around(t*tau,r+.018*u,0,.003+.025*(1-u*u)));
+  }
+  for(let i=0;i<8;i++){
+    const angle=tau*i/8;
+    petal(angle,.065,.446,.128,.094,0xc77255);
+    petal(angle+tau/16,.052,.286,.076,.123,0xd08a69);
+    const curl=t=>{
+      const a=angle+tau/16,phi=-2.04+t*7.5,r=.214-.187*t;
+      return around(a,.54+r*Math.sin(phi),r*Math.cos(phi),0);
+    };
+    strip(30,4,0xbf6c4c,(t,u)=>{
+      const [x,y]=curl(t),[X,Y]=curl(t+.001),w=(.028-.013*t)*u/Math.hypot(X-x,Y-y);
+      return [x-(Y-y)*w,y+(X-x)*w,.002+.044*(1-u*u)];
+    });
+    petal(angle,.45,.254,.054,.051,0xc77756);
+  }
+  strip(40,10,0xd19169,(t,u)=>around(t*tau,.097*(u+1)/2,0,.01+.105*(1-((u+1)/2)**2)));
+  const g=new T.BufferGeometry();
+  g.setAttribute('position',new T.Float32BufferAttribute(xyz,3));
+  g.setAttribute('color',new T.Float32BufferAttribute(rgb,3));
+  g.setIndex(indices);g.computeVertexNormals();
+  return new T.Mesh(g,new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,roughness:.92}));
+}
 // 沿97/0原墙第二对壁柱收边。八字墙从山门外侧向南展开，角门正对寺内。
 const templeWing={inner:7.30,outer:11.36,z:.28,wall:2.10,door:13.20};
 // 角门外短阶落在草地，内侧接院中铺石。门扇与门枕随台明抬起。
@@ -648,7 +696,8 @@ function buildTempleWings(T,scene,unit){
   const w=templeWing,root=new T.Group();
   root.name='正觉寺 · 八字墙与左右角门';
   root.position.set(zhengTemple.x,0,zhengTemple.south);scene.add(root);
-  const {box,bar,pivot,finish}=courtBuilder(T,root);
+  const {box,bar,pivot,finish,group}=courtBuilder(T,root);
+  const lotus=templeLotus(T);
   const a=unit.lods[0].geometry.attributes.position;
   // 仅收短南墙靠山门一节，连同原墙端的壁柱一起退至角门外侧。
   for(let i=0;i<a.count;i++){
@@ -662,6 +711,9 @@ function buildTempleWings(T,scene,unit){
   const dx=w.outer-w.inner,dz=w.wall-w.z,len=Math.hypot(dx,dz);
   for(const s of [-1,1]){
     pivot(s*(w.inner+w.outer)/2,0,(w.z+w.wall)/2,-s*Math.atan2(dz,dx));
+    const relief=lotus.clone();
+    relief.position.set(0,1.848,.35);relief.applyMatrix4(group.matrix);
+    relief.receiveShadow=true;root.add(relief);
     box(0x888174,0,.324,0,len+.24,.66,.83);
     box(stone,0,.676,0,len+.26,.113,.87);
     box(red,0,1.867,0,len+.22,2.27,.7);
