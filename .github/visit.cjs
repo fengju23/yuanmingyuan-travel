@@ -64,31 +64,31 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(436.23,685.31);
-    await walk("s",687.63);
+    await place(423.79,688.08);
+    await walk("d",432.18);
     await page.keyboard.up("Shift");
-    await place(511.14,685.32);
-    await walk("s",687.61);
+    await place(425.5,693.85);
+    await walk("w",690.47);
     await page.keyboard.up("Shift");
-    console.log("PASS Windows Chrome: approach the two southern wall caps from inside the temple");
+    console.log("PASS Windows Chrome: cross both old elm positions beside the southwest hut");
     for(const [name,...coords] of [
-      ["joint",433.3,4.41,692.24,434.91,2.51,689.295],
-      ["other",512.04,4.83,692.63,512.61,2.48,689.295],
-      ["cap",434.55,3.84,691.19,434.79,2.96,689.32],
-      ["tiles",514.67,4.49,690.38,512.59,3.16,689.41],
-      ["ridge",510.52,5.52,691.4,512.57,3.13,689.31],
-      ["westtop",435.9,5.11,691.63,434.91,3.36,689.295],
-      ["inside",513.98,4.64,687.48,512.61,3.06,689.295],
       ["west",429,5.6,691.5,433,3.35,689.34],
       ["wide",430.97,12.6,695.07,431.05,1,687.53],
-      ["rear",436.65,4.79,687.45,434.9,3.14,689.3]
+      ["rear",436.65,4.79,687.45,434.9,3.14,689.3],
+      ["grove",425.29,17.71,690.39,424.51,0.8,687.61],
+      ["path",425.8,1.78,688.03,433.74,1.7,688.1],
+      ["house",432.08,3.1,688.45,419.4,2.12,684.05],
+      ["se",523.48,8.96,694.86,527.1,2,689.29],
+      ["pine",525.86,4.02,688.28,527,2.24,689.29],
+      ["ne",515.97,6.58,597.84,512.61,2.87,594.32],
+      ["north",516.52,5.83,590.8,512.61,2.39,594.32]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: approach the two southern wall caps from inside the temple, return to title");
+    console.log("PASS: cross both old elm positions beside the southwest hut, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;

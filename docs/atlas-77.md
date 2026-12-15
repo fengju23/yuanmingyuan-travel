@@ -1868,3 +1868,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49625133211)通过。启动入园，自西角 X433.63 和东角 X514.47 分别沿侧墙北行约 3.7，起止脚高为零，查 joint、cap、other、inside，返回首页。
 
+### 绮春园 · 正觉寺南垣看面墙瓦坡覆角与侧墙平脊收合
+
+乾隆三十八年建寺后至咸丰十年前。沿用[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)南墙转角及前记西看面墙筒瓦冰盘檐的调查线索，对照[前版 tiles、inside、westtop](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49625133211)。两段看面墙朝外角延至方帽边，坡端加封边瓦，内坡筒瓦按侧墙原有平脊宽度分段缩短，角门一端不动。转角接法及东侧对称处理均推拟。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49626122359)通过。启动入园，沿 X436.23、511.14 从院内分别南行至 Z687.94 左右，查 cap、tiles、inside、rear，两处高低墙顶交接清楚，west 远景受树冠遮挡，返回首页。
+

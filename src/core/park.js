@@ -3830,11 +3830,11 @@ function buildWestHut(T,scene,trees,land){
   buildTempleBays(p,h.w,h.d,3,1,{T,root,hut:true});
   roomWallFoot(p,h.w,h.d);
   p.finish();
-  // 屋后松退向北坡，两榆错开，让出东南檐角和横门至中阶的空地。
+  // 屋后松退向北坡。两榆沿屋东山外、斜墙内错开，保留阶前空地和绕往西墙的横向空隙。
   for(const [group,x,z,u,v,sink] of [
     [trees.pine,422.06,677.74,422.06,673.2,.16],
-    [trees.elm,420.18,689.02,425.5,692.65,.17],
-    [trees.elm,424.88,688.08,431.08,688.08,.17],
+    [trees.elm,420.18,689.02,423.22,691.86,.17],
+    [trees.elm,424.88,688.08,428.96,681.75,.17],
     [trees.autumn,419.24,691.84,413.4,688.3,.16]
   ]){
     const tree=group.find(t=>Math.abs(t[0]-x)<.08&&Math.abs(t[1]+z)<.08);
