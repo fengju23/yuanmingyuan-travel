@@ -1832,3 +1832,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49605869443)通过。启动入园，沿 Z704.39 西行、Z707.88 东行经过两折，查 west、return、low、mid、end，返回首页。
 
+### 绮春园 · 正觉寺西南三间小屋两山收合与前檐中阶
+
+乾隆三十八年建寺后至咸丰十年前。据[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)西南独立三格，对照[前版 hut、gable、stairs、back、door](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49605869443)。按本屋进深裁两山，补封檐、短椽、瓦口和背墙下碱，按两坡挡飘落物。明间两级踏石接台明，限行随闭门、柱础与次间窗槛。三间、朝向、屋式与细部为推拟，用途未定。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49607212791)通过。启动入园，沿 X419.4 北行登阶至脚高 .68 再退回，沿 X413.62 向北过西山，查 gable、east、stairs、door、top，东侧枝叶与屋面投影重叠待核，返回首页。
+

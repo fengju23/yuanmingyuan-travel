@@ -3783,6 +3783,13 @@ function buildTempleBays(p,w,d,count,door,options){
 }
 // 盛时平面图西南角外的三格独立小屋，未定用途，不计入东跨院僧房。
 const westHut={x:419.4,z:684.05,w:8.22,d:3.64,base:.08};
+// 台明边给草簇留半径，阶前只让出中间一段，保留两侧花草。
+function westHutStone(x,z){
+  const h=westHut,dx=Math.abs(x-h.x),dz=z-h.z;
+  if(dx>h.w/2+.24||dz< -h.d/2-.24)return false;
+  return dz<=h.d/2+.24||
+    dx<=roomStep.half+.24&&dz<=h.d/2+roomStep.tread*roomStep.count+.24;
+}
 function buildWestHut(T,scene,trees,land){
   const root=new T.Group(),p=courtBuilder(T,root),h=westHut;
   root.name='正觉寺 · 西南角外三间房';scene.add(root);
@@ -3790,14 +3797,15 @@ function buildWestHut(T,scene,trees,land){
   buildTempleBays(p,h.w,h.d,3,1,{T,root,hut:true});
   roomWallFoot(p,h.w,h.d);
   p.finish();
-  // 檐前两榆靠东移，中阶正对的树移到屋西，留出向南通道。
-  for(const tree of trees.autumn){
-    if(Math.abs(tree[0]-h.x)>.9||Math.abs(-tree[1]-691.84)>.5)continue;
-    tree[0]=413.4;tree[1]=-688.3;tree[2]=land(tree[0],-tree[1])-.16;
-  }
-  for(const tree of trees.elm){
-    if(Math.abs(tree[0]-h.x)>6||Math.abs(-tree[1]-689)>1.5)continue;
-    tree[0]+=6.2;tree[2]=land(tree[0],-tree[1])-.17;
+  // 屋后松退向北坡，两榆错开，让出东南檐角和横门至中阶的空地。
+  for(const [group,x,z,u,v,sink] of [
+    [trees.pine,422.06,677.74,422.06,673.2,.16],
+    [trees.elm,420.18,689.02,425.5,692.65,.17],
+    [trees.elm,424.88,688.08,431.08,688.08,.17],
+    [trees.autumn,419.24,691.84,413.4,688.3,.16]
+  ]){
+    const tree=group.find(t=>Math.abs(t[0]-x)<.08&&Math.abs(t[1]+z)<.08);
+    if(tree){tree[0]=u;tree[1]=-v;tree[2]=land(u,v)-sink}
   }
 }
 // 山门外斜墙与横置小矩形。门式拟设，区别于山门本身的左右角门。

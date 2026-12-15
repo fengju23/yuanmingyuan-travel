@@ -64,14 +64,11 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(419.4,689.05);
-    await walk("w",686.20);
-    await walk("s",688.83);
+    await place(424.58,687.37);
+    await walk("w",681.57);
+    await walk("s",687.11);
     await page.keyboard.up("Shift");
-    await place(413.62,686.74);
-    await walk("w",681.66);
-    await page.keyboard.up("Shift");
-    console.log("PASS Windows Chrome: approach the southwest house and back away, then walk north past its west gable");
+    console.log("PASS Windows Chrome: walk north past the east gable and turn back to the clearing");
     for(const [name,...coords] of [
       ["hut",419.38,2.12,692.44,419.4,1.59,684.48],
       ["gable",412.42,3.38,686.47,415.46,3.12,684.05],
@@ -81,14 +78,16 @@ const assert = require("node:assert/strict");
       ["east",426.38,3.69,685.71,423.43,3.25,684.04],
       ["low",417.87,0.93,687.81,419.39,0.44,685.89],
       ["top",418.25,9.83,687.92,419.4,0.1,684.05],
-      ["south",419.4,3.42,686.96,419.4,0,694.72]
+      ["south",419.4,3.42,686.96,419.4,0,694.72],
+      ["grove",413,14.1,695.55,422.05,1.9,684.09],
+      ["north",426.94,4.8,677.95,419.4,3.75,683.4]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: approach the southwest house and back away, then walk north past its west gable, return to title");
+    console.log("PASS: walk north past the east gable and turn back to the clearing, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;
