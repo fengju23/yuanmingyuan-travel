@@ -1684,10 +1684,14 @@ function templeGable(T,root,parts,half,depth,y,rise){
 }
 const summitHall={z:599.7,half:13.32,depth:4.59,top:.83,posts:[1.97,5.84,9.55,12.97]};
 const summitRoof={half:12.97,depth:4.63,y:8.62,rise:3.12};
+const wingRoof={half:5.49,depth:3.8,y:4.56,rise:2.16};
 // 用同一组举折拦住瓦下的四季粒子，保留屋顶上方和檐外的飘落。
 function underSummitRoof(x,y,z){
-  const r=summitRoof,d=Math.abs(z-summitHall.z);
-  if(d>r.depth||Math.abs(x-zhengTemple.x)>r.half+.28||y>r.y+r.rise)return false;
+  const dx=Math.abs(x-zhengTemple.x),wing=dx>summitRoof.half+.28;
+  const r=wing?wingRoof:summitRoof;
+  if(wing&&Math.abs(dx-summitWings.offset)>r.half+.28)return false;
+  const d=Math.abs(z-(wing?summitWings.z:summitHall.z));
+  if(d>r.depth||y>r.y+r.rise)return false;
   if(y<=r.y)return true;
   const t=1-d/r.depth;
   for(let i=1;i<templeSlopes.length;i++){
@@ -1698,20 +1702,19 @@ function underSummitRoof(x,y,z){
   }
   return false;
 }
-function summitEaves(p){
-  const r=summitRoof;
+function summitEaves(p,r,posts,wall){
+  const xs=[...posts.map(x=>-x).reverse(),...posts],edge=r.depth-.09;
   for(const s of [-1,1]){
-    // 屋面下收至上层顶枋。檐椽按柱间排布，沿用原檐口，不另出重檐。
-    p.box(0x713026,0,r.y-.183,s*3.43,2*r.half,.17,.44);
-    p.box(0x482d24,0,r.y-.245,s*4.04,2*r.half,.21,.19);
-    p.box(0x873c2b,0,r.y-.151,s*4.54,2*r.half,.113,.095);
-    const xs=[...summitHall.posts.map(x=>-x).reverse(),...summitHall.posts];
+    // 檐椽按柱间排布，随各自瓦口退进，不另出重檐。
+    p.box(0x713026,0,r.y-.183,s*wall,2*r.half,.17,.44);
+    p.box(0x482d24,0,r.y-.245,s*(edge-.50),2*r.half,.21,.19);
+    p.box(0x873c2b,0,r.y-.151,s*edge,2*r.half,.113,.095);
     for(let i=1;i<xs.length;i++){
       const span=xs[i]-xs[i-1],n=Math.ceil(span/.265);
       for(let j=0;j<n;j++){
         const x=xs[i-1]+span*(j+.5)/n;
-        p.bar(0x943e2b,.066,[x,r.y-.225,s*3.85],[x,r.y-.167,s*4.58]);
-        p.bar(0xb1834e,.052,[x,r.y-.167,s*4.578],[x,r.y-.166,s*4.595]);
+        p.bar(0x943e2b,.066,[x,r.y-.225,s*(edge-.69)],[x,r.y-.167,s*(edge+.04)]);
+        p.bar(0xb1834e,.052,[x,r.y-.167,s*(edge+.038)],[x,r.y-.166,s*(edge+.055)]);
       }
     }
   }
@@ -1992,7 +1995,7 @@ function buildSummitHall(T,scene){
     }
     box(0x6d3027,0,4.73,s*3.68,26.2,.17,.27);
   }
-  summitEaves(p);
+  summitEaves(p,summitRoof,h.posts,summitDoor.z);
   templeGable(T,root,p,summitRoof.half,summitRoof.depth,summitRoof.y,summitRoof.rise);
   finish();
 }
@@ -2080,7 +2083,8 @@ function buildSummitWings(T,scene,trees){
       else summitPortal(p,wingDoor,h.top);
     }
     box(0x784a32,0,4.52,0,11.18,.13,6.5);
-    templeGable(T,root,p,5.49,3.8,4.56,2.16);
+    summitEaves(p,wingRoof,[1.88,wingRoof.half],wingDoor.z);
+    templeGable(T,root,p,wingRoof.half,wingRoof.depth,wingRoof.y,wingRoof.rise);
     finish();
   }
 }
