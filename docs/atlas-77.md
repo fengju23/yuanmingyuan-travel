@@ -1016,3 +1016,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49427269537)通过。启动入园，按键分走东西配殿中阶，两侧均到高0.596。核 map、west、east、gap、lane，返回首页。
 
+### 绮春园 · 正觉寺文殊亭两侧五间配殿与北院净距
+
+乾隆三十八年建寺后至咸丰十年前。[平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)北组五间段在亭东西，旁接分段房屋，另见[盛时图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=7)。对比[前版 court](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49427269537)，将7/118、120中心由 Z617.37 调至亭心 Z615.45，离轴27.46。五间段图长约50余格，台明取12.07；屋高、东西进深和两侧取齐均为推定。与最上楼三间顺山殿分开，转角房待核。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49428206583)通过。启动入园，从 X458.76、488.76 分别按键向西、东，均穿过已移除的旧殿台基边缘，登配殿至0.596，查 north、flank、east、gap。rear 被松枝遮挡，返回首页。
+
