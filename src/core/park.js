@@ -1763,10 +1763,17 @@ function templeFrontEaves(p,a,m,first){
   const start=a.getX(first)*m[0],end=a.getX(first+1)*m[0];
   const x=(start+end)/2,z=zhengTemple.south+templeWing.wall-m[14],len=Math.abs(end-start);
   if(Math.abs(len-24.4)>.08)return;
-  // 退藏原型四层平压顶，保留两端转角及贴墙柱的承托。
+  // 原型四层平压顶和七个壁柱帽收进墙心，防止柱帽从枭砖间穿出。
   for(let j=first+24;j<first+56;j++){
     a.setY(j,(2.74+.22*(a.getY(j)*m[5]-2.86))/m[5]);
     a.setZ(j,(z+.52*(a.getZ(j)*m[10]-z))/m[10]);
+  }
+  for(let i=first+64;i<first+168;i+=16){
+    for(let j=i;j<i+8;j++){
+      a.setZ(j,(z+.45*(a.getZ(j)*m[10]-z))/m[10]);
+      a.setY(j,a.getY(j)-.37/m[5]);
+      a.setX(j,(x+.965*(a.getX(j)*m[0]-x))/m[0]);
+    }
   }
   a.needsUpdate=true;
   const w=len+.19,slate=0x454b50,lead=0x606765;
