@@ -1533,8 +1533,46 @@ function dressTempleWalls(T,scene,unit){
   color.needsUpdate=true;
   finish();
 }
-function qichunEntryHeight(x,z){
+// 盛时平面图：门心至石路中线约112格，寺内南北两门约447格。
+// 两侧路缘与铺石共用地形采样。只随坡铺筑，不把图上平面当成水平高程。
+const templeStreet={start:694.20,z:712.72,half:2.05,stem:1.84};
+function buildTempleStreet(T,scene,ground){
+  const road=templeStreet,axis=zhengTemple.x;
+  const positions=[],colors=[];
+  function face(a,b,c,d,tint){
+    positions.push(...a,...b,...c,...a,...c,...d);
+    const col=new T.Color(tint);
+    for(let i=0;i<6;i++)colors.push(col.r,col.g,col.b);
+  }
+  function slab(x0,x1,z0,z1,tint){
+    const top=(x,z)=>[x,ground(x,z)+.103,z];
+    const a=top(x0,z0),b=top(x0,z1),c=top(x1,z1),d=top(x1,z0);
+    face(a,b,c,d,tint);
+    const low=p=>[p[0],p[1]-.24,p[2]];
+    for(const [p,q] of [[a,b],[b,c],[c,d],[d,a]])face(q,p,low(p),low(q),0x706c64);
+  }
+  const stones=[0xa7a198,0xada89d,0xa49f97,0xb0a89b,0xaaa59c];
+  const end=road.z-road.half,dz=(end-road.start)/30;
+  for(let i=0;i<30;i++){
+    const z=road.start+dz*i,r=road.stem-.19;
+    const joint=i%2 ? [-r,-.82,.82,r] : [-r,0,r];
+    for(let j=1;j<joint.length;j++)
+      slab(axis+joint[j-1]+.007,axis+joint[j]-.007,z+.008,z+dz-.008,stones[(i*3+j)%5]);
+    for(const s of [-1,1]){
+      const x=axis+s*(r+.095);
+      slab(x-.09,x+.09,z+.007,z+dz-.007,0x8f8a81);
+    }
+  }
+  const g=new T.BufferGeometry();
+  g.setAttribute('position',new T.Float32BufferAttribute(positions,3));
+  g.setAttribute('color',new T.Float32BufferAttribute(colors,3));g.computeVertexNormals();
+  const path=new T.Mesh(g,new T.MeshStandardMaterial({vertexColors:true,roughness:.94}));
+  path.name='正觉寺 · 山门外石路';path.receiveShadow=true;scene.add(path);
+}
+function qichunEntryHeight(x,z,ground){
   const rear=Math.abs(z-zhengTemple.north),offset=Math.abs(x-zhengTemple.x);
+  if(offset<=templeStreet.stem&&z>=templeStreet.start&&z<=templeStreet.z-templeStreet.half)
+    return ground(x,z)+.103;
   const lane=templeLaneHeight(offset,z);if(lane!==null)return lane;
   const returns=sanReturnHeight(offset,z);if(returns!==null)return returns;
   if(offset>=sanCourt.start&&offset<=sanCourt.end&&Math.abs(z-sanCourt.z)<1.14){
@@ -2309,7 +2347,7 @@ float pool9=1.-smoothstep(3.4,6.1,length((vLake.xz-vec2(-10.,-129.))*vec2(.92,1.
 function re(j,W,me,le,xe){let Me=(me-6)*i/24,Se=Math.sin(Me),G=o(-.17,.15,Se),oe=1-o(.02,.75,Se),Ce=Se<-.04?-1:1,Ee=o(.006,.105,Math.abs(Se+.04)),ge=f.uLight.value.set(Math.cos(Me)*Ce,.04+.73*Math.abs(Se)+.13*Ee,.49*Math.abs(Se)).normalize();f.uSail.value=cruise.active||moon.active?1:0;if(moon.active&&G<.36)ge.set(...(moon.wishing?[.92,.66,-.76]:[1.,.49,.22])).normalize();else if(cruise.active&&G<.36)ge.set(.18,.273,-1).normalize();f.uTime.value=W,f.uDay.value=G,f.uGold.value=oe,f.uVisibility.value=Ee,pe(f.uHaze.value,4413051,12771817,16761748,G,oe),pe(f.uZenith.value,463149,3637191,6847657,G,oe),pe(f.uCloud.value,3492211,16776432,16768949,G,oe),paintAir(G,oe),s.fog.color.copy(f.uHaze.value),s.fog.density=.0041*f.skyRain.value+(.00312+oe*47e-5)/(1+Math.max(0,le.position.y-38)*.0036),pe(y.color,10799103,16774364,16760441,G,oe),pe(v.color,9547761,14282495,16769737,G,oe),pe(v.groundColor,7892122,14138791,13934720,G,oe),v.intensity=.73+G*(1.02-.15*oe)+.4*(1-Ee),y.intensity=(.75+G*(1.93-.38*oe))*Ee,y.intensity*=1-.54*f.skyRain.value,v.intensity*=1+.074*f.skyRain.value,y.target.position.copy(xe),y.position.copy(xe).addScaledVector(ge,100),g.position.copy(le.position),E.visible=G>.18,$.distanceToSquared(xe)>160*160?$.copy(xe):$.lerp(xe,1-Math.exp(-.11*j)),E.visible&&w(W,$)}return{update:re,water:S,sun:y}}async function V8(s,e,t,n){const stream = await openParkStream(e);
   let r=await new Response(stream.pipeThrough(new DecompressionStream("gzip"))).arrayBuffer(),o=new Int16Array(r,t.ground,2800*2200),a=new Int32Array(110*140);qianhuGround(o);wulingGround(o);gaoGround(o);qichunMoonGround(o);a.fill(-1),t.tiles[0].forEach((C,O)=>a[C]=O*1e4);let l=new Uint8Array(r,t.tiles[1],t.tiles[0].length*1e4);function c(C,O){C+=1400,O+=1100;let H=Math.floor(C),$=Math.floor(O),pe=$*2800+H;return H<0||$<0||H>=2799||$>=2199?-9:(C-=H,O-=$,((o[pe]*(1-C)+o[pe+1]*C)*(1-O)+(o[pe+2800]*(1-C)+o[pe+2801]*C)*O)*.01)}function h(C,O){const boarding=cruise.deck(C,O);if(boarding!==null)return boarding;const gardenWest=west.height(C,O);if(gardenWest!==null)return gardenWest;const street=market.height(C,O);if(street!==null)return street;const deck=lake.height(C,O);if(deck!==null)return deck;const teaFloor=tea13.floor(C,O);if(teaFloor!==null)return teaFloor;
       const studioFloor=atelier.height(C,O);if(studioFloor!==null)return studioFloor;
-      const entry=qichunEntryHeight(C,O);if(entry!==null)return entry;
+      const entry=qichunEntryHeight(C,O,c);if(entry!==null)return entry;
       const interior=palace.height(C,O);if(interior!==null)return interior;
       return templePairHeight(C,O,originalParkFloor)??originalParkFloor(C,O);
     }
@@ -2415,6 +2453,7 @@ function re(j,W,me,le,xe){let Me=(me-6)*i/24,Se=Math.sin(Me),G=o(-.17,.15,Se),oe
       openZhengNorth(Mr,s,v[97]);
       buildTempleWings(Mr,s,v[97]);
       dressTempleWalls(Mr,s,v[97]);
+      buildTempleStreet(Mr,s,c);
       buildTempleTowers(Mr,s);
       buildTempleForecourt(Mr,s,v[15].plantings);
       for(const tree of d.pine||[]){
