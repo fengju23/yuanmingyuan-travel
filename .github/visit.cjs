@@ -64,10 +64,12 @@ const assert = require("node:assert/strict");
       return p;
     };
     await place(473.76,622.6);
-    assert(Math.abs((await walk("w",618.06))[1]-.38)<.02);
+    await page.keyboard.up("Shift");
+    const inward=await walk("w",618.41);
+    assert(inward[2]<618.6&&Math.abs(inward[1]-.38)<.02);
     assert((await walk("s",621.8))[1]<.18);
     await page.keyboard.up("Shift");
-    console.log("PASS Windows Chrome: enter Wenshu through the central leaves and walk back down");
+    console.log("PASS Windows Chrome: walk through the central leaves and back down at ordinary pace");
     for(const [name,...coords] of [
       ["door",473.76,2.32,624,473.76,2.23,618.7],
       ["side",480.8,2.6,622.5,476.1,2.62,617.8],
@@ -81,7 +83,7 @@ const assert = require("node:assert/strict");
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: enter Wenshu through the central leaves and walk back down, return to title");
+    console.log("PASS: walk through the central leaves and back down at ordinary pace, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;
