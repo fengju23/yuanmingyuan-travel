@@ -2777,9 +2777,11 @@ function templePairHeight(x,z,original){
 // 盛时平面图上三圣殿两腋横墙比殿心偏南，墙上小矩形试作门口。
 const sanCourt={z:643.02,door:18.25,half:1.5,start:sanHall.half*sanHall.scaleX,end:kingCourt.end};
 // 横墙通长，折墙按各层厚度抵到横墙北面。横墙压石在交点用整石，两旁错缝。
-function sanWallBase(p,start,end,join,j){
+function sanWallBase(p,start,end,join,j,bend){
+  // 直角处横墙通到外皮，纵墙只抵其内面。丁字口的支墙则都退到主墙表面。
+  const trim=bend&&join>0?-1:1;
   function course(y,height,width,colors,pitch,center){
-    const a=start+(join<0?width/2:0),b=end-(join>0?width/2:0);
+    const a=start+(join<0?width/2:0),b=end-(join>0?trim*width/2:0);
     p.box(0x756f66,(a+b)/2,y,0,b-a,height-.012,width-.02);
     function segment(left,right){
       if(right<=left)return;
@@ -2794,12 +2796,12 @@ function sanWallBase(p,start,end,join,j){
   }
   course(.21,.43,.65,[0x8e8378,0x93887c,0x897f74],1.14,.47);
   course(.437,.087,.697,[0xb7ad9b,0xbdb3a1],1.35,.63);
-  p.box(0x9e3a2c,(start+end-join*.245)/2,1.53,0,end-start-Math.abs(join)*.245,2.13,.49);
+  p.box(0x9e3a2c,(start+end-join*trim*.245)/2,1.53,0,end-start-Math.abs(join)*trim*.245,2.13,.49);
 }
 // 丁字口两脊等高，斜交线在平面上各取 45°。只切开迎向支墙的一坡。
-function sanWallJoint(T,root,p,start,end,join,side,at=sanReturn.offset){
+function sanWallJoint(T,root,p,start,end,join,side,at=sanReturn.offset,bend=false){
   const j=join?(join>0?end:start):at,vertices=[];
-  sanWallBase(p,start,end,join,j);
+  sanWallBase(p,start,end,join,j,bend);
   const level=d=>2.872-.434*d;
   function quad(a,b,c,d){vertices.push(...a,...b,...c,...a,...c,...d)}
   function slope(s,a,b,left,right){
@@ -2811,7 +2813,7 @@ function sanWallJoint(T,root,p,start,end,join,side,at=sanReturn.offset){
     if(a===left&&a===start)quad(A,D,down(D),down(A));
     if(b===right&&b===end)quad(B,C,down(C),down(B));
   }
-  const a=start+(join<0?.3375:0),b=end-(join>0?.3375:0);
+  const a=start+(join<0?.3375:0),b=end-(join>0?(bend?-.3375:.3375):0);
   for(const s of [-1,1]){
     const split=!join&&s===side;
     p.box(0x6b433a,(a+b)/2,2.545,s*.271,b-a,.122,.133);
@@ -2819,15 +2821,23 @@ function sanWallJoint(T,root,p,start,end,join,side,at=sanReturn.offset){
       slope(s,start,j,start,j-.5);slope(s,j,end,j+.5,end);
       for(const f of [-1,1])
         p.bar(0x4d5356,.036,[j,level(0),0],[j+f*.5,level(.5),s*.5]);
+    }else if(bend){
+      // 东北转角内坡缩短，外坡伸出。两臂共用同一条斜边。
+      slope(s,start,end,start+(join<0?s*.5:0),end-(join>0?s*.5:0));
+      if(join>0)p.bar(0x4d5356,.04,[j,level(0),0],[j-s*.5,level(.5),s*.5]);
     }else slope(s,start,end,start+(join<0?.5:0),end-(join>0?.5:0));
     const n=Math.ceil((end-start)/.225);
     for(let i=0;i<n;i++){
       const u=start+(i+.5)*(end-start)/n;
-      const run=join||split?Math.min(.5,Math.abs(u-j)-.046):.5;
+      const run=(join||split)&&!(bend&&s<0) ? Math.min(.5,Math.abs(u-j)-.046) : .5;
       if(run>.095)p.bar(0x596066,.046,[u,2.878,0],[u,level(run)+.006,s*run]);
     }
+    if(bend&&s<0)for(const d of [.114,.339]){
+      const u=j+join*d,t=d+.048;
+      p.bar(0x596066,.046,[u,level(t)+.006,-t],[u,level(.5)+.006,-.5]);
+    }
   }
-  const l=start+(join<0?.095:0),r=end-(join>0?.095:0);
+  const l=start+(join<0?.095:0),r=end-(join>0?(bend?-.095:.095):0);
   p.box(0x424548,(l+r)/2,2.874,0,r-l,.13,.19);
   const g=new T.BufferGeometry();
   g.setAttribute('position',new T.Float32BufferAttribute(vertices,3));
@@ -3887,7 +3897,7 @@ function buildEastYard(T,scene,trees,land){
   p.pivot(yardSpine,0,0,-Math.PI/2);
   // 夹道内墙沿南北通长。局部正面向西，北院南界与横门墙从西侧接入。
   const [first,second]=monkCourt.walls,mid=(second+annexDoor.z)/2;
-  templeScreenWall(p,first,first+1.56);
+  sanWallJoint(T,root,p,first,first+1.56,-1,0,first,true);
   sanWallJoint(T,root,p,first+1.56,mid,0,1,second);
   sanWallJoint(T,root,p,mid,675.84,0,1,annexDoor.z);
   for(const z of monkCourt.walls){
@@ -3895,7 +3905,7 @@ function buildEastYard(T,scene,trees,land){
     const h=monkCourt.half;
     templeScreenWall(p,west-monkCourt.walk,-h);
     if(z===second)sanWallJoint(T,root,p,h,yardSpine-monkCourt.walk,1,0);
-    else templeScreenWall(p,h,yardSpine-monkCourt.walk);
+    else sanWallJoint(T,root,p,h,yardSpine-monkCourt.walk,1,0,yardSpine-monkCourt.walk,true);
     for(const s of [-1,1]){
       p.box(0x8b3425,s*(h+.17),1.37,0,.34,2.68,.69);
       p.box(0x746b61,s*(h+.17),.3,0,.41,.6,.78);
@@ -3927,7 +3937,7 @@ function eastYardHeight(x,z){
   if(x<west||x>east+.36||z<north-.36||z>south+.36)return null;
   const room=monkFloor(x,z);if(room!==null)return room;
   if(x>=east-.36||z<north+.36||z>south-.36&&Math.abs(x-entry)>1.4)return 2.87;
-  if(Math.abs(x-yardSpine)<.36&&z>=monkCourt.walls[0]&&z<=675.84)return 2.87;
+  if(Math.abs(x-yardSpine)<.36&&z>=monkCourt.walls[0]-.36&&z<=675.84)return 2.87;
   if(x<=yardSpine&&Math.abs(x-monkCourt.walk)>=monkCourt.half){
     for(const at of monkCourt.walls)if(Math.abs(z-at)<.37)return 2.87;
   }
