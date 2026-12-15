@@ -63,27 +63,27 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(505.97,593.42);
-    await walk("s",607.08);
+    await place(441.55,606.22);
+    await walk("w",595.37);
     await page.keyboard.up("Shift");
-    console.log("PASS Windows Chrome: check both gable caps and walk between the east return and gallery");
+    console.log("PASS Windows Chrome: pass the west gallery wall and inspect the two masonry returns");
     for(const [name,...coords] of [
-      ["top",503,17.7,607.55,503,0,607.48],
-      ["west",444.54,17.7,607.55,444.54,0,607.48],
-      ["end",502.8,7.9,606.55,503,4.85,604.47],
-      ["lintel",500.1,3.46,606.68,501.35,4.65,604.5],
-      ["join",501.8,2.55,603.32,501.8,4.13,604.14],
-      ["back",505.95,1.68,598.86,505.48,1.72,602.44],
+      ["wall",505.99,1.64,604.05,505.48,2.4,600.3],
+      ["corner",506.7,1.13,595.03,505.21,0.81,596.64],
+      ["east",506.18,1.32,598.18,505.52,0.82,601.65],
+      ["west",441.56,1.08,602.14,441.98,0.77,599.1],
       ["north",504.91,3.1,591,503.5,2.65,596.36],
-      ["alley",505.97,2.1,597.47,505.98,2.7,603],
-      ["wall",505.99,1.64,604.05,505.48,2.4,600.3]
+      ["seam",506.03,1.3,606.25,505.45,0.98,604.6],
+      ["rear",506.16,2.6,608.32,505.28,3.37,605.22],
+      ["gate",500.4,1.7,607.12,502.92,2.57,607.1],
+      ["end",501.18,1.13,607.45,502.63,0.56,609.42]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: check both gable caps and walk between the east return and gallery, return to title");
+    console.log("PASS: pass the west gallery wall and inspect the two masonry returns, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;
