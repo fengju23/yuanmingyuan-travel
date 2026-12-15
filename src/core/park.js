@@ -2138,6 +2138,13 @@ function buildTempleCorners(T,scene){
     box(0xc0b8a6,mid,.52,cz,3.11,.13,length+.66);
     box(red,h.outer,2.37,cz,.23,3.6,length);
     for(const a of [h.back,front])box(red,mid,2.37,a,h.outer-h.inner,3.6,.22);
+    // 北端转到临游廊的背墙。下碱退在台明边内，南端止于低檐窗间的北墙。
+    for(const [tone,y,height,projection] of [[0x6b7170,.763,.36,.156],[0xafa999,.976,.076,.19]]){
+      const start=h.back-projection,outer=h.outer+projection;
+      const width=outer-h.inner,depth=link.north-h.back;
+      box(tone,h.inner+width/2,y,start+projection/2,width,height,projection);
+      box(tone,h.outer+projection/2,y,h.back+depth/2,projection,height,depth);
+    }
     box(green,mid,4.06,cz,3.06,.32,length+.29);
     box(0x73412f,(h.outer+edge)/2,4.16,z,h.outer-edge,.15,5.09);
     const crossEnd=2*z-h.back;

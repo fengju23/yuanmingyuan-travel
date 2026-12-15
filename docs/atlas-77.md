@@ -1574,3 +1574,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49519964327)通过。启动入园，由 X505.97、Z593.42 沿东廊与转角房间南行至 Z607.49，核对 top、west、end、lintel，原俯视红条消失，alley、wall 可辨廊枋与墙的间隔，返回首页。
 
+### 绮春园 · 正觉寺转角房北墙下碱折向游廊
+
+乾隆三十八年建寺后至咸丰十年前。按[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)后楼两翼位置、[盛时图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=7)朱墙，对照[前版 north、alley](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49519964327)将灰色下碱与压顶从北墙转到临廊背墙，收在台明以内。参考游戏内北配殿墙脚试拟，材质和高度未获原尺。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49520866230)通过。启动入园，沿 X441.55 从 Z606.22 北行至 Z594.88，核对 north、corner、east、west、seam，返回首页。
+
