@@ -1184,3 +1184,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49453383127)通过。启动入园，沿 X431.4 从 Z633 向北走到 Z610.21，核 lane、wall、foot、spur，返回首页。
 
+### 绮春园 · 正觉寺西山南端双坡向横路收脚
+
+乾隆三十八年建寺后至咸丰十年前。[平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)西山东缘在纵约737向西折出，接纵约750的南缘。参[前版 foot](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49453383127)，在原中脊以南试取 (418.5,654.7)、(406.8,658) 两处起伏，承接林地，止于横路北。为保留原游园横路，坡脚较图偏北，峰数、高度未据实测。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49453926697)通过。启动入园，自 (430.6,651) 南行至 Z667.79 再向西转至 X413.26，核 foot、low、cross，返回首页。
+
