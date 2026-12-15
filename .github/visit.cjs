@@ -63,20 +63,20 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(475.22,608.42);
-    assert((await walk("w",603.82))[1]>.8);
-    assert((await walk("s",607.2))[1]<.1);
+    await place(485.02,602.21);
+    assert(Math.abs((await walk("w",597.39))[1]-4.825)<.03);
+    assert(Math.abs((await walk("a",463.09))[1]-4.825)<.03);
+    assert(Math.abs((await walk("s",601.92))[1]-.83)<.03);
     await page.keyboard.up("Shift");
-    console.log("PASS Windows Chrome: ascend and descend the south stair near the east edging");
+    console.log("PASS Windows Chrome: climb east flight cross upper floor and descend west flight");
     for(const [name,...coords] of [
-      ["north",473.76,12,614,473.76,0,605],
-      ["court",474,23,620,474,0,609],
-      ["entry",474,1.9,610.6,473.76,0.37,605.4],
-      ["step",477,1.3,607,475.6,0.52,605],
-      ["inside",474,2.38,599.7,485,2.8,599.7],
-      ["hall",473.76,2.37,601.8,473.76,2.25,596],
-      ["east",480,2.5,602,485,2.61,599],
+      ["foot",485.02,2.35,602.74,485.02,2.64,600.58],
+      ["landing",462.5,6.24,596.78,462.5,4.12,600.4],
       ["upper",473.76,6,600,484,6,600],
+      ["hole",480,7.5,597.4,485,4.69,599.5],
+      ["ceiling",475,1.66,600.5,484,4.18,599.7],
+      ["inside",474,2.38,599.7,485,2.8,599.7],
+      ["east",480,2.5,602,485,2.61,599],
       ["front",480,6,611,474,4.74,602]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
@@ -84,7 +84,7 @@ const assert = require("node:assert/strict");
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: ascend and descend the south stair near the east edging, return to title");
+    console.log("PASS: climb east flight cross upper floor and descend west flight, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;

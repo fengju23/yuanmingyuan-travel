@@ -1454,3 +1454,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49495167120)通过。启动入园，沿X469.04由Z620.60向北，过亭西Z615.25、高0.072，到Z609.26东折回中路，再登楼前台明至Z603.26、高0.83，核 side、back、east、heel、map。转弯经过院坪，返回首页。
 
+### 绮春园 · 正觉寺最上楼南阶分石与垂带
+
+乾隆三十八年建寺后至咸丰十年前。核[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)轴线、[盛时图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=7)与[原 step、entry](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49495167120)。沿用楼前台明与中阶外宽4.22，改两边垂带中线对准明间柱心，踏面净宽3.66，条石错缝。五级及两侧垂带为参照寺内高台的通行推定。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49496104778)通过。启动入园，沿X475.22靠东缘由Z608.42登到Z603.60、高0.83，退至Z607.85、高0.072，核 entry、step、front，返回首页。
+
