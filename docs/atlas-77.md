@@ -1022,3 +1022,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49428206583)通过。启动入园，从 X458.76、488.76 分别按键向西、东，均穿过已移除的旧殿台基边缘，登配殿至0.596，查 north、flank、east、gap。rear 被松枝遮挡，返回首页。
 
+### 绮春园 · 正觉寺四配殿分出灰瓦两坡与红山面
+
+乾隆三十八年建寺后至咸丰十年前。对照[园方盛时图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=7)三圣殿两侧山面及[南组](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49427269537)、[北组](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49428206583)实机歇山。按图中两坡剪影试排直脊、瓦垄、封山与檐枋。原型7分档索引保留台基与下架，四实例另列，其他院落及朝房不换顶。硬山或悬山、出檐与脊饰待旧照，原侧墙浅色与外廊柱网暂留。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49428831676)通过。启动入园，西北配殿中阶上行再退到院坪，核 flank、tile、south、north、court、far，返回首页。
+
