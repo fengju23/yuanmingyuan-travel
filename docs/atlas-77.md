@@ -1136,3 +1136,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49446899788)通过。启动入园，沿 X515.92 从 Z624 北行连续穿过两处开口至 Z603.39，核 north、door、back、wall、strip，返回首页。
 
+### 绮春园 · 正觉寺东跨院北段两座西向僧房
+
+乾隆三十八年建寺后至咸丰十年前。[园方](https://www.yuanmingyuanpark.cn/ymyyj/yj005/201012/t20101223_229313.html)记八座二十二间。[平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)300%截图北组纵376–480，约在432处错进。对比[前版 north](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49446899788)，两横墙间沿夹道西侧试排三间各一座，南座台明向西多伸0.97。灰瓦红墙参[盛时图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=7)，门窗、屋高、台阶和分间为推定，未开放室内。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49447638958)通过。启动入园，沿 X515.92 按键北穿两横墙，核 north、rooms、turn、steps、roof，返回首页。
+

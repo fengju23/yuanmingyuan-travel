@@ -1773,6 +1773,8 @@ const monkCourt={walls:[608.42,620.18],walk:515.92,half:1.07};
 const monkRows=[
   [608.86,614.39,520.26,3,1],
   [614.49,619.74,519.29,3,1],
+  [628.53,634.02,520.18,3,1],
+  [634.14,641.11,519.97,3,1],
 ];
 function buildMonkRoom(p,[a,b,front,count,door]){
   const {box,bar}=p,back=yardSpine-.32,w=b-a,d=back-front;
@@ -1857,9 +1859,14 @@ function buildEastYard(T,scene,trees,land){
   templeWallDoor(p);
   for(const row of monkRows)buildMonkRoom(p,row);
   p.finish();
-  // 只挪开压墙的两株树，避开东北水口。
+  // 移开压墙与第二组房基的树，保持北侧水口和门道通畅。
   for(const group of [trees.elm,trees.pine])for(const tree of group){
     const x=tree[0],z=-tree[1];
+    if(x>519&&x<525.3&&z>627&&z<642){
+      tree[0]=522.45;tree[1]=-(z<634?624.28:645.02);
+      tree[2]=land(tree[0],-tree[1])-.13;
+      continue;
+    }
     if(x<west||x>east+1.6||z<north-1.6||z>south)continue;
     if(Math.abs(z-north)<1.6)tree[1]=-(north-4.5);
     else if(Math.abs(x-east)<1.6)tree[0]=east-4.1;
