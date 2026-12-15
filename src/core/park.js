@@ -3010,19 +3010,27 @@ function roomWindow(p,x,z,bay){
     for(const h of [-.29,0,.29])p.box(red,u,2.126+h,z+.094,leaf-.112,.032,.04);
   }
 }
-function roomDoor(p,x,z){
-  const h=roomStep.half,r=roomFrame,w=h-r.jamb;
+function roomDoor(p,x,z,plain=false){
+  const h=plain?monkEntry.half:roomStep.half,r=roomFrame,w=h-r.jamb;
   const red=0x8e3224,wood=0x6b2a20,metal=0x503c2a;
   p.box(0x48261e,x,1.76,z+.021,h*2,2.32,.046);
-  p.box(wood,x,.658,z+.08,2*w,.116,.16);
+  const depth=plain?monkEntry.sill:.16;
+  p.box(wood,x,.658,z+depth/2,2*w,.116,depth);
   p.box(wood,x,2.85,z+r.lip/2,2*h+.09,.145,r.lip);
   for(const s of [-1,1]){
     const u=x+s*(h-r.jamb/2);
     p.box(wood,u,1.754,z+r.lip/2,r.jamb,2.06,r.lip);
-    p.box(0xb0a492,u,.674,z+.084,r.jamb+.038,.148,.168);
+    const foot=plain?monkEntry.foot:.168;
+    p.box(0xb0a492,u,.674,z+foot/2,r.jamb+.038,.148,foot);
     for(let j=0;j<3;j++)
       p.box(j===1?0x943427:red,x+s*(j+.5)*w/3,1.745,z+.064,w/3-.005,2.049,.044);
     const bolt=x+s*.112;
+    if(plain){
+      p.box(metal,bolt,1.594,z+.1,.068,.152,.028);
+      p.bar(metal,.014,[bolt,1.618,z+.11],[bolt,1.618,z+.145]);
+      p.bar(metal,.015,[bolt,1.618,z+.145],[bolt,1.545,z+.129]);
+      continue;
+    }
     p.add('rod',metal,bolt,1.633,z+.092,.064,.018,.064,Math.PI/2);
     p.bar(metal,.016,[bolt,1.634,z+.1],[bolt,1.634,z+.14]);
     p.add('ring',metal,bolt,1.575,z+.139,.056,.063,.062);
@@ -3627,10 +3635,12 @@ const monkRows=[
   [662.90,669.98,520.32,3,1],
   [670.10,674.48,521.55,2,0],
 ];
+// 僧房保留较窄的板门，石脚收在相邻檐柱以内。两间房的进门位置取门所在间。
+const monkEntry={half:.67,sill:.16,foot:.168};
 function buildMonkRoom(T,root,p,[a,b,front,count,door]){
   const back=yardSpine-.32;
   p.pivot((front+back)/2,0,(a+b)/2,-Math.PI/2);
-  buildTempleBays(p,b-a,back-front,count,door,{T,root});
+  buildTempleBays(p,b-a,back-front,count,door,{T,root,monk:true});
   // 各座山面随本座进深起坡，错进处两道封檐各收在本座瓦边内。
   const run=(back-front)/2+.31,rise=run*roomRoof.pitch;
   for(const end of [-1,1])for(const s of [-1,1]){
@@ -3657,7 +3667,7 @@ function buildTempleBays(p,w,d,count,door,options){
     if(i===count)break;
     const center=x+bay/2;
     if(i===door){
-      if(detail){roomDoor(p,center,face);continue}
+      if(options){roomDoor(p,center,face,options.monk);continue}
       box(0x542a20,center,1.73,face+.036,1.34,2.26,.08);
       for(const s of [-1,1]){
         box(0x893527,center+s*.292,1.67,face+.086,.56,2.08,.045);
@@ -3807,10 +3817,18 @@ function monkFloor(x,z){
   for(const [a,b,front,count,door] of monkRows){
     if(z<a||z>b||x>yardSpine)continue;
     const dist=front-x;
-    if(dist<-.32)return 3.32;
+    const bay=(b-a)/count,center=a+(door+.5)*bay,u=Math.abs(z-center);
+    const post=Math.abs(z-a-bay*Math.round((z-a)/bay));
+    if(dist<=-.42)return 3.32;
+    if(post<=.065&&dist<=roomFrame.post-.42)return 3.31;
+    if(post<=.085&&dist<=roomFrame.base-.42)return .825;
+    if(u<=monkEntry.half+.019){
+      const lip=u>=monkEntry.half-roomFrame.jamb-.019?monkEntry.foot:monkEntry.sill;
+      if(dist<=lip-.42)return 3.32;
+    }else if(u>bay/2&&dist<=-.20)return 3.32;
     if(dist<=0)return .6;
-    const t=roomStep,center=a+(door+.5)*(b-a)/count;
-    if(dist<t.count*t.tread&&Math.abs(z-center)<=t.half)
+    const t=roomStep;
+    if(dist<t.count*t.tread&&u<=t.half)
       return (t.count-Math.floor(dist/t.tread))*t.rise;
   }
   return null;

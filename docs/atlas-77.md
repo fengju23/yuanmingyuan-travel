@@ -1736,3 +1736,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49570242232)通过。启动入园，沿 Z611.625、617.115 向东登两座北房，脚高 0.60，西撤至院地约 0.043、0.021，查 stairs、rise，偏门本轮仅查 offset、south，返回首页。
 
+### 绮春园 · 正觉寺东跨院僧房窄板门与偏门槛脚
+
+乾隆三十八年建寺后至咸丰十年前。依[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)南两组长短房列及[园方所记](https://www.yuanmingyuanpark.cn/ymyyj/yj005/201012/t20101223_229313.html)总数，对照[前版 door、offset](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49570242232)。原宽 1.34 的门面内分板门、抱框、木槛与石脚，另按槛脚、檐柱、柱础分开取碰撞。未以今貌认定门位，门式与闭门仍为游戏推拟。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49571507918)通过。启动入园，沿 Z658.8075 和 Z671.195 登偏阶，持续向东止于 X521.367 和 X521.597，脚高均 0.60，西退至院地，查 foot、latch、offset、south，返回首页。
+
