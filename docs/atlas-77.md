@@ -1838,3 +1838,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49607212791)通过。启动入园，沿 X419.4 北行登阶至脚高 .68 再退回，沿 X413.62 向北过西山，查 gable、east、stairs、door、top，东侧枝叶与屋面投影重叠待核，返回首页。
 
+### 绮春园 · 正觉寺西南小屋后松与檐前榆树避让屋脊和东山
+
+乾隆三十八年建寺后至咸丰十年前。依[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)西南三格和外横门的相对位置，对照[前版 top、east、stairs](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49607212791)。屋后松北移，东南榆退至斜墙内侧，保留树种、尺度和朝向。台明及中阶边缘留出草簇宽度。图中未定树位，按游戏檐距推排。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49608417953)通过。启动入园，沿 X424.58 从 Z687.37 向北过东山至 Z680.93，再南返至 Z687.81，查 top、east、north、stairs，俯视屋脊已露出，返回首页。
+

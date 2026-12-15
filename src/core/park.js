@@ -3723,7 +3723,8 @@ function buildTempleBays(p,w,d,count,door,options){
   const detail=options?.sideRoom;
   const bay=w/count,face=d/2-.42,red=0x963428,timber=0x742c21;
   box(0x766f65,0,.24,0,w,.58,d);
-  box(0xafa38e,0,.54,0,w+.06,.12,d+.04);
+  if(options?.hut)westHutCap(p,w,d);
+  else box(0xafa38e,0,.54,0,w+.06,.12,d+.04);
   if(door>=0){
     const entry=(door+.5)*bay-w/2;
     if(options)roomStones(p,w,d,entry);
@@ -3783,6 +3784,22 @@ function buildTempleBays(p,w,d,count,door,options){
 }
 // 盛时平面图西南角外的三格独立小屋，未定用途，不计入东跨院僧房。
 const westHut={x:419.4,z:684.05,w:8.22,d:3.64,base:.08};
+// 两山石条夹在前后通长边石之间。北沿按三开间各分两块，缝下留灰口。
+const hutLip={side:.03,back:.02,band:.31};
+function westHutCap(p,w,d){
+  const width=w+2*hutLip.side,depth=d+2*hutLip.back,b=hutLip.band;
+  const run=depth-2*b;
+  p.box(0x847b6f,0,.537,0,width-.014,.114,depth-.014);
+  p.box(0xafa38e,0,.54,b/2,width-2*b,.12,run+b);
+  for(let i=0;i<6;i++)
+    p.box(i%2?0xbcb3a4:0xb3ab9d,width*((i+.5)/6-.5),.54,-(depth-b)/2,width/6-.008,.12,b);
+  for(const s of [-1,1]){
+    const x=s*(width-b)/2;
+    p.box(0xbdb4a5,x,.54,(depth-b)/2,b,.12,b);
+    for(let i=0;i<3;i++)
+      p.box(i===1?0xb3ab9d:0xbcb3a4,x,.54,run*((i+.5)/3-.5),b,.12,run/3-.009);
+  }
+}
 // 台明边给草簇留半径，阶前只让出中间一段，保留两侧花草。
 function westHutStone(x,z){
   const h=westHut,dx=Math.abs(x-h.x),dz=z-h.z;
@@ -3927,7 +3944,10 @@ function threeBayHeight(u,dist,bay){
 }
 function westHutHeight(x,z){
   const h=westHut,dx=Math.abs(x-h.x),front=z-h.z-h.d/2;
-  if(dx>h.w/2||front< -h.d)return null;
+  const rear=front+h.d;
+  if(dx>h.w/2+hutLip.side||rear< -hutLip.back)return null;
+  // 背墙内退 .42，下碱出墙 .184。外沿可落脚，不延伸进墙身。
+  if(rear<.42-.184)return h.base+.6;
   const y=threeBayHeight(dx,front,h.w/3);
   return y===null?null:h.base+y;
 }
