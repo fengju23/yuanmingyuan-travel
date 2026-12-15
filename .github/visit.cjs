@@ -63,26 +63,26 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(564.6,712.72);
-    await walk("a",539);
+    await place(432.96,736.4);
+    await walk("w",720.25);
     await page.keyboard.up("Shift");
-    console.log("PASS Windows Chrome: walk west from the east bank over the entire stone road crossing");
+    console.log("PASS Windows Chrome: cross the narrow river bend bridge northbound to the grass bank");
     for(const [name,...coords] of [
-      ["east",551,44,734,551,0,713],
-      ["top",553,17,713,553,0,712.9],
-      ["apron",563,2,712.6,560,0,712.6],
-      ["west",538,2,713,555,0,713],
-      ["side",550,1.6,719,550,0,712],
-      ["turn",556,3.2,708.5,559,0.1,713],
       ["bend",432,21,737,432,0,729],
-      ["river",432,1.5,716,433,0,728]
+      ["river",432,1.5,716,433,0,728],
+      ["south",433.5,1.55,737.9,433,0.1,734],
+      ["pier",427,1.4,729,433,0,729],
+      ["turn",556,3.2,708.5,559,0.1,713],
+      ["west",539,2,713,553,0,713],
+      ["towers",473,15,685,473,2,677],
+      ["mast",457,5,681,451,5,684.44]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: walk west from the east bank over the entire stone road crossing, return to title");
+    console.log("PASS: cross the narrow river bend bridge northbound to the grass bank, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;

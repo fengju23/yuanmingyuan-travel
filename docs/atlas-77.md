@@ -1292,3 +1292,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49470832391)通过。启动入园，沿Z692.1按键从X473.76西行至464.05，核 lotus、east、rake、wing，返回首页。
 
+### 绮春园 · 正觉寺石路东桥收腰，铺石随桥头外撇
+
+乾隆三十八年建寺后至咸丰十年前。[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)红桥中段明显窄于横路，桥头短折。对照[旧版 top](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49439673066)，宽由3.08收至2.46，两头各用四排梯形石接4.10宽横路，通行面随桥口过渡。比例、铺法与梁墩试拟。[园方水系说明](https://www.yuanmingyuanpark.cn/ymyyj/yj030/201503/t20150319_688929.html)载寺东入水，[调查水9](https://wwj.beijing.gov.cn/bjww/resource/cms/article/bjww_362762/10869859/2020092815400122305.pdf#page=83)记1985年修墙和后期过梁，不据此把桥当闸。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49471630797)通过。启动入园，沿Z712.72按键自东岸X564.60过桥至西岸538.54，核 top、apron、side、turn，返回首页。
+
