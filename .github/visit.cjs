@@ -63,27 +63,27 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    for(const [key,sign] of [["a",-1],["d",1]]){
-      await place(473.76+sign*15,615.45);
-      const end=await walk(key,473.76+sign*24);
-      await page.keyboard.up("Shift");
-      assert(end[1]>.12&&end[1]<1);
-    }
-    console.log("PASS Windows Chrome: Wenshu side hall stairs across former foundation");
+    await place(456,615.45);
+    const step=await walk("a",449.9);
+    await page.keyboard.up("Shift");
+    assert(step[1]>.12&&step[1]<1);
+    await walk("d",454);
+    console.log("PASS Windows Chrome: four temple hall roofs");
     for(const [name,...coords] of [
-      ["north",473.76,44,627,473.76,0,617],
       ["flank",462,2.3,615.45,448,2.7,615.45],
-      ["east",489,2.8,615.45,502,2.6,615.45],
       ["gap",459,4,606.8,446,2,607],
-      ["rear",486,4,623,499,3,617],
-      ["court",473.76,92,654,473.76,0,637]
+      ["south",452,6.7,640,445.42,3,655],
+      ["north",473.76,44,627,473.76,0,617],
+      ["court",473.76,92,654,473.76,0,637],
+      ["tile",497,6.3,626,502,4.7,617],
+      ["far",473.76,158,723,473.76,0,637]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: Wenshu side hall stairs across former foundation, return to title");
+    console.log("PASS: four temple hall roofs, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;
