@@ -1490,3 +1490,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49500976063)通过。启动入园，在下层沿 Z597.22 往西走至柜前 X461.72 后原路向东至 X467.05，全程标高0.83，核 case、cord、corner，返回首页。
 
+### 绮春园 · 正觉寺最上楼明间门框、转轴与横披
+
+乾隆三十八年建寺后至咸丰十年前。依[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)中轴与[园方论文](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=7)所记七间后楼，核[前版 main、door](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49500976063)门柱透缝。沿现有开口补两侧边框、轴窝、门板穿带与门环，横披对齐邻窗。门式、五金、低槛高度0.071为游戏推定，保持开门通行。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49501765887)通过。启动入园，沿 X474.80 自 Z607.53 登阶靠东入门到 Z601.09、高0.83，原路退至 Z606.88、高0.072，核 front、door、panel、handle、entry，返回首页。
+
