@@ -1241,7 +1241,32 @@ function annexHeight(x,z){
   return null;
 }
 // 盛时图中抱厦以北、后楼以南为八方重檐亭。量表只取室内高与单边之比。
-const wenshu={z:615.45,apothem:3.32,base:3.94,floor:.68};
+// 亭身和室内陈设共用局部标高。今貌照片只借低台、单步与斜垂带的关系。
+const wenshu={z:615.45,apothem:3.32,base:3.94,floor:.68,drop:.30,
+  tread:.395,clear:1.185,cheek:.305,landing:.52};
+function wenshuEntry(p){
+  const h=wenshu,top=h.floor,mid=top-.154,foot=top-.308;
+  const edge=h.clear+h.cheek,run=h.tread;
+  for(const s of [-1,1]){
+    p.box(0xcac1b1,s*h.clear/2,mid/2,h.base+run/2,h.clear-.008,mid,run);
+    // 垂带上端接台明，下端落在阶条石上。
+    const length=Math.hypot(run,top-foot),pitch=Math.atan2(top-foot,run);
+    const x=s*(h.clear+h.cheek/2);
+    p.box(0xaaa293,x,foot/2,h.base+run/2,h.cheek,foot,run);
+    p.box(0xd4cbbb,x,mid-.047,h.base+run/2,h.cheek,.12,length,pitch);
+    for(let j=0;j<6;j++){
+      const y=top-(top-foot)*(j+1)/6;
+      p.box(0xb7ae9e,x,y/2-.02,h.base+run*(j+.5)/6,h.cheek-.02,y-.04,run/6);
+    }
+  }
+  for(let j=-1;j<=1;j++)p.box(0xbfb6a7,j*edge*.76,foot-.046,h.base+run+h.landing/2,
+    edge*.76-.008,.092,h.landing-.01);
+  for(const s of [-1,1]){
+    const inner=1.14*edge;
+    p.box(0xb7af9f,s*(pavilionWalk.half+inner)/2,foot-.046,h.base+run+h.landing/2,
+      pavilionWalk.half-inner-.01,.092,h.landing-.01);
+  }
+}
 // 《村志》记南北长方白石须弥座。量表座宽与亭单边相同，纵深、退距及线脚试拟。
 const wenshuSeat={half:wenshu.apothem*Math.tan(Math.PI/8),depth:1.7,z:-.48,height:1.1};
 function buildWenshuSeat(T,root,p){
@@ -1323,7 +1348,7 @@ function buildWenshuTable(T,root,p){
 function buildWenshu(T,scene){
   const h=wenshu,tan=Math.tan(Math.PI/8),cos=Math.cos(Math.PI/8);
   const root=new T.Group();root.name='正觉寺 · 文殊亭';
-  root.position.set(zhengTemple.x,0,h.z);scene.add(root);
+  root.position.set(zhengTemple.x,-h.drop,h.z);scene.add(root);
   const p=courtBuilder(T,root),{pivot,bar,box,add,ball,finish}=p;
   const red=0x993629,jade=0x245950,stone=0xc6beac,grey=0x545c60;
   const r=h.apothem,half=r*tan,ceiling=h.floor+2*half*11/4.8;
@@ -1335,10 +1360,7 @@ function buildWenshu(T,scene){
   buildWenshuSeat(T,root,p);
   buildWenshuTable(T,root,p);
   slab(0x664637,ceiling+.065,2.96,.13);
-  for(let j=0;j<4;j++){
-    const top=h.floor-.15*j;
-    box(stone,0,top/2,h.base+.335*(j+.5),2.37,top,.34);
-  }
+  wenshuEntry(p);
   for(let i=0;i<8;i++){
     pivot(0,0,0,i*Math.PI/4);
     bar(stone,.229,[half,h.floor,r],[half,.93,r]);
@@ -1392,14 +1414,16 @@ function buildWenshu(T,scene){
 }
 function wenshuHeight(x,z){
   const h=wenshu,d=z-h.z,l=Math.abs(d),a=Math.max(x,l,(x+l)/Math.SQRT2);
+  const level=h.floor-h.drop;
   if(a<h.base){
     if(Math.abs(a-h.apothem)<.27&&!(d>0&&x<.94))return 4.25;
     if(d>2.2&&d<h.apothem&&Math.abs(x-1.065)<.15)return 3.85;
-    if(x<wenshuSeat.half&&Math.abs(d-wenshuSeat.z)<wenshuSeat.depth)return h.floor+wenshuSeat.height;
-    if(x<wenshuTable.half&&Math.abs(d-wenshuTable.z)<wenshuTable.depth)return h.floor+wenshuTable.height;
-    return h.floor;
+    if(x<wenshuSeat.half&&Math.abs(d-wenshuSeat.z)<wenshuSeat.depth)return level+wenshuSeat.height;
+    if(x<wenshuTable.half&&Math.abs(d-wenshuTable.z)<wenshuTable.depth)return level+wenshuTable.height;
+    return level;
   }
-  if(x<1.18&&d>=h.base&&d<h.base+1.34)return h.floor-.15*Math.floor((d-h.base)/.335);
+  if(d>=h.base&&d<h.base+h.tread&&x<h.clear+h.cheek)
+    return level-(x<h.clear ? .154 : .308*(d-h.base)/h.tread);
   return null;
 }
 // 最上楼与顺山殿的两坡顶：由檐至脊分折举升，山面随各段坡度封砌。
@@ -2049,8 +2073,8 @@ function pairApproach(row,from,half){
   ];
 }
 // 抱厦后墙没有中门。亭前中路在白石栏外分向东西，绕至抱厦侧阶脚。
-const pavilionWalk={start:wenshu.z+wenshu.base+4*.335,end:sanAnnex.back,
-  half:3.57,stepHalf:2.37/2,turn:sanAnnex.half+2.38+1.1};
+const pavilionWalk={start:wenshu.z+wenshu.base+wenshu.tread,end:sanAnnex.back,
+  half:3.57,stepHalf:wenshu.clear,turn:sanAnnex.half+2.38+1.1};
 // 铺装与走法为游园推定。每段为起止、轴线、半宽、横向。
 const commonLanes=[
   // 掖门与三圣殿侧门不在同一直线上，各自止于南配殿中阶横路。
@@ -2106,7 +2130,7 @@ function paveSanWalk(p){
   }
 }
 function pavePavilionWalk(p){
-  const {start,end,half,stepHalf}=pavilionWalk;
+  const {end,half,stepHalf}=pavilionWalk,start=pavilionWalk.start+wenshu.landing;
   const rows=Math.ceil((end-start-2.2)/.92),run=(end-start-2.2)/rows;
   for(let i=0;i<rows+2;i++){
     const cross=i>=rows,d=cross?1.1:run;

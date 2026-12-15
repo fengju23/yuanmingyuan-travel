@@ -1388,3 +1388,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49482817889)通过。启动入园，从Z619.08下亭阶到Z627.15，东转至X482.92，向南绕至Z630.42，从东阶向西登台至X478.22、高1.12。核 way、annex、map、step、pavilion，west 受松枝遮挡，西线未实走，返回首页。
 
+### 绮春园 · 正觉寺文殊亭改低台、南阶垂带与阶条石
+
+乾隆三十八年建寺后至咸丰十年前。核[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)八角亭、[整修前后照](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=10)与[文殊亭今貌](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=11)。今照前缘有一道外伸踏步和两侧斜石；旧照地面遮挡，不能定清代阶数。对照[前版 pavilion、way](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49482817889)，试将台面从0.68降至0.38，亭身与座、桌同降，净宽2.37，垂带下接分块阶条石，甬道北延至Z619.785。台高与尺寸按游戏通行推定。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49485359661)通过。启动入园，从Z622.35北行至亭内Z618.09、高0.38，下阶至Z627.15，西转至X464.60、南至Z630.42，向东登抱厦西阶至X469.30、高1.12。核 pavilion、way、south、west、lip、front，仅移机位，松未动，返回首页。
+
