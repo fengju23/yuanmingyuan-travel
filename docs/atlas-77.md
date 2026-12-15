@@ -1340,3 +1340,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49477358401)通过。启动入园，自横路分别向东登东南配殿、向西登西北配殿，均由0.072到0.596，核 toe、north、east、west，另两阶未逐一实走，返回首页。
 
+### 绮春园 · 正觉寺三圣殿东西配殿歇山顶与廊前檐距
+
+乾隆三十八年建寺后至咸丰十年前。[园方研究](https://www.yuanmingyuanpark.cn/ymyyj/yj005/201012/t20101223_229313.html)明记三圣殿两配殿各五楹、歇山顶。修正按[盛时图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=7)剪影所作的两坡判断，对照[前版 side、west](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49477358401)。仅南组7/117、119恢复三档歇山、戗脊和山花，按与13号廊的净距压短挑檐，台基和柱网不动。灰瓦、举折、出檐均推定，北组顶式未定，仍用两坡。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49478151268)通过。启动入园，沿Z654.84自X453.42向西实登至448.07、高0.596，核 side、west、gap、rear、north、far，返回首页。
+
