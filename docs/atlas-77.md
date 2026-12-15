@@ -1862,3 +1862,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49623897347)通过。启动入园，沿 Z690.47 从西角东行至 X438.48、从东角西行至 X509.04，脚高均为零，查 sw、se、outer、eastwall，angle 机位受树冠遮挡，返回首页。
 
+### 绮春园 · 正觉寺南角两层墙顶间的柱帽与斜接瓦端
+
+乾隆三十八年建寺后至咸丰十年前。沿用[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)主院南角外斜线的量读，对照[前版 joint、other、tiles](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49623897347)。在低墙瓦面和南垣冰盘檐之间分层出挑，按两条斜墙各自方向和瓦宽算退距，使左右瓦端都进柱。柱帽形制、层高及材料推拟，未改墙脚或通路。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49625133211)通过。启动入园，自西角 X433.63 和东角 X514.47 分别沿侧墙北行约 3.7，起止脚高为零，查 joint、cap、other、inside，返回首页。
+

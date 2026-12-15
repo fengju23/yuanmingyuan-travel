@@ -3393,27 +3393,32 @@ function templeFrontEaves(p,a,m,first){
     }
   }
   a.needsUpdate=true;
-  const w=len+.19,slate=0x454b50,lead=0x606765;
+  // 角门端仍出 .095。外端铺至南角方帽外皮，内坡留出侧墙原有的平脊。
+  const side=Math.sign(x),corner=templeWings[side<0?0:1].endX-m[12];
+  const edge=corner+side*(outerJoint.cap-.012),inner=x-side*(len/2+.095);
+  const w=Math.abs(edge-inner),mid=(inner+edge)/2,slate=0x454b50,lead=0x606765;
   // 逐层出挑，枭砖处收曲。宽度和层数均为场景拟设。
-  box(0x736d64,x,2.867,z,w,.092,1.056);
-  box(0x9c9382,x,2.938,z,w,.06,1.14);
+  box(0x736d64,mid,2.867,z,w,.092,1.056);
+  box(0x9c9382,mid,2.938,z,w,.06,1.14);
   for(let j=0;j<6;j++){
     const t=(j+.5)/6;
-    box(0x807d72,x,2.966+.144*t,z,w,.026,1.126+.23*t*t);
+    box(0x807d72,mid,2.966+.144*t,z,w,.026,1.126+.23*t*t);
   }
-  box(0x9a9384,x,3.147,z,w+.025,.088,1.428);
+  box(0x9a9384,mid,3.147,z,w+.025,.088,1.428);
   const run=.76,rise=.292,angle=Math.atan2(rise,run),n=Math.ceil(w/.229);
-  for(let j=0;j<10;j++)box(slate,x,3.185+rise*(j+.5)/10,z,w,rise/10+.003,1.39*(1-j/10));
+  for(let j=0;j<10;j++)box(slate,mid,3.185+rise*(j+.5)/10,z,w,rise/10+.003,1.39*(1-j/10));
   for(const s of [-1,1]){
-    box(slate,x,3.228+rise/2,z+s*run/2,w+.035,.105,Math.hypot(run,rise),s*angle);
+    box(slate,mid,3.228+rise/2,z+s*run/2,w+.035,.105,Math.hypot(run,rise),s*angle);
+    bar(slate,.066,[edge,3.56,z],[edge,3.25,z+s*.813]);
     for(let j=0;j<n;j++){
-      const u=x+w*((j+.5)/n-.5);
-      bar(j%3?0x565e60:lead,.063,[u,3.563,z],[u,3.257,z+s*.795]);
-      bar(slate,.079,[u,3.267,z+s*.772],[u,3.245,z+s*.816]);
+      const u=inner+side*w*(j+.5)/n,offset=Math.abs(u-corner);
+      const reach=s>0||offset>.57 ? .795 : offset<.31 ? .24 : .65;
+      bar(j%3?0x565e60:lead,.063,[u,3.563,z],[u,3.563-.306*reach/.795,z+s*reach]);
+      if(reach===.795)bar(slate,.079,[u,3.267,z+s*.772],[u,3.245,z+s*.816]);
     }
   }
-  box(slate,x,3.563,z,w+.085,.157,.245);
-  bar(lead,.093,[x-w/2,3.654,z],[x+w/2,3.654,z]);
+  box(slate,mid,3.563,z,w+.085,.157,.245);
+  bar(lead,.093,[inner,3.654,z],[edge,3.654,z]);
 }
 // 盛时图的外围朱墙。97/0 还包含院坪与甬道，只改五段墙身和壁柱。
 // 北门东半墙共用颜色属性，南角门收墙后再依实际柱位落脚。
@@ -3850,7 +3855,7 @@ const eastReturns=[[531.91,534.32,false],[539.56,542.03,true]],eastLine=697.04,b
 const wingPier={axis:3.58,half:.44};
 // 97/0 南墙和侧墙在角上各有一根 1.10 × .61 的壁柱，两柱十字叠放。
 // 把斜墙接入的凹口合成方角，下碱和压石各比旧柱脚略宽，保留原有标高。
-const outerJoint={shaft:.566,base:.598,lip:.624};
+const outerJoint={shaft:.566,base:.598,lip:.624,cap:.724};
 function outerJointPost(p){
   const h=outerJoint;
   p.box(0x666b69,0,.233,0,2*h.base,.708,2*h.base);
@@ -3865,7 +3870,7 @@ function outerJointPost(p){
   band(0x706b60,.626,2.861,2.919);
   band(0x948b7b,.665,2.919,2.975);
   band(0x626361,.698,2.975,3.106);
-  band(0x938e80,.724,3.106,3.19);
+  band(0x938e80,h.cap,3.106,3.19);
 }
 function wingCorner(p,x,half=wingPier.half){
   const foot=2*half-.04;
