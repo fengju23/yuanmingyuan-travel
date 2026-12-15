@@ -64,26 +64,31 @@ const assert = require("node:assert/strict");
       return p;
     };
     await place(473.76,622.6);
+    await page.keyboard.down("w");
+    try{
+      await page.waitForFunction(()=>window.stateGate()[2]<617.85,null,{timeout:140000});
+      await page.waitForTimeout(3600);
+    }finally{await page.keyboard.up("w")}
+    const stop=await state();
+    console.log("Crossing stop",JSON.stringify(stop));
+    assert(stop[2]>617.17&&stop[2]<617.85&&Math.abs(stop[1]-.38)<.02);
+    assert((await walk("s",621.6))[1]<.18);
     await page.keyboard.up("Shift");
-    const inward=await walk("w",618.41);
-    assert(inward[2]<618.6&&Math.abs(inward[1]-.38)<.02);
-    assert((await walk("s",621.8))[1]<.18);
-    await page.keyboard.up("Shift");
-    console.log("PASS Windows Chrome: walk through the central leaves and back down at ordinary pace");
+    console.log("PASS Windows Chrome: sprint at Wenshu table stop on floor and run back down");
     for(const [name,...coords] of [
+      ["table",473.76,1.04,618.52,473.76,0.97,617],
+      ["legs",474.86,0.89,618,474,0.86,617],
+      ["tray",472.89,1.6,618,473.76,1.2,617],
+      ["entry",473.76,1.63,621,473.76,1.24,617],
       ["door",473.76,2.32,624,473.76,2.23,618.7],
-      ["side",480.8,2.6,622.5,476.1,2.62,617.8],
-      ["panel",472.83,1.96,620.96,473.14,1.93,618.7],
-      ["inside",473.76,1.86,617,473.76,1.94,619],
-      ["tier",479,6.1,623,474,5.3,616],
-      ["top",473.76,4,626,473.76,4.7,615.45]
+      ["side",480.8,2.6,622.5,476.1,2.62,617.8]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: walk through the central leaves and back down at ordinary pace, return to title");
+    console.log("PASS: sprint at Wenshu table stop on floor and run back down, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;

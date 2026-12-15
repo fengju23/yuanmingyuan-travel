@@ -1348,7 +1348,7 @@ function buildWenshuSeat(T,root,p){
   p.pivot();
 }
 // 《成府村志》稿记亭中彩漆勾金供桌、鼎炉一份。依门扇内缘留横行空处。
-const wenshuTable={half:.69,z:1.495,depth:.222,height:.69};
+const wenshuTable={half:.69,z:1.495,depth:.222,height:.69,ear:.407};
 function buildWenshuTable(T,root,p){
   const {half,z,depth,height}=wenshuTable;
   const red=0x992b20,deep=0x5b221b,gold=0xe3ad4e,bronze=0x89643a;
@@ -1360,6 +1360,20 @@ function buildWenshuTable(T,root,p){
     p.box(deep,0,.552,d,1.15,.135,.043);
     p.box(red,x,.552,0,.052,.135,.31);
     for(const y of [.506,.602])p.box(gold,0,y,d*1.14,1.108,.01,.009);
+    // 牙板中央与角牙分层勾边，轮廓试拟，不移用别殿供器图案。
+    const face=d+s*.033;
+    const edge=[[-.55,.37],[-.464,.456],[-.188,.456],[-.12,.416],[.12,.416],[.188,.456],[.464,.456],[.55,.37]];
+    for(let j=1;j<edge.length;j++){
+      const [x,y]=edge[j-1],[u,v]=edge[j];
+      const pitch=Math.atan2(v-y,u-x),length=Math.hypot(u-x,v-y);
+      p.box(red,(x+u)/2,(y+v)/2+.032,d,length+.009,.073,.046,0,0,pitch);
+      p.bar(gold,.0065,[x,y+.016,face],[u,v+.016,face]);
+    }
+    for(const t of [-1,1]){
+      p.box(deep,t*.521,.46,d,.068,.097,.039);
+      p.bar(gold,.006,[t*.074,.553,face],[0,.58,face]);
+      p.bar(gold,.006,[t*.074,.553,face],[0,.526,face]);
+    }
     p.box(red,x,.155,0,.044,.066,.31);
     for(const t of [-1,1]){
       const a=t*(half-.116);
@@ -1382,8 +1396,8 @@ function buildWenshuTable(T,root,p){
     p.bar(bronze,.029,[u*.143,height,v*.143],[u*.116,height+.13,v*.116],'tapered',1);
   }
   for(const s of [-1,1]){
-    for(const t of [-1,1])p.bar(bronze,.014,[s*.132,height+.313,t*.066],[s*.149,height+.407,t*.066],'rod',1);
-    p.bar(bronze,.015,[s*.149,height+.407,-.078],[s*.149,height+.407,.078],'rod',1);
+    for(const t of [-1,1])p.bar(bronze,.014,[s*.132,height+.313,t*.066],[s*.149,height+wenshuTable.ear,t*.066],'rod',1);
+    p.bar(bronze,.015,[s*.149,height+wenshuTable.ear,-.078],[s*.149,height+wenshuTable.ear,.078],'rod',1);
   }
   p.pivot();
 }
@@ -1511,7 +1525,9 @@ function wenshuHeight(x,z){
     if(d>h.apothem-leaf&&d<h.apothem&&Math.abs(x-jamb)<.12)return 3.85;
     if(Math.abs(d-h.apothem)<.09&&x<jamb)return level+.086;
     if(x<wenshuSeat.half&&Math.abs(d-wenshuSeat.z)<wenshuSeat.depth)return level+wenshuSeat.height;
-    if(x<wenshuTable.half&&Math.abs(d-wenshuTable.z)<wenshuTable.depth)return level+wenshuTable.height;
+    // 桌面低于角色跨步上限。按桌与炉的整体外包高度阻挡，免得走上供器。
+    if(x<wenshuTable.half&&Math.abs(d-wenshuTable.z)<wenshuTable.depth)
+      return level+wenshuTable.height+wenshuTable.ear;
     return level;
   }
   if(d>=h.base&&d<h.base+h.tread&&x<h.clear+h.cheek)
