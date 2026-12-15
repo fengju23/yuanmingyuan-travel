@@ -2036,3 +2036,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49662226966)通过。启动入园，从抱厦东侧 X478.18 西行转南，经两顶交接处进入正殿至 Z634.76，脚高 1.12，查 neck、west、valley、east，返回首页。
 
+### 绮春园 · 正觉寺三圣殿十六方础与后檐柱通行边界
+
+乾隆三十八年建寺后至咸丰十年前。据[园方论文](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=22)七开间格局，对照[前版 column、walk](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49662226966)。南北檐柱下各置八方础，横向补偿模型缩放，方础先于抱厦地面判定。核[许艳峰文印刷页101、102](https://wwj.beijing.gov.cn/bjww/resource/cms/article/bjww_362762/436174432/2023080311135385699.pdf#page=107)正文及图题，未取得图版原像，2011年修缮完成后的细部不作清代原样。柱础形制与尺寸推拟。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49663173704)通过。启动入园，沿 X475.60 从抱厦南行抵北檐柱前 Z633.18，被挡后退至 Z631.15，另沿 Z646.13 东行至 X484.98，查 base、column、walk，返回首页。
+
