@@ -1658,3 +1658,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49550438469)通过。启动入园，东门沿 Z636.14 向东行至 X503.65，西门沿 Z636.69 向西行至 X443.39，查 sill、outer 和 leaf，返回首页。
 
+### 绮春园 · 正觉寺折墙小门山尖随瓦底收合与檐下短椽
+
+乾隆三十八年建寺后至咸丰十年前。据[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)两侧折墙门位，参[盛时图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=7)灰瓦、朱墙色别。对照[前版 side、tiles](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49550438469)，以两瓦坡下表面与横枋的交线替换六层叠块，两面出檐补承木和短椽。仅改通廊两门，屋面尺度与木作均为推拟。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49551546766)通过。启动入园，沿 Z636.14 从东廊西行至 X493.21，从西廊东行至 X453.53，查 tip、beam、door、west，返回首页。
+

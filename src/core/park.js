@@ -2799,9 +2799,9 @@ function templeScreenWall(p,start,end,greyCap=false){
   }
   p.box(0x424548,x,2.874,0,w,.13,.19);
 }
-function templeWallDoor(p,floor){
+function templeWallDoor(p,fold){
   const {box,bar}=p,red=0x953328,stone=0xc5bca9;
-  if(floor)floor(p);
+  if(fold)returnDoorFloor(p);
   else box(stone,0,.052,0,2.97,.115,1.7);
   for(const s of [-1,1]){
     box(red,s*1.294,1.416,0,.441,2.84,.86);
@@ -2814,7 +2814,8 @@ function templeWallDoor(p,floor){
   }
   box(0x742d21,0,2.697,0,2.99,.236,.75);
   box(0x285448,0,2.866,0,3.14,.144,1.66);
-  for(let j=0;j<6;j++)box(red,0,2.959+.08*j,0,3.02,.084,1.78-.30*j);
+  if(fold)returnDoorGable(fold.T,fold.root,p,red);
+  else for(let j=0;j<6;j++)box(red,0,2.959+.08*j,0,3.02,.084,1.78-.30*j);
   box(0x424749,0,3.449,0,3.65,.173,.211);
 }
 function buildSanCourt(T,scene){
@@ -2836,6 +2837,26 @@ function templeWallHeight(x,z){
 }
 // 北配殿五间段南端另见分格。按图中西长东短的关系试排三格，不计入东跨院。
 const sanReturn={offset:25.72,door:636.14,inner:.85,outer:1.12,half:.92};
+// 从门顶两片瓦的下表面求山尖与横枋交线。山面缩进，沿瓦底留出短挑檐。
+function returnDoorGable(T,root,p,red){
+  const slope=Math.tan(.45),base=2.938,peak=3.133+.505*slope-.0735/Math.cos(.45)+.012;
+  const run=(peak-base)/slope,half=1.51,vertices=[];
+  for(const s of [-1,1]){
+    const x=s*half,z=s*run;
+    vertices.push(x,base,-run,x,peak,0,x,base,run);
+    vertices.push(-half,base,z,half,base,z,half,peak,0,
+                  -half,base,z,half,peak,0,-half,peak,0);
+    p.box(0x71342a,s*1.262,2.735,0,.264,.13,1.39);
+    p.box(0x783a2a,0,2.843,s*.841,3.25,.093,.092);
+    for(let j=-7;j<=7;j++)
+      p.bar(0x7c3b29,.038,[j*.211,2.91,s*.728],[j*.211,2.792,s*.973]);
+  }
+  const g=new T.BufferGeometry();
+  g.setAttribute('position',new T.Float32BufferAttribute(vertices,3));
+  g.applyMatrix4(p.group.matrix);g.computeVertexNormals();
+  const m=new T.Mesh(g,new T.MeshStandardMaterial({color:red,side:T.DoubleSide}));
+  m.castShadow=m.receiveShadow=true;root.add(m);
+}
 // 折墙门向廊侧开启。铺地越过门扇端头才交还给横路，横石两端坐在门枕之间。
 function returnDoorFloor(p){
   const h=sanReturn;
@@ -2917,7 +2938,7 @@ function buildSanReturns(T,scene){
     buildTempleBays(p,end-r.start,r.back-r.front,3,1,{T,root,steps:roomStones});
     roomPlinth(p,end-r.start,r.back-r.front,s);
     p.pivot(zhengTemple.x+s*h.offset,0,h.door,-s*Math.PI/2);
-    templeWallDoor(p,returnDoorFloor);
+    templeWallDoor(p,{T,root});
     const u=s*(end-.065-h.door),v=s*(sanCourt.z-h.door);
     templeScreenWall(p,Math.min(u,v),-1.5);
     templeScreenWall(p,1.5,Math.max(u,v));
