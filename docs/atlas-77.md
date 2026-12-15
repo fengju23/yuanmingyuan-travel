@@ -1220,3 +1220,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49461081118)通过。启动入园，从石路沿X536.85自Z711按键北行穿过墙口至Z691.48，核 east、road、outside、land，ridge 被树冠遮挡，返回首页。
 
+### 绮春园 · 正觉寺东山临水侧石层与坡脚草花
+
+乾隆三十八年建寺后至咸丰十年前。[盛时图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=7)东墙外山坡石面在林间显露。对照[原石脊 spur](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49446310498)及[前版 ridge](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49461081118)，仅在既有三段露脊以斜向折面分层，近景草簇按根部周边高差避开陡面，保留岸路、水线与坡脚草花。岩层走向、高差、植被范围为推定，远看仍偏圆。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49461850657)通过。启动入园，沿X547从Z631向南按键至Z643.43，核 spur、crest、ridge、path、south，返回首页。
+
