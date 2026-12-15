@@ -2054,3 +2054,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49665584145)通过。启动入园，从南沿 X474.60 北行至 Z641.98，再从抱厦沿 X472.94 南行至 Z636.51，两次脚高均为 1.12，查 base、pivot、hall、door，返回首页。
 
+### 绮春园 · 正觉寺三圣殿两山石脚分层收至角柱方础
+
+乾隆三十八年建寺后至咸丰十年前。沿用[园方论文](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=22)七间庑殿与[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)台明范围，对照[前版 aisle、side、west](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49665584145)。两山通长石条改分层错缝，南北端收至角柱方础，柱身以上墙面接圆柱。通行边界按压顶宽度及方础分别计算。分石、层高与栏内廊宽推拟。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49666428240)通过。启动入园，东廊沿 X485.83 从 Z645.97 北行至 Z632.99，西廊沿 X461.69 从 Z633.26 南行至 Z646.24，脚高 1.12，查 side、aisle、foot、joint，返回首页。
+
