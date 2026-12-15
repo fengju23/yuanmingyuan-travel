@@ -66,8 +66,11 @@ const assert = require("node:assert/strict");
     for(const [x,z,east] of [[496.9,625.02,true],[450.6,625.47,false]]){
       await place(x,z);
       const k=east?"d":"a";
-      const top=await walk(k,east?499.041:448.479);
       await page.keyboard.down(k);
+      await page.waitForFunction(()=>Math.abs(window.stateGate()[1]-.6)<.01);
+      const top=await state();
+      assert(Math.abs(top[0]-473.76)>=25.298);
+      console.log("Crossing landing",JSON.stringify(top));
       await page.evaluate(()=>new Promise(done=>{
         let left=6;
         const frame=()=>--left?requestAnimationFrame(frame):done();
@@ -76,12 +79,12 @@ const assert = require("node:assert/strict");
       await page.keyboard.up(k);
       const stop=await state();
       console.log("Crossing stop",JSON.stringify(stop));
-      assert(Math.abs(stop[1]-.6)<.01&&Math.abs(stop[0]-473.76)<25.60);
+      assert(Math.abs(stop[1]-.6)<.01&&Math.abs(stop[0]-473.76)<25.38&&Math.abs(stop[0]-473.76)>=25.298);
       const paving=await walk(east?"a":"d",east?497.31:450.21);
       assert(Math.abs(paving[1]-.072)<.01);
       await page.keyboard.up("Shift");
     }
-    console.log("PASS Windows Chrome: climb both sets of steps, press against closed doors then retreat");
+    console.log("PASS Windows Chrome: climb both sets of steps, hold at closed doors then return to the lane");
     for(const [name,...coords] of [
       ["step",497.67,0.95,625.05,499.17,0.62,625.8],
       ["door",496.7,1.52,624.75,499.45,1.74,625.04],
@@ -97,7 +100,7 @@ const assert = require("node:assert/strict");
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: climb both sets of steps, press against closed doors then retreat, return to title");
+    console.log("PASS: climb both sets of steps, hold at closed doors then return to the lane, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;
