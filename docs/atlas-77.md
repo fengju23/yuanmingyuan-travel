@@ -1568,3 +1568,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49518845111)通过。启动入园，东侧沿 X501.22 南行至 Z602.89，两翼各测八处檐外、脊顶、折线与缺口。花、雨、雪三组采样均未落入所测瓦下范围，外部有粒子，核对 play、angle、aisle、ridge，返回首页。
 
+### 绮春园 · 正觉寺转角房瓦下封板隔开山墙与瓦面
+
+乾隆三十八年建寺后至咸丰十年前。[盛时图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=7)中东侧屋面呈灰色。[前版 top](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49518845111)俯视可见红条，排查为山墙顶和瓦面重叠。两侧墙头沿瓦坡退入薄封板，封板厚度推定。原游廊 13/195、201 的屋面内缘距轴约 32.32，转角瓦面到 32.02，夹隙仍留。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49519964327)通过。启动入园，由 X505.97、Z593.42 沿东廊与转角房间南行至 Z607.49，核对 top、west、end、lintel，原俯视红条消失，alley、wall 可辨廊枋与墙的间隔，返回首页。
+

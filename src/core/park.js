@@ -2182,17 +2182,23 @@ function buildTempleCorners(T,scene){
     }
     p.pivot();
     // 两段瓦坡共用同一条折线，分别从檐口收至正脊，避免两个整屋顶相穿。
-    const pos=[],gable=[],start=h.start;
+    const pos=[],gable=[],soffit=[],start=h.start;
     function panel(a,b,c,d){pos.push(...a,...b,...c,...a,...c,...d)}
     // 南山两面共享瓦口的折点。底面封到檐枋，甬道上方仍可通行。
     function closeEnd(a,b){
       const foot=4.04,near=front+.095,far=front-.095;
       function face(a,b,c,d){gable.push(...a,...b,...c,...a,...c,...d)}
-      const [u,y]=a,[v,k]=b;
+      // 墙头插入瓦下的薄封板，不能与上表面共面，否则俯视会透出一条红墙。
+      const [u,top]=a,[v,high]=b,y=top-.055,k=high-.055;
+      const back=far-.075,lip=h.end-.025;
+      const inner=[u,top-.086,back],outer=[u,top-.086,lip];
+      const nextIn=[v,high-.086,back],nextOut=[v,high-.086,lip];
+      soffit.push(...inner,...outer,...nextOut,...inner,...nextOut,...nextIn);
+      if(top===eave)soffit.push(...inner,...outer,u,top,lip,...inner,u,top,lip,u,top,back);
       for(const f of [near,far])face([u,foot,f],[v,foot,f],[v,k,f],[u,y,f]);
       face([u,foot,near],[v,foot,near],[v,foot,far],[u,foot,far]);
       face([u,y,near],[v,k,near],[v,k,far],[u,y,far]);
-      if(y===eave)face([u,foot,near],[u,y,near],[u,y,far],[u,foot,far]);
+      if(top===eave)face([u,foot,near],[u,y,near],[u,y,far],[u,foot,far]);
     }
     // 沿两坡落水方向排瓦。用同一段折脊裁掉跨过斜沟的瓦垄，截点高度随瓦面插值。
     function courses(u,v,alongZ){
@@ -2233,7 +2239,7 @@ function buildTempleCorners(T,scene){
         prev=[a,b,c];
       }
     }
-    for(const [vertices,color] of [[pos,tile],[gable,red]]){
+    for(const [vertices,color] of [[pos,tile],[gable,red],[soffit,0x523429]]){
       const geom=new T.BufferGeometry();
       geom.setAttribute('position',new T.Float32BufferAttribute(vertices,3));
       geom.computeVertexNormals();
