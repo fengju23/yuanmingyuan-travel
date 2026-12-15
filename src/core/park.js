@@ -1194,7 +1194,37 @@ function sanHeight(worldOffset,z){
   return null;
 }
 // 北出三间，承接正殿明间与两次间。两边下阶，中间留设供奉的位置。
-const sanAnnex={back:627.96,wall:628.89,half:5.67,post:5.229,door:630.5};
+const sanAnnex={back:627.96,wall:628.89,half:5.67,post:5.229,door:630.5,clear:1.01,strip:.30};
+// 高台的阶侧收在望柱座下。按净宽外缘作梯形帮石，斜面自首级顶落至末级。
+function sanCheekHeight(run){
+  const t=sanTerrace;
+  return sanHall.top+.04-.15*(t.count-1)*run/(t.step*t.count);
+}
+function sanCheek(T,root,x,z,yaw,width){
+  const run=sanTerrace.step*sanTerrace.count,start=sanCheekHeight(0),end=sanCheekHeight(run);
+  const pos=[],colors=[];
+  function course(w,low,high,c){
+    const tint=new T.Color(c),a=w/2;
+    const rim=[[0,low[0]],[run,low[1]],[run,high[1]],[0,high[0]]];
+    const v=[...rim.map(pt=>[...pt,-a]),...rim.map(pt=>[...pt,a])];
+    function face(i,j,k,l){
+      for(const n of [i,j,k,i,k,l]){
+        pos.push(...v[n]);colors.push(tint.r,tint.g,tint.b);
+      }
+    }
+    face(3,2,1,0);face(4,5,6,7);
+    for(let i=0;i<4;i++){const j=(i+1)%4;face(i,j,j+4,i+4)}
+  }
+  const seam=[start-.128,end-.128];
+  course(width-.032,[.006,.006],seam,0xa49b8e);
+  course(width,seam,[start,end],0xd7cebd);
+  const g=new T.BufferGeometry();
+  g.setAttribute('position',new T.Float32BufferAttribute(pos,3));
+  g.setAttribute('color',new T.Float32BufferAttribute(colors,3));g.computeVertexNormals();
+  const mesh=new T.Mesh(g,new T.MeshStandardMaterial({vertexColors:true}));
+  mesh.position.set(x,0,z);mesh.rotation.y=yaw;
+  mesh.castShadow=mesh.receiveShadow=true;root.add(mesh);
+}
 function buildSanAnnex(T,scene){
   const a=sanAnnex,h=sanHall,root=new T.Group();
   const seam=h.z-h.depth,front=h.z-5.74,mid=(seam+a.back)/2;
@@ -1221,9 +1251,11 @@ function buildSanAnnex(T,scene){
       box(red,x,3.25,(l+r)/2,.24,4.26,r-l);
     box(0x753124,x,5.1,a.door-mid,.28,.52,2.1);
     for(const j of [-1,1])box(0x753124,x,3,a.door-mid+j*1.03,.31,3.8,.14);
-    for(let j=0;j<7;j++){
-      const top=h.top-.15*j;
-      box(stone,s*(a.half+.34*(j+.5)),top/2,a.door-mid,.345,top,2.34);
+    for(const dir of [-1,1])sanCheek(T,root,s*a.half,a.door-mid+dir*(a.clear+a.strip/2),s>0?0:Math.PI,a.strip);
+    for(let j=0;j<sanTerrace.count;j++){
+      const top=h.top-.15*j,step=sanTerrace.step,u=s*(a.half+step*(j+.5));
+      box(0xaca394,u,(top-.064)/2,a.door-mid,step,top-.064,2*a.clear);
+      box(stone,u,top-.032,a.door-mid,step-.006,.064,2*a.clear);
     }
   }
   box(0x69442d,0,5.91,.5,11.73,.2,4.84);
@@ -1237,7 +1269,9 @@ function annexHeight(x,z){
     if(Math.abs(z-a.wall)<.24||Math.abs(x-a.post)<.23&&side>.89)return 5.46;
     return sanHall.top;
   }
-  if(x<a.half+2.38&&side<1.17)return sanHall.top-.15*Math.floor((x-a.half)/.34);
+  const run=x-a.half,t=sanTerrace;
+  if(run<t.count*t.step&&side<a.clear+a.strip)
+    return side<a.clear ? sanHall.top-.15*Math.floor(run/t.step) : sanCheekHeight(run);
   return null;
 }
 // 盛时图中抱厦以北、后楼以南为八方重檐亭。量表只取室内高与单边之比。
@@ -1720,8 +1754,9 @@ function layoutSanRails(){
     run(terrace*s,front,edge*s,front,2);
     run(edge*s,front,edge*s,back,8);
     run(edge*s,back,wing*s,back,4);
-    run(wing*s,back,wing*s,a.door+1.16,1);
-    run(wing*s,a.door-1.16,wing*s,end,1);
+    const postOffset=a.clear+a.strip/2;
+    run(wing*s,back,wing*s,a.door+postOffset,1);
+    run(wing*s,a.door-postOffset,wing*s,end,1);
   }
   run(-wing,end,wing,end,6);
 }
@@ -2073,8 +2108,10 @@ function pairApproach(row,from,half){
   ];
 }
 // 抱厦后墙没有中门。亭前中路在白石栏外分向东西，绕至抱厦侧阶脚。
+const annexToe=sanAnnex.half+sanTerrace.step*sanTerrace.count;
+const annexApron=sanAnnex.clear+sanAnnex.strip;
 const pavilionWalk={start:wenshu.z+wenshu.base+wenshu.tread,end:sanAnnex.back,
-  half:3.57,stepHalf:wenshu.clear,turn:sanAnnex.half+2.38+1.1};
+  half:3.57,stepHalf:wenshu.clear,turn:annexToe+1.1};
 // 铺装与走法为游园推定。每段为起止、轴线、半宽、横向。
 const commonLanes=[
   // 掖门与三圣殿侧门不在同一直线上，各自止于南配殿中阶横路。
@@ -2084,9 +2121,10 @@ const commonLanes=[
   [sanCourt.z+.85,templePairs[1].z-1.15,sanCourt.door,1,false],
   [rearPath.end,sanCourt.z-.85,sanCourt.door,1,false],
   ...pairApproach(templePairs[0],sanCourt.door+1,1.1),
-  [sanAnnex.half+2.38,sanCourt.door-1,sanAnnex.door,1.1,true],
+  [annexToe,pavilionWalk.turn+1.1,sanAnnex.door,annexApron,true],
+  [pavilionWalk.turn+1.1,sanCourt.door-1,sanAnnex.door,1.1,true],
   [pavilionWalk.half,pavilionWalk.turn+1.1,sanAnnex.back-1.1,1.1,true],
-  [sanAnnex.back,sanAnnex.door-1.1,pavilionWalk.turn,1.1,false],
+  [sanAnnex.back,sanAnnex.door-annexApron,pavilionWalk.turn,1.1,false],
   [sanCourt.door+1,sanReturn.offset-.85,sanReturn.door,.92,true],
   [sanReturn.offset+.85,32.8,sanReturn.door,.92,true]
 ];

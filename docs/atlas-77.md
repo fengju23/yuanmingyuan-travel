@@ -1394,3 +1394,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49485359661)通过。启动入园，从Z622.35北行至亭内Z618.09、高0.38，下阶至Z627.15，西转至X464.60、南至Z630.42，向东登抱厦西阶至X469.30、高1.12。核 pavilion、way、south、west、lip、front，仅移机位，松未动，返回首页。
 
+### 绮春园 · 正觉寺后抱厦东西阶帮石接栏端与横路
+
+乾隆三十八年建寺后至咸丰十年前。对照[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)三圣殿后出厦、[园方引《成府村志》稿](https://www.yuanmingyuanpark.cn/ymyyj/yj005/201012/t20101223_229313.html)高台白石栏与[上轮西阶](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49485359661)，把两侧阶口收至望柱内缘，净宽2.02，斜帮石各宽0.30，上承望柱座，下接放宽至2.62的横路。侧阶做法、七级、分石和收口均为游戏推定。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49486024414)通过。启动入园，沿Z630.50从X464.25向东登西阶至X469.60、高1.12，横穿抱厦下东阶至X482.68、高0.072，核 west、step、corner、over，返回首页。
+
