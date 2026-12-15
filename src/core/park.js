@@ -2385,7 +2385,7 @@ const rearPath={start:zhengTemple.north+rearSill.depth,cross:593.1,side:27.46,en
 const passageEdges=[
   [summitWings.offset+summitWings.half,rearPath.side-rearPath.half,
     summitWings.z-summitWings.depth,summitWings.z+summitWings.depth],
-  [rearPath.side+rearPath.half,cornerLink.front-.02,cornerHouse.back-.33,cornerLink.north]
+  [rearPath.side+rearPath.half,cornerLink.front-.02,cornerHouse.back-.33,rearPath.end]
 ];
 // 楼与顺山殿南沿不齐。沿楼座收窄横路，在两翼中阶前补齐阶口。
 function rearPavingEdge(x){
@@ -2428,17 +2428,31 @@ function buildRearPath(T,scene){
       }
     }
   }
+  // 由夹道南下，横路向内接楼前。外侧随低檐房台明加宽，南口对准配殿前短路。
+  const south=h.end-2*h.half;
+  function southJoint(s){
+    const a=h.side-h.half,b=passageEdges[1][1],mid=(a+b)/2;
+    for(let i=0;i<2;i++){
+      const z=south+(i+.5)*h.half;
+      const split=i===0?h.side:mid;
+      box(i?0xcfc7b6:0xc6bfaf,s*(a+split)/2,.025,z,split-a-.008,.094,h.half-.008);
+      box(i?0xc6bfaf:0xcfc7b6,s*(split+b-rim)/2,.025,z,b-rim-split-.008,.094,h.half-.008);
+      box(0xaaa294,s*(b-rim/2),.025,z,rim,.094,h.half-.008);
+    }
+  }
   strip(0,h.start,h.cross-h.half-h.start,false);
   joint(0);
   for(const s of [-1,1]){
     strip(s<0?-h.side+h.half:h.half,h.cross,h.side-2*h.half,true);
     joint(s);
-    strip(h.side*s,h.cross+h.half,h.end-h.cross-h.half,false);
-    for(const [a,b,north,south] of passageEdges){
+    strip(h.side*s,h.cross+h.half,south-h.cross-h.half,false);
+    southJoint(s);
+    for(const [a,b,north,limit] of passageEdges){
+      const stop=Math.min(limit,south);
       const wide=b-a>1,cuts=wide?[a,2*cornerHouse.post-a,b]:[a,b];
       for(let k=0;k<cuts.length-1;k++){
         const left=cuts[k],right=cuts[k+1];
-        const n=Math.ceil((south-north)/(wide?.83:1.1)),step=(south-north)/n;
+        const n=Math.ceil((stop-north)/(wide?.83:1.1)),step=(stop-north)/n;
         for(let j=0;j<n;j++){
           box((j+k)%2?0xb2aa9a:0xbcb5a6,s*(left+right)/2,.025,north+step*(j+.5),
             right-left-.006,.094,step-.009);
