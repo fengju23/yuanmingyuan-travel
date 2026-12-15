@@ -1387,6 +1387,55 @@ function buildWenshuTable(T,root,p){
   }
   p.pivot();
 }
+// 参照整修前后照片的横披与菱格。两组斜棂按内框求交，避免伸入相邻门扇。
+function wenshuLight(p,x,y,z,w,h,pitch=.155){
+  const {box}=p,wood=0x803123,gilt=0xc49454;
+  box(0x2e2825,x,y,z,w,h,.046);
+  for(const sign of [-1,1]){
+    box(wood,x+sign*w/2,y,z,.046,h+.04,.109);
+    box(wood,x,y+sign*h/2,z,w,.044,.109);
+    box(gilt,x+sign*(w/2-.02),y,z+.052,.012,h,.008);
+    box(gilt,x,y+sign*(h/2-.02),z+.052,w-.04,.012,.008);
+    const count=Math.floor((h+w)/(2*pitch));
+    for(let j=-count;j<=count;j++){
+      const b=j*pitch,l=Math.max(-w/2,-h/2-b),r=Math.min(w/2,h/2-b);
+      if(r-l<.022)continue;
+      const u=(r+l)/2;
+      box(0xab7950,x+u,y+sign*(b+u),z,Math.SQRT2*(r-l),.016,.072,0,0,sign*Math.PI/4);
+    }
+  }
+}
+const wenshuDoor={jamb:.715,leaf:.68};
+function wenshuFront(p,r){
+  const {pivot,box}=p,{jamb,leaf}=wenshuDoor;
+  const wood=0x862c20,red=0xa03826,gold=0xc39755;
+  function panel(x,w){
+    box(red,x,1.266,0,w,1.04,.093);
+    wenshuLight(p,x,2.296,0,w-.059,1.026,.138);
+    for(const y of [.86,1.696,2.901]){
+      box(wood,x,y,0,w,.15,.119);
+      for(const s of [-1,1])for(const k of [-1,1])
+        p.bar(gold,.009,[x+k*w*.35,y,.064],[x,y+s*.045,.064]);
+    }
+    for(const s of [-1,1])box(wood,x+s*(w/2-.019),1.86,0,.04,2.22,.132);
+  }
+  pivot(0,0,r);
+  box(wood,0,.723,0,2.55,.086,.18);
+  box(wood,0,3.039,0,2.55,.123,.185);
+  wenshuLight(p,0,3.324,0,2*jamb-.062,.46);
+  for(const i of [-1,0,1])wenshuLight(p,i*.82,3.704,0,.771,.235);
+  for(const s of [-1,1]){
+    box(wood,s*jamb,2.16,0,.069,2.836,.158);
+    panel(s*(jamb+.282),.50);
+    wenshuLight(p,s*(jamb+.282),3.324,0,.446,.46);
+  }
+  // 中两扇向内贴边。柱间按游园净空略放宽，门后留出桌前横行处。
+  for(const s of [-1,1]){
+    pivot(s*jamb,0,r-leaf/2,s*Math.PI/2);
+    panel(0,leaf);
+  }
+  pivot();
+}
 function buildWenshu(T,scene){
   const h=wenshu,tan=Math.tan(Math.PI/8),cos=Math.cos(Math.PI/8);
   const root=new T.Group();root.name='正觉寺 · 文殊亭';
@@ -1410,9 +1459,8 @@ function buildWenshu(T,scene){
     box(jade,0,4.04,r,half*2+.2,.37,.42);
     box(0xb88543,0,3.84,r,half*2+.12,.06,.37);
     box(jade,half,4.17,r,.41,.32,.91);
-    if(i===0){
-      for(const sign of [-1,1])box(0x793024,sign*1.065,2.25,r-.53,.116,3.14,1.06);
-    }else templeLattice(p,0,r,2*half-.15,h.floor,3.82,false);
+    if(i===0)wenshuFront(p,r);
+    else templeLattice(p,0,r,2*half-.15,h.floor,3.82,false);
     const upper=2.65;
     box(red,0,4.84,upper,upper*2*tan+.09,1.36,.2);
     templeLattice(p,0,upper,upper*2*tan-.14,5.06,ceiling-.27,false);
@@ -1458,8 +1506,10 @@ function wenshuHeight(x,z){
   const h=wenshu,d=z-h.z,l=Math.abs(d),a=Math.max(x,l,(x+l)/Math.SQRT2);
   const level=h.floor-h.drop;
   if(a<h.base){
-    if(Math.abs(a-h.apothem)<.27&&!(d>0&&x<.94))return 4.25;
-    if(d>2.2&&d<h.apothem&&Math.abs(x-1.065)<.15)return 3.85;
+    const {jamb,leaf}=wenshuDoor;
+    if(Math.abs(a-h.apothem)<.27&&!(d>0&&x<jamb-.08))return 4.25;
+    if(d>h.apothem-leaf&&d<h.apothem&&Math.abs(x-jamb)<.12)return 3.85;
+    if(Math.abs(d-h.apothem)<.09&&x<jamb)return level+.086;
     if(x<wenshuSeat.half&&Math.abs(d-wenshuSeat.z)<wenshuSeat.depth)return level+wenshuSeat.height;
     if(x<wenshuTable.half&&Math.abs(d-wenshuTable.z)<wenshuTable.depth)return level+wenshuTable.height;
     return level;
