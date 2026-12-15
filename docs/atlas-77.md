@@ -1328,3 +1328,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49474888632)通过。启动入园，沿X489.72自Z672.5按键北穿东掖门至665.52，核 east、arch、west、steps，返回首页。
 
+### 绮春园 · 正觉寺两殿间中路衔接月台与天王殿北阶
+
+乾隆三十八年建寺后至咸丰十年前。按[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)、[图说](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=7)两殿先后与月台位置，对照[旧版 map](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49431724086)。原97/0通长路面留作底层，在Z651.16至663.84间错缝分石。路心对月台阶宽约6.17，两侧横路口断边条，天王殿北阶前放至约8.37。宽度取游戏台阶，石色、分块、放宽处及通行均为推定。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49476601834)通过。启动入园，沿X473.76从天王殿Z668.5按键北行到月台上Z646.80、高1.12，核 axis、stairs、court、east、west，返回首页。
+

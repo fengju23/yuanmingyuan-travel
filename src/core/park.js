@@ -1877,15 +1877,24 @@ function sanReturnHeight(dx,z){
   if(door!==null)return door;
   return Math.abs(z-h.door)>1.5&&Math.abs(d)<.34?2.72:null;
 }
+// 7/117–120 原矩阵已缩至 .9135，阶底和两侧垂带还要分别乘进深与面阔比例。
+function pairApproach(row,from,half){
+  const scale=.9135,to=row.offset-6.047*scale*row.depth;
+  const edge=2.28*scale*row.length;
+  return [
+    [from,to-.96,row.z,half,true],
+    [to-.96,to,row.z,edge,true]
+  ];
+}
 // 铺装与走法为游园推定。每段为起止、轴线、半宽、横向。
 const commonLanes=[
   // 掖门与三圣殿侧门不在同一直线上，各自止于南配殿中阶横路。
   [kingHall.z+1.53,templeTower.z-1.44,kingCourt.gate,1,false],
   [templePairs[1].z+1.15,kingHall.z-1.53,kingCourt.gate,1,false],
-  [3.57,templePairs[1].offset-6.047*templePairs[1].depth,templePairs[1].z,1.15,true],
+  ...pairApproach(templePairs[1],3.57,1.15),
   [sanCourt.z+.85,templePairs[1].z-1.15,sanCourt.door,1,false],
   [rearPath.end,sanCourt.z-.85,sanCourt.door,1,false],
-  [sanCourt.door+1,templePairs[0].offset-6.047*templePairs[0].depth,templePairs[0].z,1.1,true],
+  ...pairApproach(templePairs[0],sanCourt.door+1,1.1),
   [sanAnnex.half+2.38,sanCourt.door-1,sanAnnex.door,1.1,true],
   [sanCourt.door+1,sanReturn.offset-.85,sanReturn.door,.92,true],
   [sanReturn.offset+.85,32.8,sanReturn.door,.92,true]
