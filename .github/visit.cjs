@@ -34,6 +34,7 @@ const assert = require("node:assert/strict");
     assert.equal(src.split(mark).length,2);
     fs.writeFileSync("dist/qa.html",src.replace(mark,`
       window.place=([x,z])=>df(x,z,0);
+      window.probeRoof=underSummitRoof;
       window.stateGate=()=>[we.x,we.y,we.z,mt.ground(474,728),mt.ground(541,726),mt.ground(474,736)];
 
       window.viewGate=(x,y,z,u,v,w)=>{
@@ -65,7 +66,7 @@ const assert = require("node:assert/strict");
       return p;
     };
     const cover=await page.evaluate(()=>[[528.33,697.04,.04],[416.62,699.78,.105]].map(([x,z,h])=>
-      [[0,3.53,0],[0,3.55,0],[1.6,2.8,.91],[1.6,3.1,-.91],[0,2.7,1.13]].map(([u,y,d])=>underSummitRoof(x+u,y+h,z+d))));
+      [[0,3.53,0],[0,3.55,0],[1.6,2.8,.91],[1.6,3.1,-.91],[0,2.7,1.13]].map(([u,y,d])=>window.probeRoof(x+u,y+h,z+d))));
     console.log("Qichun roof",JSON.stringify(cover));
     for(const row of cover)assert.deepEqual(row,[true,false,true,false,false]);
     await place(528.96,700.12);
