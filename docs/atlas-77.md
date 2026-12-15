@@ -1466,3 +1466,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49497048681)通过。启动入园，从东梯 X485.02、Z602.21 上至 Z596.86、高4.825，横穿上层至 X462.78，下西梯至 Z602.65、高0.83，核 foot、landing、upper、hole，返回首页。
 
+### 绮春园 · 正觉寺最上楼斜梯帮与楼口扶手
+
+乾隆三十八年建寺后至咸丰十年前。依[《成府村志》稿转录](https://feng.ifeng.com/c/7yGr6eCDegZ)东西梯通楼的记述，核[原 foot、landing、hole](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49497048681)。两侧满高木板改为随踏步递减的梯下封板，梯帮与斜扶手沿坡抵上层望柱，保留梯口围栏和行走净宽。木作、扶手和封板形式均推定。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49498251090)通过。启动入园，从 X462.5 西梯上至 Z596.86、高4.825，向东横穿至 X484.74，沿东梯下至 Z602.65、高0.83，核 foot、oblique、right、over、landing，返回首页。
+

@@ -1724,6 +1724,39 @@ function buildSummitStairs(p){
     for(let j=-2;j<=2;j++)p.box(rail,x+j*.355,f.floor+.465,f.end,.052,.715,.052);
   }
 }
+// 《成府村志》稿分明、次、梢间记下层五佛。五色指像身，莲台不按五色分涂。
+const summitAltars={z:-.53,half:1.15,depth:.95,height:1.12,
+  bays:[0,...summitHall.posts.slice(0,2).map((x,i)=>(x+summitHall.posts[i+1])/2)]};
+function buildSummitLotus(p){
+  const a=summitAltars,y=summitHall.top,z=a.z;
+  const wood=0x6e3123,red=0x95392a,bronze=0xb37a39,rim=0xdba958;
+  for(const x of [...a.bays,...a.bays.slice(1).map(v=>-v)]){
+    p.box(wood,x,y+.07,z,2*a.half,.14,2*a.depth);
+    p.box(red,x,y+.31,z,2.08,.35,1.72);
+    for(const s of [-1,1]){
+      for(let j=-1;j<=1;j++){
+        p.box(wood,x+j*.66,y+.31,z+s*.869,.6,.26,.026);
+        p.box(red,x+j*.66,y+.31,z+s*.887,.53,.19,.018);
+      }
+      p.box(wood,x+s*1.046,y+.31,z,.029,.26,1.56);
+      p.box(red,x+s*1.066,y+.31,z,.019,.19,1.48);
+    }
+    p.box(wood,x,y+.52,z,2.25,.11,1.86);
+    for(const dy of [.155,.462])p.box(bronze,x,y+dy,z,2.17,.028,1.79);
+    const band=(c,r,lo,hi)=>p.bar(c,r,[x,y+lo,z],[x,y+hi,z]);
+    band(bronze,.79,.57,.65);
+    band(wood,.66,.65,.99);
+    band(rim,.715,.78,.83);
+    for(const s of [-1,1])for(let j=0;j<16;j++){
+      const t=(j+(s+1)/4)*Math.PI/8;
+      p.pivot(x,y+.806,z,t);
+      p.ball(s>0?rim:bronze,0,s*.11,.679,.142,.185,.106,s*.91);
+    }
+    p.pivot();
+    band(bronze,.84,.993,1.06);
+    band(red,.79,1.06,a.height);
+  }
+}
 function buildSummitHall(T,scene){
   const root=new T.Group(),h=summitHall;
   root.name='正觉寺 · 最上楼';root.position.set(zhengTemple.x,0,h.z);scene.add(root);
@@ -1743,6 +1776,7 @@ function buildSummitHall(T,scene){
     for(const s of [-1,1])box(stone,s*(mid+clear)/2,top-.0375,z,clear-mid-.008,.075,t.tread-.006);
   }
   buildSummitStairs(p);
+  buildSummitLotus(p);
   box(0x744731,0,8.58,0,26.14,.17,8.12);
   for(const s of [-1,1]){
     const z=s*3.43;
@@ -1788,6 +1822,8 @@ function summitHeight(x,z,walker){
       }
     }
     if(upper&&x<12.97&&Math.abs(d)<3.43)return f.floor;
+    const a=summitAltars;
+    if(Math.abs(d-a.z)<a.depth&&a.bays.some(v=>Math.abs(x-v)<a.half))return h.top+a.height;
     if(d>1.76&&d<3.44&&Math.abs(x-1.62)<.18)return 4.43;
     return h.top;
   }
