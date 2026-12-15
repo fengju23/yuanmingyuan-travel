@@ -1508,3 +1508,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49504112389)通过。启动入园，沿 Z600.91 抵床停于 X464.94，另沿 Z602.22 穿小门到西梯，沿 Z597.22 到经柜，核 seat、legs、south、door、north，返回首页。
 
+### 绮春园 · 正觉寺最上楼上檐收口与瓦下雨雪花叶遮挡
+
+乾隆三十八年建寺后至咸丰十年前。参照[盛时图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=7)与[七间记载](https://www.yuanmingyuanpark.cn/ymyyj/yj005/201012/t20101223_229313.html)，沿用两坡屋面。对照[前版 roof、main](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49501765887)补顶枋与檐椽，椽距与色泽推定，下檐待核。[初测](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49504961700)二层仍飘花，改在主游园按屋面折坡遮挡季节粒子。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49505798635)通过。启动入园，由东梯登楼向西走，核对 stairs、player、eave 和 wing。检出超时后重跑同一提交，楼梯和二层跟随机位的檐下统计区均为零粒子，区外各有 60、85 个，雨雪未分季实测，返回首页。
+

@@ -284,8 +284,9 @@ function seasonsInAir(T){
         const [a,b,phase,u]=samples[j];
         const x=eye.x+mod(a-eye.x+t*1.92,26)-13,z=eye.z+mod(b-eye.z+t*.14,26)-13;
         let y=eye.y+mod(phase-t*(13+5*u)-eye.y,17)-8.5;
-        if(y<12&&roof(x,z))y=-4;
         let i=j*6,length=.19+.29*u;
+        if((y<12&&roof(x,z))||underSummitRoof(x,y,z)||
+            underSummitRoof(x+.135*length,y-length,z+.016*length))y=-4;
         drops[i++]=x;drops[i++]=y;drops[i++]=z;drops[i++]=x+.135*length;drops[i++]=y-length;drops[i]=z+.016*length;
       }
       g.attributes.position.needsUpdate=true;
@@ -300,7 +301,7 @@ function seasonsInAir(T){
       const [a,b,phase,u,beta]=samples[j],osc=t*(.7+u*.56)+beta;
       const x=eye.x+mod(a-eye.x+t*(fly?.09:.51)+.65*sin(osc),23)-11.5,z=eye.z+mod(b-eye.z+.68*cos(osc*.69)+t*.18,23)-11.5;
       const y=fly?.51+u*2.3+.39*sin(t*2+beta):eye.y+mod(phase-t*(.53+u*.64)-eye.y,14)-7;
-      if(y<-.59||y<12&&roof(x,z))continue;
+      if(y<-.59||y<12&&roof(x,z)||underSummitRoof(x,y,z))continue;
       const d=(x-eye.x)**2+(z-eye.z)**2+(y-eye.y)**2;
       if(d<(fly?3.4:1.03)||d>149)continue;
       const scale=unit*(.63+u*.66)*Math.min(1,Math.sqrt(d)*.35)*Math.min(1,(149-d)/48)*(fly?.7+.29*sin(osc*3):1);
