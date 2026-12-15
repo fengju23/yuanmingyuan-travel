@@ -1284,6 +1284,31 @@ function sanSideWall(p,s){
       p.box(c,x,base+y,span*(i+.5)-w.half,width,dy,span-.009);
   }
 }
+// 正殿南檐。各间分排，尽间椽头随檐口外展，角梁落在角柱伸出的承木上。
+function sanFrontEaves(p){
+  const r=sanRoof,posts=sanHall.posts,corner=posts[3];
+  const xs=[...posts.map(x=>-x).reverse(),...posts];
+  const end=x=>x+Math.sign(x)*(r.w-.12-corner)*Math.max(0,(Math.abs(x)-posts[2])/(corner-posts[2]));
+  const edge=x=>r.y+hipLift(r.rise,0,x/r.w);
+  const seat=6.79,tip=r.d-.093;
+  for(const x of xs){
+    p.box(0x85422a,x,6.79,seat,.84,.18,.23);
+    p.box(0x26635c,x,6.894,seat,.99,.094,.29);
+  }
+  p.box(0x633425,0,6.958,seat,2*corner+.6,.103,.165);
+  for(let i=1;i<xs.length;i++){
+    const a=xs[i-1],b=xs[i],count=Math.ceil((end(b)-end(a))*sanHall.scaleX/.269);
+    for(let j=0;j<count;j++){
+      const x=a+(b-a)*(j+.5)/count,u=end(x),y=edge(u)-.184;
+      p.bar(0x963c2d,.077,[x,7.055,seat-.06],[u,y,tip]);
+      p.bar(0xc79b5c,.066,[u,y,tip-.01],[u,y,tip+.042]);
+      const l=end(a+(b-a)*j/count),v=end(a+(b-a)*(j+1)/count);
+      p.bar(0x703225,.074,[l,edge(l)-.096,tip-.13],[v,edge(v)-.096,tip-.13]);
+    }
+  }
+  for(const s of [-1,1])
+    p.bar(0x265650,.125,[s*corner,7.01,seat-.14],[s*(r.w-.086),edge(r.w-.086)-.198,tip]);
+}
 function buildSanHall(T,scene,units){
   const h=sanHall,root=new T.Group();
   root.name='正觉寺 · 三圣殿';root.position.set(zhengTemple.x,0,h.z);scene.add(root);
@@ -1368,6 +1393,7 @@ function buildSanHall(T,scene,units){
     }
   }
   box(0x674431,0,6.96,0,28.8,.22,13.12);
+  sanFrontEaves(p);
   templeHip(T,root,p,sanRoof,templeYellow);
   finish();
 }
