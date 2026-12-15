@@ -1580,3 +1580,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49520866230)通过。启动入园，沿 X441.55 从 Z606.22 北行至 Z594.88，核对 north、corner、east、west、seam，返回首页。
 
+### 绮春园 · 正觉寺两间低檐房背墙与转角房墙脚相接
+
+乾隆三十八年建寺后至咸丰十年前。[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)两翼折向北配殿，分段仍为试排。对照[前版 seam](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49520866230)，补齐两间低檐段背墙退进处的墙身、檐枋和下碱，保留廊前空隙。[初测](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49521789727)石脚局部露红，墙身下端退至压顶内复测。墙厚、折角与用料均推定。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49522275909)通过。启动入园，沿 X505.97 自 Z609.38 北行至 Z601.85，复查 seam、foot、wfoot、join，折角红斑已消失，返回首页。
+
