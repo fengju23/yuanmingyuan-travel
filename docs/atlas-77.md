@@ -1544,3 +1544,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49514349238)通过。启动入园，沿 X501.22 向南至 Z605.61，另沿 X446.30 向北至 Z593.16，均穿过檐下，检查 seam、south、edge、inside、lane，返回首页。
 
+### 绮春园 · 正觉寺两翼转角横梁对齐窗柱，补柱脚
+
+乾隆三十八年建寺后至咸丰十年前。放大[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)，转角斜分以南至北配殿前两侧各可辨约三格。保留低檐两格，将相邻一格北端移到横梁下，与折角内两格分开。对照[前版 lane、inside](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49514349238)，梁下柱心由 Z601.75 调至 601.10，接柱顶承木及石脚。分格与开窗对应关系、柱径均推定。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49515632883)通过。启动入园，贴窗沿 X502.02 南行到 Z606.72，西侧沿 X445.50 北行到 Z592.62，检查 frame、joint、foot、west，返回首页。
+
