@@ -64,30 +64,36 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(489.56,605.14);
-    await walk("d",492.56);
-    await walk("w",602.67);
+    for(const [x,z,y] of [[477.16,611.56,0.072],[470.36,619.35,0.072]]){
+      await page.evaluate(c=>window.place(c),[x,z]);
+      const p=await state();
+      console.log("Slope",JSON.stringify(p));
+      assert(Math.abs(p[1]-y)<.002);
+    }
+    await place(477.1,609.12);
+    await walk("s",612.04);
+    await walk("d",477.98);
     await page.keyboard.up("Shift");
-    await place(455.51,602.24);
-    await walk("s",609.45);
+    await place(470.41,618.89);
+    await walk("s",622.41);
     await page.keyboard.up("Shift");
-    console.log("PASS Windows Chrome: turn onto the east wing steps and leave the west steps by the longitudinal walk");
+    console.log("PASS Windows Chrome: walk the northeast and southwest paving seams around Wenshu pavilion");
     for(const [name,...coords] of [
-      ["apron",495,3.86,606.9,492.96,0.16,605.43],
-      ["step",491.38,2.13,606.84,493.69,0.26,603.44],
-      ["slab",455.77,2.83,607.3,455.4,0.12,605.79],
-      ["west",457.96,3.43,606.91,454.83,0.28,604.06],
-      ["toe",491.91,0.96,605.54,492.51,0.17,603.56],
-      ["link",476.68,3.37,608.46,476.45,0.07,605.91],
-      ["room",487.64,3.4,607.51,487.32,0.22,603.05],
-      ["pav",475.99,4.5,608.43,476.24,0.24,611.99]
+      ["pav",475.99,4.5,608.43,476.24,0.24,611.99],
+      ["outer",469.06,2.7,609.86,470.48,0.16,611.68],
+      ["south",471.82,3.07,622.41,470.38,0.18,619.11],
+      ["landing",478.81,2.42,620.82,476.42,0.12,619.51],
+      ["front",474.33,2.48,622.89,473.71,0.28,619.55],
+      ["return",478.85,3.41,624.24,477.24,0.18,626.92],
+      ["turn",465.6,3.57,624.36,464.81,0.12,627.4],
+      ["far",480.91,3.26,624.85,482.46,0.22,627.43]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: turn onto the east wing steps and leave the west steps by the longitudinal walk, return to title");
+    console.log("PASS: walk the northeast and southwest paving seams around Wenshu pavilion, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;

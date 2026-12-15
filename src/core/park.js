@@ -1379,9 +1379,9 @@ function wenshuEntry(p){
   for(let j=-1;j<=1;j++)p.box(0xbfb6a7,j*edge*.76,foot-.046,h.base+run+h.landing/2,
     edge*.76-.008,.092,h.landing-.01);
   for(const s of [-1,1]){
-    const inner=1.14*edge;
-    p.box(0xb7af9f,s*(pavilionWalk.half+inner)/2,foot-.046,h.base+run+h.landing/2,
-      pavilionWalk.half-inner-.01,.092,h.landing-.01);
+    const inner=1.14*edge,outer=pavilionWalk.half-.135,z=h.base+run+h.landing/2;
+    p.box(0xb7af9f,s*(outer+inner)/2,foot-.046,z,outer-inner-.01,.092,h.landing-.01);
+    p.box(0xa79f92,s*(outer+.0675),foot-.046,z,.126,.092,h.landing-.01);
   }
 }
 // 《村志》记南北长方白石须弥座。量表座宽与亭单边相同，纵深、退距及线脚试拟。
@@ -3432,9 +3432,18 @@ function paveSummitApproach(p){
   }
 }
 // 亭后不开门。沿八角台明左右绕行，转折处以斜面裁石，不把八角补成方台。
-const pavilionSkirt=5.52;
+const pavilionSkirt=5.52,skirtTurn=2.99,skirtCore=wenshu.base+.72;
 function skirtEdge(apothem,d){
-  return Math.min(apothem,Math.SQRT2*apothem-d);
+  const x=Math.min(apothem,Math.SQRT2*apothem-d);
+  if(d<=skirtTurn||apothem<=skirtCore)return x;
+  // 只收斜角最外两带。边石从斜向投影宽度收至南北甬路的边线，脚高共用这条折线。
+  const rim=pavilionSkirt-.145;
+  const inner=Math.SQRT2*skirtCore-wenshu.base;
+  const end=apothem>=rim
+    ?pavilionWalk.half-.14*(pavilionSkirt-apothem)/.145
+    :inner+(apothem-skirtCore)/(rim-skirtCore)*(pavilionWalk.half-.14-inner);
+  const start=Math.SQRT2*apothem-skirtTurn;
+  return start+(end-start)*(d-skirtTurn)/(wenshu.base-skirtTurn);
 }
 function paveWenshuSides(T,root,p){
   const h=wenshu,b=pavilionSkirt,pos=[],colors=[];
@@ -3449,16 +3458,16 @@ function paveWenshuSides(T,root,p){
     face(0,1,2,3);
     for(let k=0;k<4;k++){const j=(k+1)%4;face(k,j,j+4,k+4)}
   }
-  const bands=[h.base-.085, h.base+.72,b-.145,b];
+  const bands=[h.base-.085,skirtCore,b-.145,b];
   for(const s of [-1,1]){
-    const edge=h.clear+h.cheek;
-    p.box(0xb7af9f,s*(edge+pavilionWalk.half)/2,.025,h.z+h.base+h.tread/2,
-      pavilionWalk.half-edge-.01,.094,h.tread-.01);
+    const edge=h.clear+h.cheek,outer=pavilionWalk.half-.135,z=h.z+h.base+h.tread/2;
+    p.box(0xb7af9f,s*(edge+outer)/2,.025,z,outer-edge-.01,.094,h.tread-.01);
+    p.box(0xa79f92,s*(outer+.0675),.025,z,.126,.094,h.tread-.01);
     for(const t of [-1,1]){
       for(let i=1;i<bands.length;i++){
         const a=bands[i-1],u=bands[i],k=Math.SQRT2-1;
         // 两侧转角不在同一断面，分别在内外棱转折处断开。
-        const cuts=[0,.83,a*k,u*k,2.99,h.base];
+        const cuts=[0,.83,a*k,u*k,skirtTurn,h.base];
         for(let j=1;j<cuts.length;j++){
           slab(s,t,a+.004,u-.004,cuts[j-1]+.004,cuts[j]-.004,
             i===3?0xa49c8f:(i+j)%2?0xbcb4a6:0xc9c1b1);
