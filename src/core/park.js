@@ -1687,7 +1687,10 @@ const summitRoof={half:12.97,depth:4.63,y:8.62,rise:3.12};
 const wingRoof={half:5.49,depth:3.8,y:4.56,rise:2.16};
 // 用同一组举折拦住瓦下的四季粒子，保留屋顶上方和檐外的飘落。
 function underSummitRoof(x,y,z){
-  if(x>eastYard.west)return underMonkRoof(x,y,z);
+  if(x>eastYard.west){
+    if(y<=courtRoof.high&&underCourtGate(Math.abs(x-annexDoor.x),Math.abs(z-annexDoor.z),y))return true;
+    return underMonkRoof(x,y,z);
+  }
   const dx=Math.abs(x-zhengTemple.x),wing=dx>summitRoof.half+.28;
   if(y<=courtRoof.high&&z>634&&z<645){
     if(underCourtGate(Math.abs(dx-sanCourt.door),Math.abs(z-sanCourt.z),y)||
@@ -3914,7 +3917,7 @@ function buildEastYard(T,scene,trees,land){
   p.pivot(annexDoor.x,0,annexDoor.z);
   templeScreenWall(p,west-annexDoor.x,-1.5);
   sanWallJoint(T,root,p,1.5,yardSpine-annexDoor.x,1,0);
-  templeWallDoor(p);
+  templeWallDoor(p,{T,root});
   for(const row of monkRows)buildMonkRoom(T,root,p,row);
   p.finish();
   // 移开压墙与第二组房基的树，保持北侧水口和门道通畅。
@@ -3944,7 +3947,7 @@ function eastYardHeight(x,z){
   if(x<=yardSpine){
     const dx=x-annexDoor.x,dz=z-annexDoor.z;
     if(Math.abs(dz)<.36&&Math.abs(dx)>=1.5)return 2.87;
-    const door=templeWallHeight(dx,dz);if(door!==null)return door;
+    const door=courtDoorHeight(Math.abs(dx),-dz);if(door!==null)return door;
   }
   return null;
 }

@@ -64,32 +64,31 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(521.8,607.09);
-    await walk("d",525.46);
+    await place(517.08,663.28);
+    await walk("w",657.89);
     await page.keyboard.up("Shift");
-    await place(525.91,606.77);
-    await walk("s",610.93);
+    await place(517.7,657.75);
+    await walk("s",662.21);
     await page.keyboard.up("Shift");
-    console.log("PASS Windows Chrome: walk along the north wall and enter the rear passage beside its outer corner");
+    console.log("PASS Windows Chrome: walk north through the gate then south beside the open leaf");
     for(const [name,...coords] of [
-      ["spine",525.66,3.55,609.16,524.64,2.51,608.42],
-      ["north",520.26,2.67,605.72,524.55,2.52,608.42],
-      ["northcap",524.63,6.28,608.46,524.64,2.63,608.42],
-      ["northbase",525.81,1.28,607.23,524.62,0.5,608.42],
-      ["wall",523.8,4.58,609.5,524.63,2.66,608.42],
-      ["above",526.34,4.06,606.83,524.74,2.69,608.43],
-      ["junction",521.71,4.31,622.18,524.64,2.44,620.18],
       ["door",517.15,2.2,664.05,517.1,1.42,660.2],
       ["through",517.25,1.6,661.75,517.18,1.37,659.2],
       ["leaf",516.74,0.78,658.01,517.54,0.22,660.44],
-      ["top",515.24,3.48,658.04,517.12,3.06,660.31]
+      ["top",515.24,3.48,658.04,517.12,3.06,660.31],
+      ["foot",517.04,0.79,658.36,517.68,0.2,659.94],
+      ["ridge",514.46,2.88,659.28,515.54,3.16,660.16],
+      ["mouth",515.87,1.11,606.08,515.9,1.16,608.44],
+      ["jamb",515.52,0.72,619.15,514.88,0.4,620.16],
+      ["cap",516.42,3.46,619.04,516.95,2.66,620.15],
+      ["side",513.81,2.81,621.82,515.9,2.34,620.17]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: walk along the north wall and enter the rear passage beside its outer corner, return to title");
+    console.log("PASS: walk north through the gate then south beside the open leaf, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;
