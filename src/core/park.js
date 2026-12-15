@@ -2728,6 +2728,20 @@ function re(j,W,me,le,xe){let Me=(me-6)*i/24,Se=Math.sin(Me),G=o(-.17,.15,Se),oe
     vec3 mineral=mix(vec3(.136,.126,.105),vec3(.45,.43,.37),ore.g);
     diffuseColor.rgb=mix(diffuseColor.rgb,mineral*(.66+.34*smoothstep(.0,.16,seam)),slope*band);
   }
+  // 正觉寺西墙外的空带。两条原斜路转入山脚，南接横路，均为游园接线。
+  if(groundP.x>425.&&groundP.x<434.5&&groundP.y>605.&&groundP.y<672.){
+    float z=groundP.y;
+    float mid=431.55-.94*smoothstep(627.,648.,z)+.39*sin((z-610.)*.16);
+    mid-=1.94*(1.-smoothstep(608.4,612.,z))+2.8*smoothstep(662.,668.,z);
+    float r=abs(groundP.x-mid);
+    float blend=smoothstep(606.8,609.4,z)*(1.-smoothstep(666.,669.,z));
+    float fork=length((groundP-vec2(430.2,616.9))*vec2(.79,1.));
+    vec3 dust=texture2D(terrainFibres,groundP*.46).rgb;
+    float edge=min(r,fork+.23)+.52*(dust.r-.5);
+    float lane=(1.-smoothstep(.73,1.84,edge))*blend;
+    vec3 soil=mix(vec3(.35,.284,.169),vec3(.54,.449,.287),dust.g);
+    diffuseColor.rgb=mix(diffuseColor.rgb,soil,lane);
+  }
   // 东墙原有横向土路止于院内，取同坡北侧草地替换穿墙段。
   vec2 annex=abs(groundP-vec2(531.2,653.7));
   if(annex.x<17.8&&annex.y<8.){
