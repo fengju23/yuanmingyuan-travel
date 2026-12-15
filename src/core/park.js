@@ -2806,9 +2806,13 @@ function templeWallDoor(p,fold){
   for(const s of [-1,1]){
     box(red,s*1.294,1.416,0,.441,2.84,.86);
     box(stone,s*1.29,.241,0,.46,.491,.995);
-    box(0x672c21,s*1.075,1.49,0,.178,2.79,.55);
-    box(red,s*.985,1.375,-.568,.104,2.48,1.04);
-    for(const y of [.42,1.385,2.38])box(0x723128,s*.933,y,-.568,.053,.077,1.032);
+    if(fold)box(0x672c21,s*1.095,1.49,0,.138,2.79,.55);
+    else box(0x672c21,s*1.075,1.49,0,.178,2.79,.55);
+    if(fold)returnDoorLeaf(p,s);
+    else{
+      box(red,s*.985,1.375,-.568,.104,2.48,1.04);
+      for(const y of [.42,1.385,2.38])box(0x723128,s*.933,y,-.568,.053,.077,1.032);
+    }
     box(0x454c50,0,3.133,s*.505,3.51,.147,1.135,.45*s);
     for(let i=-8;i<=8;i++)bar(0x62676a,.045,[i*.205,3.448,0],[i*.205,2.967,s*1.018]);
   }
@@ -2837,6 +2841,23 @@ function templeWallHeight(x,z){
 }
 // 北配殿五间段南端另见分格。按图中西长东短的关系试排三格，不计入东跨院。
 const sanReturn={offset:25.72,door:636.14,inner:.85,outer:1.12,half:.92};
+// 门枕顶 .13，门楣底 2.579。门扇离开上下枋，只有轴头入窝。
+const foldLeaf={axis:.985,hinge:.145,end:1.088,inside:.932};
+function returnDoorLeaf(p,s){
+  const l=foldLeaf,x=s*l.axis,z=-l.hinge,mid=-(l.hinge+l.end)/2;
+  p.bar(0x6e2c21,.047,[x,.124,z],[x,2.604,z]);
+  for(const y of [.144,2.552])
+    p.bar(0x46372c,.052,[x,y-.016,z],[x,y+.016,z]);
+  const width=(l.end-l.hinge)/4;
+  for(let i=0;i<4;i++){
+    p.box(i%2?0x953328:0x923226,x,1.345,z-(i+.5)*width,.062,2.36,width-.004);
+  }
+  for(const y of [.37,1.348,2.32]){
+    p.box(0x712b1f,s*(l.inside+.012),y,mid,.024,.101,4*width-.022);
+    for(const d of [l.hinge+.096,l.end-.085])
+      p.bar(0x594434,.019,[s*(l.inside-.007),y,-d],[s*(l.inside+.008),y,-d]);
+  }
+}
 // 从门顶两片瓦的下表面求山尖与横枋交线。山面缩进，沿瓦底留出短挑檐。
 function returnDoorGable(T,root,p,red){
   const slope=Math.tan(.45),base=2.938,peak=3.133+.505*slope-.0735/Math.cos(.45)+.012;
@@ -2961,7 +2982,7 @@ function sanReturnHeight(dx,z){
   }
   if(d< -h.inner||d>h.outer)return null;
   const u=Math.abs(z-h.door);
-  if(u>=.90&&u<1.04&&d>=.04&&d<=1.09)return 2.62;
+  if(u>=foldLeaf.inside-.007&&u<foldLeaf.axis+.052&&d>=foldLeaf.hinge-.052&&d<=foldLeaf.end)return 2.525;
   if(u>=h.half&&u<=1.52&&Math.abs(d)<=.498)return 2.77;
   if(u<h.half)return .11;
   return u>1.5&&Math.abs(d)<.34?2.72:null;

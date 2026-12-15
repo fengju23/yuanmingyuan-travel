@@ -1664,3 +1664,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49551546766)通过。启动入园，沿 Z636.14 从东廊西行至 X493.21，从西廊东行至 X453.53，查 tip、beam、door、west，返回首页。
 
+### 绮春园 · 正觉寺折墙小门轴头接门枕，门扇避让门楣
+
+乾隆三十八年建寺后至咸丰十年前。依[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)折墙两侧小门试定位置，对照[前版 pier、door](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49551546766)。打开的门扇分板，添横木与轴头，板顶退至门楣下。[初测](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49552508184)东门偏南 0.72 时卡在轴旁，轴与门板向门框各收进 0.032，阻挡边界随之移动。轴窝、分板及门向均推拟，常开为游园安排。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49553577219)通过。启动入园，复测东门同一偏南路线 Z636.86，X497.10 东行至 502.99 后西返至 496.66，查 top、peg、bars，返回首页。
+
