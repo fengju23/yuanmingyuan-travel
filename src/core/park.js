@@ -1903,7 +1903,9 @@ function buildTempleOuterGates(T,scene,trees,land){
   for(const [group,x,z,toX,toZ] of [
     [trees.pine,413.6,699.36,407.4,698.5],[trees.pine,419.24,703.12,426.8,704.2],
     [trees.elm,421.12,702.18,432.1,699.7],
-    [trees.elm,406.08,707.82,402,701],[trees.pine,411.72,707.82,395,703]
+    [trees.elm,406.08,707.82,402,701],[trees.pine,411.72,707.82,395,703],
+    // 石路西弯原会把此榆移到墙前狭带，改植在路南干地。
+    [trees.elm,402.32,716.28,398,723.8]
   ]){
     const tree=group.find(t=>Math.abs(t[0]-x)<.1&&Math.abs(-t[1]-z)<.1);
     if(tree){tree[0]=toX;tree[1]=-toZ;tree[2]=land(toX,toZ)-.16}
