@@ -1766,3 +1766,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49576324581)通过。启动入园，沿 Z626.99 东行至 X523.81，沿 Z675.31 西行至 X517.04，查 jog、turn、south、line，返回首页。
 
+### 绮春园 · 正觉寺东夹道两处丁字墙斜收垄瓦与石脚
+
+乾隆三十八年建寺后至咸丰十年前。依[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)东跨院横隔与夹道关系，对比[前版 junction](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49576324581)。在 Z620.18、660.18 保留夹道通长东坡，西坡收出斜线，横墙分层接入，石脚与压石错缝。等高交接、瓦坡与横隔位置均为推拟。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49577770378)通过。启动入园，沿 X525.78 分别北行至 Z618.01、南行至 Z663.14，查 junction、line、gate、foot，返回首页。
+

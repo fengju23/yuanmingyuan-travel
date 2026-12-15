@@ -64,31 +64,32 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(525.78,622.81);
-    await walk("w",618.43);
+    await place(521.8,607.09);
+    await walk("d",525.46);
     await page.keyboard.up("Shift");
-    await place(525.78,657.79);
-    await walk("s",662.35);
+    await place(525.91,606.77);
+    await walk("s",610.93);
     await page.keyboard.up("Shift");
-    console.log("PASS Windows Chrome: traverse the east passage beside the north partition and the southern gate wall");
+    console.log("PASS Windows Chrome: walk along the north wall and enter the rear passage beside its outer corner");
     for(const [name,...coords] of [
-      ["junction",521.71,4.31,622.18,524.64,2.44,620.18],
       ["spine",525.66,3.55,609.16,524.64,2.51,608.42],
       ["north",520.26,2.67,605.72,524.55,2.52,608.42],
       ["northcap",524.63,6.28,608.46,524.64,2.63,608.42],
       ["northbase",525.81,1.28,607.23,524.62,0.5,608.42],
-      ["line",525.8,3.56,619.57,524.57,2.68,620.21],
-      ["gate",523.06,5.42,661.49,524.58,2.53,660.18],
-      ["foot",523.31,0.98,621.46,524.53,0.41,620.15],
-      ["tip",525.78,3.45,676.8,524.67,2.42,675.84],
-      ["door",517.15,2.2,664.05,517.1,1.42,660.2]
+      ["wall",523.8,4.58,609.5,524.63,2.66,608.42],
+      ["above",526.34,4.06,606.83,524.74,2.69,608.43],
+      ["junction",521.71,4.31,622.18,524.64,2.44,620.18],
+      ["door",517.15,2.2,664.05,517.1,1.42,660.2],
+      ["through",517.25,1.6,661.75,517.18,1.37,659.2],
+      ["leaf",516.74,0.78,658.01,517.54,0.22,660.44],
+      ["top",515.24,3.48,658.04,517.12,3.06,660.31]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: traverse the east passage beside the north partition and the southern gate wall, return to title");
+    console.log("PASS: walk along the north wall and enter the rear passage beside its outer corner, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;
