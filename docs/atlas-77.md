@@ -1460,3 +1460,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49496104778)通过。启动入园，沿X475.22靠东缘由Z608.42登到Z603.60、高0.83，退至Z607.85、高0.072，核 entry、step、front，返回首页。
 
+### 绮春园 · 正觉寺最上楼东西木梯与可通行二层
+
+乾隆三十八年建寺后至咸丰十年前。[园方论文](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=23)所记七间后楼，[引《成府村志》稿的转录](https://feng.ifeng.com/c/7yGr6eCDegZ)记东西梯通上层。对照[原 inside、upper、east](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49496104778)，将完整楼板分拆，在两尽间留梯口，增木梯、围栏及按角色高度分层的碰撞。东西梯据文字，南起北落、每侧18级、尺寸、栏式与开口位置均为游戏推定，不改存档。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49497048681)通过。启动入园，从东梯 X485.02、Z602.21 上至 Z596.86、高4.825，横穿上层至 X462.78，下西梯至 Z602.65、高0.83，核 foot、landing、upper、hole，返回首页。
+

@@ -1698,13 +1698,28 @@ function buildSummitStairs(p){
     }
     for(const k of [-1,1]){
       const u=x+k*(f.half-.05);
-      p.box(dark,u,(f.floor+h.top)/2,0,.117,f.floor-h.top,2*f.end);
+      // 梯帮随踏步上行。梯下封板只到踏步底，斜扶手接入北端楼口望柱。
+      for(let j=0;j<f.count;j++){
+        const height=(j+1)*rise-.055;
+        p.box(j%2?0x723923:wood,u,h.top+height/2,f.end-(j+.5)*tread,.104,height,tread-.002);
+      }
+      const length=Math.hypot(2*f.end,f.floor-h.top),slope=Math.atan2(rise,tread);
+      p.box(dark,u,(f.floor+h.top+rise)/2,0,.148,.215,length,slope);
+      p.bar(rail,.06,[u,h.top+.91,f.end],[u,f.floor+.91,-f.end]);
+      for(let j=0;j<f.count;j+=2){
+        const y=h.top+j*rise,d=f.end-j*tread,w=j?.055:.135;
+        p.box(rail,u,y+.486,d,w,.89,w);
+        if(!j)p.box(dark,u,y+.968,d,.17,.084,.17);
+      }
       for(let j=0;j<=6;j++){
-        const d=f.end-j*tread*3;
-        p.box(rail,u,f.floor+.412,d,.084,.88,.084);
+        const d=f.end-j*tread*3,post=j===0||j===6,w=post?.135:.073;
+        p.box(rail,u,f.floor+.43,d,w,post?1.05:.87,w);
+        if(post)p.box(dark,u,f.floor+.968,d,.17,.084,.17);
       }
       for(const y of [.15,.82])p.box(rail,u,f.floor+y,0,.117,.09,2*f.end+.1);
     }
+    p.box(dark,x,f.floor-.122,-f.end-.018,2*f.half,.23,.058);
+    p.box(dark,x,h.top+(f.floor-h.top)/2,-f.end+.029,2*f.half,f.floor-h.top-.015,.056);
     for(const y of [.15,.82])p.box(rail,x,f.floor+y,f.end,2*f.half,.09,.117);
     for(let j=-2;j<=2;j++)p.box(rail,x+j*.355,f.floor+.465,f.end,.052,.715,.052);
   }
