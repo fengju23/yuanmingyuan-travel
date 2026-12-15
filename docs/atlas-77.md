@@ -1352,3 +1352,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49478815878)通过。启动入园，在X505.96沿东南配殿与游廊之间按键南行，Z648.2至660.09，核 side、rear、foot、north，返回首页。
 
+### 绮春园 · 正觉寺山门南面两次间浅券与下槛
+
+乾隆三十八年建寺后至咸丰十年前。对照[盛时图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=7)与[前版 entry、bay](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49478815878)。[园方印刷页3](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=5)约1880年正面照中，中券两侧各有浅色拱形，约1939年斜照仍可见。以较晚影像辅助判形，按中券相对宽度试排两侧券缘、内凹素心和下槛。未认定用途、石种、原色或刻纹，未向北面套用，不增通行口。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49479485081)通过。启动入园，从Z695.20按键北行穿中券至684.95，核 entry、bay、close、inner、steps，返回首页。
+
