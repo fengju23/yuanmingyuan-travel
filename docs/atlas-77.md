@@ -1280,3 +1280,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49469251422)通过。启动入园，按键在X460.56由Z685.3出西角门至695.01，在X486.96由695入东角门至684.20，核 west、east、inside、wing，返回首页。
 
+### 绮春园 · 正觉寺山门白石券与红墙收口
+
+乾隆三十八年建寺后至咸丰十年前。据[清史研究所资料](https://iqh.ruc.edu.cn/old/qdhjylyjzx/xszl/jzys/511328ca34b0491cb3b2fabb7ed22db3.htm)红墙白石券门及[盛时图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=7)。[前版 arch](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49469251422)门框内侧露红，墙身改止于券石外缘，直腿分层，券面与券腹共用径向缝。保留洞宽，十九块券石、直腿分段和后券均推定。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49470081198)通过。启动入园，沿X473.76从Z695.6按键北行穿前后券洞至679.35，核 arch、inner、foot、back，返回首页。
+
