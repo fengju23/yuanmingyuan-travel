@@ -63,33 +63,27 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(466.85,597.22);
-    await walk("a",462.24);
-    await page.keyboard.down("a");
-    await page.waitForTimeout(2200);
-    await page.keyboard.up("a");
-    const stop=await state();
-    console.log("Crossing stop",JSON.stringify(stop));
-    assert(stop[0]>461.51&&stop[0]<462.24&&Math.abs(stop[1]-.83)<.03);
-    await walk("d",466.5);
+    await place(474.8,607.53);
+    assert(Math.abs((await walk("w",601.81))[1]-.83)<.03);
+    await walk("s",606.48);
     await page.keyboard.up("Shift");
-    console.log("PASS Windows Chrome: reach west sutra cabinet behind lower stairs and return along north windows");
+    console.log("PASS Windows Chrome: enter main door near east pivot and descend to cross path");
     for(const [name,...coords] of [
-      ["case",463.34,2.24,597.23,461.27,1.96,597.2],
-      ["cord",462.27,2.31,597.5,461.3,2.1,597.19],
-      ["room",465.82,2.42,597.3,461.91,1.93,597.19],
-      ["corner",467,2.65,597.56,462.5,2.38,597.18],
-      ["alcove",464.65,3.45,602.39,462.3,2.37,599.34],
       ["entry",473.76,2.26,601.08,473.76,2.54,603.2],
       ["door",477.15,2.6,601,474.83,2.51,602.49],
-      ["main",473.76,3.54,612,473.76,3.31,603.3]
+      ["main",473.76,3.54,612,473.76,3.31,603.3],
+      ["panel",473.35,2.46,601.31,475.38,2.36,602.45],
+      ["front",474.87,2.96,607.49,473.76,2.65,603.1],
+      ["handle",474.31,2.22,601.28,475.3,2.16,601.77],
+      ["side",470.01,2.18,604.91,475.38,2.09,602.7],
+      ["roof",481.33,10.19,611.11,473.76,7.92,599.7]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: reach west sutra cabinet behind lower stairs and return along north windows, return to title");
+    console.log("PASS: enter main door near east pivot and descend to cross path, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;

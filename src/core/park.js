@@ -1823,6 +1823,28 @@ function buildSutraCase(p){
   }
   p.pivot();
 }
+// 沿明间原门位收合两侧柱缝。开门、低槛为通行设定，未见原门实测。
+const summitDoor={z:3.43,hinge:1.62,leaf:1.64,sill:.071};
+function summitPortal(p){
+  const g=summitDoor,z=g.z,y=summitHall.top,red=0x913628,dark=0x682821,metal=0xa67b41;
+  p.box(dark,0,y+g.sill/2,z,3.36,g.sill,.265);
+  p.box(dark,0,3.88,z,3.76,.15,.32);
+  p.box(0xd1bc93,0,4.19,z,3.36,.47,.095);
+  for(let i=-12;i<=12;i++)p.box(red,i*.14,4.19,z,i%6?.034:.078,.49,.155);
+  p.box(red,0,4.42,z,3.76,.084,.26);
+  for(const s of [-1,1]){
+    const x=s*g.hinge;
+    p.box(red,s*1.767,2.62,z,.213,3.58,.25);
+    p.bar(dark,.094,[x,y+.064,z],[x,3.82,z]);
+    for(const h of [1,3.72])p.box(dark,x,h,z,.25,.128,.356);
+    p.box(red,x,2.35,z-g.leaf/2,.136,2.88,g.leaf);
+    for(let i=0;i<=5;i++)p.box(dark,x,2.35,z-.063-i*.303,.147,2.84,.015);
+    for(const h of [1.11,2.25,3.59])p.box(dark,x,h,z-.82,.183,.124,1.59);
+    const face=x-s*.087;
+    p.box(metal,face,2.18,z-1.43,.034,.236,.158);
+    p.add('ring',metal,face-s*.032,2.09,z-1.43,.086,.097,.086,0,Math.PI/2);
+  }
+}
 function buildSummitHall(T,scene){
   const root=new T.Group(),h=summitHall;
   root.name='正觉寺 · 最上楼';root.position.set(zhengTemple.x,0,h.z);scene.add(root);
@@ -1863,9 +1885,8 @@ function buildSummitHall(T,scene){
           templeLattice(p,side*(a+b)/2,z,b-a-.15,bottom,top,false);
         }
       }
-      if(bottom===h.top&&s===1){
-        for(const dir of [-1,1])box(0x792c22,dir*1.62,2.63,z-.82,.15,3.6,1.64);
-      }else templeLattice(p,0,z,3.72,bottom,top,false);
+      if(bottom===h.top&&s===1)summitPortal(p);
+      else templeLattice(p,0,z,3.72,bottom,top,false);
     }
     box(0x6d3027,0,4.73,s*3.68,26.2,.17,.27);
   }
@@ -1898,7 +1919,9 @@ function summitHeight(dx,z,walker){
     if(Math.abs(d-a.z)<a.depth&&a.bays.some(v=>Math.abs(x-v)<a.half))return h.top+a.height;
     const c=summitCase;
     if(Math.abs(dx-c.x)<c.depth&&Math.abs(d-c.z)<c.half)return h.top+c.height;
-    if(d>1.76&&d<3.44&&Math.abs(x-1.62)<.18)return 4.43;
+    const g=summitDoor;
+    if(d>g.z-g.leaf-.03&&d<g.z+.01&&Math.abs(x-g.hinge)<.18)return 4.43;
+    if(x<g.hinge&&Math.abs(d-g.z)<.133)return h.top+g.sill;
     return h.top;
   }
   if(x<summitSteps.half&&d>=h.depth&&z<summitToe)

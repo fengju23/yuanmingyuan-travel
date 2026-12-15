@@ -1484,3 +1484,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49500036671)通过。启动入园，从东梯上楼，至 X478.04 向南绕过案端，沿 Z601.66 向西至 X469.32、高4.825，核 five、wood、upper、aisle，返回首页。
 
+### 绮春园 · 正觉寺最上楼西山经柜与黄带夹板经卷
+
+乾隆三十八年建寺后至咸丰十年前。[《成府村志》稿转录](https://feng.ifeng.com/c/7yGr6eCDegZ)提到两山经柜与黄带束夹板，[另一转述](https://www.sohu.com/a/167303906_660430)明确记西山。对照[原 corner、book](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49500036671)，仅在西梯北侧靠西山试排一段，下设柜门，上置分格经夹。柜数、位置、层格及色泽推定，经叶未题字，东侧待核。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49500976063)通过。启动入园，在下层沿 Z597.22 往西走至柜前 X461.72 后原路向东至 X467.05，全程标高0.83，核 case、cord、corner，返回首页。
+
