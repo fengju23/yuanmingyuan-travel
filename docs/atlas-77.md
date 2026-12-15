@@ -1718,3 +1718,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49565605847)通过。启动入园，沿前檐外侧东路 X498.04 南行至 Z628.21，西路 X449.48 北行至 Z622.35，查 eave、low、west、rear，返回首页。
 
+### 绮春园 · 正觉寺北配殿南附房分扇槛窗与台明通行
+
+乾隆三十八年建寺后至咸丰十年前。依[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)北配殿以南两段房列，按原试排的三间分别取次间宽，对比[前版 window、corner](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49565605847)，每窗分两扇，收下槛至外挑 0.18，碰撞按实际槛宽与出挑取值。窗格、扇数和槛墙细部均属推定。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49566545512)通过。启动入园，东台明沿 X499.08 南行至 Z627.60，西台明沿 X448.44 北行至 Z622.76，起止脚高均 0.60，查 window、corner、lane、west，返回首页。
+
