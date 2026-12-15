@@ -1058,3 +1058,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49432972169)通过。启动入园，自后院 Z589.60 向北按键穿北门至 Z581.53，核 north、rear、front、corner、side、entry，返回首页。
 
+### 绮春园 · 正觉寺南山门外石路随坡接踏跺
+
+乾隆三十八年建寺后至咸丰十年前。[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)门心至东西石路中线约112格，按南北门距447格拟合，路口暂取 Z712.72。[盛时图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=7)见灰色路面及两侧草地。对照[前版 entry、front](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49432972169)，自南阶 Z694.20 顺原坡接至横路北缘，宽3.68，错缝、边石和坡度为游戏推定。文中山门平日关闭，沿用开放通行玩法。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49435843554)通过。启动入园，沿中轴从 Z710.22 按键北行至山门内 Z686.34，核 entry、front、slope、wide，side 局部被树遮挡，返回首页。
+
