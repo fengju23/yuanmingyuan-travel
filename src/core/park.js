@@ -3353,7 +3353,8 @@ const commonLanes=[
   ...pairApproach(templePairs[0],sanCourt.door+1,1.1),
   [annexToe,pavilionWalk.turn+1.1,sanAnnex.door,annexApron,true],
   [pavilionWalk.turn+1.1,sanCourt.door-1,sanAnnex.door,1.1,true],
-  [pavilionWalk.half,pavilionWalk.turn+1.1,sanAnnex.back-1.1,1.1,true],
+  [pavilionWalk.half,annexToe,sanAnnex.back-1.1,1.1,true],
+  [annexToe,pavilionWalk.turn+1.1,sanAnnex.back-1.1,1.1,true,true],
   [sanAnnex.back,sanAnnex.door-annexApron,pavilionWalk.turn,1.1,false],
   [sanCourt.door+1,sanReturn.offset-courtSill.inner,sanReturn.door,courtSill.half,true],
   [sanReturn.offset+courtSill.outer,32.8,sanReturn.door,courtSill.half,true]
@@ -3481,6 +3482,21 @@ function paveWenshuSides(T,root,p){
   const stones=new T.Mesh(g,new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide}));
   stones.receiveShadow=true;root.add(stones);
 }
+// 抱厦北侧两处直角整段裁石。外边石顺角南折，内侧开口与两阶前短路同宽。
+function paveAnnexBend(p,s,from,to,line,half){
+  const rim=.14,depth=2*half-rim,span=to-from-rim;
+  p.pivot(s*(from+to)/2,0,line);
+  p.box(0x938c80,0,.023,0,to-from,.076,2*half);
+  p.box(0xa79f92,0,.063,-half+rim/2,to-from-.01,.018,rim-.004);
+  for(let row=0;row<2;row++){
+    const z=half-depth+(row+.5)*depth/2;
+    p.box(0xa79f92,s*(to-from-rim)/2,.063,z,rim-.004,.018,depth/2-.01);
+    for(let col=0;col<2;col++){
+      const x=(col+.5)*span/2-(to-from)/2;
+      p.box(row===col?0xc1b9aa:0xcac3b4,s*x,.063,z,span/2-.01,.018,depth/2-.01);
+    }
+  }
+}
 function buildTempleLanes(T,scene){
   const root=new T.Group(),p=courtBuilder(T,root);
   root.name='正觉寺 · 两侧院路';root.position.x=zhengTemple.x;scene.add(root);
@@ -3488,7 +3504,11 @@ function buildTempleLanes(T,scene){
   pavePavilionWalk(p);
   paveSummitApproach(p);
   paveWenshuSides(T,root,p);
-  for(const s of [-1,1])for(const [from,to,line,half,cross] of courtLanes[s>0?1:0]){
+  for(const s of [-1,1])for(const [from,to,line,half,cross,bend] of courtLanes[s>0?1:0]){
+    if(bend){
+      paveAnnexBend(p,s,from,to,line,half);
+      continue;
+    }
     const n=Math.ceil((to-from)/1.05),step=(to-from)/n;
     const edges=courtLanes[s>0?1:0].filter(a=>a[4]!==cross&&(a[0]===line+half||a[1]===line-half));
     for(let j=0;j<n;j++){
