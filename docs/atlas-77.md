@@ -1646,3 +1646,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49548225766)通过。启动入园，沿东侧 X496.05 从 Z622.66 南行至 Z631.82，核对 end、gables、westend，返回首页。
 
+### 绮春园 · 正觉寺北配殿南附房背墙下碱转接折墙
+
+乾隆三十八年建寺后至咸丰十年前。据[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)北配殿南端分格与折线，对照[前版 gables、westend](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49548225766)，沿两座附房临廊背墙补青灰下碱与压石，在南山面收窄至台明内，折墙延至墙身。沿用西长东短的试排，墙脚构造、接点与色彩均推定。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49549388357)通过。启动入园，在西侧沿 X451.76 从 Z620.88 南行至 Z632.77，复核 east、west、foot、return，返回首页。
+

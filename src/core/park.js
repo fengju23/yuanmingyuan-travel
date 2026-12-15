@@ -2799,9 +2799,10 @@ function templeScreenWall(p,start,end,greyCap=false){
   }
   p.box(0x424548,x,2.874,0,w,.13,.19);
 }
-function templeWallDoor(p){
+function templeWallDoor(p,floor){
   const {box,bar}=p,red=0x953328,stone=0xc5bca9;
-  box(stone,0,.052,0,2.97,.115,1.7);
+  if(floor)floor(p);
+  else box(stone,0,.052,0,2.97,.115,1.7);
   for(const s of [-1,1]){
     box(red,s*1.294,1.416,0,.441,2.84,.86);
     box(stone,s*1.29,.241,0,.46,.491,.995);
@@ -2834,7 +2835,22 @@ function templeWallHeight(x,z){
   return null;
 }
 // 北配殿五间段南端另见分格。按图中西长东短的关系试排三格，不计入东跨院。
-const sanReturn={offset:25.72,door:636.14};
+const sanReturn={offset:25.72,door:636.14,inner:.85,outer:1.12,half:.92};
+// 折墙门向廊侧开启。铺地越过门扇端头才交还给横路，横石两端坐在门枕之间。
+function returnDoorFloor(p){
+  const h=sanReturn;
+  p.box(0x928a7b,0,.028,(h.inner-h.outer)/2,2*h.half,.094,h.inner+h.outer);
+  p.box(0xcfc6b4,0,.092,0,2*h.half,.036,.312);
+  for(const s of [-1,1]){
+    p.box(0xb6ad9d,s*(h.half+.073),.065,0,.146,.13,.978);
+    const depth=(s>0?h.inner:h.outer)-.16;
+    for(const f of [-1,1]){
+      const w=h.half-.14;
+      p.box(0xc4bba9,f*w/2,.092,s*(.16+depth/2),w-.009,.036,depth-.008);
+      p.box(0xa79f92,f*(w+.07),.092,s*(.16+depth/2),.136,.036,depth-.008);
+    }
+  }
+}
 const sideRooms={
   start:templePairs[0].z+9.58*templePairs[0].length,
   front:sanReturn.offset-.42,back:31.36,
@@ -2901,7 +2917,7 @@ function buildSanReturns(T,scene){
     buildTempleBays(p,end-r.start,r.back-r.front,3,1,{T,root,steps:roomStones});
     roomPlinth(p,end-r.start,r.back-r.front,s);
     p.pivot(zhengTemple.x+s*h.offset,0,h.door,-s*Math.PI/2);
-    templeWallDoor(p);
+    templeWallDoor(p,returnDoorFloor);
     const u=s*(end-.065-h.door),v=s*(sanCourt.z-h.door);
     templeScreenWall(p,Math.min(u,v),-1.5);
     templeScreenWall(p,1.5,Math.max(u,v));
@@ -2922,10 +2938,12 @@ function sanReturnHeight(dx,z){
       return (t.count-Math.floor(dist/t.tread))*t.rise;
     return null;
   }
-  if(Math.abs(d)>1.11)return null;
-  const door=templeWallHeight(z-h.door,-d);
-  if(door!==null)return door;
-  return Math.abs(z-h.door)>1.5&&Math.abs(d)<.34?2.72:null;
+  if(d< -h.inner||d>h.outer)return null;
+  const u=Math.abs(z-h.door);
+  if(u>=.90&&u<1.04&&d>=.04&&d<=1.09)return 2.62;
+  if(u>=h.half&&u<=1.52&&Math.abs(d)<=.498)return 2.77;
+  if(u<h.half)return .11;
+  return u>1.5&&Math.abs(d)<.34?2.72:null;
 }
 // 7/117–120 原矩阵已缩至 .9135，阶底和两侧垂带还要分别乘进深与面阔比例。
 function pairApproach(row,from,half){
@@ -2958,8 +2976,8 @@ const commonLanes=[
   [pavilionWalk.turn+1.1,sanCourt.door-1,sanAnnex.door,1.1,true],
   [pavilionWalk.half,pavilionWalk.turn+1.1,sanAnnex.back-1.1,1.1,true],
   [sanAnnex.back,sanAnnex.door-annexApron,pavilionWalk.turn,1.1,false],
-  [sanCourt.door+1,sanReturn.offset-.85,sanReturn.door,.92,true],
-  [sanReturn.offset+.85,32.8,sanReturn.door,.92,true]
+  [sanCourt.door+1,sanReturn.offset-sanReturn.inner,sanReturn.door,sanReturn.half,true],
+  [sanReturn.offset+sanReturn.outer,32.8,sanReturn.door,sanReturn.half,true]
 ];
 // 两列附房长短有别，支路各自对准中阶。窄于五间配殿前路，止于第一步。
 const courtLanes=[-1,1].map(side=>[
