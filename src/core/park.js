@@ -147,9 +147,23 @@ function plantEastRidge(trees,land){
   for(const [x,z,s] of [[535,616,.77],[538,624,.93],[536,640,.7],[539,654,.85],[537,671,.96],[535,680,.65]])
     trees.pine.push([x,-z,land(x,z)-.24,z%6,s,s]);
 }
+// 西山中段依现有土坡向西南回折，北段与图上水湾不合，暂止于斜路南。
+const westRidge={west:393,east:427,north:626,south:660};
+function raiseWestRidge(x,z,y){
+  const b=westRidge;
+  if(x<=b.west||x>=b.east||z<=b.north||z>=b.south||y<0)return y;
+  const t=(z-b.north)/(b.south-b.north);
+  const axis=419.3-17*t*t+1.1*Math.sin(t*7);
+  const span=6.1+3.2*Math.sin(Math.PI*t);
+  const shoulder=Math.max(0,1-((x-axis)/span)**2);
+  const edge=Math.min(1,(b.east-x)/3,(x-b.west)/3);
+  const crest=2.45+.45*Math.sin(.48*z)+.24*Math.cos(.67*x+.32*z);
+  return y+Math.sin(Math.PI*t)**2*shoulder**2*edge*edge*(3-2*edge)*crest;
+}
 function qichunMoonGround(grid){
   for(const [b,cut] of [[qichunMoon,qichunCut],[gateForecourt,trimForecourt],
-      [templeHill,raiseTempleHill],[templeRiver,cutTempleRiver],[eastRidge,raiseEastRidge]]){
+      [templeHill,raiseTempleHill],[templeRiver,cutTempleRiver],[eastRidge,raiseEastRidge],
+      [westRidge,raiseWestRidge]]){
     for(let z=b.north;z<=b.south;z++)for(let x=b.west;x<=b.east;x++){
       const i=(z+1100)*2800+x+1400;
       grid[i]=Math.round(100*cut(x,z,grid[i]/100));
@@ -163,6 +177,7 @@ function qichunMoonShape(T,mesh){
   refineQichunSlope(T,mesh,templeHill,raiseTempleHill);
   refineQichunSlope(T,mesh,templeRiver,cutTempleRiver);
   refineQichunSlope(T,mesh,eastRidge,raiseEastRidge);
+  refineQichunSlope(T,mesh,westRidge,raiseWestRidge);
 }
 function refineQichunSlope(T,mesh,bounds,cut){
   const sphere=mesh.boundingSphere;
@@ -2801,6 +2816,10 @@ function re(j,W,me,le,xe){let Me=(me-6)*i/24,Se=Math.sin(Me),G=o(-.17,.15,Se),oe
       qichunMoonTrees(d,c);
       plantTempleHill(d,c);
       plantEastRidge(d,c);
+      for(const group of Object.values(d))for(const tree of group){
+        const x=tree[0],z=-tree[1];
+        if(raiseWestRidge(x,z,0)>0)tree[2]=c(x,z)-.18;
+      }
       buildMoonBridge(Mr,s);
       buildMoonApron(Mr,s);
       buildMoonSouth(Mr,s);
