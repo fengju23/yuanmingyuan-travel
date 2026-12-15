@@ -1895,9 +1895,44 @@ const courtLanes=[-1,1].map(side=>[
   ...commonLanes,
   [sanCourt.door+1,sideRooms.front-.68,(sideRooms.start+sideRooms.end(side))/2,.745,true]
 ]);
+// 中路沿用97/0的底面。月台阶外收边，天王殿阶前放宽，横路交口不断石。
+const sanWalk={
+  north:sanHall.z+11.66, south:kingHall.z-7.025*kingHall.plan,
+  moon:3.59*sanHall.scaleX, king:5.73*kingHall.plan, half:3.57
+};
+function sanWalkWidth(z){
+  const w=sanWalk;
+  return z>w.south-1.9?w.king:w.half;
+}
+function paveSanWalk(p){
+  const w=sanWalk,cross=templePairs[1].z;
+  const cuts=[w.north,cross-1.15,cross+1.15,w.south-1.9,w.south];
+  const stone=[0xc9c1b1,0xc4bcad,0xcec6b6];
+  let row=0;
+  for(let i=1;i<cuts.length;i++){
+    const a=cuts[i-1],b=cuts[i],n=Math.ceil((b-a)/1.16),step=(b-a)/n;
+    const width=sanWalkWidth((a+b)/2),inner=i===2?width:w.moon;
+    for(let j=0;j<n;j++,row++){
+      const z=a+(j+.5)*step;
+      p.box(0x918979,0,.023,z,2*width,.076,step);
+      // 两行错半块，两侧边条在配殿路口止住。
+      const span=inner/3,shift=row%2*.5;
+      for(let k=-3;k<3+shift;k++){
+        const l=Math.max(-inner,(k-shift)*span),r=Math.min(inner,(k+1-shift)*span);
+        p.box(stone[(row+k+3)%3],(l+r)/2,.063,z,r-l-.012,.018,step-.012);
+      }
+      if(width>inner)for(const s of [-1,1]){
+        const edge=width-.18;
+        p.box(0xb3aa99,s*(edge+inner)/2,.063,z,edge-inner-.012,.018,step-.012);
+        p.box(0xa39b8e,s*(edge+.09),.063,z,.17,.018,step-.012);
+      }
+    }
+  }
+}
 function buildTempleLanes(T,scene){
   const root=new T.Group(),p=courtBuilder(T,root);
   root.name='正觉寺 · 两侧院路';root.position.x=zhengTemple.x;scene.add(root);
+  paveSanWalk(p);
   for(const s of [-1,1])for(const [from,to,line,half,cross] of courtLanes[s>0?1:0]){
     const n=Math.ceil((to-from)/1.05),step=(to-from)/n;
     const edges=courtLanes[s>0?1:0].filter(a=>a[4]!==cross&&(a[0]===line+half||a[1]===line-half));
@@ -1917,6 +1952,7 @@ function buildTempleLanes(T,scene){
 }
 function templeLaneHeight(dx,z){
   const x=Math.abs(dx);
+  if(z>=sanWalk.north&&z<=sanWalk.south&&x<=sanWalkWidth(z))return .072;
   if(x<3.57||x>33||z<605||z>678)return null;
   for(const [from,to,line,half,cross] of courtLanes[dx>0?1:0]){
     const t=cross?x:z;
