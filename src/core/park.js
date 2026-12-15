@@ -3816,12 +3816,13 @@ const templeWings=[
 // 盛时平面图西南横门外先急折，再顺石路向西南；图框以外不延伸。
 const westReturns=[[413.04,699.78],[410.4,703.05],[405.3,706.17],[392.2,710.6]];
 // 图中双格北缘向东达水边。岸路是游戏原路，断墙让行，不推定水上白带的构造。
-const eastReturns=[[531.91,534.32,false],[539.56,542.03,true]],eastLine=697.04;
+const eastReturns=[[531.91,534.32,false],[539.56,542.03,true]],eastLine=697.04,bankHalf=.41;
 // 门旁斜墙比短墙低，柱帽下分两层承接瓦端，石座向坡下延伸。
 const wingPier={axis:3.58,half:.44};
-function wingCorner(p,x){
-  p.box(0x746e66,x,.102,0,.84,.61,.84);
-  p.box(0xb5ab99,x,.454,0,2*wingPier.half,.104,2*wingPier.half);
+function wingCorner(p,x,half=wingPier.half){
+  const foot=2*half-.04;
+  p.box(0x746e66,x,.012,0,foot,.79,foot);
+  p.box(0xb5ab99,x,.454,0,2*half,.104,2*half);
   p.box(0x90382b,x,1.518,0,.742,2.056,.742);
   p.box(0x754236,x,2.515,0,.824,.13,.824);
   p.box(0x474e50,x,2.675,0,1.042,.25,1.042);
@@ -3856,9 +3857,11 @@ function buildTempleOuterGates(T,scene,trees,land){
   for(const {x,z,base,side,endX,endZ} of templeWings){
     p.pivot(x,base,z);
     for(const s of [-1,1]){
-      const onBend=s===side,edge=onBend?wingPier.axis-.31:3.66;
+      const onBend=s===side,bank=side<0&&s>0;
+      const edge=(onBend||bank)?wingPier.axis-.31:3.66;
       templeScreenWall(p,s<0?-edge:1.5,s<0?-1.5:edge);
       if(onBend)wingCorner(p,s*wingPier.axis);
+      else if(bank)wingCorner(p,s*wingPier.axis,bankHalf);
       else templeWallPier(p,s*wingPier.axis);
     }
     templeWallDoor(p,{T,root});
@@ -3875,10 +3878,11 @@ function buildTempleOuterGates(T,scene,trees,land){
   }
   p.pivot(0,0,eastLine);
   for(const [a,b,startPier] of eastReturns){
-    templeScreenWall(p,a,b);
-    if(startPier)templeWallPier(p,a);
-    templeWallPier(p,b);
-    p.box(0x777468,(a+b)/2,-.18,0,b-a+.14,.4,.68);
+    // 门旁第一柱已在横门处画出。两段石脚下接坡地，路口仍以原压石外缘为界。
+    templeScreenWall(p,a+.31,b-.31);
+    if(startPier)wingCorner(p,a,bankHalf);
+    wingCorner(p,b,bankHalf);
+    p.box(0x777468,(a+b)/2,-.18,0,b-a-.62,.4,.68);
   }
   p.finish();
 }
@@ -3888,8 +3892,8 @@ function templeWingHeight(x,z){
     if(nearTempleWall(x,z,...westReturns[i-1],...westReturns[i]))return 2.975;
   }
   if(z>701)return null;
-  if(x>531&&Math.abs(z-eastLine)<.42){
-    for(const [a,b] of eastReturns)if(x>=a-.41&&x<=b+.41)return 2.87;
+  if(x>531&&Math.abs(z-eastLine)<=bankHalf){
+    for(const [a,b] of eastReturns)if(x>=a-bankHalf&&x<=b+bankHalf)return 3.019;
   }
   for(const g of templeWings){
     const u=x-g.x,v=z-g.z;
