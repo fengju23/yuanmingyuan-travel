@@ -3497,6 +3497,23 @@ function paveAnnexBend(p,s,from,to,line,half){
     }
   }
 }
+// 按相接支路两缘切分主路。先定口沿，再在各段内均分石长，避免整列按石心取舍边石。
+function laneStones(from,to,edges){
+  const cuts=[from,to];
+  for(const [,,axis,half] of edges){
+    for(const t of [axis-half,axis+half])
+      if(t>from&&t<to)cuts.push(t);
+  }
+  cuts.sort((a,b)=>a-b);
+  const stones=[];
+  for(let i=1;i<cuts.length;i++){
+    const length=cuts[i]-cuts[i-1];
+    if(length<.001)continue;
+    const count=Math.ceil(length/1.05),step=length/count;
+    for(let j=0;j<count;j++)stones.push([cuts[i-1]+(j+.5)*step,step]);
+  }
+  return stones;
+}
 function buildTempleLanes(T,scene){
   const root=new T.Group(),p=courtBuilder(T,root);
   root.name='正觉寺 · 两侧院路';root.position.x=zhengTemple.x;scene.add(root);
@@ -3509,10 +3526,10 @@ function buildTempleLanes(T,scene){
       paveAnnexBend(p,s,from,to,line,half);
       continue;
     }
-    const n=Math.ceil((to-from)/1.05),step=(to-from)/n;
-    const edges=courtLanes[s>0?1:0].filter(a=>a[4]!==cross&&(a[0]===line+half||a[1]===line-half));
-    for(let j=0;j<n;j++){
-      const t=from+(j+.5)*step;
+    const edges=courtLanes[s>0?1:0].filter(([a,b,axis,w,horizontal])=>
+      horizontal!==cross&&axis+w>from&&axis-w<to&&
+      (Math.abs(a-line-half)<.001||Math.abs(b-line+half)<.001));
+    for(const [j,[t,step]] of laneStones(from,to,edges).entries()){
       p.pivot(s*(cross?t:line),0,cross?line:t,cross?Math.PI/2:0);
       p.box(0x938c80,0,.023,0,2*half,.076,step);
       for(const f of [-1,1]){

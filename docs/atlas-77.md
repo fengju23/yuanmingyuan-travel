@@ -1964,3 +1964,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49643927102)通过。启动入园，分别从 Z626.86 东行、西行，南转到 Z630.57 再向内登两侧阶，脚高均由 .072 至 1.12，查 turn、far、foot、stairs，返回首页。
 
+### 绮春园 · 正觉寺抱厦及配殿支路按两缘断开纵路边石
+
+乾隆三十八年建寺后至咸丰十年前。沿用[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)抱厦与配殿关系，对照[前版 corner、side](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49643927102)。纵路在每条支路的实际两缘断缝，按段均分石长，抱厦、北配殿、附房及折门各自留口。路宽和铺法为游园推拟。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49646160485)通过。启动入园，东侧沿 X492.01 南行转西，西侧沿 X455.51 北行转东，脚高均 .072，查 corner、side、north、room、gate，返回首页。
+
