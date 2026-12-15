@@ -1874,3 +1874,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49626122359)通过。启动入园，沿 X436.23、511.14 从院内分别南行至 Z687.94 左右，查 cap、tiles、inside、rear，两处高低墙顶交接清楚，west 远景受树冠遮挡，返回首页。
 
+### 绮春园 · 正觉寺西南两榆错开，留出屋前至西墙空地
+
+乾隆三十八年建寺后至咸丰十年前。依[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)小屋与西南斜墙分离的关系，对照[前版 west、wide](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49626122359)。保留原树大小、朝向，将两榆错植于东山外及斜墙内，避开屋前至西墙的横向空地。树位与通行线为游园推拟，不增设连接横门的铺路。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49627299138)通过。启动入园，沿 Z688.08 东行至 X432.95、沿 X425.5 北行至 Z690.14，穿过两处原树位，查 west、wide、house、path，返回首页。
+

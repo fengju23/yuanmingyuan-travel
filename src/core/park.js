@@ -4019,12 +4019,25 @@ function monkFloor(x,z){
   }
   return null;
 }
+// 97/0 东墙石脚比墙面东出 .08，压石顶高 .70。横墙按层靠接，
+// 两块错台石将压石降至 .48，不沿主墙增设一排等距壁柱。
+function eastYardReturn(p,end,meetEast=false){
+  const x=eastYard.west;
+  templeScreenWall(p,x+.4,end,false,meetEast);
+  let start=x+.46;
+  for(const [width,depth,top] of [[.31,.734,.70],[.288,.71,.593]]){
+    const mid=start+width/2;
+    p.box(0x736f67,mid,(top-.09)/2,0,width,top-.09,depth-.016);
+    p.box(0xb1aa9b,mid,top-.047,0,width,.094,depth);
+    start+=width;
+  }
+}
 function buildEastYard(T,scene,trees,land){
   const root=new T.Group(),p=courtBuilder(T,root);
   root.name='正觉寺 · 东跨院';scene.add(root);
   const {west,east,north,south,entry}=eastYard;
   p.pivot(0,0,north);
-  templeScreenWall(p,west,east,false,true);
+  eastYardReturn(p,east,true);
   p.pivot(0,0,south);
   // 南口只为游园通行，两侧墙身各退至压石边，保留原有净宽和斜墙外通路。
   const opening=eastYard.clear+monkEnd.width/2-monkEnd.inset;
@@ -4041,15 +4054,17 @@ function buildEastYard(T,scene,trees,land){
   sanWallJoint(T,root,p,mid,spineEnd,0,1,annexDoor.z);
   monkWallEnd(p,spineEnd,-1);
   for(const z of monkCourt.walls){
-    p.pivot(monkCourt.walk,0,z);
     const h=monkCourt.half;
-    templeScreenWall(p,west-monkCourt.walk,-h);
+    p.pivot(0,0,z);
+    eastYardReturn(p,monkCourt.walk-h);
+    p.pivot(monkCourt.walk,0,z);
     if(z===second)sanWallJoint(T,root,p,h,yardSpine-monkCourt.walk,1,0);
     else sanWallJoint(T,root,p,h,yardSpine-monkCourt.walk,1,0,yardSpine-monkCourt.walk,true);
     for(const s of [-1,1])monkWallEnd(p,s*h,s);
   }
+  p.pivot(0,0,annexDoor.z);
+  eastYardReturn(p,annexDoor.x-1.5);
   p.pivot(annexDoor.x,0,annexDoor.z);
-  templeScreenWall(p,west-annexDoor.x,-1.5);
   sanWallJoint(T,root,p,1.5,yardSpine-annexDoor.x,1,0);
   templeWallDoor(p,{T,root});
   for(const row of monkRows)buildMonkRoom(T,root,p,row);

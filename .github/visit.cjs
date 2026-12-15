@@ -64,31 +64,31 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(423.79,688.08);
-    await walk("d",432.18);
+    await place(514.08,595.26);
+    await walk("s",598.21);
     await page.keyboard.up("Shift");
-    await place(425.5,693.85);
-    await walk("w",690.47);
+    await place(514.09,607.54);
+    await walk("d",516.2);
     await page.keyboard.up("Shift");
-    console.log("PASS Windows Chrome: cross both old elm positions beside the southwest hut");
+    console.log("PASS Windows Chrome: walk beside the stepped stone returns at the north boundary and first partition");
     for(const [name,...coords] of [
-      ["west",429,5.6,691.5,433,3.35,689.34],
-      ["wide",430.97,12.6,695.07,431.05,1,687.53],
-      ["rear",436.65,4.79,687.45,434.9,3.14,689.3],
-      ["grove",425.29,17.71,690.39,424.51,0.8,687.61],
-      ["path",425.8,1.78,688.03,433.74,1.7,688.1],
-      ["house",432.08,3.1,688.45,419.4,2.12,684.05],
-      ["se",523.48,8.96,694.86,527.1,2,689.29],
-      ["pine",525.86,4.02,688.28,527,2.24,689.29],
       ["ne",515.97,6.58,597.84,512.61,2.87,594.32],
-      ["north",516.52,5.83,590.8,512.61,2.39,594.32]
+      ["north",516.52,5.83,590.8,512.61,2.39,594.32],
+      ["foot",515.09,1.29,595.66,513.4,0.56,594.49],
+      ["outer",514.36,1.06,592.94,513.4,0.58,594.15],
+      ["lower",514.81,1.19,606.98,513.38,0.5,608.38],
+      ["step",514.91,1.31,621.56,513.38,0.56,620.28],
+      ["gate",515.33,1.26,658.52,513.38,0.53,660.19],
+      ["eaves",514.33,3.52,593.37,513.14,2.68,594.29],
+      ["bar",514.34,2.93,621.37,513.09,2.7,620.17],
+      ["far",516.98,7.68,588.44,512.61,2.69,585.34]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: cross both old elm positions beside the southwest hut, return to title");
+    console.log("PASS: walk beside the stepped stone returns at the north boundary and first partition, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;
