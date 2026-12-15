@@ -1645,12 +1645,15 @@ function buildKingCourt(T,scene,pines){
       box(0x56595b,0,2.88,0,w,.16,.17);
     }
     pivot(s*k.gate,0,0);
-    const r=k.clear,top=3.67,spring=2.03;
+    const r=k.clear,outer=r+.208,top=3.67,spring=2.03;
     box(stone,0,.055,0,2*r+.14,.104,3.06);
     for(const f of [-1,1]){
-      box(red,f*(k.half+r)/2,top/2,0,k.half-r,top,1.09);
-      box(base,f*(k.half+r)/2,.185,0,k.half-r,.37,1.22);
-      box(stone,f*(r+.104),spring/2,0,.208,spring,1.23);
+      box(red,f*(k.half+outer)/2,top/2,0,k.half-outer,top,1.09);
+      box(base,f*(k.half+outer)/2,.185,0,k.half-outer,.37,1.22);
+      const jamb=f*(r+.104);
+      box(base,jamb,spring/2,0,.19,spring,1.19);
+      for(let j=0;j<4;j++)box(j%2?stone:0xd7cfbe,jamb,(j+.5)*spring/4,0,.208,spring/4-.009,1.23);
+      box(stone,f*(r+.122),.216,0,.292,.432,1.34);
       box(0x85332a,f*(r+.085),1.12,1.14,.148,2.07,1.22);
       box(0x7b3026,f*(k.half-.23),1.91,0,.28,3.3,1.25);
       box(tile,0,3.89,f*.845,7.18,.19,1.87,f*.407);
@@ -1658,13 +1661,33 @@ function buildKingCourt(T,scene,pines){
     }
     box(0x713127,0,3.602,0,6.98,.205,3.14);
     box(tile,0,4.312,0,7.29,.212,.215);
-    // 分片填满券顶至檐枋，内弧和两面石券同心。
-    for(let i=0;i<33;i++){
-      const a=(i+.5)*Math.PI/33,y=spring+Math.sqrt((r+.11)**2-(r*Math.cos(a))**2);
-      const w=2*r*Math.sin(Math.PI/66)*Math.sin(a);
-      box(red,r*Math.cos(a)*Math.cos(Math.PI/66),(y+top)/2,0,w+.002,top-y,1.09);
-      box(i%2?stone:0xd7cfbe,(r+.104)*Math.cos(a),spring+(r+.104)*Math.sin(a),0,.208,2*(r+.21)*Math.tan(Math.PI/66),1.226,0,0,a);
+    // 券脚与直腿共用两条边，按径向分缝，避免矩形券块在洞内交叠。
+    const pos=[],colors=[];
+    function quad(a,b,c,d,tint){
+      pos.push(...a,...b,...c,...a,...c,...d);
+      const color=new T.Color(tint);
+      for(let j=0;j<6;j++)colors.push(color.r,color.g,color.b);
     }
+    const arc=(a,radius,z)=>[radius*Math.cos(a),spring+radius*Math.sin(a),z];
+    function wedge(a,b,tint){
+      for(const f of [-1,1]){
+        const z=f*.615,u=arc(a,outer,f*.545),v=arc(b,outer,f*.545);
+        quad(u,v,[v[0],top,v[2]],[u[0],top,u[2]],red);
+        quad(arc(a,r,z),arc(b,r,z),arc(b,outer,z),arc(a,outer,z),tint);
+      }
+      for(const radius of [r,outer])
+        quad(arc(a,radius,-.615),arc(b,radius,-.615),arc(b,radius,.615),arc(a,radius,.615),tint);
+    }
+    for(let i=0;i<17;i++){
+      const a=i*Math.PI/17,b=(i+1)*Math.PI/17;
+      if(i)wedge(a,a+.009,0x938b7c);
+      wedge(i?a+.009:a,b,i%2?stone:0xd7cfbe);
+    }
+    const arch=new T.BufferGeometry();
+    arch.setAttribute('position',new T.Float32BufferAttribute(pos,3));
+    arch.setAttribute('color',new T.Float32BufferAttribute(colors,3));arch.computeVertexNormals();
+    const ring=new T.Mesh(arch,new T.MeshStandardMaterial({side:T.DoubleSide,vertexColors:true,roughness:.93}));
+    ring.position.x=s*k.gate;ring.castShadow=ring.receiveShadow=true;root.add(ring);
     for(let j=0;j<7;j++)box(0x713127,0,3.736+.08*j,0,6.81,.083,2.63-j*.38);
   }
   finish();
