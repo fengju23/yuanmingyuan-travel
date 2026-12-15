@@ -1904,3 +1904,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49631916833)通过。启动入园，由 X474.45 北行至 Z583.35、X473.07 南返至 Z587.78，查 gate、foot、pivot、leaf、open，door 近景被角色遮挡，返回首页。
 
+### 绮春园 · 正觉寺北门两山贴瓦底收合
+
+乾隆三十八年建寺后至咸丰十年前。沿用[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)北垣中门位置，参[许艳峰文第101页](https://wwj.beijing.gov.cn/bjww/resource/cms/article/bjww_362762/436174432/2023080311135385699.pdf#page=107)后门通园记述，对照[前版 ridge、slope](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49631916833)。按原北门两坡瓦板厚度和倾角求交线，以连续山面替换五层方木，出枋处封底。门顶轮廓和木色推拟，未按复建尺寸定制。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49633980756)通过。启动入园，由 X473.13 西侧北出至 Z583.12，换 X474.40 东侧南返至 Z588.13，查 east、west、section、under，返回首页。
+
