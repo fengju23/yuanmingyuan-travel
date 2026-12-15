@@ -1887,7 +1887,7 @@ function buildWestHut(T,scene,trees,land){
 const templeWings=[
   {x:416.62,z:699.78,base:.105,side:1,endX:434.91,endZ:689.295},
 ];
-function buildTempleWings(T,scene,trees,land){
+function buildTempleOuterGates(T,scene,trees,land){
   // 留出门扇、墙帽和石路；沿用原树的种类、大小和朝向。
   for(const [group,x,z,toX,toZ] of [
     [trees.pine,413.6,699.36,407.4,698.5],[trees.pine,419.24,703.12,426.8,704.2],
@@ -2947,7 +2947,7 @@ function re(j,W,me,le,xe){let Me=(me-6)*i/24,Se=Math.sin(Me),G=o(-.17,.15,Se),oe
       dressTempleWalls(Mr,s,v[97]);
       buildEastYard(Mr,s,d,c);
       buildWestHut(Mr,s,d,c);
-      buildTempleWings(Mr,s,d,c);
+      buildTempleOuterGates(Mr,s,d,c);
       buildTempleStreet(Mr,s,c);
       buildStreetBridge(Mr,s,streetBridge);
       buildStreetBridge(Mr,s,bendBridge);

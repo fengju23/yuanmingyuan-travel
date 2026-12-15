@@ -66,20 +66,21 @@ const assert = require("node:assert/strict");
     await place(416.62,712);
     await walk("w",690);
     await page.keyboard.up("Shift");
-    console.log("PASS Windows Chrome: temple outer southwest gate");
+    console.log("PASS Windows Chrome: temple outer southwest gate and entrance");
     for(const [name,...coords] of [
       ["south",438,69,709,440,0,692],
       ["wall",424,23,707,425,0,696],
       ["door",416.6,2.4,705,416.6,1.6,698],
       ["inside",417,3,691,417,2,700],
-      ["track",408,32,712,408,0,707]
+      ["track",408,32,712,408,0,707],
+      ["entry",474,36,707,474,1,671]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: temple outer southwest gate, return to title");
+    console.log("PASS: temple outer southwest gate and entrance, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;
