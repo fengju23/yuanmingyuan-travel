@@ -2633,8 +2633,8 @@ function readSouthTiles(a,index,row){
     const k=index.getX(i);
     return [a.getX(k)*row.length*t.scale,a.getZ(k)*row.depth*t.scale,t.base+a.getY(k)*row.height*t.scale];
   }
-  // 7 号原型首档 2598..3201 为两坡及撒头，反面和装饰脊不重复计入。
-  for(let i=2598*3;i<3202*3;i+=3){
+  // 7 号原型首档的两段瓦面各含一侧撒头，中间的山花和装饰脊不计。
+  for(const start of [2598,3532])for(let i=start*3;i<(start+604)*3;i+=3){
     const [x,z,y]=vertex(i),[b,d,e]=vertex(i+1),[c,f,g]=vertex(i+2);
     const u=b-x,v=d-z,w=c-x,h=f-z,det=u*h-w*v;
     if(Math.abs(det)<1e-8)continue;
