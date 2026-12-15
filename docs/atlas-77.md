@@ -1424,3 +1424,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49489836509)通过。启动入园，[首测 inner](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49489466907)见框缝透景，补压条后沿X478.99从Z619.65北行至611.58，再回到617.91。核 side、angle、inner、east、back，返回首页。
 
+### 绮春园 · 正觉寺文殊亭两檐间格窗、横枋与灰脊
+
+乾隆三十八年建寺后至咸丰十年前。核[盛时图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=7)重檐外轮廓，对照[整修后](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=10)、[今貌](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=11)与[原 tier](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49489836509)，两檐间去掉整排高裙板，沿下檐内缘压短灰脊，设置暗格窗与青绿横枋。未增楼板。每面三格、脊上浮块、设色和菱纹借今貌试拟，清代原样待查。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49490497415)通过。启动入园，沿Z622.46由X477.88向西走至470.90，核 tier、belt、top、eave，返回首页。
+

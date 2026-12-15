@@ -1486,6 +1486,28 @@ function wenshuSides(T,root,r){
   }
   p.finish();
 }
+// 两檐间无可登楼面。下檐内缘压短灰脊，上接暗格窗与青绿横枋。
+function wenshuDrum(p,r,half,ceiling){
+  const {box,bar}=p,span=2*half,wood=0x832e21,blue=0x234053,jade=0x225d53;
+  box(wood,0,4.78,r,span+.055,1.24,.18);
+  bar(wood,.115,[half,4.2,r],[half,ceiling,r]);
+  box(0x62696b,0,5.19,r+.16,span-.09,.265,.20);
+  box(0x454f54,0,5.323,r+.16,span-.065,.067,.231);
+  for(let k=-3;k<=3;k++)box(0x818788,k*.256,5.195,r+.262,.184,.092,.026);
+  for(const s of [-1,1]){
+    const x=s*(half-.143);
+    box(0x4e575d,x,5.288,r+.158,.124,.371,.238);
+    box(0x646b70,x,5.47,r+.158,.155,.05,.26);
+  }
+  const sill=5.404,head=ceiling-.632,bay=(span-.18)/3;
+  for(const k of [-1,0,1])wenshuLight(p,k*bay,(head+sill)/2,r,bay-.042,head-sill,.139);
+  for(const y of [sill-.026,head+.021])box(wood,0,y,r,span,.069,.192);
+  box(blue,0,head+.195,r,span+.06,.29,.248);
+  for(const s of [-1,1])box(0xa68c59,0,head+.195+s*.107,r+.125,span,.018,.013);
+  for(let i=-2;i<=2;i++)for(const s of [-1,1])for(const t of [-1,1])
+    bar(0x599682,.016,[i*.385+s*.163,head+.195,r+.134],[i*.385,head+.195+t*.084,r+.134]);
+  box(jade,0,ceiling-.108,r,span+.17,.398,.49);
+}
 function buildWenshu(T,scene){
   const h=wenshu,tan=Math.tan(Math.PI/8),cos=Math.cos(Math.PI/8);
   const root=new T.Group();root.name='正觉寺 · 文殊亭';
@@ -1511,11 +1533,7 @@ function buildWenshu(T,scene){
     box(0xb88543,0,3.84,r,half*2+.12,.06,.37);
     box(jade,half,4.17,r,.41,.32,.91);
     if(i===0)wenshuFront(p,r);
-    const upper=2.65;
-    box(red,0,4.84,upper,upper*2*tan+.09,1.36,.2);
-    templeLattice(p,0,upper,upper*2*tan-.14,5.06,ceiling-.27,false);
-    bar(red,.125,[upper*tan,4.39,upper],[upper*tan,ceiling,upper]);
-    box(jade,0,ceiling-.108,upper,upper*2*tan+.17,.34,.49);
+    wenshuDrum(p,2.65,2.65*tan,ceiling);
   }
   pivot();
   // 各坡用同一条角脊收口。下檐为空心八角环，保证室内通高。
