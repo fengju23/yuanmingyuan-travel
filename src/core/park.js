@@ -1243,6 +1243,18 @@ function atSanFoot(x,z){
   return Math.abs(Math.abs(z-h.z)-5.74)<=sanFoot&&
     h.posts.some(post=>Math.abs(x-post*h.scaleX)<=sanFoot);
 }
+function sanBay(p,x,z,span,door){
+  const h=sanHall,clear=span-2*sanFoot/h.scaleX;
+  // 下槛止于柱脚之间，外两间的石脚、木槛分层，次间保留低槛。
+  const rise=door?.13:.36;
+  if(!door){
+    p.box(0xb8ae9e,x,h.top+.093,z,clear,.186,.30);
+    p.box(0xd2c7b5,x,h.top+.217,z,clear,.062,.33);
+  }
+  const low=door?0:.248;
+  p.box(0x742d22,x,h.top+(rise+low)/2,z,clear,rise-low,.254);
+  templeLattice(p,x,z,span-.22,h.top+rise,5.73,door);
+}
 function buildSanHall(T,scene,units){
   const h=sanHall,root=new T.Group();
   root.name='正觉寺 · 三圣殿';root.position.set(zhengTemple.x,0,h.z);scene.add(root);
@@ -1322,7 +1334,7 @@ function buildSanHall(T,scene,units){
       }
       for(let j=0;j<3;j++){
         const a=h.posts[j],b=h.posts[j+1];
-        templeLattice(p,dir*(a+b)/2,z,(b-a)-.22,h.top,5.73,j===0);
+        sanBay(p,dir*(a+b)/2,z,b-a,j===0);
       }
       box(red,1.79*dir,3.42,z-s*.96,.16,4.60,1.94);
     }
@@ -1335,7 +1347,7 @@ function sanHeight(worldOffset,z){
   const h=sanHall,d=z-h.z,offset=worldOffset/h.scaleX;
   if(offset<h.half&&Math.abs(d)<h.depth){
     if(Math.abs(offset-13.25)<.36&&Math.abs(d)<5.94)return 6.5;
-    if(offset>1.55&&offset<13.51&&Math.abs(Math.abs(d)-5.74)<.35)return 6.5;
+    if(offset>h.posts[0]&&offset<h.posts[3]&&Math.abs(Math.abs(d)-5.74)<(offset<h.posts[1]?.127:.165))return 6.5;
     if(Math.abs(offset-1.79)<.21&&Math.abs(d)>3.72&&Math.abs(d)<5.74)return 5.73;
     return h.top;
   }
@@ -1515,7 +1527,9 @@ function buildSanAnnex(T,scene){
 }
 function annexHeight(x,z){
   const a=sanAnnex,side=Math.abs(z-a.door);
+  // 正殿后檐下槛在抱厦地面内侧，由正殿统一处理其两面。
   if(z<a.back||z>sanHall.z-5.74)return null;
+  if(z>=sanHall.z-5.74-.17&&x<sanAnnex.half&&Math.abs(x-a.post)>=.23)return null;
   if(x<a.half){
     if(Math.abs(z-a.wall)<.24||Math.abs(x-a.post)<.23&&side>.89)return 5.46;
     return sanHall.top;
