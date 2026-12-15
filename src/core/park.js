@@ -148,7 +148,7 @@ function plantEastRidge(trees,land){
     trees.pine.push([x,-z,land(x,z)-.24,z%6,s,s]);
 }
 // 西山北肩贴近西墙，在两道斜路内侧向中段过渡，不占旧水口。
-const westRidge={west:393,east:431,north:615,south:660};
+const westRidge={west:393,east:431,north:615,south:665};
 function westShoulder(x,z){
   if(z<=615||z>=640)return 0;
   const t=(z-615)/25;
@@ -157,12 +157,22 @@ function westShoulder(x,z){
   const toe=Math.max(0,Math.min(1,(x+z-1047)/4,(431-x)/3));
   return 2.74*Math.sin(Math.PI*t)**2*across**2*toe*toe*(3-2*toe);
 }
+// 西山南端向西回收。横路北侧留出坡脚，东侧与墙外小径保持间隔。
+function westReturn(x,z){
+  const lobe=(cx,cz,w,d,tilt)=>{
+    const u=x-cx,v=z-cz+tilt*u;
+    return Math.max(0,1-(u/w)**2-(v/d)**2)**2;
+  };
+  const inner=lobe(418.5,654.7,8.5,9.3,.15);
+  const outer=lobe(406.8,658,12.6,6.6,.05);
+  return (2.69*inner+2.08*outer)*(1+.09*Math.sin(.82*x+.39*z));
+}
 function raiseWestRidge(x,z,y){
   const b=westRidge;
   if(x<=b.west||x>=b.east||z<=b.north||z>=b.south||y<0)return y;
-  y+=westShoulder(x,z);
-  if(z<=626||x>=427)return y;
-  const t=(z-626)/(b.south-626);
+  y+=westShoulder(x,z)+westReturn(x,z);
+  if(z<=626||z>=660||x>=427)return y;
+  const t=(z-626)/34;
   const axis=419.3-17*t*t+1.1*Math.sin(t*7);
   const span=6.1+3.2*Math.sin(Math.PI*t);
   const shoulder=Math.max(0,1-((x-axis)/span)**2);

@@ -63,23 +63,24 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(431.4,633);
-    await walk("w",611);
+    await place(430.6,651);
+    await walk("s",667);
+    await walk("a",414);
     await page.keyboard.up("Shift");
-    console.log("PASS Windows Chrome: pine shoulder and grass clearance");
+    console.log("PASS Windows Chrome: west spur to cross track");
     for(const [name,...coords] of [
       ["west",415,123,639,415,0,633],
-      ["spur",420,42,626,420,0,622],
-      ["lane",431,2.1,611,431,1,632],
-      ["wall",432,2.4,637,429,1.4,619],
-      ["foot",415,36,658,415,1,654]
+      ["foot",415,36,658,415,1,654],
+      ["low",425,3,668,408,2,662],
+      ["cross",430,4,646,424,1,666],
+      ["house",421,37,694,421,0,685]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: pine shoulder and grass clearance, return to title");
+    console.log("PASS: west spur to cross track, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;
