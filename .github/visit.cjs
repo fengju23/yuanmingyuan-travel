@@ -63,24 +63,24 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(548,662);
-    await walk("s",676);
+    await place(515.92,624);
+    await walk("w",604);
     await page.keyboard.up("Shift");
-    console.log("PASS Windows Chrome: east bank stone ridge");
+    console.log("PASS Windows Chrome: temple annex north court passages");
     for(const [name,...coords] of [
       ["map",520,106,644,520,0,638],
-      ["ridge",564,22,681,537,1,648],
-      ["spur",547,3,676,539,2.4,670],
-      ["south",558,13,688,536,1,663],
-      ["over",546,21,643,539,0,638],
-      ["first",549,3,618,539,2,613]
+      ["north",520,31,618,520,0,614],
+      ["door",515.92,2.1,625,515.92,1,615],
+      ["back",515.92,2,604,515.92,1,616],
+      ["wall",506,15,618,520,0,615],
+      ["strip",529,19,602,524,0,615]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: east bank stone ridge, return to title");
+    console.log("PASS: temple annex north court passages, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;

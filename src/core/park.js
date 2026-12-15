@@ -1767,6 +1767,8 @@ function buildStreetBridge(T,scene,b){
 const eastYard={west:512.61,east:527.08,north:594.32,south:689.295,entry:517.08};
 // 图中南段横墙的小矩形，按门道试排。保留东侧夹道。
 const yardSpine=524.64,annexDoor={x:517.08,z:660.18};
+// 北配殿对面两道横隔，靠主院一侧留出游园通道，图中未明示门式。
+const monkCourt={walls:[608.42,620.18],walk:515.92,half:1.07};
 function buildEastYard(T,scene,trees,land){
   const root=new T.Group(),p=courtBuilder(T,root);
   root.name='正觉寺 · 东跨院';scene.add(root);
@@ -1779,7 +1781,17 @@ function buildEastYard(T,scene,trees,land){
   p.pivot(east,0,0,-Math.PI/2);
   templeScreenWall(p,north,south);
   p.pivot(yardSpine,0,0,-Math.PI/2);
-  templeScreenWall(p,608.42,675.84);
+  templeScreenWall(p,monkCourt.walls[0],675.84);
+  for(const z of monkCourt.walls){
+    p.pivot(monkCourt.walk,0,z);
+    const h=monkCourt.half;
+    templeScreenWall(p,west-monkCourt.walk,-h);
+    templeScreenWall(p,h,yardSpine-monkCourt.walk);
+    for(const s of [-1,1]){
+      p.box(0x8b3425,s*(h+.17),1.37,0,.34,2.68,.69);
+      p.box(0x746b61,s*(h+.17),.3,0,.41,.6,.78);
+    }
+  }
   p.pivot(annexDoor.x,0,annexDoor.z);
   templeScreenWall(p,west-annexDoor.x,-1.5);
   templeScreenWall(p,1.5,yardSpine-annexDoor.x);
@@ -1799,7 +1811,10 @@ function eastYardHeight(x,z){
   const {west,east,north,south,entry}=eastYard;
   if(x<west||x>east+.36||z<north-.36||z>south+.36)return null;
   if(x>=east-.36||z<north+.36||z>south-.36&&Math.abs(x-entry)>1.4)return 2.87;
-  if(Math.abs(x-yardSpine)<.36&&z>=608.42&&z<=675.84)return 2.87;
+  if(Math.abs(x-yardSpine)<.36&&z>=monkCourt.walls[0]&&z<=675.84)return 2.87;
+  if(x<=yardSpine&&Math.abs(x-monkCourt.walk)>=monkCourt.half){
+    for(const at of monkCourt.walls)if(Math.abs(z-at)<.37)return 2.87;
+  }
   if(x<=yardSpine){
     const dx=x-annexDoor.x,dz=z-annexDoor.z;
     if(Math.abs(dz)<.36&&Math.abs(dx)>=1.5)return 2.87;
