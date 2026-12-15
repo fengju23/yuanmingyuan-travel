@@ -1934,3 +1934,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49638331825)通过。启动入园，在 X474.51 北出、X473.01 南回，查 ends、under、beam、top，返回首页。
 
+### 绮春园 · 正觉寺北院横路丁字口与东西转弯分石
+
+乾隆三十八年建寺后至咸丰十年前。依[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)中门、后楼和两翼关系，对照[前版 walk、fork、west、east](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49638331825)。横路边石在北门纵路和两条夹道口断开，转弯贴外侧折回，路芯两排错缝。沿用现有通行宽度，铺法和位置推拟。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49639391571)通过。启动入园，北门内南行东转，西端西行南转，东端北行西转，三次转向前后脚高 .072，查 tee、walk、west、east，返回首页。
+

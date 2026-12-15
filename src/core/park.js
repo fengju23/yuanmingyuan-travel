@@ -2397,21 +2397,42 @@ function buildRearPath(T,scene){
   const h=rearPath,root=new T.Group();
   root.name='正觉寺 · 北院甬道';root.position.x=zhengTemple.x;scene.add(root);
   const {box,finish}=courtBuilder(T,root);
+  const rim=.16,core=h.half-rim,lip=core+rim/2;
   function strip(x,z,length,across){
     const n=Math.ceil(length/1.17),step=length/n;
     for(let j=0;j<n;j++){
       const v=(j+.5)*step;
       for(const s of [-1,0,1]){
-        const w=s===0?1.82:.16,u=s*.99;
+        const w=s===0?2*core:rim,u=s*lip;
         const tone=s!==0?0xaaa294:j%3===0?0xc6bfaf:0xcfc7b6;
         if(across)box(tone,x+v,.025,z+u,step-.009,.094,w);
         else box(tone,x+u,.025,z+v,w,.094,step-.009);
       }
     }
   }
+  // 丁字口留北口。东西两弯留南口和向心一侧，外边石折回，不横切纵路。
+  function joint(s){
+    const x=s*h.side,dir=s?-1:1;
+    function stone(u,v,w,d,tone=0xaaa294){
+      box(tone,x+u,.025,h.cross+v,w-.008,.094,d-.008);
+    }
+    stone(0,dir*lip,2*h.half,rim);
+    if(s)stone(s*lip,rim/2,rim,2*core+rim);
+    // 两排错缝，向纵路的一排延至口沿。
+    for(const j of [-1,1]){
+      const cut=j*.17,extra=j===-dir?rim:0;
+      for(const f of [-1,1]){
+        const width=f===s?core:h.half;
+        stone((f*width+cut)/2,j*(core+extra)/2,width-f*cut,core+extra,
+          j===f?0xc6bfaf:0xcfc7b6);
+      }
+    }
+  }
   strip(0,h.start,h.cross-h.half-h.start,false);
-  strip(-h.side-h.half,h.cross,2*(h.side+h.half),true);
+  joint(0);
   for(const s of [-1,1]){
+    strip(s<0?-h.side+h.half:h.half,h.cross,h.side-2*h.half,true);
+    joint(s);
     strip(h.side*s,h.cross+h.half,h.end-h.cross-h.half,false);
     for(const [a,b,north,south] of passageEdges){
       const wide=b-a>1,cuts=wide?[a,2*cornerHouse.post-a,b]:[a,b];
