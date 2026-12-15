@@ -1892,3 +1892,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49629615439)通过。启动入园，沿 X515.92 穿第二道横隔北行至 Z618.27，再沿 X517.08 穿横门南行至 Z662.38，查 bar、eaves、front、end，返回首页。
 
+### 绮春园 · 正觉寺北垣两端合柱与平脊转角
+
+乾隆三十八年建寺后至咸丰十年前。沿用[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)主院北界，对照[前版 base、top、nw](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49629615439)。两北角原有壁柱十字交叠，石脚、柱帽与压顶都缺外角。按原平顶分层补齐，行走边界取压石外缘，北门和东附院北墙不移。合柱与收脊方式推拟。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49630677670)通过。启动入园，沿 Z586.54 从东北角向西至 X507.68、西北角向东至 X439.83，起止脚高均为零，查 base、west、inside、top，返回首页。
+
