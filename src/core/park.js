@@ -122,9 +122,30 @@ function clearTempleRiver(trees,ground){
     return tree[2]>=-.1;
   });
 }
+// 东跨院与水岸之间的长山，保留东岸旧路，北头让出水口。
+const eastRidge={west:529,east:546,north:597,south:691};
+function raiseEastRidge(x,z,y){
+  const b=eastRidge;
+  if(x<=b.west||x>=b.east||z<=b.north||z>=b.south||y<0)return y;
+  const axis=536.9+1.35*Math.sin((z-615)*.157)+.64*Math.sin((z-632)*.36);
+  const width=6.41+.52*Math.sin((z-621)*.28);
+  const shoulder=Math.max(0,1-((x-axis)/width)**2);
+  const t=Math.min(1,(z-b.north)/9,(b.south-z)/11);
+  const crest=3.2+.51*Math.cos((z-607)*.23)+.33*Math.sin(z*.53)+.2*Math.cos(x*.87+z*.7);
+  return y+shoulder**2*t*t*(3-2*t)*crest;
+}
+function plantEastRidge(trees,land){
+  const b=eastRidge;
+  for(const group of Object.values(trees))for(const tree of group){
+    const x=tree[0],z=-tree[1];
+    if(x>b.west&&x<b.east&&z>b.north&&z<b.south)tree[2]=land(x,z)-.18;
+  }
+  for(const [x,z,s] of [[535,616,.77],[538,624,.93],[536,640,.7],[539,654,.85],[537,671,.96],[535,680,.65]])
+    trees.pine.push([x,-z,land(x,z)-.24,z%6,s,s]);
+}
 function qichunMoonGround(grid){
   for(const [b,cut] of [[qichunMoon,qichunCut],[gateForecourt,trimForecourt],
-      [templeHill,raiseTempleHill],[templeRiver,cutTempleRiver]]){
+      [templeHill,raiseTempleHill],[templeRiver,cutTempleRiver],[eastRidge,raiseEastRidge]]){
     for(let z=b.north;z<=b.south;z++)for(let x=b.west;x<=b.east;x++){
       const i=(z+1100)*2800+x+1400;
       grid[i]=Math.round(100*cut(x,z,grid[i]/100));
@@ -137,6 +158,7 @@ function qichunMoonShape(T,mesh){
   refineQichunSlope(T,mesh,gateForecourt,trimForecourt);
   refineQichunSlope(T,mesh,templeHill,raiseTempleHill);
   refineQichunSlope(T,mesh,templeRiver,cutTempleRiver);
+  refineQichunSlope(T,mesh,eastRidge,raiseEastRidge);
 }
 function refineQichunSlope(T,mesh,bounds,cut){
   const sphere=mesh.boundingSphere;
@@ -2577,9 +2599,15 @@ function re(j,W,me,le,xe){let Me=(me-6)*i/24,Se=Math.sin(Me),G=o(-.17,.15,Se),oe
     }
     function originalParkFloor(C,O){let H=Math.round(C*5)+7e3,$=Math.round(O*5)+5500,pe=a[Math.floor($/100)*140+Math.floor(H/100)];if(pe>=0){let re=l[pe+H%100+$%100*100];if(re)return re*.05-1.8}return-5}function u(C,O){return Math.max(c(C,O),h(C,O))}let d={};for(let C of Object.keys(t.forest)){let[O,H]=t.forest[C],$=new Float32Array(r,H,O*6);d[C]=Array.from({length:O},(pe,re)=>$.subarray(re*6,re*6+6))}let f=new bo().load(document.getElementById("grass").src);f.colorSpace=Yt,f.anisotropy=4;let m=new qi({map:f,side:$t});m.onBeforeCompile=C=>{C.uniforms.woodlandShade=woodlandShade;C.uniforms.terrainFibres=terrainFibres;C.uniforms.moisture=rainLevel;C.uniforms.gardenSeason=garden.season;C.fragmentShader="uniform sampler2D terrainFibres,woodlandShade;uniform float moisture,gardenSeason;\n"+C.fragmentShader;C.fragmentShader=C.fragmentShader.replace("#include <map_fragment>",`
   #include <map_fragment>
+  vec2 groundP=(vec2(vMapUv.x,1.-vMapUv.y)*vec2(1000.,759.)-vec2(495.,368.))*2.82;
+  // 东墙原有横向土路止于院内，取同坡北侧草地替换穿墙段。
+  vec2 annex=abs(groundP-vec2(531.2,653.7));
+  if(annex.x<17.8&&annex.y<8.){
+    float taper=(1.-smoothstep(13.8,17.8,annex.x))*(1.-smoothstep(5.,8.,annex.y));
+    diffuseColor.rgb=mix(diffuseColor.rgb,texture2D(map,vMapUv+vec2(0.,16./2140.38)).rgb,taper);
+  }
   if(gardenSeason>2.5) diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.78,.85,.90),.79);
   else if(gardenSeason>1.5) diffuseColor.rgb*=vec3(1.31,.91,.59);
-  vec2 groundP=(vec2(vMapUv.x,1.-vMapUv.y)*vec2(1000.,759.)-vec2(495.,368.))*2.82;
       float canopy=texture2D(woodlandShade,(groundP+vec2(1400.,1100.))/vec2(2800.,2200.)).r;
       diffuseColor.rgb*=1.-canopy*.41;
       float nearGround=1.-smoothstep(18.,80.,length(vViewPosition));
@@ -2669,6 +2697,7 @@ function re(j,W,me,le,xe){let Me=(me-6)*i/24,Se=Math.sin(Me),G=o(-.17,.15,Se),oe
       clearGardenBanks(d);
       qichunMoonTrees(d,c);
       plantTempleHill(d,c);
+      plantEastRidge(d,c);
       buildMoonBridge(Mr,s);
       buildMoonApron(Mr,s);
       buildMoonSouth(Mr,s);
