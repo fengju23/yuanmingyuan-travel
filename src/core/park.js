@@ -2048,6 +2048,9 @@ function pairApproach(row,from,half){
     [to-.96,to,row.z,edge,true]
   ];
 }
+// 抱厦后墙没有中门。亭前中路在白石栏外分向东西，绕至抱厦侧阶脚。
+const pavilionWalk={start:wenshu.z+wenshu.base+4*.335,end:sanAnnex.back,
+  half:3.57,stepHalf:2.37/2,turn:sanAnnex.half+2.38+1.1};
 // 铺装与走法为游园推定。每段为起止、轴线、半宽、横向。
 const commonLanes=[
   // 掖门与三圣殿侧门不在同一直线上，各自止于南配殿中阶横路。
@@ -2058,6 +2061,8 @@ const commonLanes=[
   [rearPath.end,sanCourt.z-.85,sanCourt.door,1,false],
   ...pairApproach(templePairs[0],sanCourt.door+1,1.1),
   [sanAnnex.half+2.38,sanCourt.door-1,sanAnnex.door,1.1,true],
+  [pavilionWalk.half,pavilionWalk.turn+1.1,sanAnnex.back-1.1,1.1,true],
+  [sanAnnex.back,sanAnnex.door-1.1,pavilionWalk.turn,1.1,false],
   [sanCourt.door+1,sanReturn.offset-.85,sanReturn.door,.92,true],
   [sanReturn.offset+.85,32.8,sanReturn.door,.92,true]
 ];
@@ -2100,10 +2105,27 @@ function paveSanWalk(p){
     }
   }
 }
+function pavePavilionWalk(p){
+  const {start,end,half,stepHalf}=pavilionWalk;
+  const rows=Math.ceil((end-start-2.2)/.92),run=(end-start-2.2)/rows;
+  for(let i=0;i<rows+2;i++){
+    const cross=i>=rows,d=cross?1.1:run;
+    const z=cross?end-2.2+(i-rows+.5)*d:start+(i+.5)*d;
+    p.box(0x918979,0,.023,z,2*half,.076,d);
+    // 中间两列止于踏跺两缘，外侧散水转为抱厦后横路。
+    for(const s of [-1,1]){
+      p.box(i%2?0xcac3b4:0xc5beaf,s*stepHalf/2,.063,z,stepHalf-.012,.018,d-.012);
+      const w=(half-stepHalf-(cross?0:.135))/2;
+      for(let j=0;j<2;j++)p.box((j+i)%2?0xb7af9f:0xbcb4a6,s*(stepHalf+w*(j+.5)),.063,z,w-.012,.018,d-.012);
+      if(!cross)p.box(0xa79f92,s*(half-.0675),.063,z,.126,.018,d-.012);
+    }
+  }
+}
 function buildTempleLanes(T,scene){
   const root=new T.Group(),p=courtBuilder(T,root);
   root.name='正觉寺 · 两侧院路';root.position.x=zhengTemple.x;scene.add(root);
   paveSanWalk(p);
+  pavePavilionWalk(p);
   for(const s of [-1,1])for(const [from,to,line,half,cross] of courtLanes[s>0?1:0]){
     const n=Math.ceil((to-from)/1.05),step=(to-from)/n;
     const edges=courtLanes[s>0?1:0].filter(a=>a[4]!==cross&&(a[0]===line+half||a[1]===line-half));
@@ -2124,6 +2146,7 @@ function buildTempleLanes(T,scene){
 function templeLaneHeight(dx,z){
   const x=Math.abs(dx);
   if(z>=sanWalk.north&&z<=sanWalk.south&&x<=sanWalkWidth(z))return .072;
+  if(z>=pavilionWalk.start&&z<pavilionWalk.end&&x<=pavilionWalk.half)return .072;
   if(x<3.57||x>33||z<605||z>678)return null;
   for(const [from,to,line,half,cross] of courtLanes[dx>0?1:0]){
     const t=cross?x:z;

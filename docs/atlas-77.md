@@ -1382,3 +1382,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49482152559)通过。启动入园，在Z617.41从X475.75向西经过桌前至X473.67，转南出亭下阶至Z622.21、高0.04，核 entry、detail、feet、side，返回首页。
 
+### 绮春园 · 正觉寺文殊亭前甬道绕接抱厦东西阶脚
+
+乾隆三十八年建寺后至咸丰十年前。按[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)文殊亭、三圣殿后抱厦的相对位置，对照[旧版 way、annex](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49482152559)。沿97/0原中路铺分块石，中央两列对准亭南阶，两侧收边至抱厦北栏外，横路折接两边既有阶脚。图未定铺法和路线，绕行、路宽、材质为游园推定，不穿后墙开门。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49482817889)通过。启动入园，从Z619.08下亭阶到Z627.15，东转至X482.92，向南绕至Z630.42，从东阶向西登台至X478.22、高1.12。核 way、annex、map、step、pavilion，west 受松枝遮挡，西线未实走，返回首页。
+
