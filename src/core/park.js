@@ -1633,7 +1633,51 @@ function buildTempleStreet(T,scene,ground){
   const path=new T.Mesh(g,new T.MeshStandardMaterial({vertexColors:true,roughness:.94}));
   path.name='正觉寺 · 山门外石路';path.receiveShadow=true;scene.add(path);
 }
+// 盛时平面图仅采信横路延长线上有一座收腰、两端放宽的桥。
+// 未见立面，暂以素面低梁承托桥面；不套用二宫门月河券桥的结构。
+const streetBridge={x:templeStreet.east+10.5,z:templeStreet.z,run:10.5,half:1.54,apron:2.08};
+function crossingWidth(b,u){
+  return b.half+(b.apron-b.half)*Math.max(0,(Math.abs(u)/b.run-.63)/.37);
+}
+function crossingTop(b,u){
+  return .103+.37*(1-(u/b.run)**2);
+}
+function crossingHeight(b,u,v){
+  if(Math.abs(u)>b.run)return null;
+  const w=crossingWidth(b,u);
+  if(Math.abs(v)>w+.05)return null;
+  return crossingTop(b,u)+(Math.abs(v)>w-.195 ? .17 : 0);
+}
+function buildStreetBridge(T,scene){
+  const b=streetBridge,root=new T.Group();
+  root.position.set(b.x,0,b.z);root.name='正觉寺 · 石路东端过水';scene.add(root);
+  const {box,finish}=courtBuilder(T,root);
+  const n=36,dx=2*b.run/n;
+  for(let i=0;i<n;i++){
+    const u=(i+.5)*dx-b.run,w=crossingWidth(b,u),y=crossingTop(b,u);
+    const tilt=Math.atan2(crossingTop(b,u+dx/2)-crossingTop(b,u-dx/2),dx);
+    const row=(w-.19)/2;
+    box(0x837e73,u,y-.196,0,dx+.025,.23,2*w,0,0,tilt);
+    for(let j=0;j<4;j++)
+      box([0xb4ad9e,0xaba799,0xbab4a9][(i+j)%3],u,y-.053,(j-1.5)*row,dx-.009,.106,row-.012,0,0,tilt);
+    for(const s of [-1,1])box(0x999588,u,y+.019,s*(w-.093),dx+.009,.302,.198,0,0,tilt);
+  }
+  for(const s of [-1,1]){
+    const pier=s*b.run*.192;
+    box(0x817e75,pier,-.876,0,.59,1.986,2.89);
+    box(0xa19c8f,pier,.041,0,.82,.194,3.06);
+    for(let j=0;j<7;j++){
+      const u=b.run*(.613+.387*(j+.5)/7),w=crossingWidth(b,u);
+      const y=crossingTop(b,u)-.26;
+      box(0x8e897e,s*u,(y-1.95)/2,0,b.run*.387/7+.005,1.95+y,2*w-.09);
+    }
+  }
+  for(const v of [-1,0,1])box(0x71695e,0,-.031,v*1.12,1.26*b.run,.354,.33);
+  finish();
+}
 function qichunEntryHeight(x,z,ground){
+  const crossing=crossingHeight(streetBridge,x-streetBridge.x,z-streetBridge.z);
+  if(crossing!==null)return crossing;
   const rear=Math.abs(z-zhengTemple.north),offset=Math.abs(x-zhengTemple.x);
   if(x>=templeStreet.west&&x<=templeStreet.east&&Math.abs(z-templeStreet.z)<=templeStreet.half)
     return ground(x,z)+.103;
@@ -2520,8 +2564,15 @@ function re(j,W,me,le,xe){let Me=(me-6)*i/24,Se=Math.sin(Me),G=o(-.17,.15,Se),oe
       buildTempleWings(Mr,s,v[97]);
       dressTempleWalls(Mr,s,v[97]);
       buildTempleStreet(Mr,s,c);
+      buildStreetBridge(Mr,s);
       clearTempleStreet(d,c);
       clearTempleRiver(d,c);
+      // 原东岸石正好穿过桥面，顺岸挪到桥头以北，仍参与近景碰撞。
+      for(const rock of d.rock||[]){
+        if(Math.abs(rock[0]-557.42)<.05&&Math.abs(rock[1]+712.52)<.05){
+          rock[0]=566;rock[1]=-707;rock[2]=c(566,707);
+        }
+      }
       buildTempleTowers(Mr,s);
       buildTempleForecourt(Mr,s,v[15].plantings);
       for(const tree of d.pine||[]){
