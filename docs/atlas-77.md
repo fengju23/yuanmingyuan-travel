@@ -1082,3 +1082,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49438908132)通过。启动入园，按键同路自西岸 X538.90 到东岸 X573.13，核 top、side、west、far、turn。桥头边石尚有阶差，返回首页。
 
+### 绮春园 · 正觉寺东桥边石随桥宽收分，接东岸弯路
+
+乾隆三十八年建寺后至咸丰十年前。[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)东岸出桥后石路略向南转。对比[前版 top、west](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49438908132)，两侧边石依相邻桥宽差逐段旋转，东岸按图边可见约50格延铺11.2单位，随地形转向东南。曲率及长度为游戏推定，未外推整条道路。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49439673066)通过。启动入园，从东岸 X571.60 向西过桥头至 X549.36，核 top、turn、apron、west、east，返回首页。
+

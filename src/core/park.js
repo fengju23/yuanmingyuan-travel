@@ -1590,8 +1590,11 @@ function buildTempleStreet(T,scene,ground){
     const col=new T.Color(tint);
     for(let i=0;i<6;i++)colors.push(col.r,col.g,col.b);
   }
-  function slab(x0,x1,z0,z1,tint){
-    const top=(x,z)=>[x,ground(x,z)+.103,z];
+  function slab(x0,x1,z0,z1,tint,shift=null){
+    const top=(x,z)=>{
+      if(shift)z+=shift(x);
+      return [x,ground(x,z)+.103,z];
+    };
     const a=top(x0,z0),b=top(x0,z1),c=top(x1,z1),d=top(x1,z0);
     face(a,b,c,d,tint);
     const low=p=>[p[0],p[1]-.24,p[2]];
@@ -1611,7 +1614,7 @@ function buildTempleStreet(T,scene,ground){
   }
   // 横路止于西折处和东水口前。丁字口北侧撤去连续边石。
   for(let j=0;j<8;j++){
-    const edge=j===0||j===7,step=edge?1.8:1.4;
+    const edge=j===0||j===7,step=edge ? 1.8 : 1.4;
     const z0=end+(j===0?0:.19+(j-1)*.62),z1=z0+(edge?.19:.62);
     let x=road.west;
     for(let i=0;x<road.east-.001;i++){
@@ -1626,6 +1629,12 @@ function buildTempleStreet(T,scene,ground){
       }else slab(x+.007,next-.007,z0+.007,z1-.007,edge?0x8f8a81:tone);
       x=next;
     }
+    // 东桥以东，按图上仍可辨认的一小段向东南缓折。
+    const landing=streetBridge.x+streetBridge.run;
+    for(let k=0;k<8;k++){
+      const a=landing+k*1.4;
+      slab(a+.007,a+1.393,z0+.007,z1-.007,edge?0x8f8a81:stones[(k+j*2)%5],eastBend);
+    }
   }
   const g=new T.BufferGeometry();
   g.setAttribute('position',new T.Float32BufferAttribute(positions,3));
@@ -1636,6 +1645,10 @@ function buildTempleStreet(T,scene,ground){
 // 盛时平面图仅采信横路延长线上有一座收腰、两端放宽的桥。
 // 未见立面，暂以素面低梁承托桥面；不套用二宫门月河券桥的结构。
 const streetBridge={x:templeStreet.east+10.5,z:templeStreet.z,run:10.5,half:1.54,apron:2.08};
+function eastBend(x){
+  const d=x-streetBridge.x-streetBridge.run;
+  return .016*d*d;
+}
 function crossingWidth(b,u){
   return b.half+(b.apron-b.half)*Math.max(0,(Math.abs(u)/b.run-.63)/.37);
 }
@@ -1660,7 +1673,11 @@ function buildStreetBridge(T,scene){
     box(0x837e73,u,y-.196,0,dx+.025,.23,2*w,0,0,tilt);
     for(let j=0;j<4;j++)
       box([0xb4ad9e,0xaba799,0xbab4a9][(i+j)%3],u,y-.053,(j-1.5)*row,dx-.009,.106,row-.012,0,0,tilt);
-    for(const s of [-1,1])box(0x999588,u,y+.019,s*(w-.093),dx+.009,.302,.198,0,0,tilt);
+    const dw=crossingWidth(b,u+dx/2)-crossingWidth(b,u-dx/2);
+    for(const s of [-1,1]){
+      const yaw=-s*Math.atan2(dw,dx);
+      box(0x999588,u,y+.019,s*(w-.093),Math.hypot(dx,dw)+.012,.302,.208,0,yaw,tilt);
+    }
   }
   for(const s of [-1,1]){
     const pier=s*b.run*.192;
@@ -1678,6 +1695,9 @@ function buildStreetBridge(T,scene){
 function qichunEntryHeight(x,z,ground){
   const crossing=crossingHeight(streetBridge,x-streetBridge.x,z-streetBridge.z);
   if(crossing!==null)return crossing;
+  const landing=streetBridge.x+streetBridge.run;
+  if(x>=landing&&x<=landing+11.2&&Math.abs(z-templeStreet.z-eastBend(x))<=templeStreet.half)
+    return ground(x,z)+.103;
   const rear=Math.abs(z-zhengTemple.north),offset=Math.abs(x-zhengTemple.x);
   if(x>=templeStreet.west&&x<=templeStreet.east&&Math.abs(z-templeStreet.z)<=templeStreet.half)
     return ground(x,z)+.103;
