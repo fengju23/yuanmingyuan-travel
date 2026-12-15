@@ -1818,9 +1818,13 @@ const monkRows=[
   [670.10,674.48,521.55,2,0],
 ];
 function buildMonkRoom(p,[a,b,front,count,door]){
-  const {box,bar}=p,back=yardSpine-.32,w=b-a,d=back-front;
-  const bay=w/count,face=d/2-.42,red=0x963428,timber=0x742c21;
+  const back=yardSpine-.32;
   p.pivot((front+back)/2,0,(a+b)/2,-Math.PI/2);
+  buildTempleBays(p,b-a,back-front,count,door);
+}
+function buildTempleBays(p,w,d,count,door){
+  const {box,bar}=p;
+  const bay=w/count,face=d/2-.42,red=0x963428,timber=0x742c21;
   box(0x766f65,0,.24,0,w,.58,d);
   box(0xafa38e,0,.54,0,w+.06,.12,d+.04);
   const entry=(door+.5)*bay-w/2;
@@ -1860,6 +1864,32 @@ function buildMonkRoom(p,[a,b,front,count,door]){
     box(0x343c40,0,3.29,s*run,w+.08,.154,.11);
   }
   box(0x393f42,0,3.45+rise,0,w+.09,.196,.192);
+}
+// 盛时平面图西南角外的三格独立小屋，未定用途，不计入东跨院僧房。
+const westHut={x:419.4,z:684.05,w:8.22,d:3.64,base:.08};
+function buildWestHut(T,scene,trees,land){
+  const root=new T.Group(),p=courtBuilder(T,root),h=westHut;
+  root.name='正觉寺 · 西南角外三间房';scene.add(root);
+  p.pivot(h.x,h.base,h.z);
+  buildTempleBays(p,h.w,h.d,3,1);
+  p.finish();
+  // 檐前两榆靠东移，中阶正对的树移到屋西，留出向南通道。
+  for(const tree of trees.autumn){
+    if(Math.abs(tree[0]-h.x)>.9||Math.abs(-tree[1]-691.84)>.5)continue;
+    tree[0]=413.4;tree[1]=-688.3;tree[2]=land(tree[0],-tree[1])-.16;
+  }
+  for(const tree of trees.elm){
+    if(Math.abs(tree[0]-h.x)>6||Math.abs(-tree[1]-689)>1.5)continue;
+    tree[0]+=6.2;tree[2]=land(tree[0],-tree[1])-.17;
+  }
+}
+function westHutHeight(x,z){
+  const h=westHut,dx=Math.abs(x-h.x),front=z-h.z-h.d/2;
+  if(dx>h.w/2||front< -h.d)return null;
+  if(front<-.32)return h.base+3.32;
+  if(front<=0)return h.base+.6;
+  if(dx<.75&&front<.68)return h.base+(front<.34?.4:.2);
+  return null;
 }
 function monkFloor(x,z){
   for(const [a,b,front,count,door] of monkRows){
@@ -1932,6 +1962,7 @@ function eastYardHeight(x,z){
   return null;
 }
 function qichunEntryHeight(x,z,ground){
+  const hut=westHutHeight(x,z);if(hut!==null)return hut;
   const yard=eastYardHeight(x,z);if(yard!==null)return yard;
   if(x<templeStreet.west&&x>=templeStreet.west-westRun&&Math.abs(z-templeStreet.z-westBend(x))<=templeStreet.half)
     return ground(x,z)+.103;
@@ -2867,6 +2898,7 @@ function re(j,W,me,le,xe){let Me=(me-6)*i/24,Se=Math.sin(Me),G=o(-.17,.15,Se),oe
       buildTempleWings(Mr,s,v[97]);
       dressTempleWalls(Mr,s,v[97]);
       buildEastYard(Mr,s,d,c);
+      buildWestHut(Mr,s,d,c);
       buildTempleStreet(Mr,s,c);
       buildStreetBridge(Mr,s,streetBridge);
       buildStreetBridge(Mr,s,bendBridge);
