@@ -3829,11 +3829,11 @@ function wingCorner(p,x,half=wingPier.half){
   p.box(0x596064,x,2.846,0,1.136,.192,1.136);
   p.box(0x41484b,x,2.977,0,.93,.084,.93);
 }
-function templeWallPier(p,x){
-  p.box(0x90382b,x,1.4,0,.73,2.85,.73);
-  p.box(0x79766d,x,.17,0,.82,.68,.82);
-  p.box(0x46484b,x,2.88,0,.89,.19,.89);
-}
+// 西折墙的柱脚随来向放置。共用各段的方向和长度，转过柱脚时按方石轮廓限行。
+const westSegments=westReturns.slice(1).map(([u,v],i)=>{
+  const [x,z]=westReturns[i],length=Math.hypot(u-x,v-z);
+  return {x,z,u,v,length,dx:(u-x)/length,dz:(v-z)/length};
+});
 function nearTempleWall(x,z,a,b,u,v){
   const dx=u-a,dz=v-b,t=Math.max(0,Math.min(1,((x-a)*dx+(z-b)*dz)/(dx*dx+dz*dz)));
   return Math.hypot(x-a-t*dx,z-b-t*dz)<.39;
@@ -3857,24 +3857,19 @@ function buildTempleOuterGates(T,scene,trees,land){
   for(const {x,z,base,side,endX,endZ} of templeWings){
     p.pivot(x,base,z);
     for(const s of [-1,1]){
-      const onBend=s===side,bank=side<0&&s>0;
-      const edge=(onBend||bank)?wingPier.axis-.31:3.66;
+      const edge=wingPier.axis-.31;
       templeScreenWall(p,s<0?-edge:1.5,s<0?-1.5:edge);
-      if(onBend)wingCorner(p,s*wingPier.axis);
-      else if(bank)wingCorner(p,s*wingPier.axis,bankHalf);
-      else templeWallPier(p,s*wingPier.axis);
+      wingCorner(p,s*wingPier.axis,side<0&&s>0?bankHalf:wingPier.half);
     }
     templeWallDoor(p,{T,root});
     const start=x+side*wingPier.axis,dx=endX-start,dz=endZ-z,len=Math.hypot(dx,dz);
     p.pivot(start,0,z,Math.atan2(-dz,dx));
     templeScreenWall(p,.14,len);
   }
-  for(let i=1;i<westReturns.length;i++){
-    const [x,z]=westReturns[i-1],[u,v]=westReturns[i];
-    const len=Math.hypot(u-x,v-z);
-    p.pivot(x,.105,z,Math.atan2(z-v,u-x));
-    templeScreenWall(p,0,len);
-    templeWallPier(p,len);
+  for(const {x,z,length,dx,dz} of westSegments){
+    p.pivot(x,.105,z,Math.atan2(-dz,dx));
+    templeScreenWall(p,.14,length-.31);
+    wingCorner(p,length);
   }
   p.pivot(0,0,eastLine);
   for(const [a,b,startPier] of eastReturns){
@@ -3888,8 +3883,14 @@ function buildTempleOuterGates(T,scene,trees,land){
 }
 function templeWingHeight(x,z){
   if(z<688||z>711.2)return null;
-  if(x<414&&z>699)for(let i=1;i<westReturns.length;i++){
-    if(nearTempleWall(x,z,...westReturns[i-1],...westReturns[i]))return 2.975;
+  if(x<414&&z>699){
+    const [start,line]=westReturns[0],half=wingPier.half;
+    if(Math.abs(x-start)<=half&&Math.abs(z-line)<=half)return 3.124;
+    for(const {u,v,length,dx,dz} of westSegments){
+      const along=(x-u)*dx+(z-v)*dz,across=Math.abs((x-u)*dz-(z-v)*dx);
+      if(Math.abs(along)<=half&&across<=half)return 3.124;
+      if(along>=-length&&along<=0&&across<.35)return 2.975;
+    }
   }
   if(z>701)return null;
   if(x>531&&Math.abs(z-eastLine)<=bankHalf){
