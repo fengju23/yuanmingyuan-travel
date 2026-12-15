@@ -1532,3 +1532,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49510990578)通过。启动入园，沿 X494.04、453.48 分别进东、西顺山殿至 Z599.27，再沿 X474.80 进最上楼至 Z601.65，均退回横路，核 door、west、leaf、round、main，返回首页。
 
+### 绮春园 · 正觉寺顺山殿前后檐椽与两翼瓦下飘落遮挡
+
+乾隆三十八年建寺后至咸丰十年前。沿[盛时图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=7)后楼左右各三间，对照[原 roof、wide](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49510990578)，按顺山殿自身檐深分间布椽，南北檐枋随瓦口后退。椽数、颜色与檐深均试拟。游戏天气遮挡按两翼和中楼各自瓦坡判定，保留屋外飘落。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49512027145)通过。启动入园，由横路入东殿向西至 X489.77，核 play、roof、eaves、north、beam。另在三座屋心分别调用游戏天气更新，抽查檐下花瓣、雨线端点与雪片，两翼统计至高 4.4、中楼 8.5，九组均为零且区外有粒子，未遍历各季全程，返回首页。
+
