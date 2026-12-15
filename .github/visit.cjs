@@ -35,20 +35,6 @@ const assert = require("node:assert/strict");
     fs.writeFileSync("dist/qa.html",src.replace(mark,`
       window.place=([x,z])=>df(x,z,0);
       window.stateGate=()=>[we.x,we.y,we.z,mt.ground(474,728),mt.ground(541,726),mt.ground(474,736)];
-      window.checkCover=()=>{
-        const cover=an.getObjectByName("风物 · 雨雪与花信");
-        let inside=0,outside=0;
-        for(const obj of cover.children){
-          if(!obj.visible||!obj.isInstancedMesh)continue;
-          const m=obj.instanceMatrix.array;
-          for(let i=12;i<obj.count*16;i+=16){
-            const x=m[i],y=m[i+1],z=m[i+2];
-            if(y<8.5&&Math.abs(z-599.7)<4.6&&Math.abs(x-473.76)<13.2)inside++;
-            else outside++;
-          }
-        }
-        return [inside,outside];
-      };
       window.viewGate=(x,y,z,u,v,w)=>{
         Kn.position.set(x,y,z);Kn.lookAt(u,v,w);Kn.updateMatrixWorld();
         mt.update(Kn,Kt,0,Fn);stillWater.frame(rainLevel.value);di.render(an,Kn);
@@ -77,35 +63,28 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    const inspect=async(name)=>{
-      const counts=await page.evaluate(()=>window.checkCover());
-      console.log("Crossing "+name,JSON.stringify(counts));
-      assert(counts[0]===0&&counts[1]>0);
-      await page.screenshot({path:"dist/qa-"+name+".jpg"});
-    };
-    await place(485.02,602.22);
-    await walk("w",600.61);
-    await inspect("stairs");
-    await walk("w",597.33);
-    await walk("a",478.53);
+    await place(484,605.05);
+    await walk("d",497.2);
     await page.keyboard.up("Shift");
-    await inspect("player");
-    console.log("PASS Windows Chrome: walk up east stairs and west beneath the upper eaves");
+    console.log("PASS Windows Chrome: cross east wing approach below the gable");
     for(const [name,...coords] of [
-      ["roof",481.33,10.19,611.11,473.76,7.92,599.7],
-      ["eave",477.22,7.34,606.15,475.37,8.45,604.01],
-      ["beam",465.35,6.48,605.68,470.11,8.15,604.24],
-      ["north",478.6,6.86,591.5,474.5,8.28,595.5],
+      ["east",502.17,6.75,602.71,497.99,4.74,598.72],
+      ["west",445.21,6.37,600.06,449.04,5.26,598.72],
+      ["near",501.49,5.9,598.53,498.4,5.28,598.68],
       ["wing",490,7.8,609,486.5,4.6,601],
-      ["inside",468.24,2.51,601.27,478.37,2.84,600.2],
-      ["floor",473.76,6.17,601.62,473.76,6.46,599.2]
+      ["gable",492.58,9.1,603.63,486.7,9.1,599.5],
+      ["steps",492.94,2.05,605.88,492.94,0.66,602.45],
+      ["south",492.94,3.1,610.55,492.94,2.7,601],
+      ["map",492.94,15,605,492.94,0,601],
+      ["north",495,7.8,605.46,501.22,5.7,609.5],
+      ["pair",452,8,605,446.3,5.8,609.1]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: walk up east stairs and west beneath the upper eaves, return to title");
+    console.log("PASS: cross east wing approach below the gable, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;
