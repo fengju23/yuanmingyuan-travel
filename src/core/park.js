@@ -1950,7 +1950,7 @@ function buildTempleStreet(T,scene,ground){
   function slab(x0,x1,z0,z1,tint,shift=null){
     const top=(x,z)=>{
       if(shift)z+=shift(x);
-      return [x,ground(x,z)+.103,z];
+      return [x,streetLevel(x,z,ground),z];
     };
     const a=top(x0,z0),b=top(x0,z1),c=top(x1,z1),d=top(x1,z0);
     face(a,b,c,d,tint);
@@ -2006,7 +2006,13 @@ function buildTempleStreet(T,scene,ground){
 }
 // 盛时平面图仅采信横路延长线上有一座收腰、两端放宽的桥。
 // 未见立面，暂以素面低梁承托桥面；不套用二宫门月河券桥的结构。
-const streetBridge={x:templeStreet.east+10.5,z:templeStreet.z,run:10.5,half:1.54,apron:2.08};
+const streetBridge={x:templeStreet.east+10.5,z:templeStreet.z,run:10.5,half:1.23,apron:2.05};
+function streetLevel(x,z,ground){
+  // 桥头第一排接平，再过渡至两岸原坡。不动水线。
+  const d=Math.abs(x-streetBridge.x)-streetBridge.run;
+  const t=Math.min(1,Math.max(0,d/1.4));
+  return .103+ground(x,z)*t*t*(3-2*t);
+}
 // 南河西弯处另见南北向窄桥。北岸高于南岸，南端止于墙内。
 const bendBridge={x:432.96,z:728.78,run:7.16,half:1.28,apron:2.14,fall:.19};
 // 西端转向西南，取平面图边框内可辨的约77格。
@@ -2020,7 +2026,8 @@ function eastBend(x){
   return .016*d*d;
 }
 function crossingWidth(b,u){
-  return b.half+(b.apron-b.half)*Math.max(0,(Math.abs(u)/b.run-.63)/.37);
+  const start=b===streetBridge ? 7/9 : .63;
+  return b.half+(b.apron-b.half)*Math.max(0,(Math.abs(u)/b.run-start)/(1-start));
 }
 function crossingTop(b,u){
   return .103+.37*(1-(u/b.run)**2)+(b.fall||0)*.5*(1-u/b.run);
@@ -2033,6 +2040,41 @@ function crossingHeight(b,u,v){
   if(Math.abs(v)>w+.05)return null;
   return crossingTop(b,u)+(Math.abs(v)>w-.195 ? .17 : 0);
 }
+// 东桥桥头短促外撇。按每块铺石的四个角取桥宽和拱度，避免矩形石块露出锯齿。
+function streetDeck(T,root,b,n){
+  const pos=[],colors=[];
+  function slab(a,c,left,right,top,bottom,tint){
+    const point=(u,f,h)=>[u,crossingTop(b,u)+h,f(crossingWidth(b,u))];
+    const p=[point(a,left,top),point(a,right,top),point(c,right,top),point(c,left,top)];
+    const q=p.map(([x,y,z])=>[x,y+bottom-top,z]);
+    const face=(v,w,x,y,t)=>{
+      pos.push(...v,...w,...x,...v,...x,...y);
+      const color=new T.Color(t);
+      for(let j=0;j<6;j++)colors.push(color.r,color.g,color.b);
+    };
+    face(...p,tint);
+    for(let i=0;i<4;i++){
+      const k=(i+1)%4;
+      face(p[k],p[i],q[i],q[k],tint);
+    }
+    face(...q,0x797368);
+  }
+  const dx=2*b.run/n;
+  for(let i=0;i<n;i++){
+    const a=i*dx-b.run,c=a+dx;
+    slab(a,c,w=>-w,w=>w,-.104,-.31,0x837e73);
+    for(const s of [-1,1])slab(a+.004,c-.004,w=>s*(w-.1)-.1,w=>s*(w-.1)+.1,.17,-.122,0x999588);
+    const cuts=i%2 ? [-1,-.75,-.25,.25,.75,1] : [-1,-.5,0,.5,1];
+    for(let j=1;j<cuts.length;j++)
+      slab(a+.006,c-.006,w=>cuts[j-1]*(w-.2)+.006,w=>cuts[j]*(w-.2)-.006,0,-.106,
+        [0xb4ad9e,0xaba799,0xbab4a9][(i+j)%3]);
+  }
+  const g=new T.BufferGeometry();
+  g.setAttribute('position',new T.Float32BufferAttribute(pos,3));
+  g.setAttribute('color',new T.Float32BufferAttribute(colors,3));g.computeVertexNormals();
+  const mesh=new T.Mesh(g,new T.MeshStandardMaterial({vertexColors:true,roughness:.93,side:T.DoubleSide}));
+  mesh.castShadow=mesh.receiveShadow=true;root.add(mesh);
+}
 function buildStreetBridge(T,scene,b){
   const root=new T.Group(),south=b===bendBridge;
   root.position.set(b.x,0,b.z);
@@ -2040,7 +2082,8 @@ function buildStreetBridge(T,scene,b){
   root.name=south?'正觉寺 · 南河西弯桥':'正觉寺 · 石路东端过水';scene.add(root);
   const {box,finish}=courtBuilder(T,root);
   const n=36,dx=2*b.run/n;
-  for(let i=0;i<n;i++){
+  if(!south)streetDeck(T,root,b,n);
+  else for(let i=0;i<n;i++){
     const u=(i+.5)*dx-b.run,w=crossingWidth(b,u),y=crossingTop(b,u);
     const tilt=Math.atan2(crossingTop(b,u+dx/2)-crossingTop(b,u-dx/2),dx);
     const row=(w-.19)/2;
@@ -2334,10 +2377,10 @@ function qichunEntryHeight(x,z,ground){
   if(crossing!==null)return crossing;
   const landing=streetBridge.x+streetBridge.run;
   if(x>=landing&&x<=landing+11.2&&Math.abs(z-templeStreet.z-eastBend(x))<=templeStreet.half)
-    return ground(x,z)+.103;
+    return streetLevel(x,z,ground);
   const rear=Math.abs(z-zhengTemple.north),offset=Math.abs(x-zhengTemple.x);
   if(x>=templeStreet.west&&x<=templeStreet.east&&Math.abs(z-templeStreet.z)<=templeStreet.half)
-    return ground(x,z)+.103;
+    return streetLevel(x,z,ground);
   if(offset<=templeStreet.stem&&z>=templeStreet.start&&z<=templeStreet.z-templeStreet.half)
     return ground(x,z)+.103;
   const lane=templeLaneHeight(x-zhengTemple.x,z);if(lane!==null)return lane;

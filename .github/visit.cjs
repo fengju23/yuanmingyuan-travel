@@ -63,25 +63,26 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(473.76,692.1);
-    await walk("a",464.6);
+    await place(564.6,712.72);
+    await walk("a",539);
     await page.keyboard.up("Shift");
-    console.log("PASS Windows Chrome: walk west across the south platform to the lotus relief");
+    console.log("PASS Windows Chrome: walk west from the east bank over the entire stone road crossing");
     for(const [name,...coords] of [
-      ["lotus",465.45,1.86,690.5,464.43,1.848,688.385],
-      ["east",481.8,2.1,691.3,483.09,1.848,688.385],
-      ["wing",467,4.7,696,464,2.1,688],
-      ["west",460,4,696,464,2.2,688],
-      ["rake",461.9,2.4,690.2,464.43,1.85,688.6],
-      ["front",474,9,712,473.76,3,689],
-      ["door",486,2.55,693,484.4,1.8,689]
+      ["east",551,44,734,551,0,713],
+      ["top",553,17,713,553,0,712.9],
+      ["apron",563,2,712.6,560,0,712.6],
+      ["west",538,2,713,555,0,713],
+      ["side",550,1.6,719,550,0,712],
+      ["turn",556,3.2,708.5,559,0.1,713],
+      ["bend",432,21,737,432,0,729],
+      ["river",432,1.5,716,433,0,728]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: walk west across the south platform to the lotus relief, return to title");
+    console.log("PASS: walk west from the east bank over the entire stone road crossing, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;

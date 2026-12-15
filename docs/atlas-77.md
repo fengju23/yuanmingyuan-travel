@@ -1286,3 +1286,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49470081198)通过。启动入园，沿X473.76从Z695.6按键北行穿前后券洞至679.35，核 arch、inner、foot、back，返回首页。
 
+### 绮春园 · 正觉寺八字明壁壁心卷莲缠枝团花
+
+乾隆三十八年建寺后至咸丰十年前。[园方转录《成府村志》稿](https://www.yuanmingyuanpark.cn/ymyyj/yj005/201012/t20101223_229313.html)提及西侧明壁及壁心卷莲缠枝团花，结合[盛时图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=7)的山门两翼和[前版 wing](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49470081198)，两壁外侧补双圈、卷枝和叠瓣浅浮雕。未核得原件纹样，东侧对称布置、八组花瓣、颜色与浮雕深度皆推定。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49470832391)通过。启动入园，沿Z692.1按键从X473.76西行至464.05，核 lotus、east、rake、wing，返回首页。
+
