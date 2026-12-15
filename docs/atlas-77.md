@@ -1496,3 +1496,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49501765887)通过。启动入园，沿 X474.80 自 Z607.53 登阶靠东入门到 Z601.09、高0.83，原路退至 Z606.88、高0.072，核 front、door、panel、handle、entry，返回首页。
 
+### 绮春园 · 正觉寺最上楼西板墙与梯前小门
+
+乾隆三十八年建寺后至咸丰十年前。据[《成府村志》稿转录](https://feng.ifeng.com/c/7yGr6eCDegZ)所记西板墙、入梯小门，对照[原西梯](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49499253336)与[柜前](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49500976063)，沿西梯东缘加板墙和横枋，南端留口到梯脚，北端让出经柜通路。确切墙线、门位、分格与北端开口为游戏推定，未由此对称增设东墙。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49503251146)通过。启动入园，从 X467.60 沿 Z602.19 向西穿门，转北登西梯至 Z596.84、高4.825，核 panel、door、north、west，返回首页。
+
