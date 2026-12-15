@@ -1242,6 +1242,44 @@ function annexHeight(x,z){
 }
 // 盛时图中抱厦以北、后楼以南为八方重檐亭。量表只取室内高与单边之比。
 const wenshu={z:615.45,apothem:3.32,base:3.94,floor:.68};
+// 《村志》记南北长方白石须弥座。量表座宽与亭单边相同，纵深、退距及线脚试拟。
+const wenshuSeat={half:wenshu.apothem*Math.tan(Math.PI/8),depth:1.7,z:-.48,height:1.1};
+function buildWenshuSeat(T,root,p){
+  const {half,depth,z,height}=wenshuSeat,f=wenshu.floor;
+  const pos=[],colors=[],white=0xe6dfcf,shade=0xbeb9ad;
+  // 分出圭脚、下枭、束腰和上枭，各层在转角连续收分。
+  function band(y,inset){
+    const a=half-inset,b=depth-inset,c=.055;
+    return [[-a+c,b],[a-c,b],[a,b-c],[a,-b+c],[a-c,-b],[-a+c,-b],[-a,-b+c],[-a,b-c]]
+      .map(([u,v])=>[u,f+y,z+v]);
+  }
+  let low=band(0,0);
+  for(const [y,inset,col] of [[.11,0,0xc7c2b7],[.13,.065,white],[.18,.065,shade],
+    [.195,.028,white],[.24,.028,white],[.26,.105,shade],[.30,.17,white],[.36,.203,white],
+    [.39,.203,white],[.405,.177,shade],[.443,.177,white],[.45,.235,shade],[.65,.235,shade],
+    [.662,.177,white],[.70,.177,white],[.71,.205,shade],[.755,.205,white],[.81,.163,white],
+    [.85,.091,white],[.87,.032,white],[.915,.032,white],[.936,.078,shade],[height-.11,.078,white]]){
+    const high=band(y,inset),color=new T.Color(col);
+    for(let j=0;j<8;j++){
+      const k=(j+1)%8;
+      pos.push(...low[j],...low[k],...high[k],...low[j],...high[k],...high[j]);
+      for(let n=0;n<6;n++)colors.push(color.r,color.g,color.b);
+    }
+    low=high;
+  }
+  const g=new T.BufferGeometry();
+  g.setAttribute('position',new T.Float32BufferAttribute(pos,3));
+  g.setAttribute('color',new T.Float32BufferAttribute(colors,3));g.computeVertexNormals();
+  const body=new T.Mesh(g,new T.MeshStandardMaterial({vertexColors:true}));
+  body.castShadow=body.receiveShadow=true;root.add(body);
+  p.box(white,0,f+height-.055,z,half*2,.11,depth*2);
+  for(let j=0;j<4;j++){
+    const span=(j%2?depth:half)-.31,front=(j%2?half:depth)-.224;
+    p.pivot(0,f,z,j*Math.PI/2);
+    for(let i=-2;i<=2;i++)p.box(white,i*span/2,.55,front,.078,.21,.066);
+  }
+  p.pivot();
+}
 function buildWenshu(T,scene){
   const h=wenshu,tan=Math.tan(Math.PI/8),cos=Math.cos(Math.PI/8);
   const root=new T.Group();root.name='正觉寺 · 文殊亭';
@@ -1254,6 +1292,7 @@ function buildWenshu(T,scene){
   }
   slab(0x938d83,.31,h.base-.1,.58);
   slab(stone,.606,h.base,.148);
+  buildWenshuSeat(T,root,p);
   slab(0x664637,ceiling+.065,2.96,.13);
   for(let j=0;j<4;j++){
     const top=h.floor-.15*j;
@@ -1315,6 +1354,7 @@ function wenshuHeight(x,z){
   if(a<h.base){
     if(Math.abs(a-h.apothem)<.27&&!(d>0&&x<.94))return 4.25;
     if(d>2.2&&d<h.apothem&&Math.abs(x-1.065)<.15)return 3.85;
+    if(x<wenshuSeat.half&&Math.abs(d-wenshuSeat.z)<wenshuSeat.depth)return h.floor+wenshuSeat.height;
     return h.floor;
   }
   if(x<1.18&&d>=h.base&&d<h.base+1.34)return h.floor-.15*Math.floor((d-h.base)/.335);

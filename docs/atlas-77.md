@@ -1370,3 +1370,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49480727211)通过。启动入园，沿X473.76从Z656.15北行上中阶至Z649.71，再向东横走至X479.65、高1.12，核 axis、court、edge、lip，返回首页。
 
+### 绮春园 · 正觉寺文殊亭内南北长方汉白玉须弥座
+
+乾隆三十八年建寺后至咸丰十年前。[园方论文印刷页23引《村志》](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=25)记神台高六尺、南北长方、汉白玉须弥座。[页27表及备注](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=29)座宽与亭单边均为4.8米，含遗址和复建量测，只取两者之比。对照[原空亭](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49418346676)，座宽约2.75，估高1.10，进深3.40、北偏0.48、上下枭和束腰分格均试拟。按座沿限定通行，未置造像。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49481455857)通过。启动入园，沿X473.76由Z622.40登南阶至亭内Z617.60、高0.68，核 entry、inside、side、base、north，返回首页。
+
