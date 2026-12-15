@@ -1535,7 +1535,17 @@ function dressTempleWalls(T,scene,unit){
 }
 // 盛时平面图：门心至石路中线约112格，寺内南北两门约447格。
 // 两侧路缘与铺石共用地形采样。只随坡铺筑，不把图上平面当成水平高程。
-const templeStreet={start:694.20,z:712.72,half:2.05,stem:1.84};
+const templeStreet={start:694.20,z:712.72,half:2.05,stem:1.84,west:414.36,east:540.36};
+function clearTempleStreet(trees,ground){
+  const r=templeStreet;
+  for(const group of Object.values(trees))for(const tree of group){
+    const x=tree[0],dz=-tree[1]-r.z;
+    if(x<r.west-1||x>r.east+1||Math.abs(dz)>r.half+1.34)continue;
+    const s=dz<0&&Math.abs(x-zhengTemple.x)>5 ? -1 : 1;
+    const z=r.z+s*(r.half+3.8+Math.abs(dz));
+    tree[1]=-z;tree[2]=ground(x,z);
+  }
+}
 function buildTempleStreet(T,scene,ground){
   const road=templeStreet,axis=zhengTemple.x;
   const positions=[],colors=[];
@@ -1563,6 +1573,24 @@ function buildTempleStreet(T,scene,ground){
       slab(x-.09,x+.09,z+.007,z+dz-.007,0x8f8a81);
     }
   }
+  // 横路止于西折处和东水口前。丁字口北侧撤去连续边石。
+  for(let j=0;j<8;j++){
+    const edge=j===0||j===7,step=edge?1.8:1.4;
+    const z0=end+(j===0?0:.19+(j-1)*.62),z1=z0+(edge?.19:.62);
+    let x=road.west;
+    for(let i=0;x<road.east-.001;i++){
+      const next=Math.min(road.east,x+(i===0&&j%2?step/2:step));
+      const tone=stones[(3*i+j*2)%5];
+      if(j===0&&next>axis-road.stem&&x<axis+road.stem){
+        const split=[x,axis-road.stem,axis+road.stem,next].filter(v=>v>=x&&v<=next);
+        for(let k=1;k<split.length;k++){
+          const a=split[k-1],b=split[k];
+          if(b-a>.02)slab(a+.007,b-.007,z0+.007,z1-.007,Math.abs((a+b)/2-axis)<road.stem?tone:0x8f8a81);
+        }
+      }else slab(x+.007,next-.007,z0+.007,z1-.007,edge?0x8f8a81:tone);
+      x=next;
+    }
+  }
   const g=new T.BufferGeometry();
   g.setAttribute('position',new T.Float32BufferAttribute(positions,3));
   g.setAttribute('color',new T.Float32BufferAttribute(colors,3));g.computeVertexNormals();
@@ -1571,6 +1599,8 @@ function buildTempleStreet(T,scene,ground){
 }
 function qichunEntryHeight(x,z,ground){
   const rear=Math.abs(z-zhengTemple.north),offset=Math.abs(x-zhengTemple.x);
+  if(x>=templeStreet.west&&x<=templeStreet.east&&Math.abs(z-templeStreet.z)<=templeStreet.half)
+    return ground(x,z)+.103;
   if(offset<=templeStreet.stem&&z>=templeStreet.start&&z<=templeStreet.z-templeStreet.half)
     return ground(x,z)+.103;
   const lane=templeLaneHeight(offset,z);if(lane!==null)return lane;
@@ -2454,6 +2484,7 @@ function re(j,W,me,le,xe){let Me=(me-6)*i/24,Se=Math.sin(Me),G=o(-.17,.15,Se),oe
       buildTempleWings(Mr,s,v[97]);
       dressTempleWalls(Mr,s,v[97]);
       buildTempleStreet(Mr,s,c);
+      clearTempleStreet(d,c);
       buildTempleTowers(Mr,s);
       buildTempleForecourt(Mr,s,v[15].plantings);
       for(const tree of d.pine||[]){
