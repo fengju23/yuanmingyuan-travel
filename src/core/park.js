@@ -1209,7 +1209,10 @@ function sanCheekHeight(run){
   return sanHall.top+.04-.15*(t.count-1)*run/(t.step*t.count);
 }
 function sanCheek(T,root,x,z,yaw,width){
-  const run=sanTerrace.step*sanTerrace.count,start=sanCheekHeight(0),end=sanCheekHeight(run);
+  const run=sanTerrace.step*sanTerrace.count;
+  stairCheek(T,root,x,z,yaw,width,run,sanCheekHeight(0),sanCheekHeight(run));
+}
+function stairCheek(T,root,x,z,yaw,width,run,start,end){
   const pos=[],colors=[];
   function course(w,low,high,c){
     const tint=new T.Color(c),a=w/2;
@@ -1667,8 +1670,12 @@ function templeGable(parts,half,depth,y,rise){
   box(grey,0,y+rise+.1,0,half*2+.51,.29,.33);
 }
 const summitHall={z:599.7,half:13.32,depth:4.59,top:.83,posts:[1.97,5.84,9.55,12.97]};
-const summitSteps={half:2.11,tread:.344,count:5};
+const summitSteps={half:2.11,tread:.344,count:5,strip:.28};
 const summitToe=summitHall.z+summitHall.depth+summitSteps.tread*summitSteps.count;
+function summitEdgeHeight(run){
+  const t=summitSteps;
+  return summitHall.top+.035-.15*(t.count-1)*run/(t.tread*t.count);
+}
 function buildSummitHall(T,scene){
   const root=new T.Group(),h=summitHall;
   root.name='正觉寺 · 最上楼';root.position.set(zhengTemple.x,0,h.z);scene.add(root);
@@ -1676,9 +1683,16 @@ function buildSummitHall(T,scene){
   const stone=0xbfb7a6,red=0x95372a,jade=0x275950;
   box(0x978f81,0,.37,0,26.47,.71,9.03);
   box(stone,0,.75,0,2*h.half,.16,2*h.depth);
-  for(let j=0;j<summitSteps.count;j++){
-    const top=h.top-.15*j;
-    box(stone,0,top/2,h.depth+summitSteps.tread*(j+.5),2*summitSteps.half,top,summitSteps.tread);
+  // 垂带中心对明间两柱，外边与横路接缝齐平。
+  const t=summitSteps,clear=t.half-t.strip,run=t.tread*t.count;
+  for(const s of [-1,1])stairCheek(T,root,s*(clear+t.strip/2),h.depth,-Math.PI/2,
+    t.strip,run,summitEdgeHeight(0),summitEdgeHeight(run));
+  for(let j=0;j<t.count;j++){
+    const top=h.top-.15*j,z=h.depth+t.tread*(j+.5);
+    box(0xa49c8f,0,(top-.075)/2,z,2*clear,top-.075,t.tread);
+    const mid=j%2?.79:.57;
+    box(0xcec5b5,0,top-.0375,z,2*mid-.008,.075,t.tread-.006);
+    for(const s of [-1,1])box(stone,s*(mid+clear)/2,top-.0375,z,clear-mid-.008,.075,t.tread-.006);
   }
   box(0x70452e,0,4.72,0,26.13,.21,7.31);
   box(0x744731,0,8.58,0,26.14,.17,8.12);
@@ -1716,7 +1730,8 @@ function summitHeight(x,z){
     if(d>1.76&&d<3.44&&Math.abs(x-1.62)<.18)return 4.43;
     return h.top;
   }
-  if(x<summitSteps.half&&d>=h.depth&&z<summitToe)return h.top-.15*Math.floor((d-h.depth)/summitSteps.tread);
+  if(x<summitSteps.half&&d>=h.depth&&z<summitToe)
+    return x<summitSteps.half-summitSteps.strip?h.top-.15*Math.floor((d-h.depth)/summitSteps.tread):summitEdgeHeight(d-h.depth);
   return null;
 }
 // 顺山殿同最上楼后缘相齐，南檐稍退，东西各三间。
