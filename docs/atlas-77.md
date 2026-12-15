@@ -1472,3 +1472,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49498251090)通过。启动入园，从 X462.5 西梯上至 Z596.86、高4.825，向东横穿至 X484.74，沿东梯下至 Z602.65、高0.83，核 foot、oblique、right、over、landing，返回首页。
 
+### 绮春园 · 正觉寺最上楼下层五间莲台
+
+乾隆三十八年建寺后至咸丰十年前。对读[园方论文](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=23)与[《成府村志》稿转录](https://feng.ifeng.com/c/7yGr6eCDegZ)，核[前版 hall、oblique](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49498251090)。下层明间、两次间及两梢间分别按柱心距居中置莲台，尽间留梯道。记载的五色指像身，未作造像。双层莲瓣、朱色方台、用色及通高1.12均为游戏推拟。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49499253336)通过。启动入园，沿中轴入楼持续前行止于 Z600.31、高0.83，另沿 Z601.02 从 X465.8 向东走至 X481.50，核 central、lotus、across、row、west，返回首页。
+

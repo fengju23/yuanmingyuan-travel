@@ -1757,6 +1757,42 @@ function buildSummitLotus(p){
     band(red,.79,1.06,a.height);
   }
 }
+// 造办处档案转述中三尺零六分是连像通高。这里只试排木背光和莲座，另设承案。
+const summitUpper={z:-.46,half:3.18,depth:.59,top:.96,pitch:1.24};
+function buildUpperLotus(p){
+  const a=summitUpper,y=summitFlight.floor,z=a.z,top=y+a.top;
+  const dark=0x542c21,wood=0x84432a,edge=0xbe8348;
+  p.box(dark,0,top-.055,z,a.half*2,.11,2*a.depth);
+  for(const s of [-1,1]){
+    p.box(edge,0,top-.107,z+s*.54,6.23,.038,.057);
+    p.box(wood,0,top-.205,z+s*.48,6.17,.17,.085);
+    p.box(dark,0,y+.16,z+s*.48,6.1,.074,.078);
+    for(let j=-2.5;j<=2.5;j++){
+      const x=j*a.pitch;
+      p.box(wood,x,y+.435,z+s*.48,.098,.87,.11);
+      p.box(dark,x,y+.058,z+s*.48,.139,.116,.135);
+      p.box(wood,x,top-.21,z,.098,.15,.96);
+    }
+  }
+  for(let j=-2;j<=2;j++){
+    const x=j*a.pitch;
+    // 木质背板分层起边，座后立榫，顶端收尖。轮廓和装饰尚无原样。
+    p.box(dark,x,top+.22,z-.35,.19,.44,.09);
+    for(const [r,c,d] of [[1,dark,0],[.95,edge,.023],[.88,wood,.044]]){
+      p.ball(c,x,top+.615,z-.35+d,.455*r,.55*r,.039);
+    }
+    for(const s of [-1,1])p.bar(edge,.041,[x+s*.222,top+1.063,z-.34],
+      [x,top+1.277,z-.34],'tapered');
+    p.bar(dark,.369,[x,top,z],[x,top+.064,z]);
+    p.bar(wood,.3,[x,top+.064,z],[x,top+.193,z]);
+    for(let k=0;k<14;k++){
+      p.pivot(x,top+.122,z,k*Math.PI/7);
+      p.ball(edge,0,0,.31,.073,.108,.047,.78);
+    }
+    p.pivot();
+    p.bar(wood,.38,[x,top+.18,z],[x,top+.226,z]);
+  }
+}
 function buildSummitHall(T,scene){
   const root=new T.Group(),h=summitHall;
   root.name='正觉寺 · 最上楼';root.position.set(zhengTemple.x,0,h.z);scene.add(root);
@@ -1777,6 +1813,7 @@ function buildSummitHall(T,scene){
   }
   buildSummitStairs(p);
   buildSummitLotus(p);
+  buildUpperLotus(p);
   box(0x744731,0,8.58,0,26.14,.17,8.12);
   for(const s of [-1,1]){
     const z=s*3.43;
@@ -1821,7 +1858,11 @@ function summitHeight(x,z,walker){
         return h.top+step*(f.floor-h.top)/f.count;
       }
     }
-    if(upper&&x<12.97&&Math.abs(d)<3.43)return f.floor;
+    if(upper&&x<12.97&&Math.abs(d)<3.43){
+      const t=summitUpper;
+      if(x<t.half&&Math.abs(d-t.z)<t.depth)return f.floor+t.top+1.277;
+      return f.floor;
+    }
     const a=summitAltars;
     if(Math.abs(d-a.z)<a.depth&&a.bays.some(v=>Math.abs(x-v)<a.half))return h.top+a.height;
     if(d>1.76&&d<3.44&&Math.abs(x-1.62)<.18)return 4.43;

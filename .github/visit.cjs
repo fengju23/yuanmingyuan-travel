@@ -63,35 +63,29 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(473.76,604.02);
-    await walk("w",600.67);
-    await page.keyboard.down("w");
-    await page.waitForTimeout(2300);
-    await page.keyboard.up("w");
+    await place(485.02,602.21);
+    assert(Math.abs((await walk("w",597.39))[1]-4.825)<.03);
+    await walk("a",478.72);
+    await walk("s",600.78);
+    assert(Math.abs((await walk("a",470.11))[1]-4.825)<.03);
     await page.keyboard.up("Shift");
-    const stop=await state();
-    console.log("Crossing stop",JSON.stringify(stop));
-    assert(stop[2]>600.08&&stop[2]<600.68&&Math.abs(stop[1]-.83)<.03);
-    await place(465.8,601.02);
-    await walk("d",481.2);
-    await page.keyboard.up("Shift");
-    console.log("PASS Windows Chrome: enter lower hall check center lotus collision and pass five bays eastward");
+    console.log("PASS Windows Chrome: climb east stair round the dais and walk west before five wooden seats");
     for(const [name,...coords] of [
-      ["central",473.76,2.68,603.08,473.76,1.82,599.3],
-      ["across",465,2.48,601.11,474,1.55,599.56],
-      ["lotus",475.54,2.47,600.97,473.74,1.57,599.25],
-      ["row",480.78,3.86,602.69,473.54,1.3,599.1],
-      ["west",464.54,2.41,602.64,462.77,2.07,598.96],
       ["upper",473.76,6.18,602.32,473.76,5.81,598.9],
       ["span",482.61,6.92,602.53,475,6.42,599],
-      ["hall",477.52,2.36,602.37,473.76,2,599.5]
+      ["five",476.93,6.65,602.53,474.21,6.13,599.11],
+      ["wood",474.6,6.63,600.58,473.66,6.29,599.26],
+      ["aisle",466,6.2,600.63,476,6.02,600.33],
+      ["under",473.76,2.68,603.08,473.76,1.82,599.3],
+      ["book",463.9,2.57,597.52,463.02,2.09,596.68],
+      ["corner",467,2.65,597.56,462.5,2.38,597.18]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: enter lower hall check center lotus collision and pass five bays eastward, return to title");
+    console.log("PASS: climb east stair round the dais and walk west before five wooden seats, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;
