@@ -1982,3 +1982,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49648604397)通过。启动入园，沿 Z630.50 自 X482.91 登东阶，至 X478.11 高 1.12，穿抱厦下西阶至 X464.48 高 0.072，查 post、east、tread，返回首页。
 
+### 绮春园 · 正觉寺抱厦北栏下分排阶条石与两角台身
+
+乾隆三十八年建寺后至咸丰十年前。沿用[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)抱厦范围及[高台白石栏记载](https://www.yuanmingyuanpark.cn/ymyyj/yj005/201012/t20101223_229313.html)，对照[前版 rear、below](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49648604397)。北沿阶条石随六段栏板分缝，台身铺三层错缝石面，转过两角接侧阶。层数、退进与分缝均为游戏推定。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49649911637)通过。启动入园，沿 Z626.86 向东从 X467.14 走至 X480.66，起止脚高均为 0.072，查 base、rear、west，返回首页。
+
