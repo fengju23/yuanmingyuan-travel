@@ -3026,7 +3026,7 @@ function roomGables(T,root,p,w,face,run,rise){
   const wall=new T.Mesh(g,new T.MeshStandardMaterial({color:0x963428,roughness:.8,side:T.DoubleSide}));
   wall.castShadow=wall.receiveShadow=true;root.add(wall);
 }
-// 背墙在台明内退 .42。南山面只余 .065，压顶石在折墙处停住，避开窗柱。
+// 背墙在台明内退 .42。南山面止于折墙，北山面抵前角柱础，不填配殿回廊。
 function roomPlinth(p,w,d,side){
   const half=w/2-.065,face=d/2-.42;
   for(const [color,y,height,depth,lip] of [
@@ -3035,7 +3035,14 @@ function roomPlinth(p,w,d,side){
     p.box(color,0,y,-face-depth/2,2*half,height,depth);
     const start=-face-depth,stop=face-.245;
     p.box(color,side*(half+lip/2),y,(start+stop)/2,lip,height,stop-start);
+    const front=face-.035;
+    p.box(color,-side*(half+lip/2),y,(start+front)/2,lip,height,front-start);
   }
+  // 附房与配殿的台面相差约 .02。仅在附房错出后廊的一段包边，不压住柱脚。
+  const row=templePairs[0],edge=row.offset+pairLip.front*row.depth*pairStair.scale;
+  const length=sideRooms.back-edge;
+  p.box(0xbdb4a5,-side*(w/2+.022),.541,-d/2+length/2,.032,.118,length);
+  p.box(0x8e877d,-side*(w/2+.009),.243,-d/2+length/2,.018,.466,length);
 }
 function buildSanReturns(T,scene){
   const h=sanReturn,r=sideRooms,root=new T.Group(),p=courtBuilder(T,root);

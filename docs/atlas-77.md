@@ -1700,3 +1700,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49559685720)通过。启动入园，沿 X455.51 向北穿西门至 Z639.40，四门各测八处边界。东西两组抽样花叶、雨线和雪片，檐下样区均为零，外部仍有飘落，查 play、drip、wall，返回首页。
 
+### 绮春园 · 正觉寺附房北山下碱转至角柱与后廊错台收边
+
+乾隆三十八年建寺后至咸丰十年前。据[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)北配殿五间与南邻分格的衔接，对照[前版 link、gap](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49559685720)。两侧附房下碱沿北山面转至前角柱础，在附房突出配殿后廊的一段包边，保留两座台明的高度差与柱间净空。墙脚做法和台差依游戏模型推定。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49560922246)通过。启动入园，东侧沿 X505.97 南行至 Z625.60，西侧沿 X441.55 北行至 Z618.93，查 under、corner、west 和 foot，返回首页。
+
