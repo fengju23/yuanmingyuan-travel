@@ -1410,7 +1410,7 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 乾隆三十八年建寺后至咸丰十年前。据[盛时图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=7)校朝向，对照[整修前后](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=10)、[今貌](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=11)及[前版 door](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49486991417)，补三格横披、门上菱格、两侧隔扇、腰板金线和低槛。中两扇向内敞开，净口较照片略宽，门后保留桌前横道。门扇分格借整修后照片，开启方向、颜色与尺寸试拟，不能定为清式原件。
 
-[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49488044722)通过。启动入园，[首次冲刺](@run49487626702)进亭停在供桌上，落脚检查未过。改常速复测同一游戏树，从Z622.60穿门至Z618.10、高0.38，下阶至Z621.91、高0.072，核 door、panel、inside，返回首页。
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49488044722)通过。启动入园，[首次冲刺](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49487626702)进亭停在供桌上，落脚检查未过。改常速复测同一游戏树，从Z622.60穿门至Z618.10、高0.38，下阶至Z621.91、高0.072，核 door、panel、inside，返回首页。
 
 ### 绮春园 · 正觉寺文殊亭供桌勾金牙板与鼎炉碰撞
 
