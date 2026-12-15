@@ -800,6 +800,28 @@ function openZhengNorth(T,scene,unit){
 // 山门内东西各一楼。楼位、层高、屋面曲线暂按现院宽度试排。
 // 盛时图南北门间447格，双楼距山门约36格，各离轴约101格。
 const templeTower={offset:23.02,z:678.9,base:4.12,wall:3.2};
+// 楼内陈设依游戏净空试拟，回转截面逐段取色，外皮和端面共用口沿。
+function towerVessel(T,root,x,y,profile,horizontal){
+  const pos=[],colors=[],n=48;
+  for(let i=1;i<profile.length;i++){
+    const [r0,h0]=profile[i-1],[r1,h1,tone]=profile[i],c=new T.Color(tone);
+    for(let j=0;j<n;j++){
+      const p=(r,h,k)=>{
+        const a=k*2*Math.PI/n;
+        return [r*Math.cos(a),h,r*Math.sin(a)];
+      };
+      const a=p(r0,h0,j),b=p(r1,h1,j),d=p(r0,h0,j+1),e=p(r1,h1,j+1);
+      pos.push(...a,...b,...e,...a,...e,...d);
+      for(let k=0;k<6;k++)colors.push(c.r,c.g,c.b);
+    }
+  }
+  const g=new T.BufferGeometry();
+  g.setAttribute('position',new T.Float32BufferAttribute(pos,3));
+  g.setAttribute('color',new T.Float32BufferAttribute(colors,3));g.computeVertexNormals();
+  const body=new T.Mesh(g,new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,roughness:.74}));
+  if(horizontal)body.rotation.z=-Math.PI/2;
+  body.position.set(x,y,0);body.castShadow=body.receiveShadow=true;root.add(body);
+}
 function buildTempleTowers(T,scene){
   const b=templeTower,root=new T.Group();
   root.name='正觉寺 · 钟鼓楼';
@@ -867,9 +889,25 @@ function buildTempleTowers(T,scene){
       add('rod',0x594934,0,6.62,0,.87,1.02,.87);
       add('tapered',0x736048,0,6.02,0,1.04,.34,1.04);
     }else{
-      box(dark,0,5.56,0,1.68,.63,1.44);
-      ball(red,0,6.53,0,1.07,1.07,1.27);
-      for(const k of [-1,1])add('rod',stone,0,6.53,k*.78,.84,.12,.84,Math.PI/2);
+      // 西鼓面向院心。蒙皮压在鼓腔两端，木架从两侧承托鼓腹。
+      const skin=0xc79b6b,hide=0xb28254,lip=0x6d3827;
+      towerVessel(T,root,x,6.58,[
+        [0,-.98],[.81,-.98,skin],[.855,-.956,hide],[.9,-.806,hide],[.909,-.77,lip],
+        [.941,-.59,red],[.975,-.31,red],[.99,0,red],[.975,.31,red],[.941,.59,red],
+        [.909,.77,red],[.9,.806,lip],[.855,.956,hide],[.81,.98,hide],[0,.98,skin]
+      ],true);
+      for(const k of [-1,1]){
+        for(let j=0;j<36;j++){
+          const a=j*Math.PI/18;
+          ball(0x614536,.883*Math.cos(a),6.58+.883*Math.sin(a),k*.864,.032);
+        }
+        box(dark,0,5.34,k*.58,2,.2,.23);
+        for(const f of [-1,1]){
+          box(0x793228,f*.72,5.64,k*.58,.19,.52,.18);
+          box(dark,f*.62,5.83,k*.58,.65,.14,.23,0,0,f*.68);
+        }
+        box(dark,k*.72,5.52,0,.14,.15,1.54);
+      }
     }
     for(let j=0;j<4;j++){
       pivot(x,0,0,j*Math.PI/2);

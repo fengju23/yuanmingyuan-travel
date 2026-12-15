@@ -1304,3 +1304,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49472281241)通过。启动入园，在X432.96自Z736.4按键北行过桥至719.61，核 bend、river、south、pier，复查东桥 turn，返回首页。
 
+### 绮春园 · 正觉寺钟鼓楼南侧横长旗杆石座
+
+乾隆三十八年建寺后至咸丰十年前。据[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)两楼南侧横长矩形和[园方说明](https://www.yuanmingyuanpark.cn/cgll/zyjd/qcy/201101/t20110105_231479.html)楼前一对旗杆，参[前版 east、west](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49422901859)，将小方座展开至3.02×1.86，增加横铺条石、夹杆石脚与穿栓端头。按石座分层调整通行高度。矩形与杆座的对应、材料和尺寸推定，不常挂节日幡。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49472973786)通过。启动入园，沿Z686.5从X456向西走过杆座与南墙之间至445.75，核 mast、east、pair、court，返回首页。
+
