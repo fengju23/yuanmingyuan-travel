@@ -1808,3 +1808,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49600026087)通过。启动入园，沿 X525.87 南抵东南角内侧，再沿 Z595.34 自东北角西行，查 se、wall、ne、nroof、in，返回首页。
 
+### 绮春园 · 正觉寺山门外东西横门的门枕、瓦下山尖与北开扇
+
+乾隆三十八年建寺后至咸丰十年前。依[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)斜线旁矩形与[盛时图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=7)墙门关系，对照[东门](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49460347800)和[西门](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49457079189)。沿用两处试排门位，按各自台高接铺石和门轴，山尖随坡补瓦口与短椽，按扇面限行。矩形性质、门式、开向未定，开放供游园。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49601652198)通过。启动入园，首测遮挡函数作用域有误，修正测试页后复测，各门五点查瓦面遮挡，沿 X528.96 北穿东门、X416.01 南穿西门，查 door、east、sill、side，返回首页。
+
