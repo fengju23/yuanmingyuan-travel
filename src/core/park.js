@@ -1739,6 +1739,8 @@ function buildStreetBridge(T,scene,b){
 }
 // 正觉寺盛时平面图，东跨院北端止于后楼一带。南墙缺口仅供游园。
 const eastYard={west:512.61,east:527.08,north:594.32,south:689.295,entry:517.08};
+// 图中南段横墙的小矩形，按门道试排。保留东侧夹道。
+const yardSpine=524.64,annexDoor={x:517.08,z:660.18};
 function buildEastYard(T,scene,trees,land){
   const root=new T.Group(),p=courtBuilder(T,root);
   root.name='正觉寺 · 东跨院';scene.add(root);
@@ -1750,6 +1752,12 @@ function buildEastYard(T,scene,trees,land){
   templeScreenWall(p,entry+1.4,east);
   p.pivot(east,0,0,-Math.PI/2);
   templeScreenWall(p,north,south);
+  p.pivot(yardSpine,0,0,-Math.PI/2);
+  templeScreenWall(p,608.42,675.84);
+  p.pivot(annexDoor.x,0,annexDoor.z);
+  templeScreenWall(p,west-annexDoor.x,-1.5);
+  templeScreenWall(p,1.5,yardSpine-annexDoor.x);
+  templeWallDoor(p);
   p.finish();
   // 只挪开压墙的两株树，避开东北水口。
   for(const group of [trees.elm,trees.pine])for(const tree of group){
@@ -1765,6 +1773,12 @@ function eastYardHeight(x,z){
   const {west,east,north,south,entry}=eastYard;
   if(x<west||x>east+.36||z<north-.36||z>south+.36)return null;
   if(x>=east-.36||z<north+.36||z>south-.36&&Math.abs(x-entry)>1.4)return 2.87;
+  if(Math.abs(x-yardSpine)<.36&&z>=608.42&&z<=675.84)return 2.87;
+  if(x<=yardSpine){
+    const dx=x-annexDoor.x,dz=z-annexDoor.z;
+    if(Math.abs(dz)<.36&&Math.abs(dx)>=1.5)return 2.87;
+    const door=templeWallHeight(dx,dz);if(door!==null)return door;
+  }
   return null;
 }
 function qichunEntryHeight(x,z,ground){

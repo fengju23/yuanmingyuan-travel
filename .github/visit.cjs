@@ -63,24 +63,24 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(517.08,694);
-    await walk("w",680);
+    await place(517.08,668);
+    await walk("w",653);
     await page.keyboard.up("Shift");
-    console.log("PASS Windows Chrome: temple annex south entrance");
+    console.log("PASS Windows Chrome: temple annex partition gate");
     for(const [name,...coords] of [
       ["map",520,106,644,520,0,638],
-      ["court",521,96,659,515,0,644],
-      ["south",517,7,700,517,1,685],
-      ["north",538,27,581,520,0,596],
-      ["lane",517,2,682,517,1,648],
-      ["side",560,38,650,523,0,638]
+      ["split",520,26,666,520,0,660],
+      ["gate",517.08,2.2,668,517,1.6,660],
+      ["lane",525.86,2.25,672,525.86,1.6,637],
+      ["wall",534,16,641,517,0,650],
+      ["inside",517,2.5,652,517,1.5,660]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: temple annex south entrance, return to title");
+    console.log("PASS: temple annex partition gate, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;

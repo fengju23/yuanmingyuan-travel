@@ -1106,3 +1106,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49441945692)通过。启动入园，横路由 X415 按键向西至 X405.29 进入弯道，核 bend、top、west、east、wide，返回首页。
 
+### 绮春园 · 正觉寺东跨院北端退至后楼
+
+乾隆三十八年建寺后至咸丰十年前。[园方](https://www.yuanmingyuanpark.cn/ymyyj/yj005/201012/t20101223_229313.html)记东侧有独立僧房小院。[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)放大300%，北墙较主院退约79格，附院横宽约120–128格，南端与主院近齐。[盛时图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=7)参朱墙灰瓦。对比[前版 court](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49441945692)，沿原东墙外试接至 X527.08、Z594.32–689.295，避让东北水湾，移开两株压墙树。墙高色泽及南端游园缺口为游戏推定，东侧原土路与墙相交待处理。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49443896075)通过。启动入园，自 Z694 按键向北穿南口至 Z679.39，核 map、court、south、north、lane、side，返回首页。
+
