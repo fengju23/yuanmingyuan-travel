@@ -1850,3 +1850,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49621730054)通过。启动入园，沿 Z682.24 自 X416.27 东至 422.16 再西返 416.92，三次停步脚高均 .68，查 back、nw、ne、west、east，返回首页。
 
+### 绮春园 · 正觉寺西南小屋角柱方础与两侧台身
+
+乾隆三十八年建寺后至咸丰十年前。据[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)西南三格的既有量读，对照[前版 edge、east、west](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49621730054)。原角柱方础半宽 .085，台面只挑出 .03。保留三间轴线，台身托至柱外，边石伸至 .15，四处方础分层取脚高。尺寸与做法为游戏推定，小屋用途待查。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49622782685)通过。启动入园，沿 Z685.85 自 X416.18 东行至 422.62，起止脚高 .68，查 edge、post、step，屋脊、两坡与檐外共七点核飘落遮挡，返回首页。
+

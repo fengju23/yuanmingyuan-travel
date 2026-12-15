@@ -3066,7 +3066,7 @@ function roomDoor(p,x,z,plain=false){
   }
 }
 // 东跨院两间房的门不在屋心，踏石和台明边石都随门所在间平移。
-function roomStones(p,w,d,entry=0){
+function roomStones(p,w,d,entry=0,lip=.03){
   const t=roomStep,clear=t.half-t.strip;
   for(let i=0;i<t.count;i++){
     const y=t.rise*(i+1),z=d/2+t.tread*(t.count-i-.5);
@@ -3079,7 +3079,7 @@ function roomStones(p,w,d,entry=0){
     }
   }
   for(const s of [-1,1]){
-    const end=w/2+.03,edge=t.half+s*entry;
+    const end=w/2+lip,edge=t.half+s*entry;
     p.box(0xbdb4a5,s*(end+edge)/2,.54,d/2+.025,end-edge-.008,.119,.027);
   }
   p.box(0xcabfac,entry,.54,d/2+.025,2*t.half,.12,.027);
@@ -3722,19 +3722,24 @@ function buildTempleBays(p,w,d,count,door,options){
   const {box,bar}=p;
   const detail=options?.sideRoom;
   const bay=w/count,face=d/2-.42,red=0x963428,timber=0x742c21;
-  box(0x766f65,0,.24,0,w,.58,d);
+  // 独立小屋的台身托到角柱外皮，边石再挑出少许。
+  const body=options?.hut?w+2*(hutLip.side-.032):w;
+  box(0x766f65,0,.24,0,body,.58,d);
   if(options?.hut)westHutCap(p,w,d);
   else box(0xafa38e,0,.54,0,w+.06,.12,d+.04);
   if(door>=0){
     const entry=(door+.5)*bay-w/2;
-    if(options)roomStones(p,w,d,entry);
+    if(options)roomStones(p,w,d,entry,options.hut?hutLip.side:.03);
     else for(let i=0;i<2;i++)box(0xb6ac99,entry,.1+.1*i,d/2+.51-i*.34,1.49,.2+.2*i,.35);
   }
   box(red,0,1.96,0,w-.13,2.72,2*face);
   for(let i=0;i<=count;i++){
     const x=i*bay-w/2;
     box(timber,x,1.95,face+.06,.13,2.72,.16);
-    box(0x958d80,x,.71,face+.06,.17,.23,.19);
+    if(options?.hut){
+      for(const [color,top,bottom,width,depth] of hutFoot)
+        box(color,x,(top+bottom)/2,face+.06,width,top-bottom,depth);
+    }else box(0x958d80,x,.71,face+.06,.17,.23,.19);
     if(i===count)break;
     const center=x+bay/2;
     if(i===door){
@@ -3785,7 +3790,13 @@ function buildTempleBays(p,w,d,count,door,options){
 // 盛时平面图西南角外的三格独立小屋，未定用途，不计入东跨院僧房。
 const westHut={x:419.4,z:684.05,w:8.22,d:3.64,base:.08};
 // 两山石条夹在前后通长边石之间。北沿按三开间各分两块，缝下留灰口。
-const hutLip={side:.03,back:.02,band:.31};
+const hutLip={side:.15,back:.02,band:.51};
+// 自上而下取柱础各层的顶面和出沿，同步用于台上落脚。
+const hutFoot=[
+  [0xbab19f,.83,.796,.16,.178],
+  [0x847c71,.796,.694,.176,.19],
+  [0xaaa190,.694,.6,.224,.216]
+];
 function westHutCap(p,w,d){
   const width=w+2*hutLip.side,depth=d+2*hutLip.back,b=hutLip.band;
   const run=depth-2*b;
@@ -3803,7 +3814,7 @@ function westHutCap(p,w,d){
 // 台明边给草簇留半径，阶前只让出中间一段，保留两侧花草。
 function westHutStone(x,z){
   const h=westHut,dx=Math.abs(x-h.x),dz=z-h.z;
-  if(dx>h.w/2+.24||dz< -h.d/2-.24)return false;
+  if(dx>h.w/2+hutLip.side+.24||dz< -h.d/2-.24)return false;
   return dz<=h.d/2+.24||
     dx<=roomStep.half+.24&&dz<=h.d/2+roomStep.tread*roomStep.count+.24;
 }
@@ -3948,6 +3959,13 @@ function westHutHeight(x,z){
   if(dx>h.w/2+hutLip.side||rear< -hutLip.back)return null;
   // 背墙内退 .42，下碱出墙 .184。外沿可落脚，不延伸进墙身。
   if(rear<.42-.184)return h.base+.6;
+  const post=Math.min(Math.abs(dx-h.w/6),Math.abs(dx-h.w/2));
+  if(front>-.42&&post<=.112){
+    if(front<=roomFrame.post-.42&&post<=.065)return h.base+3.31;
+    for(const [,top,,width,depth] of hutFoot)
+      if(post<=width/2&&front<=-.36+depth/2)return h.base+top;
+  }
+  if(dx>h.w/2+.021&&front<=0)return h.base+.6;
   const y=threeBayHeight(dx,front,h.w/3);
   return y===null?null:h.base+y;
 }
