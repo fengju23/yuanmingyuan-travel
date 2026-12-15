@@ -134,9 +134,15 @@ function raiseEastRidge(x,z,y){
   const crest=3.2+.51*Math.cos((z-607)*.23)+.33*Math.sin(z*.53)+.2*Math.cos(x*.87+z*.7);
   // 临水坡几处露脊，顶面斜向岸边，以窄沟分开岩片。
   const outcrop=Math.max(0,1-Math.abs(x-axis-2.36)/3.65);
-  const rib=Math.abs(Math.sin(.94*z+.51*x+.63*Math.sin(z*.65)));
   const spur=Math.max(0,1-Math.abs(z-614)/11,1-Math.abs(z-640)/13,1-Math.abs(z-673)/16);
-  return y+t*t*(3-2*t)*(shoulder**2*crest+outcrop*spur*(.58+1.24*rib));
+  // 临水一侧以两组斜向节理削出折面，薄层向东倾落。只在原有露岩范围起伏。
+  const joint=Math.abs(Math.sin(.94*z+.51*x+.63*Math.sin(z*.65)));
+  const split=Math.abs(Math.sin(.73*x-.39*z+.37*Math.sin(z*.83)));
+  const rib=Math.min(1,joint*1.85,split*2.8);
+  const layer=(x+.32*z+.15*Math.sin(z*.87))*.81;
+  const bench=layer-Math.floor(layer);
+  const lip=Math.min(bench,(1-bench)*3.8);
+  return y+t*t*(3-2*t)*(shoulder**2*crest+outcrop*spur*(.42+.92*rib+.74*lip));
 }
 function plantEastRidge(trees,land){
   const b=eastRidge;
@@ -2846,11 +2852,12 @@ function re(j,W,me,le,xe){let Me=(me-6)*i/24,Se=Math.sin(Me),G=o(-.17,.15,Se),oe
   if(groundP.x>533.&&groundP.x<546.&&groundP.y>599.&&groundP.y<690.){
     vec3 slopeNormal=inverseTransformDirection(normalize(vNormal),viewMatrix);
     vec3 ore=texture2D(terrainFibres,groundP*vec2(.38,.13)).rgb;
-    float seam=abs(fract(.97*groundP.y+.49*groundP.x+.7*ore.r)-.5);
+    float strata=fract(.81*(groundP.x+.32*groundP.y+.15*sin(groundP.y*.87))+.12*(ore.r-.5));
+    float seam=min(strata,1.-strata);
     float slope=1.-smoothstep(.69,.93,slopeNormal.y+.21*(ore.g-.5));
     float band=smoothstep(533.,537.,groundP.x)*(1.-smoothstep(543.,546.,groundP.x));
     vec3 mineral=mix(vec3(.136,.126,.105),vec3(.45,.43,.37),ore.g);
-    diffuseColor.rgb=mix(diffuseColor.rgb,mineral*(.66+.34*smoothstep(.0,.16,seam)),slope*band);
+    diffuseColor.rgb=mix(diffuseColor.rgb,mineral*(.56+.44*smoothstep(.01,.13,seam)),slope*band);
   }
   // 正觉寺西墙外的空带。两条原斜路转入山脚，南接横路，均为游园接线。
   if(groundP.x>425.&&groundP.x<434.5&&groundP.y>605.&&groundP.y<672.){
