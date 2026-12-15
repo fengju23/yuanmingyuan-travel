@@ -1724,37 +1724,58 @@ function placeTemplePairs(T,scene,units){
     (unit.retired??=new Set()).add(slot);
   }
   if(!slots.length)return;
-  // 原型三档递增。各档只抽出台明、柱网、梁枋、门窗与天花，保留别处歇山。
+  // 园方明确记三圣殿配殿歇山，最上楼配殿没有同样的说明。两组拆开取顶。
   const source=unit.lods[2].geometry,body=[],counts=[];
   for(const [a,b] of [[0,2598],[4466,5970],[6574,21176]]){
     for(let j=a*3;j<b*3;j++)body.push(source.index.getX(j));
     counts.push(body.length);
   }
-  const index=new T.BufferAttribute(new Uint16Array(body),1);
-  const lods=unit.lods.map((old,i)=>{
-    const g=new T.BufferGeometry();
-    g.attributes=source.attributes;g.setIndex(index);g.setDrawRange(0,counts[i]);
-    g.boundingSphere=source.boundingSphere;
-    const part=new T.InstancedMesh(g,old.material,slots.length);
-    part.name='正觉寺 · 四配殿下架';part.visible=false;part.frustumCulled=false;
-    part.castShadow=old.castShadow;part.receiveShadow=true;scene.add(part);
-    return part;
-  });
-  const ms=new Float32Array(16*slots.length),root=new T.Group();
-  root.name='正觉寺 · 四配殿灰瓦两坡';scene.add(root);
-  const p=courtBuilder(T,root);
-  slots.forEach((id,i)=>{
-    const j=id*16;
-    ms.set(m.subarray(j,j+16),i*16);
-    const half=Math.abs(m[j+2])*10.31,depth=Math.abs(m[j+8])*5.15;
-    const ceiling=m[j+13]+5.32*m[j+5];
-    p.pivot(m[j+12],0,m[j+14],Math.atan2(m[j+8],m[j+10]));
-    p.box(0x6c3528,0,ceiling-.25,0,half*2,.35,depth*1.77);
-    p.box(0x2e534b,0,ceiling-.05,0,half*2+.18,.155,depth*1.88);
-    templeGable(p,half,depth,ceiling+.065,depth*.55);
-  });
-  p.finish();
-  units.push({lods,counts,ms,num:slots.length,ctr:slots.map(i=>unit.ctr[i]),tree:false});
+  for(const row of templePairs){
+    const selected=slots.filter(id=>row.slots.includes(id));
+    if(!selected.length)continue;
+    const north=row===templePairs[0];
+    const attrs={...source.attributes};
+    if(!north){
+      // 只收南组长檐，避开13号两廊。下架与踏跺的顶点不参与。
+      const a=attrs.position=source.attributes.position.clone();
+      const base=new Set(body);
+      for(let k=0;k<a.count;k++){
+        const z=a.getZ(k);
+        if(base.has(k)||Math.abs(z)<=4.52)continue;
+        a.setZ(k,Math.sign(z)*(4.52+(Math.abs(z)-4.52)*.59));
+      }
+    }
+    const index=north?new T.BufferAttribute(new Uint16Array(body),1):source.index;
+    addPair(selected,attrs,index,north?counts:unit.counts,north);
+  }
+  function addPair(slots,attributes,index,counts,north){
+    const lods=unit.lods.map((old,i)=>{
+      const g=new T.BufferGeometry();
+      g.attributes=attributes;g.setIndex(index);g.setDrawRange(0,counts[i]);
+      g.boundingSphere=source.boundingSphere;
+      const part=new T.InstancedMesh(g,old.material,slots.length);
+      part.name=north?'正觉寺 · 北配殿下架':'正觉寺 · 三圣殿东西歇山配殿';
+      part.visible=false;part.frustumCulled=false;
+      part.castShadow=old.castShadow;part.receiveShadow=true;scene.add(part);
+      return part;
+    });
+    const ms=new Float32Array(16*slots.length),root=new T.Group();
+    if(north){root.name='正觉寺 · 北配殿灰瓦两坡';scene.add(root)}
+    const p=courtBuilder(T,root);
+    slots.forEach((id,i)=>{
+      const j=id*16;
+      ms.set(m.subarray(j,j+16),i*16);
+      if(!north)return;
+      const half=Math.abs(m[j+2])*10.31,depth=Math.abs(m[j+8])*5.15;
+      const ceiling=m[j+13]+5.32*m[j+5];
+      p.pivot(m[j+12],0,m[j+14],Math.atan2(m[j+8],m[j+10]));
+      p.box(0x6c3528,0,ceiling-.25,0,half*2,.35,depth*1.77);
+      p.box(0x2e534b,0,ceiling-.05,0,half*2+.18,.155,depth*1.88);
+      templeGable(p,half,depth,ceiling+.065,depth*.55);
+    });
+    p.finish();
+    units.push({lods,counts,ms,num:slots.length,ctr:slots.map(i=>unit.ctr[i]),tree:false});
+  }
 }
 function templePairHeight(x,z,original){
   if(z<604||z>664||Math.abs(x-zhengTemple.x)>32)return null;

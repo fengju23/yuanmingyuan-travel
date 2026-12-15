@@ -1334,3 +1334,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49476601834)通过。启动入园，沿X473.76从天王殿Z668.5按键北行到月台上Z646.80、高1.12，核 axis、stairs、court、east、west，返回首页。
 
+### 绮春园 · 正觉寺四配殿横路按实际阶宽接垂带
+
+乾隆三十八年建寺后至咸丰十年前。据[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)及[五间配殿记载](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=7)核两院的东西配殿。[前版 east、west](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49476601834)阶前空约0.40。四处按7号原矩阵0.9135再乘本院面阔和进深系数，将横路铺至首级，最后一段放至两侧垂带外缘。石色、分缝与阶前放宽0.96段为游园推定，保留原阶。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49477358401)通过。启动入园，自横路分别向东登东南配殿、向西登西北配殿，均由0.072到0.596，核 toe、north、east、west，另两阶未逐一实走，返回首页。
+
