@@ -1520,3 +1520,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49509255411)通过。启动入园，沿 Z605.05 从 X484 向东走至 497.52，检查 gable、east、west、north、pair，两翼外山下部仍受转角房遮挡，返回首页。
 
+### 绮春园 · 正觉寺东西顺山殿中阶分石，垂带接横路
+
+乾隆三十八年建寺后至咸丰十年前。依[平面图和盛时图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)后楼两翼关系，延续[前版 steps、south](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49509255411)南向开口和阶脚 Z603.59。两侧在总宽 3.45 内各留 0.29 作垂带，净宽 2.87，阶面错缝。横路、踏步与角色行走高度共用边界。四级、材料及细部为推定。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49510022516)通过。启动入园，沿 X492.94 进东殿至 Z599.95，沿 X453 踩西殿西垂带至台上 Z602.09，两段均由 0.072 升至 0.68 后退回横路，核 steps、edge、west、main，返回首页。
+

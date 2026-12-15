@@ -63,32 +63,31 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(492.94,605.3);
-    assert((await walk("w",600.65))[1]>.6);
-    await walk("s",604.15);
-    await page.keyboard.up("Shift");
-    await place(453,604.72);
-    assert((await walk("w",602.44))[1]>.53);
-    await walk("s",604.02);
-    await page.keyboard.up("Shift");
-    console.log("PASS Windows Chrome: climb east threshold and return, walk over west edge stone and back");
+    for(const x of [494.04,453.48,474.8]){
+      const main=x===474.8;
+      await place(x,main?607:605.16);
+      assert((await walk("w",main?601.94:599.8))[1]>.6);
+      assert((await walk("s",main?606.25:604.12))[1]<.18);
+      await page.keyboard.up("Shift");
+    }
+    console.log("PASS Windows Chrome: enter east and west wings off axis, check main door and return");
     for(const [name,...coords] of [
-      ["steps",492.94,2.05,605.88,492.94,0.66,602.45],
-      ["south",492.94,3.1,610.55,492.94,2.7,601],
-      ["map",492.94,15,605,492.94,0,601],
-      ["edge",495.78,1.35,604.06,494.35,0.38,602.87],
-      ["west",451.26,1.85,604.44,454.58,0.55,602.92],
       ["door",492.94,2.22,604.4,492.94,2.29,601.12],
       ["inside",494.25,1.91,598.52,492.94,2.16,601.48],
       ["roof",493.12,3.41,603.6,492.8,4.45,601.75],
-      ["main",477,1.73,607.1,474,0.7,605.3]
+      ["round",491.74,2.32,599.88,494.5,2,600.74],
+      ["west",455.91,2.15,605,454.58,2.37,601.46],
+      ["main",474,2.26,606.75,473.76,2.6,603],
+      ["leaf",455.12,2.09,603.25,453,1.93,601.38],
+      ["sill",491.61,1,602.28,492.8,0.69,601.53],
+      ["wide",490.9,3.4,609.1,492.94,2.44,601.12]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: climb east threshold and return, walk over west edge stone and back, return to title");
+    console.log("PASS: enter east and west wings off axis, check main door and return, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;
