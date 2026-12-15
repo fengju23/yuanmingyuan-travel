@@ -1538,3 +1538,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49512027145)通过。启动入园，由横路入东殿向西至 X489.77，核 play、roof、eaves、north、beam。另在三座屋心分别调用游戏天气更新，抽查檐下花瓣、雨线端点与雪片，两翼统计至高 4.4、中楼 8.5，九组均为零且区外有粒子，未遍历各季全程，返回首页。
 
+### 绮春园 · 正觉寺转角房南山尖沿两坡连续收口
+
+乾隆三十八年建寺后至咸丰十年前。[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)后楼两端各有斜分的转角，[盛时图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=7)可见灰瓦转折。[北京市文物局记东转角房复建](https://wwj.beijing.gov.cn/bjww/362679/362680/482911/607095/index.html)，今貌另看。对照[前版 seam、inside](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49463402091)，两座南山尖改随瓦面折点收合，替换每面 32 块直立填面。墙厚、坡度与檐下通行推定，未判用途。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49514349238)通过。启动入园，沿 X501.22 向南至 Z605.61，另沿 X446.30 向北至 Z593.16，均穿过檐下，检查 seam、south、edge、inside、lane，返回首页。
+
