@@ -2529,6 +2529,26 @@ function pairStairHeight(row,front,along){
   const step=Math.min(t.count,1+Math.floor((t.toe-f)/t.run));
   return t.base+sy*t.rise*step+t.cap;
 }
+function northPairEaves(p,m,j,half,depth,ceiling){
+  // 沿用原型的五间柱距和两端回廊。封板退到柱头后，露出原有枋上承木。
+  const sx=Math.abs(m[j+2]),inset=4.16*Math.abs(m[j+8]);
+  const posts=[-9.93,-8.65,-5.47,-1.98,1.98,5.47,8.65,9.93].map(x=>x*sx);
+  p.box(0x6c3528,0,ceiling-.25,0,half*2,.35,2*(inset-.13));
+  p.box(0x2e534b,0,ceiling-.05,0,half*2+.18,.155,depth*1.81);
+  for(const s of [-1,1]){
+    const tail=s*(inset+.095),lip=s*(depth-.035);
+    p.box(0x582e23,0,ceiling-.261,tail,2*half,.155,.128);
+    p.box(0x773226,0,ceiling-.108,s*(depth-.12),2*half,.109,.105);
+    for(let b=1;b<posts.length;b++){
+      const span=posts[b]-posts[b-1],n=Math.ceil(span/.204);
+      for(let k=0;k<n;k++){
+        const x=posts[b-1]+span*(k+.5)/n;
+        p.bar(0x963e2b,.052,[x,ceiling-.16,tail],[x,ceiling-.208,lip]);
+        p.bar(0xc1965f,.041,[x,ceiling-.208,lip],[x,ceiling-.21,lip+s*.017]);
+      }
+    }
+  }
+}
 function placeTemplePairs(T,scene,units){
   const unit=units[7],m=unit.ms,slots=[];
   if(unit.counts.join(',')!=='13434,19722,132408')return;
@@ -2596,8 +2616,7 @@ function placeTemplePairs(T,scene,units){
       pairTreads(p,m,j);
       const half=Math.abs(m[j+2])*10.31,depth=Math.abs(m[j+8])*5.15;
       const ceiling=m[j+13]+5.32*m[j+5];
-      p.box(0x6c3528,0,ceiling-.25,0,half*2,.35,depth*1.77);
-      p.box(0x2e534b,0,ceiling-.05,0,half*2+.18,.155,depth*1.88);
+      northPairEaves(p,m,j,half,depth,ceiling);
       templeGable(T,root,p,half,depth,ceiling+.065,depth*.55);
     });
     p.finish();
