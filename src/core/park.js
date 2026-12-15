@@ -881,7 +881,14 @@ function buildTempleTowers(T,scene){
   finish();
 }
 // 图上双杆各在楼南。略让出檐口与杆座的间隙，不常挂节日用幡。
-const templeMast={offset:templeTower.offset,z:templeTower.z+5.54};
+const templeMast={offset:templeTower.offset,z:templeTower.z+5.54,halfX:1.51,halfZ:.93};
+function mastFoot(dx,dz){
+  const m=templeMast;
+  if(dx>m.halfX||dz>m.halfZ)return null;
+  if(dx<.51&&dz<.33)return 2.05;
+  if(dx<.78&&dz<.56)return .44;
+  return dx<=m.halfX-.08&&dz<=m.halfZ-.08 ? .25 : .13;
+}
 function buildTempleForecourt(T,scene,pines){
   const b=templeTower,m=templeMast,root=new T.Group();
   root.name='正觉寺 · 楼前旗杆与石路';
@@ -896,11 +903,17 @@ function buildTempleForecourt(T,scene,pines){
       for(const dir of [-1,1])box(0xa49b8c,x,.039,dir*1.36,step-.007,.04,.16);
     }
     pivot(s*m.offset,0,m.z-b.z);
-    box(0x9c9487,0,.15,0,1.48,.26,1.48);
-    box(stone,0,.36,0,1.3,.16,1.3);
+    // 图上杆下为横长矩形。条石横铺，中央夹杆，南北留出绕行处。
+    box(0x888278,0,.042,0,m.halfX*2,.176,m.halfZ*2);
+    const strip=2*(m.halfX-.08)/3;
+    for(let j=-1;j<=1;j++)box(j?0xafa797:stone,j*strip,.19,0,strip-.013,.12,2*(m.halfZ-.08));
+    box(0x938c80,0,.311,0,1.46,.122,1.04);
+    box(stone,0,.406,0,1.56,.068,1.12);
     for(const k of [-1,1]){
+      box(0xaba393,k*.318,.537,0,.37,.194,.82);
       box(stone,k*.315,1.09,0,.285,1.34,.59);
       add('rod',stone,k*.315,1.76,0,.295,.285,.295,0,0,Math.PI/2);
+      add('rod',iron,k*.49,1.46,0,.102,.056,.102,0,0,Math.PI/2);
     }
     bar(iron,.065,[-.51,1.46,0],[.51,1.46,0]);
     add('tapered',wood,0,6.34,0,.18,11.8,.18);
@@ -2395,7 +2408,8 @@ function qichunEntryHeight(x,z,ground){
   if(kx<5.73&&ky>=5.355&&ky<7.025)return .78-.145*Math.floor((ky-5.355)/.334);
   const fromGate=z-zhengTemple.south;
   const bx=templeTower.offset-offset,bz=Math.abs(z-templeTower.z);
-  if(Math.abs(offset-templeMast.offset)<.77&&Math.abs(z-templeMast.z)<.77)return 2.05;
+  const foot=mastFoot(Math.abs(offset-templeMast.offset),Math.abs(z-templeMast.z));
+  if(foot!==null)return foot;
   if(bz<1.44&&offset>3.57&&bx>templeTower.base+1.015)return .063;
   if(bz<templeTower.wall&&Math.abs(bx)<templeTower.wall)return 4.16;
   if(bz<templeTower.base&&Math.abs(bx)<templeTower.base)return .48;
