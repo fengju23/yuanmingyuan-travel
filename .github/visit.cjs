@@ -63,23 +63,26 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(412,711);
-    await walk("a",398);
+    await place(528.33,704);
+    await walk("w",691.05);
+    await walk("a",517.62);
+    await walk("w",684.4);
     await page.keyboard.up("Shift");
-    console.log("PASS Windows Chrome: west angled screen road");
+    console.log("PASS Windows Chrome: southeast gate and turn into annex");
     for(const [name,...coords] of [
-      ["track",408,32,712,408,0,707],
-      ["south",438,69,709,440,0,692],
-      ["bend",392,6,717,409,2,704],
-      ["gate",416,4,709,407,1,703],
-      ["east",530,48,709,530,0,692]
+      ["east",530,48,709,530,0,692],
+      ["door",528.33,2,703,528.33,1.5,696],
+      ["turn",528.3,2,690.68,517,1.5,690.7],
+      ["wall",519,17,699,520,1,692],
+      ["bank",545,14,712,538,1,693],
+      ["wing",517.08,2,683,517.08,1,691]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: west angled screen road, return to title");
+    console.log("PASS: southeast gate and turn into annex, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;
