@@ -1886,6 +1886,8 @@ function buildWestHut(T,scene,trees,land){
 // 山门外斜墙与横置小矩形。门式拟设，区别于山门本身的左右角门。
 const templeWings=[
   {x:416.62,z:699.78,base:.105,side:1,endX:434.91,endZ:689.295},
+  // 取主院东南角。平面图双格贴在线南，暂借门式保留通往东跨院的折行路线。
+  {x:528.33,z:697.04,base:.04,side:-1,endX:eastYard.west,endZ:eastYard.south},
 ];
 // 盛时平面图西南横门外先急折，再顺石路向西南；图框以外不延伸。
 const westReturns=[[413.04,699.78],[410.4,703.05],[405.3,706.17],[392.2,710.6]];
@@ -1905,7 +1907,9 @@ function buildTempleOuterGates(T,scene,trees,land){
     [trees.elm,421.12,702.18,432.1,699.7],
     [trees.elm,406.08,707.82,402,701],[trees.pine,411.72,707.82,395,703],
     // 石路西弯原会把此榆移到墙前狭带，改植在路南干地。
-    [trees.elm,402.32,716.28,398,723.8]
+    [trees.elm,402.32,716.28,398,723.8],
+    [trees.pine,528.28,694.66,535.7,689.3],[trees.pine,532.98,698.42,534.8,704.6],
+    [trees.elm,528.28,704.06,519.1,704.5]
   ]){
     const tree=group.find(t=>Math.abs(t[0]-x)<.1&&Math.abs(-t[1]-z)<.1);
     if(tree){tree[0]=toX;tree[1]=-toZ;tree[2]=land(toX,toZ)-.16}
