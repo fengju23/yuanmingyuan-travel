@@ -64,29 +64,29 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(483.31,652.18);
-    await walk("w",648.35);
+    await place(480.24,630.5);
+    await walk("a",477.48);
     await page.keyboard.up("Shift");
-    await place(464.21,648.11);
-    await walk("s",652.15);
+    await place(467.12,630.5);
+    await walk("d",470.03);
     await page.keyboard.up("Shift");
-    console.log("PASS Windows Chrome: pass both plinth corners beside the south terrace");
+    console.log("PASS Windows Chrome: enter the annex through both open transom doorways");
     for(const [name,...coords] of [
-      ["base",484.53,1.56,652.84,481.96,0.68,649.03],
-      ["front",465.14,1.1,654.69,467.19,0.47,651.31],
-      ["west",462.42,1.34,652.93,465.3,0.66,649.14],
-      ["under",484.59,1.03,650.76,482.21,0.47,647.43],
-      ["deck",480.59,3.76,651.99,481.53,1.14,649.42],
       ["door",484.22,3.07,629.71,478.06,3.36,630.51],
       ["top",475.56,3.07,630.38,479.33,4.37,630.47],
-      ["outside",466.05,2.33,630.24,470.68,3.62,630.51]
+      ["outside",466.05,2.33,630.24,470.68,3.62,630.51],
+      ["inner",471.74,3.27,630.92,468.53,3.56,630.5],
+      ["foot",480.87,2.43,630.46,478.89,1.39,631.38],
+      ["rear",473.96,3.21,624.51,473.76,4.88,628.92],
+      ["over",476.24,3.77,630.84,478.9,5.45,632.45],
+      ["under",471.53,3.46,625.78,472.72,5.98,628.84]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: pass both plinth corners beside the south terrace, return to title");
+    console.log("PASS: enter the annex through both open transom doorways, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;

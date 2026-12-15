@@ -1373,6 +1373,23 @@ function annexPlatform(box,mid){
       box(tint,s*(half+length/4),y,back+.08+side/2,length/2,height-.008,side-.008);
   }
 }
+// 侧门只据两侧阶口定位置，抱框与三格横披试拟。门下留平，维持横穿抱厦的走线。
+function annexFrame(box,x,z){
+  const wood=0x753124,red=0x963a28,half=.96,base=sanHall.top;
+  for(const s of [-1,1]){
+    const jamb=z+s*(half+.07);
+    box(0xcac1b1,x,base+.115,jamb,.39,.23,.19);
+    box(wood,x,3.285,jamb,.33,3.87,.14);
+    for(const face of [-1,1])
+      box(red,x+face*.175,3.285,jamb,.026,3.87,.077);
+  }
+  box(wood,x,5.2875,z,.37,.135,2.27);
+  box(wood,x,4.225,z,.36,.15,2*half);
+  box(0xd1bc93,x,4.76,z,.084,.92,2*half);
+  for(let k=-5;k<=5;k++)
+    box(wood,x,4.76,z+k*half/6,k%4?.13:.22,.92,k%4?.032:.076);
+  for(const h of [4.46,5.06])box(wood,x,h,z,.148,.043,2*half);
+}
 function buildSanAnnex(T,scene){
   const a=sanAnnex,h=sanHall,root=new T.Group();
   const front=h.z-5.74,mid=annexCenter;
@@ -1396,8 +1413,7 @@ function buildSanAnnex(T,scene){
     const left=a.door-mid-1.03,right=a.door-mid+1.03;
     for(const [l,r] of [[rear,left],[right,inner]])
       box(red,x,3.25,(l+r)/2,.24,4.26,r-l);
-    box(0x753124,x,5.1,a.door-mid,.28,.52,2.1);
-    for(const j of [-1,1])box(0x753124,x,3,a.door-mid+j*1.03,.31,3.8,.14);
+    annexFrame(box,x,a.door-mid);
     // 台身退在挑出的阶条石下，补足首级背后的空隙。两端方石分别承接垂带和望柱。
     const setback=.075,course=h.top-.18;
     box(0x958d81,s*(a.half-setback/2),course/2,a.door-mid,setback,course,2*a.clear);
