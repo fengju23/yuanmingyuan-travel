@@ -1556,3 +1556,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49516793268)通过。启动入园，沿东侧 X500.36 南行至 Z605.45，西侧 X447.16 北行至 Z595.34，检查 inner、turn、under、west、lane，返回首页。
 
+### 绮春园 · 正觉寺顺山殿夹道两缘接台明，柱础下加方石
+
+乾隆三十八年建寺后至咸丰十年前。按[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)后楼两侧转折关系保留通路，对照[前版 toe、paving](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49516793268)。顺山殿台明至甬路分两列铺石，柱下压方石，窗下窄边另排一列。铺石范围、石色、厚度属游园推定，图上未见分缝。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49517828551)通过。启动入园，在原路以外沿东侧 X499.89 向南、西侧 X447.63 向北走过两排柱脚，两次记录脚下高度均由 0 到 0.072 再回到 0，检查 toe、paving、strip、floor，返回首页。
+

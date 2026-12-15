@@ -2102,7 +2102,7 @@ function wingHeight(offset,z){
   return null;
 }
 // 盛时平面图最上楼两端折向南。转角房靠游廊一侧，原北院甬道从檐下穿过。
-const cornerHouse={axis:29.22,span:2.8,end:604.92,inner:28.96,outer:31.61,back:596.26};
+const cornerHouse={axis:29.22,span:2.8,end:604.92,inner:28.96,outer:31.61,back:596.26,post:25.48};
 // 图中转角以下的分格止于北配殿。沿原甬道外缘补窄段，低檐让出两端山面。
 const cornerLink={north:cornerHouse.end-.32,south:609.41,front:28.75,back:31.79};
 function buildTempleCorners(T,scene){
@@ -2125,7 +2125,7 @@ function buildTempleCorners(T,scene){
     box(0x73412f,(h.outer+edge)/2,4.16,z,h.outer-edge,.15,5.09);
     const crossEnd=2*z-h.back;
     // 夹道的梁架沿柱列收边，到内转角改由窗上檐枋承短椽。
-    const post=25.48,clear=h.inner-post,run=crossEnd-h.back;
+    const post=h.post,clear=h.inner-post,run=crossEnd-h.back;
     box(0x743729,post,3.97,z,.26,.29,run);
     box(green,h.inner,3.97,cz,.27,.24,length);
     for(let i=0;i<2;i++){
@@ -2144,7 +2144,8 @@ function buildTempleCorners(T,scene){
     for(const a of [h.back,crossEnd]){
       box(green,(edge+h.outer)/2,3.95,a,h.outer-edge,.42,.38);
       box(0xb0874d,(edge+x)/2,3.72,a,x-edge,.06,.4);
-      bar(0xb9b3a6,.24,[post,0,a],[post,.39,a]);
+      box(0xa59b8a,post,.106,a,.64,.092,.64);
+      bar(0xb9b3a6,.24,[post,.152,a],[post,.39,a]);
       bar(red,.16,[post,.39,a],[post,3.91,a]);
       box(0x713026,post,3.59,a,.4,.13,.4);
       box(green,post,3.68,a,.61,.095,.43);
@@ -2230,13 +2231,21 @@ function templeCornerHeight(x,z){
   if(z>=r.north&&z<=r.south&&x>=r.front&&x<=r.back){
     return x<r.front+.29||x>r.back-.32?.6:3.32;
   }
-  if(z<h.back-.34||z>h.end||x<25.2||x>h.outer+.24)return null;
-  if(Math.abs(x-25.48)<.24&&Math.abs(Math.abs(z-summitWings.z)-2.42)<.24)return 3.91;
+  if(z<h.back-.34||z>h.end||x<h.post-.32||x>h.outer+.24)return null;
+  const foot=Math.max(Math.abs(x-h.post),Math.abs(Math.abs(z-summitWings.z)-(summitWings.z-h.back)));
+  if(foot<.24)return 3.91;
+  if(foot<.32)return .152;
   if(x<h.inner-.23)return null;
   return x>=h.inner-.14&&x<h.outer+.14&&z>=h.back-.12&&z<=h.end-.3?4.1:.585;
 }
 // 北院中门到院坪，再沿后楼两翼绕行。图上未标具体铺装。
 const rearPath={start:zhengTemple.north+1.29,cross:593.1,side:27.46,end:606.12,half:1.07};
+// 以两座台明的外沿为界，夹道中央仍沿用北门甬路。
+const passageEdges=[
+  [summitWings.offset+summitWings.half,rearPath.side-rearPath.half,
+    summitWings.z-summitWings.depth,summitWings.z+summitWings.depth],
+  [rearPath.side+rearPath.half,cornerLink.front-.02,cornerHouse.back-.33,cornerLink.north]
+];
 // 楼与顺山殿南沿不齐。沿楼座收窄横路，在两翼中阶前补齐阶口。
 function rearPavingEdge(x){
   if(x<summitHall.half)return summitHall.z+summitHall.depth;
@@ -2263,6 +2272,17 @@ function buildRearPath(T,scene){
   strip(-h.side-h.half,h.cross,2*(h.side+h.half),true);
   for(const s of [-1,1]){
     strip(h.side*s,h.cross+h.half,h.end-h.cross-h.half,false);
+    for(const [a,b,north,south] of passageEdges){
+      const wide=b-a>1,cuts=wide?[a,2*cornerHouse.post-a,b]:[a,b];
+      for(let k=0;k<cuts.length-1;k++){
+        const left=cuts[k],right=cuts[k+1];
+        const n=Math.ceil((south-north)/(wide?.83:1.1)),step=(south-north)/n;
+        for(let j=0;j<n;j++){
+          box((j+k)%2?0xb2aa9a:0xbcb5a6,s*(left+right)/2,.025,north+step*(j+.5),
+            right-left-.006,.094,step-.009);
+        }
+      }
+    }
     const cuts=[summitSteps.half,summitHall.half,summitWings.offset-wingSteps.half,summitWings.offset+wingSteps.half,h.side-h.half];
     for(let i=1;i<cuts.length;i++){
       const a=cuts[i-1],b=cuts[i],n=Math.ceil((b-a)/1.17),step=(b-a)/n;
@@ -2282,6 +2302,10 @@ function buildRearPath(T,scene){
 }
 function rearPathHeight(x,z){
   const h=rearPath;
+  if(x>=passageEdges[0][0]&&x<=passageEdges[1][1]){
+    for(const [a,b,north,south] of passageEdges)
+      if(x>=a&&x<=b&&z>=north&&z<=south)return .072;
+  }
   if(z<h.start||z>h.end||x>h.side+h.half)return null;
   if(Math.abs(z-h.cross)<=h.half)return .072;
   if(z<h.cross)return x<=h.half ? .072:null;
