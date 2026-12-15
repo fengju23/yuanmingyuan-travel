@@ -64,29 +64,32 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(525.77,672.52);
-    await walk("s",676.82);
-    await walk("a",522.51);
+    await place(517.08,686.46);
+    await walk("s",690.04);
+    await walk("a",516.54);
     await page.keyboard.up("Shift");
-    console.log("PASS Windows Chrome: turn west past the foot of the east passage wall");
+    await place(518.08,690.48);
+    await walk("w",686.47);
+    await page.keyboard.up("Shift");
+    console.log("PASS Windows Chrome: leave the south opening, turn west and enter again beside the east jamb");
     for(const [name,...coords] of [
-      ["blind",523.06,2.94,677.2,524.64,2.26,675.84],
-      ["lane",525.77,1.55,678.3,525.18,1.36,674.09],
-      ["end",524.73,3.17,677.25,524.64,2.69,675.84],
-      ["base",525.66,0.72,676.73,524.64,0.37,675.84],
       ["south",516.87,2.78,685.07,517.1,0.95,689.18],
       ["exit",516.71,3.57,687.48,518.56,2.33,689.32],
       ["outside",519.31,2.28,690.71,516.12,1.39,689.29],
       ["toe",517.45,0.75,688.36,518.55,0.31,689.3],
       ["ridge",517.21,3.24,688.67,518.51,2.73,689.29],
-      ["endcap",515.92,3.08,608.58,514.84,2.75,608.42]
+      ["se",529.22,3.78,691.35,527.08,2.51,689.3],
+      ["in",525.34,2.08,687.87,527.08,1.45,689.3],
+      ["ne",528.5,3.52,592.81,527.08,2.41,594.32],
+      ["high",527.03,5.89,689.51,527.08,2.33,689.29],
+      ["wall",528.46,1.41,690.53,527.03,0.41,689.27]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: turn west past the foot of the east passage wall, return to title");
+    console.log("PASS: leave the south opening, turn west and enter again beside the east jamb, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;
