@@ -1826,3 +1826,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49604565052)通过。启动入园，沿 X535.29 北行、X538.56 南行穿过岸路，查 shore、edge、bank、pair、banktop，返回首页。
 
+### 绮春园 · 正觉寺西南折墙逐段收瓦与方石转向
+
+乾隆三十八年建寺后至咸丰十年前。据[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)西南横矩形以西先急后缓的折线，对照[前版 west、return、low、mid、end](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49604565052)。保留三折和图边止点，各段瓦端收进柱帽，方石依来向旋转，阻挡投影随柱脚转向。折线作墙及柱帽、压石形制均推定。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49605869443)通过。启动入园，沿 Z704.39 西行、Z707.88 东行经过两折，查 west、return、low、mid、end，返回首页。
+
