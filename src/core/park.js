@@ -1385,8 +1385,66 @@ function templePairHeight(x,z,original){
   }
   return null;
 }
+// 盛时平面图上三圣殿两腋横墙比殿心偏南，墙上小矩形试作门口。
+const sanCourt={z:643.02,door:18.25,half:1.5,start:sanHall.half*sanHall.scaleX,end:kingCourt.end};
+function templeScreenWall(p,start,end){
+  const x=(start+end)/2,w=end-start;
+  p.box(0x8e8378,x,.21,0,w,.43,.65);
+  p.box(0xb7ad9b,x,.437,0,w,.087,.697);
+  p.box(0x9e3a2c,x,1.53,0,w,2.13,.49);
+  for(const s of [-1,1]){
+    p.box(0x6b433a,x,2.545,s*.271,w,.122,.133);
+    p.box(0x42494c,x,2.694,s*.24,w,.125,.54,s*.424);
+    const n=Math.ceil(w/.225);
+    for(let j=0;j<n;j++){
+      const u=start+(j+.5)*w/n;
+      p.bar(0x596066,.046,[u,2.878,0],[u,2.661,s*.5]);
+    }
+  }
+  p.box(0x424548,x,2.874,0,w,.13,.19);
+}
+function templeWallDoor(p){
+  const {box,bar}=p,red=0x953328,stone=0xc5bca9;
+  box(stone,0,.052,0,2.97,.115,1.7);
+  for(const s of [-1,1]){
+    box(red,s*1.294,1.416,0,.441,2.84,.86);
+    box(stone,s*1.29,.241,0,.46,.491,.995);
+    box(0x672c21,s*1.075,1.49,0,.178,2.79,.55);
+    box(red,s*.985,1.375,-.568,.104,2.48,1.04);
+    for(const y of [.42,1.385,2.38])box(0x723128,s*.933,y,-.568,.053,.077,1.032);
+    box(0x454c50,0,3.133,s*.505,3.51,.147,1.135,.45*s);
+    for(let i=-8;i<=8;i++)bar(0x62676a,.045,[i*.205,3.448,0],[i*.205,2.967,s*1.018]);
+  }
+  box(0x742d21,0,2.697,0,2.99,.236,.75);
+  box(0x285448,0,2.866,0,3.14,.144,1.66);
+  for(let j=0;j<6;j++)box(red,0,2.959+.08*j,0,3.02,.084,1.78-.30*j);
+  box(0x424749,0,3.449,0,3.65,.173,.211);
+}
+function buildSanCourt(T,scene){
+  const h=sanCourt,root=new T.Group(),p=courtBuilder(T,root);
+  root.name='三圣殿 · 两侧横墙与门道';root.position.set(zhengTemple.x,0,h.z);scene.add(root);
+  for(const s of [-1,1]){
+    p.pivot(0,0,0,s===1?0:Math.PI);
+    templeScreenWall(p,h.start,h.door-h.half);
+    templeScreenWall(p,h.door+h.half,h.end);
+    p.pivot(s*h.door,0,0);
+    templeWallDoor(p);
+  }
+  p.finish();
+}
+function templeWallHeight(x,z){
+  if(Math.abs(x)<.86&&Math.abs(z)<.85)return .11;
+  if(Math.abs(x)>=.86&&Math.abs(x)<1.54&&z>=-1.1&&z<=.48)return 2.77;
+  return null;
+}
 function qichunEntryHeight(x,z){
   const rear=Math.abs(z-zhengTemple.north),offset=Math.abs(x-zhengTemple.x);
+  if(offset>=sanCourt.start&&offset<=sanCourt.end&&Math.abs(z-sanCourt.z)<1.14){
+    const d=offset-sanCourt.door;
+    const door=templeWallHeight(d,z-sanCourt.z);
+    if(door!==null)return door;
+    if(Math.abs(d)>sanCourt.half&&Math.abs(z-sanCourt.z)<.34)return 2.72;
+  }
   const rearWalk=rearPathHeight(offset,z);if(rearWalk!==null)return rearWalk;
   const wing=wingHeight(offset,z);if(wing!==null)return wing;
   const summit=summitHeight(offset,z);if(summit!==null)return summit;
@@ -2303,6 +2361,7 @@ function re(j,W,me,le,xe){let Me=(me-6)*i/24,Se=Math.sin(Me),G=o(-.17,.15,Se),oe
       buildSanHall(Mr,s,v);
       buildSanAnnex(Mr,s);
       buildSanRails(Mr,s);
+      buildSanCourt(Mr,s);
       buildWenshu(Mr,s);
       buildSummitHall(Mr,s);
       buildSummitWings(Mr,s,v[15].plantings);
