@@ -1100,3 +1100,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49441115357)通过。启动入园，从横路 Z712.72 按键向南，经过北桥头穿桥至南岸，核 walk、back、north、turn、site，返回首页。
 
+### 绮春园 · 正觉寺门外石路西端向西南折出
+
+乾隆三十八年建寺后至咸丰十年前。[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)石路自横589至图框约512，向西南弯约25格。对照[前版 bend](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49441115357)，西端续铺17.6单位向南偏约5.6，随坡接原路，移开路中树木。曲率、铺法与树位为游戏推定，图外走向待查。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49441945692)通过。启动入园，横路由 X415 按键向西至 X405.29 进入弯道，核 bend、top、west、east、wide，返回首页。
+
