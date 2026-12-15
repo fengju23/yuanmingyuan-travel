@@ -1368,6 +1368,12 @@ function templeCornerHeight(x,z){
 }
 // 北院中门到院坪，再沿后楼两翼绕行。图上未标具体铺装。
 const rearPath={start:zhengTemple.north+1.29,cross:593.1,side:27.46,end:606.12,half:1.07};
+// 楼与顺山殿南沿不齐。沿楼座收窄横路，在两翼中阶前补齐阶口。
+function rearPavingEdge(x){
+  if(x<summitHall.half)return summitHall.z+summitHall.depth;
+  if(Math.abs(x-summitWings.offset)<=1.725)return summitWings.z+summitWings.depth+1.36;
+  return rearPath.end-2*rearPath.half;
+}
 function buildRearPath(T,scene){
   const h=rearPath,root=new T.Group();
   root.name='正觉寺 · 北院甬道';root.position.x=zhengTemple.x;scene.add(root);
@@ -1388,9 +1394,20 @@ function buildRearPath(T,scene){
   strip(-h.side-h.half,h.cross,2*(h.side+h.half),true);
   for(const s of [-1,1]){
     strip(h.side*s,h.cross+h.half,h.end-h.cross-h.half,false);
-    // 殿前夹道接回最上楼前阶两侧，不压住南阶踏步。
-    const start=2.12,len=h.side-h.half-start;
-    strip(s===1?start:-start-len,h.end-h.half,len,true);
+    const cuts=[2.12,summitHall.half,summitWings.offset-1.725,summitWings.offset+1.725,h.side-h.half];
+    for(let i=1;i<cuts.length;i++){
+      const a=cuts[i-1],b=cuts[i],n=Math.ceil((b-a)/1.17),step=(b-a)/n;
+      const north=rearPavingEdge((a+b)/2),depth=h.end-north;
+      for(let j=0;j<n;j++){
+        const x=s*(a+(j+.5)*step);
+        for(const dir of [-1,1]){
+          const z=dir<0?north+.08:h.end-.08;
+          box(0xaaa294,x,.025,z,step-.009,.094,.16);
+          box((j+dir+1)%3?0xcfc7b6:0xc6bfaf,x,.025,north+depth/2+dir*(depth-.32)/4,
+            step-.009,.094,(depth-.32)/2-.008);
+        }
+      }
+    }
   }
   finish();
 }
@@ -1399,7 +1416,7 @@ function rearPathHeight(x,z){
   if(z<h.start||z>h.end||x>h.side+h.half)return null;
   if(Math.abs(z-h.cross)<=h.half)return .072;
   if(z<h.cross)return x<=h.half ? .072:null;
-  return x>=h.side-h.half||z>=h.end-2*h.half&&x>=2.12 ? .072:null;
+  return x>=h.side-h.half||z>=rearPavingEdge(x)&&x>=2.12 ? .072:null;
 }
 // 《成府村志》稿记白石雕栏。沿台明实边分段，下阶处断开，不横穿抱厦。
 const sanRails=[];

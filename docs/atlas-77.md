@@ -1250,3 +1250,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49464728684)通过。启动入园，从两侧甬道按键分别走上西阶X449.07和东阶X498.45的首级，高均为0.2，另沿Z636.14西穿小门至X442.53，核 west、east、junction、steps、pass，返回首页。
 
+### 绮春园 · 正觉寺沿后院甬道补转角房与北配殿之间的窗间
+
+乾隆三十八年建寺后至咸丰十年前。[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)东西转角向南至五间段之间仍有分格。对比[前版 elbow](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49464728684)，在Z604.60至609.41补低檐窄段，沿甬道外侧退进，保留横路转弯处。两格、窗式、两端接法、檐高和东西取齐均为游戏推定，未另设出入口。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49465308078)通过。启动入园，自东侧檐下南行再西转至X491.51，西侧由横路西行再北转至Z598.60，核 east、west、join、elbow、lane，far 落在檐内，返回首页。
+
