@@ -3064,6 +3064,26 @@ function roomPlinth(p,w,d,side){
   p.box(0xbdb4a5,-side*(w/2+.022),.541,-d/2+length/2,.032,.118,length);
   p.box(0x8e877d,-side*(w/2+.009),.243,-d/2+length/2,.018,.466,length);
 }
+// 只在北配殿的两座南附房做短椽。按各自三间排椽，前檐承在柱上，后檐承在背墙上。
+function roomEaves(p,w,face,run){
+  const bay=w/3,n=Math.ceil(bay/.214),roof=roomRoof;
+  const y=z=>roof.eave+(run-z)*roof.pitch-.106;
+  p.box(0x455448,0,3.06,face+.17,w,.18,.112);
+  for(const s of [-1,1]){
+    const z=s*(face+.132);
+    for(let i=0;i<=3;i++){
+      const x=i*bay-w/2;
+      p.box(0x752e21,x,3.212,z,.187,.127,.274);
+      p.box(0x873628,x,3.279,z,.292,.071,.313);
+    }
+    p.box(0x612c22,0,3.377,z,w+.044,.14,.174);
+    const a=face+.089,b=run-.033;
+    for(let j=0;j<3*n;j++){
+      const x=(j+.5)*bay/n-w/2;
+      p.bar(0x873524,.036,[x,y(a),s*a],[x,y(b),s*b]);
+    }
+  }
+}
 function buildSanReturns(T,scene){
   const h=sanReturn,r=sideRooms,root=new T.Group(),p=courtBuilder(T,root);
   root.name='正觉寺 · 北配殿南附房与折墙';scene.add(root);
@@ -3621,11 +3641,15 @@ function buildTempleBays(p,w,d,count,door,detail){
       box(0x876455,center,1.418,face+.105,bay-.19,.098,.23);
     }
   }
-  box(0x455448,0,3.059,face+.095,w,.18,.21);
   // 两坡灰瓦，房间错进处露出山面。
   const run=detail?roomRoof.run:d/2+.31,rise=run*roomRoof.pitch;
-  if(detail)roomGables(detail.T,detail.root,p,w,face,run,rise);
-  else for(let i=0;i<14;i++)box(red,0,3.32+rise*(i+.5)/14,0,w-.14,rise/14+.005,2*face*(1-i/14));
+  if(detail){
+    roomGables(detail.T,detail.root,p,w,face,run,rise);
+    roomEaves(p,w,face,run);
+  }else{
+    box(0x455448,0,3.059,face+.095,w,.18,.21);
+    for(let i=0;i<14;i++)box(red,0,3.32+rise*(i+.5)/14,0,w-.14,rise/14+.005,2*face*(1-i/14));
+  }
   for(const s of [-1,1]){
     box(0x454748,0,3.32+rise/2,s*run/2,w+.07,.143,Math.hypot(run,rise),s*Math.atan2(rise,run));
     const n=Math.ceil(w/.23);

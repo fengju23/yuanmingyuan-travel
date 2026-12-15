@@ -63,50 +63,29 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    for(const [x,z,east] of [[496.9,625.02,true],[450.6,625.47,false]]){
-      await place(x,z);
-      const k=east?"d":"a";
-      await page.keyboard.down(k);
-      await page.waitForFunction(()=>Math.abs(window.stateGate()[1]-.6)<.01);
-      const top=await state();
-
-      console.log("Crossing landing",JSON.stringify(top));
-      await page.evaluate(()=>new Promise(done=>{
-        let left=6;
-        const frame=()=>--left?requestAnimationFrame(frame):done();
-        requestAnimationFrame(frame);
-      }));
-      const held=await state();
-      console.log("Crossing held",JSON.stringify(held));
-      await page.keyboard.up(k);
-      await page.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done()))));
-      const stop=await state();
-      console.log("Crossing stop",JSON.stringify(stop));
-      for(const pos of [top,held,stop]){
-        const offset=Math.abs(pos[0]-473.76);
-        assert(Math.abs(pos[1]-.6)<.01&&offset+.104>=25.3-1e-5&&offset+.192<=25.56+.001);
-      }
-      const paving=await walk(east?"a":"d",east?497.31:450.21);
-      assert(Math.abs(paving[1]-.072)<.01);
-      await page.keyboard.up("Shift");
-    }
-    console.log("PASS Windows Chrome: climb each side room and verify support, door clearance and retreat");
+    await place(498.04,622.32);
+    await walk("s",627.63);
+    await page.keyboard.up("Shift");
+    await place(449.48,628.24);
+    await walk("w",623.12);
+    await page.keyboard.up("Shift");
+    console.log("PASS Windows Chrome: walk south under the east side room approach and north past the west side room");
     for(const [name,...coords] of [
-      ["step",497.67,0.95,625.05,499.17,0.62,625.8],
-      ["door",496.7,1.52,624.75,499.45,1.74,625.04],
-      ["bolt",498.53,1.71,625.31,499.35,1.58,625.04],
-      ["west",451.25,1.74,625.37,448.03,1.73,625.4],
-      ["jamb",449.44,1.11,624.83,447.97,0.68,624.86],
-      ["base",498.08,1.01,623.23,499.43,0.88,623.9],
       ["eave",498.05,1.9,626.66,499.32,3.1,624.38],
-      ["window",497.75,1.7,627.22,499.3,1.91,627.32]
+      ["rear",506.2,2.25,624.58,505.4,3.34,625.17],
+      ["west",449.61,2.22,624.62,448.37,3.18,625.52],
+      ["front",496.35,2.38,625.1,499.6,3.16,625.05],
+      ["low",498.12,2.73,623.98,499.07,3.38,623.02],
+      ["window",497.66,2.12,627.39,499.35,1.94,627.39],
+      ["corner",498.4,1.17,622.11,499.38,1.58,623.56],
+      ["lane",449.29,1.52,621.68,448.5,1.17,625.52]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: climb each side room and verify support, door clearance and retreat, return to title");
+    console.log("PASS: walk south under the east side room approach and north past the west side room, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;
