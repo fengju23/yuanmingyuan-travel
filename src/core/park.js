@@ -793,7 +793,11 @@ function buildTempleWings(T,scene,unit){
 // 北门仍向院内敞开。以门枕内缘限定净口，门扇和上、下轴窝共用轴线。
 const rearLeaf={axis:1.262,pin:.106,clear:1.166,end:1.256};
 // 北门和院墙小门进深不同。瓦板中心、倾角与厚度同时决定两山的收口。
-const rearRoof={half:2.29,angle:.475,center:.522,y:3.521,thick:.138,length:1.195};
+const rearRoof={half:2.29,angle:.475,center:.522,y:3.521,thick:.138,length:1.195,
+  ridge:3.876,span:2.38,lip:1.12,pitch:.216};
+const rearPitch=Math.tan(rearRoof.angle);
+const rearCrest=rearRoof.y+rearRoof.center*rearPitch+rearRoof.thick/(2*Math.cos(rearRoof.angle));
+function rearTileTop(d){return rearCrest-d*rearPitch}
 function openZhengNorth(T,scene,unit){
   const gate=zhengTemple,source=unit.lods[0],geo=source.geometry;
   const a=geo.attributes.position,scale=unit.ms[0],half=a.getX(1)*scale;
@@ -837,14 +841,19 @@ function openZhengNorth(T,scene,unit){
       box(wood,side*(h.clear+.024),y,mid,.048,.098,span-.014);
     box(tile,0,r.y,side*r.center,2*r.half,r.thick,r.length,side*r.angle);
     for(let j=-10;j<=10;j++){
-      const u=j*.216;
-      bar(0x606768,.052,[u,3.854,0],[u,3.322,side*1.084]);
+      const u=j*r.pitch,d=r.lip-.053;
+      bar(0x606768,.052,[u,rearCrest,0],[u,rearTileTop(d),side*d]);
+      bar(0x515a60,.069,[u,rearTileTop(d-.025),side*(d-.025)],
+          [u,rearTileTop(r.lip),side*r.lip]);
+      bar(0x353d42,.045,[u,rearTileTop(r.lip),side*r.lip],
+          [u,rearTileTop(r.lip)-.005,side*(r.lip+.01)]);
+      if(j<10)box(0x495156,u+r.pitch/2,rearTileTop(d)-.079,side*(d+.008),
+        r.pitch-.064,.081,.094,side*r.angle);
     }
   }
-  const slope=Math.tan(r.angle);
-  const peak=r.y+r.center*slope-r.thick/(2*Math.cos(r.angle))+.009;
-  doorGableMesh(T,root,null,wood,1.935,3.304,peak,slope);
-  box(tile,0,3.876,0,4.76,.161,.25);
+  const peak=rearCrest-r.thick/Math.cos(r.angle)+.009;
+  doorGableMesh(T,root,null,wood,1.935,3.304,peak,rearPitch);
+  box(tile,0,r.ridge,0,2*r.span,.161,.25);
   finish();
 }
 // 山门内东西各一楼。楼位、层高、屋面曲线暂按现院宽度试排。
@@ -1717,6 +1726,11 @@ function underSummitRoof(x,y,z){
     return underMonkRoof(x,y,z);
   }
   const dx=Math.abs(x-zhengTemple.x),wing=dx>summitRoof.half+.28;
+  if(dx<=rearRoof.span&&Math.abs(z-zhengTemple.north)<=rearRoof.lip){
+    const d=Math.abs(z-zhengTemple.north);
+    if(d<=.125)return y<=rearRoof.ridge+.0805;
+    return dx<=rearRoof.half&&y<=rearTileTop(d);
+  }
   if(y<=courtRoof.high&&z>634&&z<645){
     if(underCourtGate(Math.abs(dx-sanCourt.door),Math.abs(z-sanCourt.z),y)||
        underCourtGate(Math.abs(z-sanReturn.door),Math.abs(dx-sanReturn.offset),y))return true;

@@ -34,6 +34,7 @@ const assert = require("node:assert/strict");
     assert.equal(src.split(mark).length,2);
     fs.writeFileSync("dist/qa.html",src.replace(mark,`
       window.place=([x,z])=>df(x,z,0);
+      window.probeRoof=underSummitRoof;
       window.stateGate=()=>[we.x,we.y,we.z,mt.ground(474,728),mt.ground(541,726),mt.ground(474,736)];
 
       window.viewGate=(x,y,z,u,v,w)=>{
@@ -64,30 +65,37 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(473.13,587.92);
-    await walk("w",583.43);
+    const cover=await page.evaluate(()=>[
+      [2.35,3.94,0],[0,3.98,0],[2.4,1,0],[0,3.55,.54],[0,3.64,.54],
+      [-2.26,3.28,-1.08],[2.26,3.28,1.08],[2.31,2,.64],[0,2,-1.15],[0,2,1.15]
+    ].map(([x,y,z])=>window.probeRoof(473.76+x,y,585.345+z)));
+    console.log("Entry probes",JSON.stringify(cover));
+    assert.deepEqual(cover,[true,false,false,true,false,true,true,false,false,false]);
+    await place(473.76,588.09);
+    await walk("w",583.18);
     await page.keyboard.up("Shift");
-    await place(474.4,583.33);
-    await walk("s",587.33);
+    await place(473.76,583.15);
+    await walk("s",587.93);
     await page.keyboard.up("Shift");
-    console.log("PASS Windows Chrome: cross the north gate outward on the west and inward on the east below the gable");
+    console.log("PASS Windows Chrome: sample ten roof points and walk both ways under the north gate tiles");
     for(const [name,...coords] of [
       ["gate",474.14,2.65,581.55,473.76,1.7,585.35],
       ["ridge",476.75,4.27,587.46,475.32,3.2,585.31],
       ["slope",476.45,4.52,584.33,475.42,3.51,585.33],
       ["roof",473.6,6.3,581.62,473.73,3.2,585.35],
-      ["east",477.32,3.83,584.23,475.68,3.54,585.35],
-      ["west",470.07,3.85,586.55,471.81,3.58,585.34],
       ["under",473.92,2.04,587.04,475.03,3.25,586.23],
       ["front",473.66,3.43,582.75,474.73,3.47,584.35],
-      ["section",476.63,3.63,585.3,475.65,3.55,585.35]
+      ["tile",474.52,3.48,583.26,474.14,3.28,584.33],
+      ["south",472.66,3.06,587.76,473.08,3.4,586.4],
+      ["floor",474.11,1.47,587.96,473.82,0.02,585.29],
+      ["out",473.8,1.82,585.47,473.76,0.06,583.82]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: cross the north gate outward on the west and inward on the east below the gable, return to title");
+    console.log("PASS: sample ten roof points and walk both ways under the north gate tiles, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;
