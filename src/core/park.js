@@ -2650,7 +2650,10 @@ function readSouthTiles(a,index,row){
 }
 function southTileHeight(x,z){
   const bucket=southTiles.get(Math.floor(x)*8+Math.floor(z));
-  let top=-Infinity;
+  // 各坡接缝在量化后未必共边。瓦口矩形内先取最低檐高，再按面片抬升。
+  const row=templePairs[1],t=pairStair;
+  let top=x<=11.48*row.length*t.scale&&z<=(4.52+1.165*.59)*row.depth*t.scale
+    ?t.base+5.43*row.height*t.scale:-Infinity;
   if(bucket)for(const a of bucket){
     const dx=x-a.x,dz=z-a.z,b=(dx*a.h-dz*a.w)/a.det,c=(dz*a.u-dx*a.v)/a.det;
     if(b>=-1e-5&&c>=-1e-5&&b+c<=1.00001)top=Math.max(top,a.y+b*a.dy+c*a.dh);
