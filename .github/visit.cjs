@@ -69,21 +69,23 @@ const assert = require("node:assert/strict");
     await place(446.30,605);
     await walk("w",593.6);
     await page.keyboard.up("Shift");
-    console.log("PASS Windows Chrome: both rear corner passages");
+    console.log("PASS Windows Chrome: corner roof seams and rear lanes");
     for(const [name,...coords] of [
       ["back",472,90,615,473,0,601],
       ["east",497,12,609,502,3,600],
       ["west",446.3,2,604,446.3,2,597],
       ["outer",509,8,590,501,3,599],
       ["inside",501.2,2,594,501,2,602],
-      ["side",449,17,615,446,0,607]
+      ["side",449,17,615,446,0,607],
+      ["seam",504,6.6,608,503,4.3,603],
+      ["valley",445,10,608,444,4,600]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: both rear corner passages, return to title");
+    console.log("PASS: corner roof seams and rear lanes, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;

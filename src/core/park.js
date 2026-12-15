@@ -1300,6 +1300,21 @@ function buildTempleCorners(T,scene){
     // 两段瓦坡共用同一条折线，分别从檐口收至正脊，避免两个整屋顶相穿。
     const pos=[],start=edge-.12;
     function panel(a,b,c,d){pos.push(...a,...b,...c,...a,...c,...d)}
+    // 沿两坡落水方向排瓦。用同一段折脊裁掉跨过斜沟的瓦垄，截点高度随瓦面插值。
+    function courses(u,v,alongZ){
+      const length=alongZ?x+h.span-start:h.end-z+h.span;
+      const n=Math.ceil(length/.31);
+      for(let j=1;j<n;j++){
+        const line=(alongZ?start:z-h.span)+length*j/n;
+        const a=alongZ?u[0]-line:line-u[2],b=alongZ?v[0]-line:line-v[2];
+        if(Math.max(a,b)<=0)continue;
+        const point=t=>{
+          const y=u[1]+(v[1]-u[1])*t+.042;
+          return alongZ?[line,y,u[2]+(v[2]-u[2])*t]:[u[0]+(v[0]-u[0])*t,y,line];
+        };
+        bar(0x5e676c,.048,point(a<0?a/(a-b):0),point(b<0?a/(a-b):1));
+      }
+    }
     for(const s of [-1,1]){
       let prev;
       for(let i=0;i<=8;i++){
@@ -1308,12 +1323,23 @@ function buildTempleCorners(T,scene){
         if(prev){
           const [u,v,w]=prev;
           panel(u,v,b,a);panel(v,w,c,b);
-          bar(ridge,.089,v,b);
-          panel([w[0],4.08,h.end],w,c,[c[0],4.08,h.end]);
+          courses(v,b,true);courses(v,b,false);
+          bar(ridge,.112,v,b);
+          bar(ridge,.126,w,c);
+          const width=Math.abs(c[0]-w[0]);
+          for(let j=0;j<4;j++){
+            const f=(j+.5)/4,y=w[1]+f*(c[1]-w[1])-.05;
+            box(red,w[0]+f*(c[0]-w[0]),(4.04+y)/2,front,width/4+.004,y-4.04,.19);
+          }
         }else{
           bar(tile,.117,a,b);bar(tile,.117,b,c);
+          box(green,(start+b[0])/2,eave-.14,b[2],b[0]-start+.11,.18,.15);
+          box(green,b[0],eave-.14,(b[2]+h.end)/2,.15,.18,h.end-b[2]);
         }
-        if(i===8&&s>0){bar(ridge,.17,a,b);bar(ridge,.17,b,c)}
+        if(i===8&&s>0){
+          bar(ridge,.17,a,b);bar(ridge,.17,b,c);
+          bar(ridge,.156,c,[x,y+.38,h.end+.12]);
+        }
         prev=[a,b,c];
       }
     }
