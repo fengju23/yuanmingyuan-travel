@@ -1310,3 +1310,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49472973786)通过。启动入园，沿Z686.5从X456向西走过杆座与南墙之间至445.75，核 mast、east、pair、court，返回首页。
 
+### 绮春园 · 正觉寺西鼓楼鼓腹、蒙皮及承托木架
+
+乾隆三十八年建寺后至咸丰十年前。[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)标出西鼓楼。[前版 drum](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49472973786)球形鼓腹穿出鼓面，改为两头收束的鼓腔，补蒙皮、压边、钉列和木架。仅借[智化寺明鼓修复资料](https://www.cactch.org.cn/webfile/upload/2021/02-08/23-27-480256545628123.pdf)理解蒙皮与钉的关系，未移用纹样尺寸。正觉寺原鼓形制待考，陈设按楼内净空推定。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49473590668)通过。启动入园，从X460沿横路向西登阶至X454.13台明，高0.48，机位核 drum、stand、angle、tower，未登楼，返回首页。
+
