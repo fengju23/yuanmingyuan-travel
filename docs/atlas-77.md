@@ -1262,3 +1262,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49465985957)通过。启动入园，沿X492.94北上东阶到Z600.32，高0.68，另沿X454.58南下西阶到Z605.79，高0.072，再东行至X466.47，核 step、east、path、hall、far，west 机位受遮挡，返回首页。
 
+### 绮春园 · 正觉寺东外墙单层拨檐砖与青灰两坡顶
+
+乾隆三十八年建寺后至咸丰十年前。[文物调查](https://wwj.beijing.gov.cn/bjww/resource/cms/article/bjww_362762/10869859/2020092815400122305.pdf#page=83)记正觉寺东墙残段双面一层拨檐砖、青灰两坡抹顶。参[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)及[原东墙 side](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49443896075)，只在东跨院外缘X527.08试用，保留夹道内墙瓦顶。残段对应哪道墙及年代未定，通长采用、灰色、出挑和砖距均推定。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49466767391)通过。启动入园，从X525.86、Z669.2沿夹道按键北行至Z656.77，核 cap、lane、side，outer、north、top 受树遮挡，返回首页。
+

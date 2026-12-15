@@ -63,25 +63,26 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(525.86,669.2);
-    await walk("w",657.5);
+    await place(441,691.9);
+    await walk("d",455);
     await page.keyboard.up("Shift");
-    console.log("PASS Windows Chrome: east boundary wall and inner alley");
+    console.log("PASS Windows Chrome: south wall eaves and path");
     for(const [name,...coords] of [
-      ["cap",525.9,3.42,662,527.08,2.71,660],
-      ["lane",525.86,1.9,666,526,2,655],
-      ["side",531,4.2,647,527,2.4,653],
-      ["outer",534,10,678,527,1.3,651],
-      ["north",529,6,602,527,2.1,596],
-      ["top",527,19,665,523,0,663],
-      ["pool",473,91,551,473,0,550]
+      ["front",474,9,712,473.76,3,689],
+      ["west",445,3.7,692.7,449,3,689.3],
+      ["east",504,4,693,499,2.9,689.3],
+      ["profile",450,2,691.5,450,3.06,689.3],
+      ["corner",439,5.2,695,435,2.8,689],
+      ["door",455,3.4,693,460,2,689.3],
+      ["entry",473,32,708,473,0,689],
+      ["bank",548,45,702,548,0,702]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: east boundary wall and inner alley, return to title");
+    console.log("PASS: south wall eaves and path, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;
