@@ -63,35 +63,35 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    for(const [front,z] of [[520.26,611.625],[519.29,617.115]]){
+    for(const [front,z] of [[521.32,658.8075],[521.55,671.195]]){
       await place(front-1.42,z);
       await page.keyboard.down("d");
-      try{await page.waitForFunction(()=>Math.abs(window.stateGate()[1]-.6)<.01)}
+      try{await page.waitForFunction(()=>Math.abs(window.stateGate()[1]-.6)<.01);await page.evaluate(()=>new Promise(resolve=>{let n=6;function tick(){if(--n>0)requestAnimationFrame(tick);else resolve()}requestAnimationFrame(tick)}))}
       finally{await page.keyboard.up("d")}
       const pos=await state();
       console.log("Crossing top",JSON.stringify(pos));
-      assert(Math.abs(pos[1]-.6)<.01&&pos[0]+.104>=front-.001&&pos[0]<front+.32);
+      assert(Math.abs(pos[1]-.6)<.01&&pos[0]+.104>=front-.001&&pos[0]+.192<=front+.261);
       const back=await walk("a",front-.91);
       assert(back[1]<.15);
       await page.keyboard.up("Shift");
     }
-    console.log("PASS Windows Chrome: climb and leave the two offset northern monk house platforms");
+    console.log("PASS Windows Chrome: approach both off-centre doors and back down from their closed thresholds");
     for(const [name,...coords] of [
-      ["stairs",518.86,0.84,610.38,520.15,0.32,611.51],
-      ["plinth",518.07,0.83,615.87,519.19,0.37,617.36],
-      ["rise",518.04,1.08,618.69,519.42,0.6,617.2],
       ["offset",519.26,1.2,659.33,521.4,0.72,658.8],
       ["south",519.22,1.25,670.29,521.45,0.43,671.18],
-      ["post",519.22,1.17,610.22,520.69,0.89,611.4],
-      ["lip",518.43,0.53,619.31,519.4,0.61,616.54],
-      ["door",517.7,1.68,611.62,520.54,1.66,611.62]
+      ["door",517.7,1.68,611.62,520.54,1.66,611.62],
+      ["foot",520.81,0.84,658.26,521.74,0.78,658.21],
+      ["latch",521.03,1.32,670.88,521.9,1.62,671.2],
+      ["window",519.6,1.85,657,521.75,1.89,656.99],
+      ["row",517.26,1.61,676.08,521.8,1.86,672.31],
+      ["edge",520.91,1.56,673.98,521.7,1.24,671.43]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: climb and leave the two offset northern monk house platforms, return to title");
+    console.log("PASS: approach both off-centre doors and back down from their closed thresholds, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;

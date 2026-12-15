@@ -1730,3 +1730,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49567812509)通过。启动入园，沿 X515.92 南穿两道横墙至 Z622.12，再沿 X517.08 北过横门至 Z656.27，查 end、seam、middle、gate、south，返回首页。
 
+### 绮春园 · 正觉寺东跨院八座僧房分级踏石与偏门阶口
+
+乾隆三十八年建寺后至咸丰十年前。依[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)四段错进和[园方记载](https://www.yuanmingyuanpark.cn/cgll/zyjd/qcy/201101/t20110105_231479.html)八座二十二间，对照[前版 stairs、plinth](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49567812509)。踏石错缝分块，台明边石在各门前分段，南段两间房随偏门移阶。每级进深由 0.35 改为 0.34，与支脚取值共用尺寸。图中未见踏石详样，位置、两级和石材做法沿游戏比例推定。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49570242232)通过。启动入园，沿 Z611.625、617.115 向东登两座北房，脚高 0.60，西撤至院地约 0.043、0.021，查 stairs、rise，偏门本轮仅查 offset、south，返回首页。
+
