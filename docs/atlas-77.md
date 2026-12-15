@@ -1346,3 +1346,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49478151268)通过。启动入园，沿Z654.84自X453.42向西实登至448.07、高0.596，核 side、west、gap、rear、north、far，返回首页。
 
+### 绮春园 · 正觉寺四配殿朱墙、浅窗与转角石脚
+
+乾隆三十八年建寺后至咸丰十年前。对照[盛时图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=7)可见的红山面、浅窗和[前版 side、rear](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49478151268)原型浅墙。仅四配殿分出独立色层，把两山下碱绕至后墙，另接压顶石。北组局部被树遮，背墙、石脚、窗色按同院关系试拟。保留旧柱网，[约1880和1939年照片](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=5)所见主要为山门，不据此定配殿原色。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49478815878)通过。启动入园，在X505.96沿东南配殿与游廊之间按键南行，Z648.2至660.09，核 side、rear、foot、north，返回首页。
+
