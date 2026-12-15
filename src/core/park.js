@@ -1151,9 +1151,16 @@ function underSanHip(r,x,y,z){
   const u=end<side ? z/(r.d*(1-t)) : x/(r.w-(r.w-r.ridge)*t);
   return y<=r.y+hipLift(r.rise,t,u);
 }
+// 正殿北檐截过抱厦南坡。由前后进深和横向缩放求交线，不以柱距代替瓦面宽度。
+function sanRoofJoint(){
+  const r=annexRoof,t=1-(sanHall.z-sanRoof.d-annexCenter)/r.d;
+  const half=r.w-(r.w-r.ridge)*t;
+  return {t,half,base:x=>r.y+hipLift(r.rise,t,x/half)};
+}
 // 以檐口、四条垂脊和正脊放样。瓦垄从檐口上收，到相交的垂脊截止。
 function templeHip(T,root,parts,{w,d,y,rise,ridge},palette,joinedHalf=0){
   const {bar,ball}=parts,verts=[],colors=[];
+  const joint=sanRoofJoint();
   const tile=new T.Color(palette[0]),light=new T.Color(palette[1]),edge=palette[2];
   function quad(a,b,c,e,color){
     verts.push(...a,...b,...c,...a,...c,...e);
@@ -1171,7 +1178,8 @@ function templeHip(T,root,parts,{w,d,y,rise,ridge},palette,joinedHalf=0){
     const n=Math.ceil(half/.24);
     for(let j=0;j<8;j++){
       const t=j/8,b=(j+1)/8;
-      bar(edge,.115,at(t,1),at(b,1));
+      const start=joinedHalf&&(side===0||side===3)?Math.max(t,joint.t):t;
+      if(start<b)bar(edge,.115,at(start,1),at(b,1));
       for(let i=-n;i<n;i++){
         const l=i/n,h=(i+1)/n;
         quad(at(t,l),at(t,h),at(b,h),at(b,l),i%2?tile:light);
@@ -1179,8 +1187,16 @@ function templeHip(T,root,parts,{w,d,y,rise,ridge},palette,joinedHalf=0){
           const a=at(0,l),c=at(0,h);
           // 抱厦南面在殿内，外挑部分保留瓦头和檐边。
           if(side===0&&joinedHalf&&Math.abs((a[0]+c[0])/2)<joinedHalf)continue;
+          if(side===2&&!joinedHalf){
+            // 交界处改用连续封边，贴入下坡一小段，避免筒瓦端头横穿垂脊。
+            const x=a[0]*sanHall.scaleX,v=c[0]*sanHall.scaleX;
+            if(Math.abs((x+v)/2)<=joint.half+.1){
+              quad(c,a,[a[0],joint.base(x)-.035,a[2]],[c[0],joint.base(v)-.035,c[2]],light);
+              continue;
+            }
+          }
           quad(c,a,[a[0],a[1]-.18,a[2]],[c[0],c[1]-.18,c[2]],tile);
-          ball(edge,...a,.093);
+          if(side!==2||joinedHalf||Math.abs(a[0]*sanHall.scaleX)>joint.half+.19)ball(edge,...a,.093);
         }
       }
     }
