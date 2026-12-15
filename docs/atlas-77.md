@@ -1034,3 +1034,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49429401947)通过。启动入园，按键西门自南向北、东门自北向南分穿，查 court、map、west、east、joint、aisle，返回首页。
 
+### 绮春园 · 文殊亭院两侧折墙与通廊小门
+
+乾隆三十八年建寺后至咸丰十年前。据[园方平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)三圣殿横墙北侧的南北向短墙和图纵约386的小门符号，对比[前版 aisle、court](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49429401947)。自北配殿台明南端向横墙折回，X473.76±25.72，两侧小门留在 Z636.14 通向廊前。图示分段有东西差异，附房与转角范围未定，暂以墙收边，门位、对称处理与门罩为推定。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49430135058)通过。启动入园，按键西出至西廊夹道，另自东廊入文殊亭院，查 bend、side、end、west、east，返回首页。
+

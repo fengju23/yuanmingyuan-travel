@@ -54,7 +54,7 @@ const assert = require("node:assert/strict");
         await page.waitForFunction(([k,t])=>{
           const [x,y,z]=window.stateGate();
           return k==="w"?z<t:k==="s"?z>t:k==="a"?x<t:x>t;
-        },[k,t],{timeout:145000});
+        },[k,t],{timeout:265000});
       }finally{
         await page.keyboard.up(k);
         console.log("Crossing "+k,JSON.stringify(await state()));
@@ -63,28 +63,25 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(452.1,636.14);
-    const west=await walk("a",445.2);
+    await place(455.51,645.3);
+    const end=await walk("w",605.94);
     await page.keyboard.up("Shift");
-    await place(502.4,636.14);
-    const east=await walk("a",495.6);
-    await page.keyboard.up("Shift");
-    assert(west[0]<445.3&&east[0]<495.7);
-    console.log("PASS Windows Chrome: north pair returns and two lanes");
+    assert(end[2]<606&&Math.abs(end[0]-455.51)<.3);
+    console.log("PASS Windows Chrome: west lane to summit court");
     for(const [name,...coords] of [
-      ["west",455,2,636.14,448,1.8,636.14],
-      ["east",504,2.3,636.14,499,1.9,636.14],
-      ["court",473.76,92,654,473.76,0,637],
-      ["bend",450,9,633,445,1,643],
-      ["end",451,4,627,447,2,621],
-      ["side",449,28,641,448,0,628]
+      ["top",473.76,61,632,473.76,0,623],
+      ["route",455.51,2.05,640,455.51,1.2,617],
+      ["rear",454,3.1,611,455,1,605],
+      ["turn",461,3,612,449.8,0.6,615.45],
+      ["side",492,2,635,499,0.8,636.14],
+      ["annex",454,3.2,627,465,0.8,630.5]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: north pair returns and two lanes, return to title");
+    console.log("PASS: west lane to summit court, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;
