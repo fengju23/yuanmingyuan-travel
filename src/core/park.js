@@ -3851,11 +3851,21 @@ const wingPier={axis:3.58,half:.44};
 // 97/0 南墙和侧墙在角上各有一根 1.10 × .61 的壁柱，两柱十字叠放。
 // 把斜墙接入的凹口合成方角，下碱和压石各比旧柱脚略宽，保留原有标高。
 const outerJoint={shaft:.566,base:.598,lip:.624};
-function outerJointFoot(p){
+function outerJointPost(p){
   const h=outerJoint;
   p.box(0x666b69,0,.233,0,2*h.base,.708,2*h.base);
   p.box(0x96988d,0,.647,0,2*h.lip,.128,2*h.lip);
-  p.box(0x893127,0,1.777,0,2*h.shaft,2.134,2*h.shaft);
+  p.box(0x893127,0,1.625,0,2*h.shaft,1.83,2*h.shaft);
+  // 低墙瓦底、瓦脊分别落在柱头下枋和上枋间。上层包过原来十字相叠的两块柱帽。
+  function band(tone,half,from,to){
+    p.box(tone,0,(from+to)/2,0,2*half,to-from,2*half);
+  }
+  band(0x734036,.591,2.53,2.614);
+  band(0x93382b,.603,2.614,2.861);
+  band(0x706b60,.626,2.861,2.919);
+  band(0x948b7b,.665,2.919,2.975);
+  band(0x626361,.698,2.975,3.106);
+  band(0x938e80,.724,3.106,3.19);
 }
 function wingCorner(p,x,half=wingPier.half){
   const foot=2*half-.04;
@@ -3902,9 +3912,12 @@ function buildTempleOuterGates(T,scene,trees,land){
     templeWallDoor(p,{T,root});
     const start=x+side*wingPier.axis,dx=endX-start,dz=endZ-z,len=Math.hypot(dx,dz);
     p.pivot(start,0,z,Math.atan2(-dz,dx));
-    templeScreenWall(p,.14,len-.35);
+    // 瓦出半宽约 .51，斜切至方帽时两边都要入柱。按两轴投影取较短的退距。
+    const ux=Math.abs(dx)/len,uz=Math.abs(dz)/len;
+    const inset=Math.min((outerJoint.shaft-.51*uz)/ux,(outerJoint.shaft-.51*ux)/uz);
+    templeScreenWall(p,.14,len-inset+.02);
     p.pivot(endX,0,endZ);
-    outerJointFoot(p);
+    outerJointPost(p);
   }
   for(const {x,z,length,dx,dz} of westSegments){
     p.pivot(x,.105,z,Math.atan2(-dz,dx));
