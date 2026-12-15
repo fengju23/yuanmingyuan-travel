@@ -63,23 +63,23 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(431.47,609);
-    await walk("s",628);
+    await place(431.4,633);
+    await walk("w",611);
     await page.keyboard.up("Shift");
-    console.log("PASS Windows Chrome: west footpath fork");
+    console.log("PASS Windows Chrome: pine shoulder and grass clearance");
     for(const [name,...coords] of [
       ["west",415,123,639,415,0,633],
       ["spur",420,42,626,420,0,622],
       ["lane",431,2.1,611,431,1,632],
-      ["south",424,28,667,424,0,657],
-      ["corner",414,52,686,416,0,687]
+      ["wall",432,2.4,637,429,1.4,619],
+      ["foot",415,36,658,415,1,654]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: west footpath fork, return to title");
+    console.log("PASS: pine shoulder and grass clearance, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;

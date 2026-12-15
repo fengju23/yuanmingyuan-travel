@@ -175,6 +175,14 @@ function createMeadow(T){
   }
   cells.sort((a,b)=>a[2]-b[2]);
   let lastX=NaN,lastZ=NaN;
+  // 原地表图不含正觉寺西墙接路。与 park.js 的弯道和北岔口同线，路缘留草。
+  function westTemplePath(x,z){
+    if(x<425||x>434.5||z<607||z>669)return false;
+    const smooth=t=>t<=0?0:t>=1?1:t*t*(3-2*t);
+    const mid=431.55-.94*smooth((z-627)/21)+.39*Math.sin((z-610)*.16)
+      -1.94*(1-smooth((z-608.4)/3.6))-2.8*smooth((z-662)/6);
+    return Math.abs(x-mid)<1.38||Math.hypot((x-430.2)*.79,z-616.9)<1.15;
+  }
   function carpet(cx,cz){
     const a=Math.round(cx/delta),b=Math.round(cz/delta);
     if(a===lastX&&b===lastZ)return;
@@ -185,6 +193,7 @@ function createMeadow(T){
       seed=Math.imul(tx,1597334677)^Math.imul(tz,3812015801);
       const x=(tx+rand()-.5)*delta,z=(tz+rand()-.5)*delta;
       const y=mt.land(x,z);
+      if(westTemplePath(x,z))continue;
       if(y< -1.01||mt.building(x,z)>-4.9||inRiceBed(x,z))continue;
       if(x>482&&x<550&&z< -766&&z> -862)continue;
       const drift=Math.sin(x*.64+Math.cos(z*.5))*.36+Math.cos(z*.48+x*.27)*.37;
