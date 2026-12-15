@@ -1450,6 +1450,36 @@ function wenshuFront(p,r){
   }
   pivot();
 }
+// 整修前照可见上部三格。下窗与槛墙借整修后侧面试排，背面沿用同样分格。
+function wenshuSides(T,root,r){
+  const p=courtBuilder(T,root),red=0x963a2b,wood=0x792e22;
+  for(let i=1;i<8;i++){
+    p.pivot(0,0,0,i*Math.PI/4);
+    p.box(0x978f82,0,1.12,r,2.52,.88,.178);
+    for(let row=0;row<5;row++){
+      const shift=row%2*.30;
+      for(let k=-2;k<=2;k++){
+        const l=Math.max(-1.20,k*.60-shift),u=Math.min(1.20,(k+1)*.60-shift);
+        if(u>l)p.box((row+k)%2?0xbdb7aa:0xc6bfb2,(u+l)/2,.837+.153*row,r,u-l-.009,.145,.198);
+      }
+    }
+    p.box(0xaaa291,0,.728,r,2.53,.096,.254);
+    p.box(wood,0,1.584,r,2.54,.125,.246);
+    for(const s of [-1,1])p.box(red,1.204*s,2.24,r,.114,3.12,.23);
+    for(let k=0;k<4;k++){
+      const x=(k-1.5)*.572;
+      wenshuLight(p,x,2.415,r,.51,1.30,.163);
+      for(const y of [1.697,3.134]){
+        p.box(red,x,y,r,.576,.114,.132);
+        p.box(0xc29a55,x,y,r,.352,.014,.144);
+      }
+    }
+    p.box(wood,0,3.242,r,2.44,.116,.19);
+    for(const k of [-1,0,1])wenshuLight(p,k*.762,3.55,r,.709,.463);
+    p.box(wood,0,3.80,r,2.44,.055,.189);
+  }
+  p.finish();
+}
 function buildWenshu(T,scene){
   const h=wenshu,tan=Math.tan(Math.PI/8),cos=Math.cos(Math.PI/8);
   const root=new T.Group();root.name='正觉寺 · 文殊亭';
@@ -1466,6 +1496,7 @@ function buildWenshu(T,scene){
   buildWenshuTable(T,root,p);
   slab(0x664637,ceiling+.065,2.96,.13);
   wenshuEntry(p);
+  wenshuSides(T,root,r);
   for(let i=0;i<8;i++){
     pivot(0,0,0,i*Math.PI/4);
     bar(stone,.229,[half,h.floor,r],[half,.93,r]);
@@ -1474,7 +1505,6 @@ function buildWenshu(T,scene){
     box(0xb88543,0,3.84,r,half*2+.12,.06,.37);
     box(jade,half,4.17,r,.41,.32,.91);
     if(i===0)wenshuFront(p,r);
-    else templeLattice(p,0,r,2*half-.15,h.floor,3.82,false);
     const upper=2.65;
     box(red,0,4.84,upper,upper*2*tan+.09,1.36,.2);
     templeLattice(p,0,upper,upper*2*tan-.14,5.06,ceiling-.27,false);

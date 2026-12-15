@@ -1412,3 +1412,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49488044722)通过。启动入园，[首次冲刺](@run49487626702)进亭停在供桌上，落脚检查未过。改常速复测同一游戏树，从Z622.60穿门至Z618.10、高0.38，下阶至Z621.91、高0.072，核 door、panel、inside，返回首页。
 
+### 绮春园 · 正觉寺文殊亭供桌勾金牙板与鼎炉碰撞
+
+乾隆三十八年建寺后至咸丰十年前。据[《成府村志》稿转录](https://www.sohu.com/a/167303906_660430)彩漆勾金桌与鼎炉，对照[前版 panel](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49488044722)及[冲刺停于桌上](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49487626702)，在牙板下补分段折边及角牙勾金。牙板轮廓和金线纹样为推拟。桌面高0.69低于跨步上限，按桌与炉耳合高1.097作局部阻挡，未改通用步高。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49488831599)通过。启动入园，从Z622.60持续向北冲刺，到桌前仍按住前进，停于Z617.37、高0.38，后退下阶至Z622.14、高0.072，核 table、legs、tray、entry，返回首页。
+
