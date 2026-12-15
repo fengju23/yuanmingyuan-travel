@@ -1442,3 +1442,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49491839856)通过。启动入园，沿Z623.17从X469.86东行至476.30，核 tier、roof、corner、tip、spire、top，返回首页。
 
+### 绮春园 · 正觉寺最上楼中阶接文殊亭北沿
+
+乾隆三十八年建寺后至咸丰十年前。据[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)两列线与[园方所记中轴次序](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=7)，核[前版 north、court](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49491839856)。从五级踏跺末端Z606.01接到横路南沿606.12，阶宽4.22对应中央四列，侧缘铺至亭北Z611.51。维持北窗，图中线条性质未定，铺法与标高为游戏推定。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49494242863)通过。启动入园，从X473.76、Z601出楼下阶至Z609.62、高0.072，东转再南绕至X479.21、Z620.52，核 north、entry、back、map，east 机位受遮，返回首页。
+
