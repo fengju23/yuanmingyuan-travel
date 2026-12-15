@@ -3647,6 +3647,22 @@ const eastYard={west:512.61,east:527.08,north:594.32,south:689.295,entry:517.08}
 const yardSpine=524.64,annexDoor={x:517.08,z:660.18};
 // 北配殿对面两道横隔，靠主院一侧留出游园通道，图中未明示门式。
 const monkCourt={walls:[608.42,620.18],walk:515.92,half:1.07};
+// 北组两道横墙仍留敞口，端柱脚的压石是最窄处。两坡封边随相邻墙瓦落到檐口。
+const monkEnd={axis:monkCourt.half+.17,width:.44,depth:.82};
+function monkWallEnds(p){
+  for(const s of [-1,1]){
+    const x=s*monkEnd.axis,end=s*(monkCourt.half-.022);
+    p.box(0x746b61,x,.274,0,.41,.548,.78);
+    p.box(0xb6ab99,x,.568,0,monkEnd.width,.088,monkEnd.depth);
+    p.box(0x8b3425,x,1.584,0,.34,1.96,.69);
+    p.box(0x6b433a,x,2.515,0,.39,.118,.745);
+    for(const f of [-1,1]){
+      p.box(0x393f42,end,2.691,f*.25,.074,.145,.547,f*Math.atan(.434));
+      p.bar(0x535b60,.048,[end,2.876,0],[end,2.65,f*.52]);
+    }
+    p.box(0x41484c,end,2.872,0,.102,.141,.195);
+  }
+}
 // 贴东夹道西墙，面西。每项为北沿、南沿、台明前沿、试拟间数、门所在间。
 const monkRows=[
   [608.86,614.39,520.26,3,1],
@@ -3909,10 +3925,7 @@ function buildEastYard(T,scene,trees,land){
     templeScreenWall(p,west-monkCourt.walk,-h);
     if(z===second)sanWallJoint(T,root,p,h,yardSpine-monkCourt.walk,1,0);
     else sanWallJoint(T,root,p,h,yardSpine-monkCourt.walk,1,0,yardSpine-monkCourt.walk,true);
-    for(const s of [-1,1]){
-      p.box(0x8b3425,s*(h+.17),1.37,0,.34,2.68,.69);
-      p.box(0x746b61,s*(h+.17),.3,0,.41,.6,.78);
-    }
+    monkWallEnds(p);
   }
   p.pivot(annexDoor.x,0,annexDoor.z);
   templeScreenWall(p,west-annexDoor.x,-1.5);
@@ -3941,10 +3954,13 @@ function eastYardHeight(x,z){
   const room=monkFloor(x,z);if(room!==null)return room;
   if(x>=east-.36||z<north+.36||z>south-.36&&Math.abs(x-entry)>1.4)return 2.87;
   if(Math.abs(x-yardSpine)<.36&&z>=monkCourt.walls[0]-.36&&z<=675.84)return 2.87;
-  if(x<=yardSpine&&Math.abs(x-monkCourt.walk)>=monkCourt.half){
-    for(const at of monkCourt.walls)if(Math.abs(z-at)<.37)return 2.87;
-  }
   if(x<=yardSpine){
+    const u=Math.abs(x-monkCourt.walk);
+    for(const at of monkCourt.walls){
+      const d=Math.abs(z-at);
+      if(Math.abs(u-monkEnd.axis)<=monkEnd.width/2&&d<=monkEnd.depth/2)return 2.87;
+      if(u>=monkCourt.half&&d<.37)return 2.87;
+    }
     const dx=x-annexDoor.x,dz=z-annexDoor.z;
     if(Math.abs(dz)<.36&&Math.abs(dx)>=1.5)return 2.87;
     const door=courtDoorHeight(Math.abs(dx),-dz);if(door!==null)return door;
