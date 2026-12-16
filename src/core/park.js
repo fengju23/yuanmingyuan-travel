@@ -580,6 +580,30 @@ function templeShell(T,scene,units,z,width,name,plan=1){
   });
   units.push({lods,counts,ctr:[bounds],ms:new Float32Array(m.elements),num:1,tree:false});
 }
+// 山门正背面沿原八根壁柱分石，券座宽于券脚，第一排退至座边。
+const gatePier={inner:2.54,corner:7.05,half:.17,depth:.383};
+function gatePierStones(box,edge,f,side,z){
+  const p=gatePier;
+  function stones(a,b,n,y,h,depth){
+    const d=(b-a)/n;
+    for(let j=0;j<n;j++)
+      box(j%2?0x989083:0xa49b8d,f*(a+(j+.5)*d),y,z,d-.009,h,depth*2);
+  }
+  for(const x of [p.inner,p.corner]){
+    const u=f*x;
+    box(0x968d7e,u,.861,z+side*.025,2*p.half,.122,2*(p.depth-.025));
+    box(0xada395,u,1.094,z+side*.025,.285,.344,.666);
+    box(0xbdb3a1,u,1.324,z+side*.025,.324,.116,.714);
+    box(edge,u,3.192,z+side*.27,.21,3.62,.116);
+  }
+  box(0x989083,f*1.7225,1.245,z,.105,.042,.596);
+  for(const [y,h,d,n,start,w] of [[.861,.122,.328,4,1.775,p.half],
+      [1.094,.344,.298,5,1.775,.1425],[1.302,.072,.328,4,1.67,.162]]){
+    stones(start,p.inner-w,1,y,h,d);
+    stones(p.inner+w,p.corner-w,n,y,h,d);
+    stones(p.corner+w,7.31,1,y,h,d);
+  }
+}
 function buildTempleGate(T,scene,units){
   (units[0].retired??=new Set()).add(30);
   templeShell(T,scene,units,zhengTemple.south,.806,'正觉寺 · 山门台基与歇山');
@@ -624,19 +648,20 @@ function buildTempleGate(T,scene,units){
     const z=side*4.12;
     box(red,side*7.04,3,0,.54,4.46,8.24);
     box(grey,side*7.04,1.068,0,.61,.57,8.25);
+    for(const end of [-1,1])
+      box(grey,side*7.04,1.068,end*4.246,.61,.57,.242);
     box(0x26554e,0,5.14,z,15.09,.31,.5);
     box(0x763027,0,5.315,z,15.46,.12,.65);
     for(const f of [-1,1]){
       // 砌体止于券石外缘，避免在洞内与门框共面。
       box(red,f*(7.31+outer)/2,2.97,z,7.31-outer,4.37,.53);
-      box(grey,f*(7.31+outer)/2,1.061,z,7.31-outer,.545,.59);
+      gatePierStones(box,edge,f,side,z);
       const jamb=f*(rad+outer)/2,course=(spring-1.224)/3;
       box(0xa19889,jamb,(spring+1.224)/2,z,outer-rad-.014,spring-1.224,.66);
       for(let j=0;j<3;j++){
         box(j===1?0xddd4c4:stone,jamb,1.224+course*(j+.5),z,outer-rad,course-.012,.68);
       }
       box(stone,f*1.55,1.006,z,.45,.436,.79);
-      for(const x of [2.54,7.05])box(edge,f*x,3.127,z+side*.27,.21,3.75,.116);
     }
     const arc=(a,r,d)=>[r*Math.cos(a),spring+r*Math.sin(a),z+d];
     // 券面与券腹沿同一组径向缝分块，背后的红墙按外弧收口。
@@ -5432,7 +5457,9 @@ function qichunEntryHeight(x,z,ground,walker){
   }
   if(offset<10.47&&Math.abs(fromGate)<kingStair.head){
     if(offset>6.77&&offset<7.32&&Math.abs(fromGate)<4.15)return 5.16;
-    if(offset>1.37&&offset<7.32&&Math.abs(Math.abs(fromGate)-4.12)<.34)return 5.16;
+    const p=gatePier,byPost=Math.abs(offset-p.inner)<p.half||Math.abs(offset-p.corner)<p.half;
+    const depth=offset<1.775?.395:byPost?p.depth:.34;
+    if(offset>1.37&&offset<7.32&&Math.abs(Math.abs(fromGate)-4.12)<depth)return 5.16;
     if(offset<10.19)return .80;
   }
   if(rear<rearSill.depth&&offset<rearSill.half){

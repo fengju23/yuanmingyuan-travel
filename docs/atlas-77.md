@@ -2348,3 +2348,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49729206707)通过。启动入园，东杆沿 X497.54 南行、西杆沿 X449.98 北行，均从 .44 退下至 .25，查 wheel、tie、rope、pole，返回首页。
 
+### 绮春园 · 正觉寺山门八处壁柱座与中券两侧墙脚分石
+
+乾隆三十八年建寺后至咸丰十年前。据[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)与[约1880年旧照](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=5)既有判读，后者仅辅核正面。对照[前版 posts、north](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49729206707)，沿原八处壁柱起座，墙脚分层接中券，行走边界随座外沿收放。[初测 back](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49729995821)见背面露红，改通石并补券脚、山面接缝后复测。背面、石作及尺寸推拟，保留游园开放中券。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49730548349)通过。启动入园，沿 Z692.09 东行、Z682.31 西行，脚高均 .80。查 back、sill、corner、pass，未全程穿券，返回首页。
+
