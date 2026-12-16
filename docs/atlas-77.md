@@ -2066,3 +2066,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49668213256)通过。启动入园，沿 Z646.11 东行至 X480.45，再沿 X473.76 从月台北入正殿至 Z643.13，查 beam、eaves、return、angle、over，返回首页。
 
+### 绮春园 · 正觉寺三圣殿两山檐椽接四角梁
+
+乾隆三十八年建寺后至咸丰十年前。沿用[园方论文](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=22)七间庑殿和[盛时图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=7)顶式，对照[前版 east、return、angle](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49668213256)。两山按进深分排檐椽，靠角向外展开，南檐尽间椽根移至两侧承木，角梁与连檐随瓦口起翘。椽距、支承和用色推拟。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49679197257)通过。启动入园，东廊沿 X485.83 北行至 Z640.32，西廊沿 X461.69 南行至 Z638.52，脚高 1.12，查 east、west、along、return、corner，返回首页。
+
