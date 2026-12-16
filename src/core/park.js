@@ -3136,6 +3136,21 @@ function kingGateLeaf(box,bar,f){
       [x+f*.093,y,mid+d],[x+f*.111,y,mid+d]);
   }
 }
+// 门两肩的墙脚夹在券脚与壁柱之间，柱下单列方座，外侧与院墙相接。
+const kingPier={post:kingCourt.half-.23,seat:.23,depth:.698};
+function kingGatePier(box,f){
+  const h=kingPier,x=f*h.post,a=kingCourt.clear+.268,b=h.post-h.seat;
+  box(0xb4a999,x,.071,0,2*h.seat,.142,2*h.depth);
+  box(0x998f82,x,.232,0,.408,.18,1.298);
+  box(0xcec3b1,x,.365,0,.446,.086,1.36);
+  box(0x7b3026,x,1.982,0,.28,3.148,1.25);
+  box(0x938b7e,f*(a+b)/2,.176,0,b-a,.352,1.14);
+  for(const [n,y,dy,d,c] of [[2,.064,.128,1.236,0xb6ac9b],
+    [3,.213,.17,1.188,0xa99f90],[2,.334,.072,1.252,0xccc2b2]]){
+    const step=(b-a)/n;
+    for(let j=0;j<n;j++)box(c,f*(a+(j+.5)*step),y,0,step-.009,dy,d);
+  }
+}
 function buildKingCourt(T,scene,pines){
   const k=kingCourt,root=new T.Group();
   root.name='正觉寺 · 天王殿掖门与横墙';
@@ -3160,13 +3175,12 @@ function buildKingCourt(T,scene,pines){
     kingPassage(box);
     for(const f of [-1,1]){
       box(red,f*(k.half+outer)/2,top/2,0,k.half-outer,top,1.09);
-      box(base,f*(k.half+outer)/2,.185,0,k.half-outer,.37,1.22);
+      kingGatePier(box,f);
       const jamb=f*(r+.104);
       box(base,jamb,spring/2,0,.19,spring,1.19);
       for(let j=0;j<4;j++)box(j%2?stone:0xd7cfbe,jamb,(j+.5)*spring/4,0,.208,spring/4-.009,1.23);
       box(stone,f*(r+.122),.216,0,.292,.432,1.34);
       kingGateLeaf(box,bar,f);
-      box(0x7b3026,f*(k.half-.23),1.91,0,.28,3.3,1.25);
       box(tile,0,3.89,f*.845,7.18,.19,1.87,f*.407);
       for(let j=-15;j<=15;j++)bar(0x55595b,.052,[j*.23,4.295,0],[j*.23,3.568,f*1.72]);
     }
@@ -3213,7 +3227,8 @@ function kingCourtHeight(x,z){
     for(const [end,half,y] of kingPaving)if(Math.abs(z)<=end&&dx<half)return y;
   }
   if(Math.abs(z)<=.67&&Math.abs(dx-k.clear-.122)<=.146)return 2.03;
-  if(dx<k.half&&Math.abs(z)<.61||Math.abs(z)<.31)return 2.76;
+  if(Math.abs(dx-kingPier.post)<=kingPier.seat&&Math.abs(z)<=kingPier.depth)return 3.556;
+  if(dx<k.half&&Math.abs(z)<.626||Math.abs(z)<.31)return 2.76;
   return null;
 }
 // 正觉寺东西配殿共用7号五间原型。只动核过中心的实例，保留三档与其余院落。
