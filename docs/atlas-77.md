@@ -2354,3 +2354,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49730548349)通过。启动入园，沿 Z692.09 东行、Z682.31 西行，脚高均 .80。查 back、sill、corner、pass，未全程穿券，返回首页。
 
+### 绮春园 · 正觉寺山门两山石脚错缝转过四角与壁柱座相接
+
+乾隆三十八年建寺后至咸丰十年前。据[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)及[园方所记三间山门](https://www.yuanmingyuanpark.cn/ymyyj/yj005/201012/t20101223_229313.html)沿用门址、开间，[旧照](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=5)仅作晚期外形参照。对照[前版 corner、end](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49730548349)，两山整块下碱改为三层，随正背两面分层转角接壁柱座，消除露红，行走边界横向改为距轴 6.735 至 7.345。分石、颜色及尺度推拟。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49740712889)通过。启动入园，沿东山 X481.54 北行、西山 X465.98 南行，越线脚高均 .80，查 corner、end、east、west，返回首页。
+

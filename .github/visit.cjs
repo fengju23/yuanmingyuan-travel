@@ -66,30 +66,29 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(481.54,691.93);
-    {const [,y]=await walk("w",689.58);assert(y>=0.78&&y<=0.82)}
+    await place(474.70,692.12);
+    await page.keyboard.down("Shift");
+    const [,y]=await walk("w",682.63);
     await page.keyboard.up("Shift");
-    await place(465.98,682.45);
-    {const [,y]=await walk("s",684.59);assert(y>=0.78&&y<=0.82)}
-    await page.keyboard.up("Shift");
-    console.log("PASS Windows Chrome: walk beside the east and west gable stones at the temple gate");
+    assert(y>=.78&&y<=.82);
+    console.log("PASS Windows Chrome: walk north through both arches past the east jambs");
     for(const [name,...coords] of [
+      ["foot",474.25,1.33,692.11,475.28,1.04,691.31],
+      ["inner",472.96,1.22,689.82,472.21,1.04,691.24],
       ["pass",473.76,1.62,692.16,473.76,1.44,686.29],
       ["sill",475.65,1.24,692.81,476.22,1.15,691.63],
-      ["corner",481.93,1.97,693.77,480.62,1.25,691.54],
-      ["end",465.33,1.5,681.34,466.83,1.21,683.53],
-      ["back",477.69,1.63,685.01,476.53,1.19,683.01],
-      ["east",482.57,1.33,690.81,481.01,1.02,689.14],
-      ["west",465.29,1.25,683.22,466.5,1.11,685.18],
-      ["foot",474.25,1.33,692.11,475.28,1.04,691.31],
-      ["inner",472.96,1.22,689.82,472.21,1.04,691.24]
+      ["return",474.42,1.69,684.26,475.33,0.99,683.03],
+      ["through",473.41,1.79,681.43,473.75,1.54,691.49],
+      ["road",475.33,3.71,692.99,473.73,0.79,690.03],
+      ["in",473.84,3.89,689.62,474.86,0.8,685.19],
+      ["arc",472.94,2.42,689.22,473.71,3.68,691.36]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: walk beside the east and west gable stones at the temple gate, return to title");
+    console.log("PASS: walk north through both arches past the east jambs, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;
