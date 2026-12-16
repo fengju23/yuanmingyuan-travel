@@ -2078,3 +2078,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49680115605)通过。启动入园，沿 Z632.91 自东向西走至 X480.62，沿 Z632.94 自西向东走至 X467.56，查 north、corner、inside、hip、join，复核南檐 beam，返回首页。
 
+### 绮春园 · 正觉寺三圣殿明间抱框下接门枕，收合转轴与檐柱间隙
+
+乾隆三十八年建寺后至咸丰十年前。据[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)正殿与抱厦的相对位置，对照[前版 jamb、back](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49680115605)。南北两处明间补抱框，底段按方础退收，门枕接框脚，通行边界随框与门枕更新。门位沿用游戏走线，抱框与转轴尺寸推拟。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49680985909)通过。启动入园，沿 X474.69 自月台北入、X472.83 从抱厦南入，分别至 Z642.58 和 Z636.46，查 jamb、back、shoe、foot、pin，返回首页。
+

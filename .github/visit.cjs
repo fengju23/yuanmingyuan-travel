@@ -64,29 +64,29 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(474.69,646.29);
-    await walk("w",643.19);
+    await place(477.62,629.68);
+    await walk("a",470.18);
     await page.keyboard.up("Shift");
-    await place(472.83,632.75);
-    await walk("s",635.85);
+    await place(471.23,626.86);
+    await walk("d",476.11);
     await page.keyboard.up("Shift");
-    console.log("PASS Windows Chrome: walk close to opposite jambs from terrace and annex");
+    console.log("PASS Windows Chrome: walk past the rear window bases inside and outside the annex");
     for(const [name,...coords] of [
-      ["jamb",473.76,3.19,647.87,475.47,3.45,645.31],
-      ["back",473.11,3.41,630.52,475.31,3.37,633.73],
-      ["shoe",473.7,2.25,647.14,475.12,1.24,645.11],
-      ["pin",474.18,4.71,642.71,475.12,5.45,645.14],
-      ["foot",473.43,2.23,631.64,472.38,1.22,633.85],
-      ["north",473.64,3.9,639.12,473.76,4.08,633.76],
       ["rear",477,3.92,631.98,474.02,3.41,628.88],
-      ["outside",477,3.34,624.58,474,3.22,628.87]
+      ["outside",477,3.34,624.58,474,3.22,628.87],
+      ["inside",473.47,2.49,631.44,477.57,1.58,628.92],
+      ["post",475.37,2.27,630.61,478.71,1.34,628.96],
+      ["edge",469.89,2.88,626.43,472.54,1.28,628.9],
+      ["door",484.25,2.32,630.48,478.93,2.13,630.48],
+      ["side",476.13,2.87,631.04,478.93,1.54,632.96],
+      ["west",464.5,2.24,629.2,468.58,1.58,631.4]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: walk close to opposite jambs from terrace and annex, return to title");
+    console.log("PASS: walk past the rear window bases inside and outside the annex, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;
