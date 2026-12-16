@@ -2138,3 +2138,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49689912368)通过。启动入园，沿 X478.04 南上北阶、X469.48 北上南阶，分别至 Z665.45、672.49，脚高均由 0 到 0.80，查 cheek、low、base、north，返回首页。
 
+### 绮春园 · 正觉寺天王殿北阶前两侧边石折向垂带
+
+乾隆三十八年建寺后至咸丰十年前。按[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)中轴位置，对照[前版 path、along](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49689912368)。北阶前两排边石从中路外侧折向两条垂带，铺装和脚高边界均延至垂带外缘。放宽进深 1.90 与分石为游园推拟。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49690705025)通过。启动入园，沿 X478.01 自院坪南行、沿 X469.51 自西垂带北下，分别至 Z663.48、663.29，脚高均 0.072，查 top、path、along、west，返回首页。
+
