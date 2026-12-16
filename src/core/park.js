@@ -3215,6 +3215,32 @@ function kingWallBase(box,s,a,b){
       box(c,s*(start+(j+.5)*pitch),(lo+hi)/2,0,pitch-.012,hi-lo,2*half);
   }
 }
+// 掖门山墙厚于横墙，瓦口留在山墙内。殿端收至朱墙，廊端收在内柱之前。
+const kingWallRoof={angle:.39,mid:.25,y:2.73,thick:.07,run:.285};
+function kingWallTop(d){
+  const r=kingWallRoof;
+  return r.y+(r.mid-d)*Math.tan(r.angle)+r.thick/Math.cos(r.angle);
+}
+function kingWallTiles(box,bar,s,a,b){
+  const r=kingWallRoof,edge=r.mid+r.run*Math.cos(r.angle)+r.thick*Math.sin(r.angle);
+  const start=a<kingCourt.gate ? (kingHall.columns[2]+.15)*kingHall.plan : a;
+  const width=b-start,mid=s*(start-a)/2,n=Math.round((width-.16)/.214);
+  const step=(width-.16)/n,lip=kingWallTop(edge);
+  box(0x595b5b,mid,2.879,0,width,.144,.18);
+  box(0x474b4d,mid,2.954,0,width,.048,.212);
+  for(const f of [-1,1]){
+    box(0x6d554b,mid,2.575,f*.29,width,.125,.123);
+    box(0x41464a,mid,r.y,f*r.mid,width,2*r.thick,2*r.run,f*r.angle);
+    for(let i=0;i<=n;i++){
+      const x=mid+(i-n/2)*step,z=f*edge;
+      bar(0x52585a,.04,[x,kingWallTop(.075),f*.075],[x,lip,z]);
+      bar(0x626668,.053,[x,lip-.004,z-f*.029],[x,lip-.026,z+f*.024]);
+      if(i<n)box(0x4b5053,x+step/2,lip-.048,z,.103,.058,.034,f*r.angle);
+    }
+    for(const end of [-1,1])
+      box(0x575c5e,mid+end*(width/2-.028),r.y+.009,f*r.mid,.056,.169,.58,f*r.angle);
+  }
+}
 function buildKingCourt(T,scene,pines){
   const k=kingCourt,root=new T.Group();
   root.name='正觉寺 · 天王殿掖门与横墙';
@@ -3231,8 +3257,7 @@ function buildKingCourt(T,scene,pines){
       pivot(s*(a+b)/2,0,0);
       kingWallBase(box,s,a,b);
       box(red,0,(kingWallFoot.top+2.65)/2,0,w,2.65-kingWallFoot.top,.54);
-      for(const f of [-1,1])box(tile,0,2.73,f*.25,w,.14,.57,f*.39);
-      box(0x56595b,0,2.88,0,w,.16,.17);
+      kingWallTiles(box,bar,s,a,b);
     }
     pivot(s*k.gate,0,0);
     const r=k.clear,outer=r+.208,top=3.67,spring=2.03;
