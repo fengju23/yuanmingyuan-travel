@@ -2198,3 +2198,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49699030768)通过。启动入园，沿 X474.46 北入至 Z669.92、X473.06 南入至 Z668.02，脚高均 0.80，查 axis、pin、inside、open，返回首页。
 
+### 绮春园 · 正觉寺天王殿前后槛窗分扇与窗下石脚
+
+乾隆三十八年建寺后至咸丰十年前。依[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)和[前版 bay、rear](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49699030768)，前后各四间槛窗按柱内净宽分扇，补窗下石脚、压石和下槛，通行边界取压石宽。扇数、格心和石作均推拟。[初测](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49699774526)冲刺越出台沿，游戏代码不变，以步行在原目标线取样。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49700298361)通过。启动入园，沿 Z672.48 东行过 X479.42、Z665.46 西行过 X468.10，越线与松键脚高均 0.80，查 bay、rear、panel、far，返回首页。
+
