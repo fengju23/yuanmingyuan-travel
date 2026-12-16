@@ -591,11 +591,12 @@ function gatePierStones(box,edge,f,side,z){
   }
   for(const x of [p.inner,p.corner]){
     const u=f*x;
-    box(0x968d7e,u,.861,z+side*.32,2*p.half,.122,2*(p.depth-.32));
-    box(0xada395,u,1.094,z+side*.312,.285,.344,.092);
-    box(0xbdb3a1,u,1.324,z+side*.32,.324,.116,.124);
+    box(0x968d7e,u,.861,z+side*.025,2*p.half,.122,2*(p.depth-.025));
+    box(0xada395,u,1.094,z+side*.025,.285,.344,.666);
+    box(0xbdb3a1,u,1.324,z+side*.025,.324,.116,.714);
     box(edge,u,3.192,z+side*.27,.21,3.62,.116);
   }
+  box(0x989083,f*1.7225,1.245,z,.105,.042,.596);
   for(const [y,h,d,n,start,w] of [[.861,.122,.328,4,1.775,p.half],
       [1.094,.344,.298,5,1.775,.1425],[1.302,.072,.328,4,1.67,.162]]){
     stones(start,p.inner-w,1,y,h,d);
@@ -647,6 +648,8 @@ function buildTempleGate(T,scene,units){
     const z=side*4.12;
     box(red,side*7.04,3,0,.54,4.46,8.24);
     box(grey,side*7.04,1.068,0,.61,.57,8.25);
+    for(const end of [-1,1])
+      box(grey,side*7.04,1.068,end*4.246,.61,.57,.242);
     box(0x26554e,0,5.14,z,15.09,.31,.5);
     box(0x763027,0,5.315,z,15.46,.12,.65);
     for(const f of [-1,1]){

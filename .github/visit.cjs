@@ -72,7 +72,7 @@ const assert = require("node:assert/strict");
     await place(471.89,682.31);
     {const [,y]=await walk("a",470.53);assert(y>=0.78&&y<=0.82)}
     await page.keyboard.up("Shift");
-    console.log("PASS Windows Chrome: walk past the south and north pilasters of the temple gate");
+    console.log("PASS Windows Chrome: recheck gate plinth stones on both faces and at the arch");
     for(const [name,...coords] of [
       ["gate",480.97,3.74,699.34,473.81,3.71,687.18],
       ["posts",476.11,1.49,693.6,475.28,1.11,691.42],
@@ -88,7 +88,7 @@ const assert = require("node:assert/strict");
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: walk past the south and north pilasters of the temple gate, return to title");
+    console.log("PASS: recheck gate plinth stones on both faces and at the arch, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;
