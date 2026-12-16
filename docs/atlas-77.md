@@ -2162,3 +2162,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49693071572)通过。启动入园，沿 X474.20 从横路登至北券内 Z682.89，沿 X468.88 下至 Z678.60，脚高 0.072 至 0.80 再至 0.072，查 corner、cross、north、gate，返回首页。
 
+### 绮春园 · 正觉寺山门南阶错缝分石与垂带接窄石路
+
+乾隆三十八年建寺后至咸丰十年前。据[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)山门中路，沿用[约 1880 年旧照](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=5)中券前集中踏跺的既有判读，对照[前版 south、sill、street](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49693071572)。南阶保留净宽 3.68，五步按两、三块交错铺石，垂带下补斜帮，阶脚与门外石路共用起点。级数、石作尺寸为游园推拟，晚清照片不作乾隆原尺。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49693845831)通过。启动入园，沿 X474.51 由石路北上至 Z691.39，沿 X473.02 南下至 Z695.08，脚高 0.103 至 0.80 再回 0.103，查 street、sill、south、bend，返回首页。
+
