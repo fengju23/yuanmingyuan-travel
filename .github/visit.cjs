@@ -64,30 +64,41 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(490.48,678.37);
-    {const [,y]=await walk("d",492.75);assert(y>=0.47&&y<=0.49)}
-    await page.keyboard.up("Shift");
-    await place(456.94,679.46);
-    {const [,y]=await walk("a",454.78);assert(y>=0.47&&y<=0.49)}
-    await page.keyboard.up("Shift");
-    console.log("PASS Windows Chrome: climb from the cross path onto both tower platforms");
+    for(const [x,z,key,ret,goal] of [[491.1,678.70,"d","a",491.46],[456.43,679.10,"a","d",456.06]]){
+      await place(x,z);
+      await page.keyboard.down(key);
+      try{
+        await page.waitForFunction(()=>{
+          const [x,y]=window.stateGate();
+          const stable=window.lastX===x&&Math.abs(y-.48)<.005;
+          window.lastX=x;window.framesAtDoor=stable?window.framesAtDoor+1:0;
+          return window.framesAtDoor>=4;
+        },null,{timeout:100000});
+      }finally{await page.keyboard.up(key)}
+      const pos=await state(),distance=Math.abs(pos[0]-x);
+      console.log("Crossing stop",JSON.stringify(pos));
+      assert(distance>1.44&&distance<2.19);
+      const [,y]=await walk(ret,goal);
+      assert(Math.abs(y-.072)<.01);
+      await page.keyboard.up("Shift");
+    }
+    console.log("PASS Windows Chrome: reach both closed tower doors and retreat to the crossing");
     for(const [name,...coords] of [
-      ["bell",487.38,1.78,677.9,492.74,0.55,678.86],
-      ["drum",459.04,1.2,680.63,455.59,0.36,678.72],
-      ["foot",490.76,0.92,676.24,492.52,0.33,678.48],
-      ["end",454.81,0.92,682.53,455.12,0.46,679.68],
-      ["step",490.03,1.03,679.89,492.05,0.54,679.4],
       ["door",490.47,1.35,678.59,493.37,1.62,678.89],
       ["base",455.22,0.86,676.16,454,0.44,678.33],
       ["leaf",491.78,0.9,681.43,493.41,0.77,679.62],
-      ["wing",494.89,1.41,684.02,493.1,0.47,681.96]
+      ["wing",494.89,1.41,684.02,493.1,0.47,681.96],
+      ["pair",458.5,2.46,679.26,453.85,1.97,678.9],
+      ["south",458.57,1.41,683.45,454.58,0.47,682.68],
+      ["ring",455.37,1.59,678.62,454.11,1.71,678.98],
+      ["side",491.73,0.74,681.67,492.74,0.3,680.76]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: climb from the cross path onto both tower platforms, return to title");
+    console.log("PASS: reach both closed tower doors and retreat to the crossing, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;
