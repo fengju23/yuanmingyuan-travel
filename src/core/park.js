@@ -1005,6 +1005,21 @@ function towerRafters(bar,rows,seat,folds,count){
   for(let j=0;j<folds;j++)
     bar(0x602b22,.103,point(rows[j],1,.225),point(rows[j+1],1,.225));
 }
+function towerUpperFrame(box,bar){
+  // 上檐第一折在楼板以外，向内延到顶板上方；翼角处由四根楼柱向两边出挑。
+  const [edge,a,b]=towerUpper,t=(a[0]-3.19)/(a[0]-b[0]);
+  const seat=a.map((v,i)=>v+(b[i]-v)*t);
+  towerRafters(bar,[edge,a,seat],seat[0],2,30);
+  for(const dir of [-1,1]){
+    const x=dir*2.55;
+    box(0x1e4c49,x,7.765,2.96,.29,.184,1.14);
+    box(0x793829,x,7.909,3.27,.65,.124,.44);
+    box(0x28605b,x,8.003,3.415,.48,.132,.221);
+    box(0x753828,dir*3.17,8.301,3.17,.284,.163,.284);
+    box(0x245852,dir*2.83,8.272,3.167,.462,.142,.216);
+  }
+  box(0x632f27,0,8.051,3.326,5.71,.109,.166);
+}
 function buildTempleTowers(T,scene){
   const b=templeTower,root=new T.Group();
   root.name='正觉寺 · 钟鼓楼';
@@ -1117,6 +1132,7 @@ function buildTempleTowers(T,scene){
     for(let j=0;j<4;j++){
       pivot(x,0,0,j*Math.PI/2);
       towerRafters(bar,towerLower,3.55,2,34);
+      towerUpperFrame(box,bar);
       box(0x6f3025,0,4.24,3.49,7.12,.137,.155);
       for(const k of [-1,1]){
         box(0x276258,3.28*k,4.31,3.48,.52,.178,.246);
