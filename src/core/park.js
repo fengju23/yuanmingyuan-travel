@@ -1256,11 +1256,17 @@ function sanBay(p,x,z,span,door){
   templeLattice(p,x,z,span-.22,h.top+rise,5.73,door);
 }
 // 明间向殿内开。转轴与方础相让，门扇进深按半个轴距换算到世界坐标。
-const sanLeaf={axis:1.565,edge:.12,inset:.17};
+const sanLeaf={axis:1.565,edge:.12,inset:.17,frame:.09};
 function sanOpenLeaf(p,dir,s){
   const h=sanHall,l=sanLeaf,x=dir*l.axis,pin=s*(5.74-l.inset);
   const len=l.axis*h.scaleX,mid=pin-s*len/2,wood=0x762d22;
-  p.box(0xd2c8b7,x,h.top+.06,pin,.28,.12,.29);
+  // 抱框收进圆柱，下抵门枕。门枕外缘留给方础，内侧避开转轴。
+  const z=s*5.74,outer=h.posts[0]-.16,span=outer-l.axis;
+  const toe=h.posts[0]-sanFoot/h.scaleX-l.axis;
+  p.box(0xd2c8b7,x,h.top+.06,pin+s*.125,.28,.12,.54);
+  p.box(wood,x+dir*toe/2,h.top+.23,z,toe,.22,2*l.frame);
+  p.box(wood,x+dir*span/2,3.5825,z,span,4.245,2*l.frame);
+  p.box(0x9b402e,x+dir*.067,3.4025,z+s*(l.frame+.016),.10,4.325,.032);
   p.box(wood,x,5.64,pin,.36,.15,.56);
   p.bar(0x5d291d,.077,[x,h.top+.12,pin],[x,5.57,pin]);
   p.box(0x9a392b,x,3.41,mid,.125,4.26,len);
@@ -1440,8 +1446,9 @@ function sanHeight(worldOffset,z){
     if(Math.abs(offset-h.posts[3])<sanWall.cap&&Math.abs(d)<sanWall.half)return 6.5;
     if(offset>h.posts[0]&&offset<h.posts[3]&&Math.abs(Math.abs(d)-5.74)<(offset<h.posts[1]?.127:.165))return 6.5;
     const l=sanLeaf,reach=5.74-l.inset-Math.abs(d);
+    if(offset>=l.axis&&offset<=h.posts[0]&&Math.abs(reach+l.inset)<l.frame+.032)return 5.73;
     if(Math.abs(offset-l.axis)<l.edge&&reach>=0&&reach<=l.axis*h.scaleX||
-       Math.abs(offset-l.axis)<.14&&Math.abs(reach)<.145)return 5.73;
+       Math.abs(offset-l.axis)<.14&&Math.abs(reach+.125)<.27)return 5.73;
     return h.top;
   }
   if(offset<sanTerrace.half&&d>=h.depth&&d<sanLip)return h.top;
