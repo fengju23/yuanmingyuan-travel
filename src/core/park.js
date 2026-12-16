@@ -1193,10 +1193,28 @@ function kingPost(bar,x,z){
   bar(0xd6cdbb,.267,[x,1.035,z],[x,1.07,z]);
   bar(0x923426,.184,[x,1.07,z],[x,4.92,z]);
 }
+// 窗下压石略出下槛，端部伸入圆础弧面，四扇按柱内净距排布。
+const kingSill=.187;
+function kingWindow(box,x,z,span){
+  const clear=span-.32,step=clear/4,wood=0x783023;
+  const base=span-2*Math.sqrt(kingFoot**2-kingSill**2);
+  box(0xb1a798,x,.896,z,base,.192,.322);
+  box(0xcac1b2,x,1.031,z,base+.07,.078,2*kingSill);
+  box(wood,x,1.133,z,clear,.126,.278);
+  for(let i=0;i<4;i++){
+    const u=x+(i-1.5)*step;
+    box(0x923426,u,1.65,z,step-.023,.908,.145);
+    box(0x762d20,u,1.65,z,step-.182,.682,.165);
+    box(0xdbc59c,u,3.215,z,step-.072,2.166,.094);
+    for(const s of [-1,1])box(wood,u+s*(step-.086)/2,2.752,z,.076,3.112,.217);
+    for(let j=-1;j<=1;j++)box(wood,u+j*(step-.144)/4,3.19,z,.031,2.12,.16);
+    for(const y of [1.252,2.15,3.69,4.27])box(wood,u,y,z,step-.01,.095,.23);
+  }
+}
 function atKingFront(x,z){
   const h=kingHall,d=z-h.front;
   if(Math.abs(d)>kingFoot)return false;
-  if(x>=h.columns[0]&&x<=h.columns[2]&&Math.abs(d)<=.12)return true;
+  if(x>=h.columns[0]&&x<=h.columns[2]&&Math.abs(d)<=kingSill)return true;
   return h.columns.some(p=>(x-p)**2+d*d<=kingFoot*kingFoot);
 }
 // 明间双扇向内开，轴心与半扇宽一致，枕石外侧止于圆础前。
@@ -1247,12 +1265,7 @@ function buildKingHall(T,scene,units){
       // 两次间和梢间分四扇，槛窗下设红色裙板。
       for(let k=0;k<2;k++){
         const a=h.columns[k],w=h.columns[k+1]-a,x=dir*(a+w/2);
-        box(red,x,1.46,z,w,1.35,.22);
-        box(0xdbc59c,x,3.2,z,w,2.18,.12);
-        for(let i=1;i<16;i++)
-          box(stile,dir*(a+i*w/16),3.2,z,i%4===0 ? .087 : .032,2.21,.18);
-        for(const y of [2.15,3.69,4.27])box(stile,x,y,z,w,.095,.23);
-        for(let i=0;i<4;i++)box(stile,dir*(a+(i+.5)*w/4),1.46,z,w/4-.13,1.04,.24);
+        kingWindow(box,x,z,w);
       }
       kingOpenDoor(box,bar,s,dir);
     }
