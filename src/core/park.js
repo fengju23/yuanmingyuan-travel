@@ -1316,13 +1316,33 @@ function buildTempleTowers(T,scene){
   finish();
 }
 // 图上双杆各在楼南。略让出檐口与杆座的间隙，不常挂节日用幡。
-const templeMast={offset:templeTower.offset,z:templeTower.z+5.54,halfX:1.51,halfZ:.93};
+const templeMast={offset:templeTower.offset,z:templeTower.z+5.54,halfX:1.51,halfZ:.93,
+  capX:.78,capZ:.56,shoeX:.503,shoeZ:.41};
 function mastFoot(dx,dz){
   const m=templeMast;
   if(dx>m.halfX||dz>m.halfZ)return null;
   if(dx<.51&&dz<.33)return 2.05;
-  if(dx<.78&&dz<.56)return .44;
+  if(dx<m.shoeX&&dz<m.shoeZ)return .634;
+  if(dx<m.capX&&dz<m.capZ)return .44;
   return dx<=m.halfX-.08&&dz<=m.halfZ-.08 ? .25 : .13;
+}
+function mastBase(box,m,stone){
+  // 外沿一圈低石，条石顺长边错缝。中央压石仍承两块夹杆石。
+  const a=m.halfX-.08,b=m.halfZ-.08;
+  box(0x80796e,0,.023,0,2*m.halfX,.138,2*m.halfZ);
+  box(0x968e80,0,.111,0,2*m.halfX,.038,2*m.halfZ);
+  box(0x8b8479,0,.179,0,2*a,.098,2*b);
+  for(let i=0;i<3;i++){
+    const cuts=i===1?[-a,0,a]:[-a,-a/3,a/3,a];
+    for(let j=1;j<cuts.length;j++){
+      const x=cuts[j-1],d=cuts[j]-x;
+      box((i+j)%2?0xb5ac9b:stone,x+d/2,.192,(i-1)*2*b/3,d-.011,.116,2*b/3-.01);
+    }
+  }
+  box(0x9a9285,0,.274,0,1.51,.048,1.076);
+  box(0x887e71,0,.335,0,1.42,.074,1.002);
+  for(const s of [-1,1])
+    box(stone,s*(m.capX+.004)/2,.406,0,m.capX-.004,.068,2*m.capZ);
 }
 // 横路北缘在两掖门的纵路口断开，南缘在山门北阶及垂带前退收。
 function towerCrossing(box,s){
@@ -1355,13 +1375,9 @@ function buildTempleForecourt(T,scene,pines){
     towerCrossing(box,s);
     pivot(s*m.offset,0,m.z-b.z);
     // 图上杆下为横长矩形。条石横铺，中央夹杆，南北留出绕行处。
-    box(0x888278,0,.042,0,m.halfX*2,.176,m.halfZ*2);
-    const strip=2*(m.halfX-.08)/3;
-    for(let j=-1;j<=1;j++)box(j?0xafa797:stone,j*strip,.19,0,strip-.013,.12,2*(m.halfZ-.08));
-    box(0x938c80,0,.311,0,1.46,.122,1.04);
-    box(stone,0,.406,0,1.56,.068,1.12);
+    mastBase(box,m,stone);
     for(const k of [-1,1]){
-      box(0xaba393,k*.318,.537,0,.37,.194,.82);
+      box(0xaba393,k*.318,.537,0,2*(m.shoeX-.318),.194,2*m.shoeZ);
       box(stone,k*.315,1.09,0,.285,1.34,.59);
       add('rod',stone,k*.315,1.76,0,.295,.285,.295,0,0,Math.PI/2);
       add('rod',iron,k*.49,1.46,0,.102,.056,.102,0,0,Math.PI/2);

@@ -66,30 +66,29 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(493.09,678.74);
-    {const [,y]=await walk("a",491.11);assert(y>=0.06&&y<=0.09)}
+    await place(495.72,685.17);
+    {const [,y]=await walk("d",497.53);assert(y>=0.24&&y<=0.26)}
     await page.keyboard.up("Shift");
-    await place(454.41,679.05);
-    {const [,y]=await walk("d",456.43);assert(y>=0.06&&y<=0.09)}
+    await place(451.81,683.71);
+    {const [,y]=await walk("a",449.95);assert(y>=0.24&&y<=0.26)}
     await page.keyboard.up("Shift");
-    console.log("PASS Windows Chrome: walk from both doorways down to the crossing and inspect lower eave supports");
+    console.log("PASS Windows Chrome: cross the south and north stone margins of the two flagpole bases");
     for(const [name,...coords] of [
-      ["high",492.05,2.96,677.24,493.63,3.87,678.81],
-      ["back",447.89,2.16,673.47,449.45,3.63,675.7],
-      ["under",500.69,2.59,682.89,499.86,3.84,681.68],
-      ["entry",456.41,1.97,678.91,453.79,3.07,678.91],
-      ["plate",446.31,3.42,679.88,447.15,4.28,678.91],
       ["pair",484.67,4.64,687.13,496.87,2.49,681.47],
       ["base",498.83,1.37,685.93,496.82,0.4,684.54],
       ["west",451.52,0.85,682.43,450.82,0.385,684.38],
-      ["pin",450.04,1.62,685.32,450.56,1.39,684.36]
+      ["pin",450.04,1.62,685.32,450.56,1.39,684.36],
+      ["row",452.05,1.73,686.37,450.8,0.23,684.42],
+      ["south",496.81,0.91,685.93,496.78,0.54,684.47],
+      ["iron",498.16,1.71,684.26,496.92,1.47,684.43],
+      ["cap",451.13,2.23,684.97,450.74,1.66,684.33]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: walk from both doorways down to the crossing and inspect lower eave supports, return to title");
+    console.log("PASS: cross the south and north stone margins of the two flagpole bases, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;
