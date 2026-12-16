@@ -1184,6 +1184,21 @@ function kingSteps(T,root,box,side,h=kingStair){
     }
   }
 }
+// 天王殿按原柱网留圆础。础脚、鼓身和上口分层，碰撞按最宽一圈取值。
+const kingFoot=.321;
+function kingPost(bar,x,z){
+  bar(0xb4ab9b,kingFoot,[x,.80,z],[x,.876,z]);
+  bar(0xd0c7b6,.295,[x,.876,z],[x,.914,z]);
+  bar(0xc4bba9,.254,[x,.914,z],[x,1.035,z]);
+  bar(0xd6cdbb,.267,[x,1.035,z],[x,1.07,z]);
+  bar(0x923426,.184,[x,1.07,z],[x,4.92,z]);
+}
+function atKingFront(x,z){
+  const h=kingHall,d=z-h.front;
+  if(Math.abs(d)>kingFoot)return false;
+  if(x>=h.columns[0]&&x<=h.columns[2]&&Math.abs(d)<=.12)return true;
+  return h.columns.some(p=>(x-p)**2+d*d<=kingFoot*kingFoot);
+}
 function buildKingHall(T,scene,units){
   const h=kingHall,root=new T.Group();
   templeShell(T,scene,units,h.z,1,'正觉寺 · 天王殿台基与单檐',h.plan);
@@ -1203,8 +1218,7 @@ function buildKingHall(T,scene,units){
     box(stile,0,4.53,z,17.86,.42,.27);
     for(const dir of [-1,1]){
       for(const x of h.columns){
-        bar(stone,.265,[dir*x,.79,z],[dir*x,1.06,z]);
-        bar(red,.184,[dir*x,1.02,z],[dir*x,4.92,z]);
+        kingPost(bar,dir*x,z);
         box(green,dir*x,4.72,z,.65,.23,.62);
       }
       // 两次间和梢间分四扇，槛窗下设红色裙板。
@@ -4877,7 +4891,7 @@ function qichunEntryHeight(x,z,ground,walker){
   const divider=kingCourtHeight(offset,z-kingHall.z);if(divider!==null)return divider;
   if(kx<10.19&&ky<kingStair.head){
     if(Math.abs(kx-8.93)<.35&&ky<4.42)return 5.19;
-    if(kx>1.51&&kx<9.16&&Math.abs(ky-kingHall.front)<.33)return 5.19;
+    if(atKingFront(kx,ky))return 5.19;
     if(Math.abs(kx-1.73)<.19&&ky>2.46&&ky<4.21)return 4.32;
     return .80;
   }
