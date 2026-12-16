@@ -2144,3 +2144,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49690705025)通过。启动入园，沿 X478.01 自院坪南行、沿 X469.51 自西垂带北下，分别至 Z663.48、663.29，脚高均 0.072，查 top、path、along、west，返回首页。
 
+### 绮春园 · 正觉寺天王殿南阶分排铺石接钟鼓楼横路
+
+乾隆三十八年建寺后至咸丰十年前。据[园方](https://www.yuanmingyuanpark.cn/cgll/zyjd/qcy/201101/t20110105_231479.html)与[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)山门、钟鼓楼、天王殿的先后，对照[前版 tower、approach](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49690705025)。南阶口按两侧垂带放宽，再收回原甬路，钟鼓楼横路口停边条，路心铺到山门北阶。铺装范围与分排为游戏推拟。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49691522657)通过。启动入园，沿 X477.98 下南阶东垂带至 Z675.35，沿 Z678.10 从西横路东行至 X472.57，脚高均 0.072，查 approach、tower、meet、cross，返回首页。
+
