@@ -2240,3 +2240,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49704938943)通过。启动入园，东门 X489.96 南行、西门 X457.59 北行，两门各十点核对遮挡函数，查 ridge、cap、tile、back，返回首页。
 
+### 绮春园 · 正觉寺天王殿横墙四段石脚分层接门座
+
+乾隆三十八年建寺后至咸丰十年前。依[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)天王殿与东西掖门的相对位置，对照[前版 wall](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49704938943)及[早版 join、pier、end](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49703500361)。原墙脚顶高 .465，现按门座收至 .408，三层错缝分石，内段退至殿台，外段接现有游廊台基。通行边界随下层半宽 .36。石作、廊墙交接均为游戏推拟。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49707377655)通过。启动入园，东内墙南侧沿 Z669.80 向东、西外墙北侧沿 Z668.12 向西，越线脚高均为 0，查 join、pier、gallery、hall，返回首页。
+
