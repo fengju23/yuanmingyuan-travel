@@ -3780,15 +3780,33 @@ const courtLanes=[-1,1].map(side=>[
 // 中路沿用97/0的底面。月台阶外收边，天王殿阶前放宽，横路交口不断石。
 const sanWalk={
   north:sanHall.z+sanToe, south:kingHall.z-kingStair.toe*kingHall.plan,
-  moon:sanTerrace.clear*sanHall.scaleX, king:kingStair.half*kingHall.plan, half:3.57
+  moon:sanTerrace.clear*sanHall.scaleX, king:kingStair.outer*kingHall.plan, half:3.57, apron:1.9
 };
 function sanWalkWidth(z){
   const w=sanWalk;
-  return z>w.south-1.9?w.king:w.half;
+  return z>=w.south-w.apron?w.king:w.half;
+}
+// 局部纵距从甬路放宽处起算，向阶口递增。外侧边石与垂带等宽。
+function paveKingShoulders(p,foot,dir){
+  const w=sanWalk,clear=kingStair.half*kingHall.plan;
+  const edge=w.half-.18,half=w.apron/2;
+  for(const s of [-1,1]){
+    function stone(x0,x1,z0,z1,tint){
+      const z=foot+dir*((z0+z1)/2-w.apron);
+      p.box(tint,s*(x0+x1)/2,.063,z,x1-x0-.012,.018,z1-z0-.012);
+    }
+    stone(edge,w.king,0,.18,0xa39b8e);
+    stone(w.moon,edge,0,half,0xb3aa99);
+    stone(edge,clear,.18,half,0xc4bcad);
+    stone(w.moon,clear,half,w.apron,0xbeb6a6);
+    stone(clear,w.king,.18,half,0xa39b8e);
+    stone(clear,w.king,half,w.apron,0xaba08f);
+  }
 }
 function paveSanWalk(p){
   const w=sanWalk,cross=templePairs[1].z;
-  const cuts=[w.north,cross+1.15,w.south-1.9,w.south];
+  const cuts=[w.north,cross+1.15,w.south-w.apron,w.south];
+  paveKingShoulders(p,w.south,1);
   const stone=[0xc9c1b1,0xc4bcad,0xcec6b6];
   let row=0;
   for(let i=1;i<cuts.length;i++){
@@ -3803,7 +3821,7 @@ function paveSanWalk(p){
         const l=Math.max(-inner,(k-shift)*span),r=Math.min(inner,(k+1-shift)*span);
         p.box(stone[(row+k+3)%3],(l+r)/2,.063,z,r-l-.012,.018,step-.012);
       }
-      if(width>inner)for(const s of [-1,1]){
+      if(i===2)for(const s of [-1,1]){
         const edge=width-.18;
         p.box(0xb3aa99,s*(edge+inner)/2,.063,z,edge-inner-.012,.018,step-.012);
         p.box(0xa39b8e,s*(edge+.09),.063,z,.17,.018,step-.012);
