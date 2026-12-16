@@ -1086,6 +1086,25 @@ function towerRafters(bar,rows,seat,folds,count){
   for(let j=0;j<folds;j++)
     bar(0x602b22,.103,point(rows[j],1,.225),point(rows[j+1],1,.225));
 }
+// 下檐从墙顶分层出挑，正中和靠近翼角的椽尾按同一瓦坡分别垫高。
+function towerLowerFrame(box){
+  const row=towerLower[2],r=row[0];
+  box(0x703427,0,4.222,3.47,6.06,.084,.19);
+  for(let j=-9;j<=9;j++){
+    const x=j*.32,top=towerPoint(row,x/r)[1]-.226;
+    box(0x814131,x,(top+4.264)/2,3.49,.32,top-4.264,.16);
+  }
+  for(const k of [-1,1]){
+    box(0x276258,3.28*k,4.307,3.48,.52,.254,.246);
+    box(0x82452c,3.43*k,4.39,3.43,.218,.135,.218);
+    for(const u of [1.16,2.78]){
+      box(0x733126,k*u,3.696,3.311,.203,.267,.27);
+      box(0x23534e,k*u,3.771,3.421,.386,.118,.406);
+      box(0x286058,k*u,3.934,3.568,.239,.208,.672);
+      box(0x71372a,k*u,4.061,3.805,.424,.105,.212);
+    }
+  }
+}
 function towerUpperFrame(box,bar){
   // 上檐第一折在楼板以外，向内延到顶板上方；翼角处由四根楼柱向两边出挑。
   const [edge,a,b]=towerUpper,t=(a[0]-3.19)/(a[0]-b[0]);
@@ -1212,10 +1231,14 @@ function buildTempleTowers(T,scene){
     pivot(x,0,0,-s*Math.PI/2);
     towerPlinth(box,stone);
     towerStair(T,root,box,s);
-    box(red,0,2.23,0,6.4,3.5,6.4);
+    box(red,0,2.01875,0,6.4,3.0775,6.4);
     towerWallFoot(box);
     towerLeaves(box,bar,add);
-    box(jade,0,3.96,0,7.14,.44,7.14);
+    box(dark,0,3.51,0,6.536,.105,6.536);
+    box(0x82412d,0,3.629,0,6.616,.133,6.616);
+    box(0x24504c,0,3.741,0,6.718,.091,6.718);
+    box(0x743227,0,3.825,0,6.85,.077,6.85);
+    box(jade,0,4.02175,0,7.14,.3165,7.14);
     box(dark,0,4.55,0,5.94,1.03,5.94);
     towerDeck(box);
     for(const k of [-1,1])for(const l of [-1,1]){
@@ -1286,13 +1309,8 @@ function buildTempleTowers(T,scene){
       towerUpperFrame(box,bar);
       towerTiles(box,bar,towerLower,19);
       towerTiles(box,bar,towerUpper,17);
-      box(0x6f3025,0,4.24,3.49,7.12,.137,.155);
-      for(const k of [-1,1]){
-        box(0x276258,3.28*k,4.31,3.48,.52,.178,.246);
-        box(0x82452c,3.43*k,4.386,3.43,.218,.135,.218);
-      }
+      towerLowerFrame(box);
       towerRails(box);
-      for(const k of [-1,1])box(jade,2.78*k,4.02,3.61,.46,.29,.85);
     }
   }
   finish();
