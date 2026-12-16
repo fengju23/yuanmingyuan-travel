@@ -2318,3 +2318,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49725231022)通过。启动入园，东楼沿 Z682.58 西行，西楼沿 Z675.26 东行，脚高均 .48，检查机位看 plank、seat、lip、bracket，未登楼，返回首页。
 
+### 绮春园 · 正觉寺钟鼓楼下层墙脚四面分石与门枕退接
+
+乾隆三十八年建寺后至咸丰十年前。依[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)、[盛时图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=7)沿用两楼方位与轮廓，比较[前版 door、stone、wall](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49725231022)。撤去贯穿闭门后的整块灰脚，四面按层错缝转角，下两层接门枕，上两层收在抱框。最外层离墙 .085，同步调整行走边界。石材、分层和尺寸推拟。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49725973369)通过。启动入园，东楼背面沿 X500.34 南行、西楼背面沿 X447.18 北行，脚高均 .48，查 edge、join、door、stone，返回首页。
+
