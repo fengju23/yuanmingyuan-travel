@@ -2282,3 +2282,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49712245112)通过。启动入园，沿 Z678.78 东行、Z679.04 西行从横路分别登两楼台明，脚高 .072 至 .48，查 lower、cap、above、roof，未登楼，返回首页。
 
+### 绮春园 · 正觉寺钟鼓楼双檐分坡遮挡花叶雨雪
+
+乾隆三十八年建寺后至咸丰十年前。按[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)两楼位置和[前版 roof、lower](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49712245112)两层出檐，在上檐投影内取上坡，外圈取下坡，按各格三角形插值遮挡花叶雨雪。屋面为推拟，遮挡为游戏效果。[初测](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49712945317)把高 8.58 的点误列为瓦下，局部 (−1.64, 2.96) 三角形插值得 8.566，复测补 8.55 点并保留 8.58 瓦上点，游戏文件未变。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49713306434)通过。启动入园，两楼各 17 点核对遮挡函数，沿 Z678.74 西行及 Z679.05 东行下两楼台阶，脚高 .48 至 .072，查 roof、corner、lower，未登楼，返回首页。
+
