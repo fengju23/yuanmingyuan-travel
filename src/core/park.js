@@ -959,6 +959,25 @@ function towerLeaves(box,bar,add){
     add('ring',metal,x,1.672,3.47,.091,.104,.096);
   }
 }
+// 两楼台明沿用原轮廓。面院阶口在两条垂带处断缝，台身退进处补到梯帮。
+function towerPlinth(box,stone){
+  const w=templeTower.base,t=towerSteps.outer,inner=w-.31;
+  box(0x928b80,0,.206,0,8,.292,8);
+  box(0x827b70,0,.051,0,8.13,.086,8.13);
+  box(0xa79f92,0,.339,0,8.15,.065,8.15);
+  box(0x958d80,0,.411,0,8.21,.122,8.21);
+  box(0x948c7e,0,.19,w-.065,2*t-.035,.32,.13);
+  box(stone,0,.426,0,inner*2,.108,inner*2);
+  for(const s of [-1,1]){
+    const cuts=s>0?[-w,-t,-t/3,t/3,t,w]:[-w,-2.46,-.82,.82,2.46,w];
+    for(let j=1;j<cuts.length;j++){
+      const a=cuts[j-1],b=cuts[j];
+      box(j%2?0xcec6b6:stone,(a+b)/2,.416,s*(w+inner)/2,b-a-.012,.128,w-inner-.01);
+    }
+    for(let j=0;j<5;j++)box(j%2?stone:0xcec6b6,s*(w+inner)/2,.416,
+      inner*((j+.5)*2/5-1),w-inner-.01,.128,2*inner/5-.01);
+  }
+}
 function buildTempleTowers(T,scene){
   const b=templeTower,root=new T.Group();
   root.name='正觉寺 · 钟鼓楼';
@@ -999,8 +1018,7 @@ function buildTempleTowers(T,scene){
     const x=s*b.offset;
     const top=roof.clone();top.position.x=x;root.add(top);
     pivot(x,0,0,-s*Math.PI/2);
-    box(0x928b80,0,.21,0,8,.38,8);
-    box(stone,0,.41,0,b.base*2,.14,b.base*2);
+    towerPlinth(box,stone);
     towerStair(T,root,box,s);
     box(red,0,2.23,0,6.4,3.5,6.4);
     box(0x857e73,0,.69,0,6.49,.42,6.49);
