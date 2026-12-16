@@ -2222,3 +2222,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49702757645)通过。启动入园，偏轴 0.75，东门 X488.97 北行至 Z667.03、西门 X458.55 南行至 Z671.31，查 door、axis、leaf、top，返回首页。
 
+### 绮春园 · 正觉寺天王殿掖门壁柱方座与券旁分石
+
+乾隆三十八年建寺后至咸丰十年前。依[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)双门位置，对照[前版 side、pier](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49702757645)。门肩石脚分三层错缝接券脚，壁柱下独立分出座、身、顶，通行避让柱座。柱形、分层及尺度均推拟。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49703500361)通过。启动入园，沿东门南侧 Z670 东行至 X493.95、西门北侧 Z667.94 西行至 X453.61，查 side、pier、end、rear，返回首页。
+
