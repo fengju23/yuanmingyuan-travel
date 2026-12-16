@@ -1048,6 +1048,27 @@ function mastFoot(dx,dz){
   if(dx<.78&&dz<.56)return .44;
   return dx<=m.halfX-.08&&dz<=m.halfZ-.08 ? .25 : .13;
 }
+// 横路北缘在两掖门的纵路口断开，南缘在山门北阶及垂带前退收。
+function towerCrossing(box,s){
+  const b=templeTower,k=kingCourt,w=towerPath;
+  const cuts=[sanWalk.half,kingStair.outer,k.gate-1,k.gate+1,w.end];
+  for(let j=1;j<cuts.length;j++){
+    const a=cuts[j-1],d=cuts[j]-a,n=Math.ceil(d/1.27);
+    const north=j===3?-w.half:-w.half+.16,south=j===1?kingWalk.end-b.z:w.half-.16;
+    function stone(x0,x1,z0,z1,c){
+      box(c,s*(x0+x1)/2,.063,(z0+z1)/2,x1-x0-.011,.018,z1-z0-.011);
+    }
+    const end=j===1?south:w.half;
+    box(0x938c80,s*(a+d/2),.023,(end-w.half)/2,d,.076,end+w.half);
+    for(let i=0;i<n;i++){
+      const l=a+i*d/n,r=a+(i+1)*d/n;
+      if(j!==3)stone(l,r,-w.half,north,0xa49b8c);
+      if(j!==1)stone(l,r,south,w.half,0xa49b8c);
+      stone(l,r,north,0,i%2?0xc9bfae:0xd0c7b6);
+      stone(l,r,0,south,i%2?0xd0c7b6:0xc5beaf);
+    }
+  }
+}
 function buildTempleForecourt(T,scene,pines){
   const b=templeTower,m=templeMast,root=new T.Group();
   root.name='正觉寺 · 楼前旗杆与石路';
@@ -1055,12 +1076,7 @@ function buildTempleForecourt(T,scene,pines){
   const {pivot,box,bar,ball,add,finish}=courtBuilder(T,root);
   const stone=0xc2b9a7,iron=0x494642,wood=0x87432a;
   for(const s of [-1,1]){
-    const start=3.57,end=b.offset-b.base-1.01,step=(end-start)/12;
-    for(let i=0;i<12;i++){
-      const x=s*(start+step*(i+.5));
-      box(i%3===1?0xc9bfae:0xd0c7b6,x,.04,0,step-.009,.046,2.56);
-      for(const dir of [-1,1])box(0xa49b8c,x,.039,dir*1.36,step-.007,.04,.16);
-    }
+    towerCrossing(box,s);
     pivot(s*m.offset,0,m.z-b.z);
     // 图上杆下为横长矩形。条石横铺，中央夹杆，南北留出绕行处。
     box(0x888278,0,.042,0,m.halfX*2,.176,m.halfZ*2);
@@ -3754,9 +3770,10 @@ const northTurn={z:cornerLink.south-1.1,outer:cornerLink.front-.02,inner:rearPat
 // 铺装与走法为游园推定。每段为起止、轴线、半宽、横向，转角另记纵路方向（南正北负）。
 const annexLanding=[annexToe,pavilionWalk.turn+1.1,sanAnnex.door,annexApron,true];
 const annexBranch=[annexLanding[1],sanCourt.door-1,sanAnnex.door,1.1,true];
+const towerPath={half:1.44,end:templeTower.offset-templeTower.base-1.015};
 const commonLanes=[
   // 掖门与三圣殿侧门不在同一直线上，各自止于南配殿中阶横路。
-  [kingHall.z+1.53,templeTower.z-1.44,kingCourt.gate,1,false],
+  [kingHall.z+1.53,templeTower.z-towerPath.half,kingCourt.gate,1,false],
   [templePairs[1].z+1.15,kingHall.z-1.53,kingCourt.gate,1,false],
   ...pairApproach(templePairs[1],3.57,1.15),
   [sanCourt.z+courtSill.inner,templePairs[1].z-1.15,sanCourt.door,1,false],
@@ -3833,7 +3850,7 @@ function paveSanWalk(p){
 }
 // 钟鼓楼横路南缘略过山门北阶，路心止在原 0/30 最外一级。
 const kingWalk={foot:kingHall.z+kingStair.toe*kingHall.plan,
-  cross:templeTower.z-1.44,end:zhengTemple.south-kingStair.toe};
+  cross:templeTower.z-towerPath.half,end:zhengTemple.south-kingStair.toe};
 function paveKingWalk(p){
   const w=sanWalk,k=kingWalk,turn=k.foot+w.apron;
   paveKingShoulders(p,k.foot,-1);
@@ -4819,7 +4836,8 @@ function qichunEntryHeight(x,z,ground,walker){
   const bx=templeTower.offset-offset,bz=Math.abs(z-templeTower.z);
   const foot=mastFoot(Math.abs(offset-templeMast.offset),Math.abs(z-templeMast.z));
   if(foot!==null)return foot;
-  if(bz<1.44&&offset>3.57&&bx>templeTower.base+1.015)return .063;
+  if(bz<=towerPath.half&&offset>sanWalk.half&&offset<towerPath.end&&
+     (offset>kingStair.outer||z<=kingWalk.end))return .072;
   if(bz<templeTower.wall&&Math.abs(bx)<templeTower.wall)return 4.16;
   if(bz<templeTower.base&&Math.abs(bx)<templeTower.base)return .48;
   if(bz<1.38&&bx>=templeTower.base&&bx<templeTower.base+1.015)
