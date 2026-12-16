@@ -982,6 +982,26 @@ function towerPlinth(box,stone){
 const towerLower=[[4.87,4.16,.51],[4.18,4.31,.27],[3.55,4.55,.12],[2.53,5.13,0]];
 const towerUpper=[[4.43,8.12,.61],[3.45,8.31,.31],[2.23,8.84,.15],[1.1,9.59,.05],[.08,10.46,0]];
 function towerPoint([r,y,lift],u){return [r*u,y+lift*Math.abs(u)**3,r]}
+// 取四坡中最高的遮挡面。先转回朝南的一坡，再按绘制时每格的对角线插值。
+function underTowerRoof(x,y,z){
+  const d=Math.max(Math.abs(x),Math.abs(z));
+  if(d>towerLower[0][0])return false;
+  if(d<=.08)return y<=10.46;
+  const rows=d<=towerUpper[0][0]?towerUpper:towerLower;
+  const across=d===Math.abs(z)?(z>0?x:-x):(x>0?-z:z);
+  const u=12*across/d,i=Math.max(-12,Math.min(11,Math.floor(u)));
+  const low=Math.abs(i/12)**3,high=Math.abs((i+1)/12)**3;
+  for(let j=1;j<rows.length;j++){
+    const a=rows[j-1],b=rows[j];
+    if(d<b[0])continue;
+    const t=(a[0]-d)/(a[0]-b[0]);
+    // 梯形内由两行共同承担横向位移，先走内行，再走外行。
+    const distance=(u-i)*d,inner=Math.min(distance,t*b[0]);
+    const base=(1-t)*(a[1]+a[2]*low)+t*(b[1]+b[2]*low);
+    return y<=base+(high-low)*(inner*b[2]/b[0]+(distance-inner)*a[2]/a[0]);
+  }
+  return false;
+}
 // 椽排在望板下面。中部直出，靠近角梁逐根外撇，角梁由相邻两坡共用。
 function towerRafters(bar,rows,seat,folds,count){
   const radius=rows[0][0],straight=seat-.91;
@@ -2395,6 +2415,8 @@ function underSummitRoof(x,y,z){
     return underMonkRoof(x,y,z);
   }
   const dx=Math.abs(x-zhengTemple.x),wing=dx>summitRoof.half+.28;
+  if(y<=10.46&&Math.abs(z-templeTower.z)<=towerLower[0][0]&&
+    underTowerRoof(dx-templeTower.offset,y,z-templeTower.z))return true;
   if(y<=4.418&&Math.abs(z-kingHall.z)<1.9&&
     underSideGate(Math.abs(dx-kingCourt.gate),y,Math.abs(z-kingHall.z)))return true;
   if(z>=annexCenter-annexRoof.d&&z<=sanHall.z+sanRoof.d&&dx<=sanRoof.w*sanHall.scaleX)
