@@ -2311,6 +2311,8 @@ function underSummitRoof(x,y,z){
     return underMonkRoof(x,y,z);
   }
   const dx=Math.abs(x-zhengTemple.x),wing=dx>summitRoof.half+.28;
+  if(y<=4.418&&Math.abs(z-kingHall.z)<1.9&&
+    underSideGate(Math.abs(dx-kingCourt.gate),y,Math.abs(z-kingHall.z)))return true;
   if(z>=annexCenter-annexRoof.d&&z<=sanHall.z+sanRoof.d&&dx<=sanRoof.w*sanHall.scaleX)
     return underSanHip(sanRoof,dx/sanHall.scaleX,y,Math.abs(z-sanHall.z))||
       underSanHip(annexRoof,dx,y,Math.abs(z-annexCenter));
@@ -3156,6 +3158,28 @@ function sideGateSlope(d){
   const r=sideGateRoof;
   return r.rise+(r.mid-d)*Math.tan(r.angle);
 }
+const sideGateLip=sideGateRoof.mid+sideGateRoof.run*Math.cos(sideGateRoof.angle)
+  +sideGateRoof.thick*Math.sin(sideGateRoof.angle);
+function sideGateTop(d){
+  const r=sideGateRoof;
+  return sideGateSlope(d)+r.thick/Math.cos(r.angle);
+}
+function underSideGate(x,y,d){
+  if(d<=.1075&&x<=3.645)return y<=4.418;
+  return x<=sideGateRoof.half&&d<=sideGateLip&&y<=sideGateTop(d);
+}
+// 筒瓦随两坡落到瓦面外沿，瓦当略出，滴水收在相邻瓦垄之间。
+function kingGateTiles(box,bar,s){
+  const r=sideGateRoof,d=sideGateLip,y=sideGateTop(d);
+  for(let j=-15;j<=15;j++){
+    const x=j*.23;
+    bar(0x55595b,.052,[x,sideGateTop(.08),s*.08],[x,y,s*d]);
+    bar(0x626769,.071,[x,y-.009,s*(d-.037)],[x,y-.036,s*(d+.037)]);
+    if(j<15)box(0x4a5053,x+.115,y-.065,s*(d-.004),.11,.075,.074,s*r.angle);
+  }
+  for(const dir of [-1,1])
+    box(0x565d61,dir*(r.half-.04),r.rise+.034,s*r.mid,.099,.259,2*r.run+.021,s*r.angle);
+}
 function kingGateTimber(T,root,box,offset){
   const r=sideGateRoof,under=d=>sideGateSlope(d)-r.thick/Math.cos(r.angle);
   const points=[],g=new T.BufferGeometry();
@@ -3207,7 +3231,7 @@ function buildKingCourt(T,scene,pines){
       kingGateLeaf(box,bar,f);
       const roof=sideGateRoof;
       box(tile,0,roof.rise,f*roof.mid,2*roof.half,2*roof.thick,2*roof.run,f*roof.angle);
-      for(let j=-15;j<=15;j++)bar(0x55595b,.052,[j*.23,4.295,0],[j*.23,3.568,f*1.72]);
+      kingGateTiles(box,bar,f);
     }
     kingGateTimber(T,root,box,s*k.gate);
     box(tile,0,4.312,0,7.29,.212,.215);

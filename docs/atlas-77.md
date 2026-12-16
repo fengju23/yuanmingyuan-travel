@@ -2234,3 +2234,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49704330224)通过。启动入园，东门 X489.46 北行、西门 X457.96 南行，从一端铺石走到另一端，起止脚高均 0.079，查 gable、under、low，返回首页。
 
+### 绮春园 · 正觉寺天王殿掖门两坡瓦口与檐下飘落遮挡
+
+乾隆三十八年建寺后至咸丰十年前。按[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)两门位置，对照[前版 ridge、low、tile](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49704330224)。原瓦垄埋入坡内，现循两坡上表面落到瓦口，补瓦头、滴水和两边封瓦。雨雪花叶遮挡按脊顶与坡高取值，檐外保留飘落。屋面式样、瓦数及细部推拟。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49704938943)通过。启动入园，东门 X489.96 南行、西门 X457.59 北行，两门各十点核对遮挡函数，查 ridge、cap、tile、back，返回首页。
+
