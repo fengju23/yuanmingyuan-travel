@@ -64,30 +64,29 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(478.01,661.4);
-    {const [,y]=await walk("s",662.44);assert(y>=0.07&&y<=0.08)}
+    await place(477.98,673.27);
+    {const [,y]=await walk("s",674.48);assert(y>=0.07&&y<=0.08)}
     await page.keyboard.up("Shift");
-    await place(469.51,664.83);
-    {const [,y]=await walk("w",663.8);assert(y>=0.07&&y<=0.08)}
+    await place(468.86,678.1);
+    {const [,y]=await walk("d",471.93);assert(y>=0.07&&y<=0.08)}
     await page.keyboard.up("Shift");
-    console.log("PASS Windows Chrome: walk onto both stone returns of the north approach");
+    console.log("PASS Windows Chrome: descend south court approach and enter axial paving from the west");
     for(const [name,...coords] of [
-      ["road",474,9.55,655.12,473.76,0.53,661.7],
-      ["cheek",479.77,1.1,662.77,477.91,0.57,664.35],
-      ["court",473.76,9.6,683.6,473.76,0,676.41],
-      ["path",475.4,8.04,658.36,474,0.47,663.1],
-      ["along",476.52,1.14,660.01,478,0.37,663.42],
-      ["west",467.59,2,661.33,469.88,0.19,663.67],
-      ["top",477.72,4,661.52,477.65,0,663],
       ["tower",480.3,9.7,680.22,475.44,0,676],
-      ["approach",478.62,1.42,678,477.09,0.14,674.75]
+      ["approach",478.62,1.42,678,477.09,0.14,674.75],
+      ["meet",470,3.64,675.23,470.13,0.28,678.8],
+      ["back",472.1,1.58,676.9,473.76,0.3,680.37],
+      ["cross",475.46,6.3,675.81,473.85,0.12,680.46],
+      ["corner",478.48,1.41,678.52,477.92,0.32,680.35],
+      ["gate",468.52,2.14,677.93,472,0.58,681.94],
+      ["lane",479,2,679.75,486.2,1,678.8]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: walk onto both stone returns of the north approach, return to title");
+    console.log("PASS: descend south court approach and enter axial paving from the west, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;

@@ -3803,31 +3803,43 @@ function paveKingShoulders(p,foot,dir){
     stone(clear,w.king,half,w.apron,0xaba08f);
   }
 }
-function paveSanWalk(p){
-  const w=sanWalk,cross=templePairs[1].z;
-  const cuts=[w.north,cross+1.15,w.south-w.apron,w.south];
-  paveKingShoulders(p,w.south,1);
+// 两院共用错缝铺法，横路口不穿边石。两端台阶的路肩另按垂带收口。
+function paveAxialRows(p,a,b,width,inner,row,edged){
+  const n=Math.ceil((b-a)/1.16),step=(b-a)/n;
   const stone=[0xc9c1b1,0xc4bcad,0xcec6b6];
-  let row=0;
-  for(let i=1;i<cuts.length;i++){
-    const a=cuts[i-1],b=cuts[i],n=Math.ceil((b-a)/1.16),step=(b-a)/n;
-    const width=sanWalkWidth((a+b)/2),inner=i===1?width:w.moon;
-    for(let j=0;j<n;j++,row++){
-      const z=a+(j+.5)*step;
-      p.box(0x918979,0,.023,z,2*width,.076,step);
-      // 两行错半块，两侧边条在配殿路口止住。
-      const span=inner/3,shift=row%2*.5;
-      for(let k=-3;k<3+shift;k++){
-        const l=Math.max(-inner,(k-shift)*span),r=Math.min(inner,(k+1-shift)*span);
-        p.box(stone[(row+k+3)%3],(l+r)/2,.063,z,r-l-.012,.018,step-.012);
-      }
-      if(i===2)for(const s of [-1,1]){
-        const edge=width-.18;
-        p.box(0xb3aa99,s*(edge+inner)/2,.063,z,edge-inner-.012,.018,step-.012);
-        p.box(0xa39b8e,s*(edge+.09),.063,z,.17,.018,step-.012);
-      }
+  for(let j=0;j<n;j++,row++){
+    const z=a+(j+.5)*step;
+    p.box(0x918979,0,.023,z,2*width,.076,step);
+    // 两行错半块，两侧边条在配殿路口止住。
+    const span=inner/3,shift=row%2*.5;
+    for(let k=-3;k<3+shift;k++){
+      const l=Math.max(-inner,(k-shift)*span),r=Math.min(inner,(k+1-shift)*span);
+      p.box(stone[(row+k+3)%3],(l+r)/2,.063,z,r-l-.012,.018,step-.012);
+    }
+    if(edged)for(const s of [-1,1]){
+      const edge=width-.18;
+      p.box(0xb3aa99,s*(edge+inner)/2,.063,z,edge-inner-.012,.018,step-.012);
+      p.box(0xa39b8e,s*(edge+.09),.063,z,.17,.018,step-.012);
     }
   }
+  return row;
+}
+function paveSanWalk(p){
+  const w=sanWalk,cross=templePairs[1].z+1.15,turn=w.south-w.apron;
+  let row=paveAxialRows(p,w.north,cross,w.half,w.half,0,false);
+  row=paveAxialRows(p,cross,turn,w.half,w.moon,row,true);
+  paveAxialRows(p,turn,w.south,w.king,w.moon,row,false);
+  paveKingShoulders(p,w.south,1);
+}
+// 钟鼓楼横路南缘略过山门北阶，路心止在原 0/30 最外一级。
+const kingWalk={foot:kingHall.z+kingStair.toe*kingHall.plan,
+  cross:templeTower.z-1.44,end:zhengTemple.south-kingStair.toe};
+function paveKingWalk(p){
+  const w=sanWalk,k=kingWalk,turn=k.foot+w.apron;
+  paveKingShoulders(p,k.foot,-1);
+  let row=paveAxialRows(p,k.foot,turn,w.king,w.moon,0,false);
+  row=paveAxialRows(p,turn,k.cross,w.half,w.moon,row,true);
+  paveAxialRows(p,k.cross,k.end,w.half,w.half,row,false);
 }
 function pavePavilionWalk(p){
   const {end,half,stepHalf}=pavilionWalk,start=pavilionWalk.start+wenshu.landing;
@@ -3970,6 +3982,7 @@ function buildTempleLanes(T,scene){
   const root=new T.Group(),p=courtBuilder(T,root);
   root.name='正觉寺 · 两侧院路';root.position.x=zhengTemple.x;scene.add(root);
   paveSanWalk(p);
+  paveKingWalk(p);
   pavePavilionWalk(p);
   paveSummitApproach(p);
   paveWenshuSides(T,root,p);
@@ -4003,6 +4016,7 @@ function templeLaneHeight(dx,z){
   if(z>=wenshu.z+wenshu.base&&z<pavilionWalk.start&&x>=wenshu.clear+wenshu.cheek&&x<=pavilionWalk.half)return .072;
   if(z>=summitToe&&z<=wenshu.z-wenshu.base&&x<=(z<rearPath.end?summitSteps.half:pavilionWalk.half))return .072;
   if(z>=sanWalk.north&&z<=sanWalk.south&&x<=sanWalkWidth(z))return .072;
+  if(z>=kingWalk.foot&&z<=kingWalk.end&&x<=(z<=kingWalk.foot+sanWalk.apron?sanWalk.king:sanWalk.half))return .072;
   if(z>=pavilionWalk.start&&z<pavilionWalk.end&&x<=pavilionWalk.half)return .072;
   if(x<3.57||x>33||z<605||z>678)return null;
   for(const [from,to,line,half,cross] of courtLanes[dx>0?1:0]){
