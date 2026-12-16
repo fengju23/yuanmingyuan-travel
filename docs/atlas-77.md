@@ -2204,3 +2204,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49700298361)通过。启动入园，沿 Z672.48 东行过 X479.42、Z665.46 西行过 X468.10，越线与松键脚高均 0.80，查 bay、rear、panel、far，返回首页。
 
+### 绮春园 · 正觉寺天王殿两山石脚分层与横墙交接
+
+乾隆三十八年建寺后至咸丰十年前。沿用[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)殿位及两掖门关系，查[前版 wall、side、edge、corner](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49700298361)。两山下碱分层错缝，外侧止于横墙，两头让角柱，按压石校正通行边界。砌法与退进推拟。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49700988235)通过。启动入园，东沿 X480.80 北行至 Z669.83、西沿 X466.72 南行至 Z668.12，脚高均 0.80，查 wall、edge、join、base，返回首页。
+

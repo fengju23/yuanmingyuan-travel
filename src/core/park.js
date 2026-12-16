@@ -1240,6 +1240,22 @@ function atKingDoor(x,z){
   return (d>=-.181&&d<=.369&&x>=l.axis-.135&&x<=kingHall.columns[0]-.15)||
     (d>=l.inset&&d<=l.inset+l.axis&&Math.abs(x-l.axis)<=.13);
 }
+// 山墙下碱两端随圆础收短，横墙相接处给两侧的石面分别收头。
+const kingSide={cap:.244,join:.27/kingHall.plan};
+function kingSideWall(box,s){
+  const h=kingHall,w=kingSide,x=s*h.columns[2];
+  box(0x923426,x,3.24,0,.34,3.90,2*(h.front-.075));
+  box(0x9b9386,x,1.042,0,.348,.484,2*(h.front-.23));
+  for(const [n,y,dy,r,c,foot] of [[2,.854,.108,.236,0xb8af9f,kingFoot],
+    [3,.985,.154,.211,0xc1b7a7,.295],[2,1.132,.14,.208,0xb5ab9b,.184],
+    [3,1.246,.088,w.cap,0xd3caba,.184]]){
+    const end=h.front-Math.sqrt(Math.max(0,foot*foot-r*r))-.014;
+    const step=(end-w.join)/n;
+    for(const dir of [-1,1])for(let j=0;j<n;j++)
+      box(c,x,y,dir*(w.join+(j+.5)*step),2*r,dy,step-.013);
+    box(c,x-s*r/2,y,0,r,dy,w.join*2-.01);
+  }
+}
 function buildKingHall(T,scene,units){
   const h=kingHall,root=new T.Group();
   templeShell(T,scene,units,h.z,1,'正觉寺 · 天王殿台基与单檐',h.plan);
@@ -1247,12 +1263,11 @@ function buildKingHall(T,scene,units){
   root.scale.set(h.plan,1,h.plan);
   root.position.set(zhengTemple.x,0,h.z);scene.add(root);
   const {box,bar,finish}=courtBuilder(T,root);
-  const red=0x923426,stile=0x783023,stone=0xb8afa1,green=0x225451;
+  const stile=0x783023,green=0x225451;
   for(const s of [-1,1]){
     kingSteps(T,root,box,s);
-    box(red,s*8.93,2.99,0,.34,4.4,8.43);
-    box(stone,s*8.93,1.04,0,.41,.5,8.46);
-    box(green,s*8.93,5.03,0,.55,.43,8.82);
+    kingSideWall(box,s);
+    box(green,s*h.columns[2],5.03,0,.55,.43,8.82);
     const z=s*h.front;
     box(green,0,4.99,z,18.46,.48,.52);
     box(0x967546,0,4.78,z,18.47,.052,.55);
@@ -4925,7 +4940,7 @@ function qichunEntryHeight(x,z,ground,walker){
   const ky=Math.abs(z-kingHall.z)/kingHall.plan,kx=offset/kingHall.plan;
   const divider=kingCourtHeight(offset,z-kingHall.z);if(divider!==null)return divider;
   if(kx<10.19&&ky<kingStair.head){
-    if(Math.abs(kx-8.93)<.35&&ky<4.42)return 5.19;
+    if(Math.abs(kx-kingHall.columns[2])<=kingSide.cap&&ky<kingHall.front)return 5.19;
     if(atKingFront(kx,ky))return 5.19;
     if(atKingDoor(kx,ky))return 4.32;
     return .80;
