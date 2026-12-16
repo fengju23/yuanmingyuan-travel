@@ -3099,7 +3099,26 @@ function atSanRail(x,z){
     z>=Math.min(r.z,r.v)-.16&&z<=Math.max(r.z,r.v)+.16);
 }
 // 天王殿两掖门。盛时平面图两门心相距约140格。墙止于现有游廊内柱。
-const kingCourt={gate:15.96,half:3.42,clear:1.13,end:32.94};
+const kingCourt={gate:15.96,half:3.42,clear:1.13,end:32.94,apron:1.53};
+// 掖门中段石面穿券，前后各两排接纵路。两侧边石内缘对准路心。
+const kingPaving=[[.67,1.106,.107],[1.10,1,.093],[kingCourt.apron,1,.079]];
+function kingPassage(box){
+  let start=0;
+  for(const [i,[end,half,y]] of kingPaving.entries()){
+    const span=end-start;
+    for(const dir of [-1,1]){
+      const z=dir*(start+end)/2;
+      box(0x958d80,0,(y-.029)/2,z,2*half,y-.029,span);
+      const cuts=i===1?[-.86,-.39,.39,.86]:[-.86,0,.86];
+      for(let j=1;j<cuts.length;j++){
+        const a=cuts[j-1],b=cuts[j];
+        box((i+j)%2?0xccc4b5:0xc1baac,(a+b)/2,y-.019,z,b-a-.012,.038,span-.01);
+      }
+      for(const s of [-1,1])box(0xb4ab9b,s*(half+.86)/2,y-.019,z,half-.866,.038,span-.01);
+    }
+    start=end;
+  }
+}
 function buildKingCourt(T,scene,pines){
   const k=kingCourt,root=new T.Group();
   root.name='正觉寺 · 天王殿掖门与横墙';
@@ -3121,7 +3140,7 @@ function buildKingCourt(T,scene,pines){
     }
     pivot(s*k.gate,0,0);
     const r=k.clear,outer=r+.208,top=3.67,spring=2.03;
-    box(stone,0,.055,0,2*r+.14,.104,3.06);
+    kingPassage(box);
     for(const f of [-1,1]){
       box(red,f*(k.half+outer)/2,top/2,0,k.half-outer,top,1.09);
       box(base,f*(k.half+outer)/2,.185,0,k.half-outer,.37,1.22);
@@ -3170,7 +3189,9 @@ function buildKingCourt(T,scene,pines){
 function kingCourtHeight(x,z){
   const k=kingCourt,dx=Math.abs(x-k.gate);
   if(x<6.52||x>k.end||Math.abs(z)>1.78)return null;
-  if(dx<k.clear-.09&&Math.abs(z)<1.53)return .107;
+  if(dx<k.clear&&Math.abs(z)<=k.apron){
+    for(const [end,half,y] of kingPaving)if(Math.abs(z)<=end&&dx<half)return y;
+  }
   if(Math.abs(dx-k.clear)<.16&&z>=-.59)return 2.12;
   if(dx<k.half&&Math.abs(z)<.61||Math.abs(z)<.31)return 2.76;
   return null;
@@ -3889,8 +3910,8 @@ const annexBranch=[annexLanding[1],sanCourt.door-1,sanAnnex.door,1.1,true];
 const towerPath={half:towerSteps.outer,end:templeTower.offset-templeTower.base-towerSteps.run};
 const commonLanes=[
   // 掖门与三圣殿侧门不在同一直线上，各自止于南配殿中阶横路。
-  [kingHall.z+1.53,templeTower.z-towerPath.half,kingCourt.gate,1,false],
-  [templePairs[1].z+1.15,kingHall.z-1.53,kingCourt.gate,1,false],
+  [kingHall.z+kingCourt.apron,templeTower.z-towerPath.half,kingCourt.gate,1,false],
+  [templePairs[1].z+1.15,kingHall.z-kingCourt.apron,kingCourt.gate,1,false],
   ...pairApproach(templePairs[1],3.57,1.15),
   [sanCourt.z+courtSill.inner,templePairs[1].z-1.15,sanCourt.door,1,false],
   [rearPath.end,sanCourt.z-courtSill.outer,sanCourt.door,1,false],

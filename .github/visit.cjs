@@ -66,29 +66,29 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(480.8,672.17);
-    {const [,y]=await walk("w",670.02);assert(y>=0.79&&y<=0.81)}
+    await place(490.32,671.02);
+    {const [,y]=await walk("w",667.17);assert(y>=0.07&&y<=0.074)}
     await page.keyboard.up("Shift");
-    await place(466.72,665.78);
-    {const [,y]=await walk("s",667.96);assert(y>=0.79&&y<=0.81)}
+    await place(457.2,667);
+    {const [,y]=await walk("s",670.75);assert(y>=0.07&&y<=0.074)}
     await page.keyboard.up("Shift");
-    console.log("PASS Windows Chrome: walk the eastern and western side ledges up to the cross walls");
+    console.log("PASS Windows Chrome: cross both side gates between the two court paths");
     for(const [name,...coords] of [
-      ["wall",481.68,1.68,673.11,480.23,1.27,670.87],
-      ["side",465.22,1.14,666.8,467.32,1,668.1],
-      ["edge",481.7,2,665.28,480.28,1.09,665.88],
-      ["corner",468.97,1.08,664.99,467.25,1,665.83],
-      ["join",481.9,1.33,670.74,480.51,1.21,669.28],
-      ["base",465.15,0.85,667.07,466.48,0.73,668.52],
-      ["tile",482.42,3.45,671.01,480.34,2.81,668.97],
-      ["gate",484.67,2.53,675.12,489.72,2,668.97]
+      ["gate",484.67,2.53,675.12,489.72,2,668.97],
+      ["south",489.23,1.16,672.33,489.72,0.23,669.28],
+      ["north",458,1.34,665.82,457.78,0.14,668.61],
+      ["axis",489.67,0.72,669.13,490.83,0.245,669.66],
+      ["door",491.87,1.64,671.98,490.89,1.03,669.94],
+      ["arch",457.97,1.83,673.79,457.8,2,668.97],
+      ["leaf",457.79,1.43,668.13,456.61,1.28,669.81],
+      ["top",489.13,1.23,670.41,490.86,2.29,669.57]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: walk the eastern and western side ledges up to the cross walls, return to title");
+    console.log("PASS: cross both side gates between the two court paths, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;
