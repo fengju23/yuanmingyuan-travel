@@ -64,30 +64,30 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(474.51,695.1);
-    {const [,y]=await walk("w",692.12);assert(y>=0.77&&y<=0.82)}
+    await place(490.48,678.37);
+    {const [,y]=await walk("d",492.75);assert(y>=0.47&&y<=0.49)}
     await page.keyboard.up("Shift");
-    await place(473.02,691.91);
-    {const [,y]=await walk("s",694.57);assert(y>=0.08&&y<=0.15)}
+    await place(456.94,679.46);
+    {const [,y]=await walk("a",454.78);assert(y>=0.47&&y<=0.49)}
     await page.keyboard.up("Shift");
-    console.log("PASS Windows Chrome: ascend and descend the narrow front gate steps");
+    console.log("PASS Windows Chrome: climb from the cross path onto both tower platforms");
     for(const [name,...coords] of [
-      ["south",477.12,1.69,696.55,474.22,0.74,693.63],
-      ["street",471.68,4.88,698.81,473.62,0.47,694.06],
-      ["sill",470.51,0.89,694.79,472.02,0.57,693.5],
-      ["bend",474.38,1.45,696.52,474.21,0.3,693.54],
       ["bell",487.38,1.78,677.9,492.74,0.55,678.86],
       ["drum",459.04,1.2,680.63,455.59,0.36,678.72],
       ["foot",490.76,0.92,676.24,492.52,0.33,678.48],
       ["end",454.81,0.92,682.53,455.12,0.46,679.68],
-      ["step",490.03,1.03,679.89,492.05,0.54,679.4]
+      ["step",490.03,1.03,679.89,492.05,0.54,679.4],
+      ["door",490.47,1.35,678.59,493.37,1.62,678.89],
+      ["base",455.22,0.86,676.16,454,0.44,678.33],
+      ["leaf",491.78,0.9,681.43,493.41,0.77,679.62],
+      ["wing",494.89,1.41,684.02,493.1,0.47,681.96]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: ascend and descend the narrow front gate steps, return to title");
+    console.log("PASS: climb from the cross path onto both tower platforms, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;
