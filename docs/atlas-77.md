@@ -2084,3 +2084,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49680985909)通过。启动入园，沿 X474.69 自月台北入、X472.83 从抱厦南入，分别至 Z642.58 和 Z636.46，查 jamb、back、shoe、foot、pin，返回首页。
 
+### 绮春园 · 正觉寺三圣殿抱厦四柱方础与后墙分间石脚
+
+乾隆三十八年建寺后至咸丰十年前。依[园方论文](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=22)及[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)后出三间，对照[前版 rear、outside](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49680985909)。后檐柱位按正殿明次间换算，方础接分层石脚，两侧窗加下槛，中间保留实墙。柱础与墙身分开判定。窗式与石作尺寸推拟。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49681870658)通过。启动入园，沿 Z629.68 室内西行至 X469.55，脚高 1.12，沿 Z626.86 室外东行至 X476.58，脚高 0.072，查 rear、post、inside、outside，返回首页。
+
