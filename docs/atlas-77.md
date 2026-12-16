@@ -2108,3 +2108,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49684422293)通过。启动入园，东口从 X482.91 南行转东至 X485.54，西口沿 Z630.50 东行转北至 Z627.33，脚高均 0.072，查 east、west、turn、meet，返回首页。
 
+### 绮春园 · 正觉寺三圣殿北栏下分排阶条石，台身回接抱厦
+
+乾隆三十八年建寺后至咸丰十年前。沿用[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)正殿与抱厦范围，对照[前版 base、end、wall](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49684422293)。北边阶条石按两侧各四段栏板分排，下方三层错缝，补齐殿座退进至抱厦台身间的缝隙。栏板数、石材分块与退进量推拟。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49685346119)通过。启动入园，东段沿 Z630.52 东行至 X487.82，西段沿 Z630.50 东行至 X465.35，查 base、end、turn、top、joint，返回首页。
+
