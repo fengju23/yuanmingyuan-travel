@@ -2102,3 +2102,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49683598868)通过。启动入园，沿 Z630.50 分别从抱厦向东下至 X483.13、向西下至 X464.44，脚高由 1.12 回到 0.072，查 low、tread、door、west，返回首页。
 
+### 绮春园 · 正觉寺三圣殿抱厦阶前两处丁字口边石随横路折收
+
+乾隆三十八年建寺后至咸丰十年前。沿用[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)中亭与后抱厦关系，对照[前版 turn、meet、landing](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49683598868)。按侧阶连垂带宽 2.62、横路宽 2.20 的游戏尺寸，分别在东西阶前把边石折回窄路，北面给绕行路留口。连接方式、宽度及铺法推拟。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49684422293)通过。启动入园，东口从 X482.91 南行转东至 X485.54，西口沿 Z630.50 东行转北至 Z627.33，脚高均 0.072，查 east、west、turn、meet，返回首页。
+

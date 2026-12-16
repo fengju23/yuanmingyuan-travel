@@ -3676,6 +3676,8 @@ const pavilionWalk={start:wenshu.z+wenshu.base+wenshu.tread,end:sanAnnex.back,
 // 北配殿台明北沿实测 Z609.413，低檐段台明随之收口。由夹道折入院内，止于纵路外缘。
 const northTurn={z:cornerLink.south-1.1,outer:cornerLink.front-.02,inner:rearPath.side-rearPath.half};
 // 铺装与走法为游园推定。每段为起止、轴线、半宽、横向，转角另记纵路方向（南正北负）。
+const annexLanding=[annexToe,pavilionWalk.turn+1.1,sanAnnex.door,annexApron,true];
+const annexBranch=[annexLanding[1],sanCourt.door-1,sanAnnex.door,1.1,true];
 const commonLanes=[
   // 掖门与三圣殿侧门不在同一直线上，各自止于南配殿中阶横路。
   [kingHall.z+1.53,templeTower.z-1.44,kingCourt.gate,1,false],
@@ -3687,8 +3689,7 @@ const commonLanes=[
   [sanCourt.door+1,northTurn.inner,northTurn.z,1.1,true],
   [northTurn.inner,northTurn.outer,northTurn.z,1.1,true,-1],
   ...pairApproach(templePairs[0],sanCourt.door+1,1.1),
-  [annexToe,pavilionWalk.turn+1.1,sanAnnex.door,annexApron,true],
-  [pavilionWalk.turn+1.1,sanCourt.door-1,sanAnnex.door,1.1,true],
+  annexLanding,annexBranch,
   [pavilionWalk.half,annexToe,sanAnnex.back-1.1,1.1,true],
   [annexToe,pavilionWalk.turn+1.1,sanAnnex.back-1.1,1.1,true,1],
   [sanAnnex.back,sanAnnex.door-annexApron,pavilionWalk.turn,1.1,false],
@@ -3850,6 +3851,27 @@ function laneStones(from,to,edges){
   }
   return stones;
 }
+// 阶前北接绕行路，外接较窄的横路。边石在路宽改变处回折，阶心不横置边石。
+function paveAnnexLanding(p,s){
+  const [from,to,z,half]=annexLanding,rim=.14,w=to-from,outer=annexBranch[3]-rim;
+  p.pivot(s*(from+to)/2,0,z);
+  p.box(0x938c80,0,.023,0,w,.076,2*half);
+  function stone(x0,x1,z0,z1,tint=0xa79f92){
+    p.box(tint,s*((x0+x1-w)/2),.063,(z0+z1)/2,x1-x0-.008,.018,z1-z0-.008);
+  }
+  stone(0,w,half-rim,half);
+  stone(w-rim,w,outer,half-rim);
+  stone(w-rim,w,-half,-outer);
+  stone(0,rim,-half,-sanAnnex.clear);
+  stone(rim,w-rim,-half,-sanAnnex.clear,0xc5beaf);
+  stone(w-rim,w,-outer,0,0xc1b9aa);
+  const cuts=[-sanAnnex.clear,0,outer,half-rim];
+  for(let i=0;i<3;i++){
+    const end=i===1?w:w-rim,mid=end/2;
+    stone(0,mid,cuts[i],cuts[i+1],i===1?0xcac3b4:0xc1b9aa);
+    stone(mid,end,cuts[i],cuts[i+1],i===1?0xc1b9aa:0xcac3b4);
+  }
+}
 function buildTempleLanes(T,scene){
   const root=new T.Group(),p=courtBuilder(T,root);
   root.name='正觉寺 · 两侧院路';root.position.x=zhengTemple.x;scene.add(root);
@@ -3857,7 +3879,9 @@ function buildTempleLanes(T,scene){
   pavePavilionWalk(p);
   paveSummitApproach(p);
   paveWenshuSides(T,root,p);
-  for(const s of [-1,1])for(const [from,to,line,half,cross,bend] of courtLanes[s>0?1:0]){
+  for(const s of [-1,1])for(const lane of courtLanes[s>0?1:0]){
+    if(lane===annexLanding){paveAnnexLanding(p,s);continue}
+    const [from,to,line,half,cross,bend]=lane;
     if(bend){
       paveCourtBend(p,s,from,to,line,half,bend);
       continue;
