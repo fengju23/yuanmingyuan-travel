@@ -1317,12 +1317,12 @@ function buildTempleTowers(T,scene){
 }
 // 图上双杆各在楼南。略让出檐口与杆座的间隙，不常挂节日用幡。
 const templeMast={offset:templeTower.offset,z:templeTower.z+5.54,halfX:1.51,halfZ:.93,
-  capX:.78,capZ:.56,shoeX:.503,shoeZ:.41};
+  capX:.78,capZ:.56,shoeX:.503,shoeZ:.41,shaft:.18,stoneX:.462,pinX:.528};
 function mastFoot(dx,dz){
   const m=templeMast;
   if(dx>m.halfX||dz>m.halfZ)return null;
-  if(dx<.51&&dz<.33)return 2.05;
-  if(dx<m.shoeX&&dz<m.shoeZ)return .634;
+  if((dx<m.stoneX&&dz<.295)||(dx<m.pinX&&dz<.123))return 2.055;
+  if(dx>=m.shaft&&dx<m.shoeX&&dz<m.shoeZ)return .634;
   if(dx<m.capX&&dz<m.capZ)return .44;
   return dx<=m.halfX-.08&&dz<=m.halfZ-.08 ? .25 : .13;
 }
@@ -1365,6 +1365,30 @@ function towerCrossing(box,s){
     }
   }
 }
+// 夹杆石从压石上分立，圆头只取上半弧，避免整圆与下方石身同面。
+function mastCheeks(T,root,s,box,bar,m,stone,iron){
+  const pos=[],r=.295,y=1.76;
+  for(const k of [-1,1]){
+    const inner=m.shaft,outer=m.stoneX;
+    box(0xaba393,k*(inner+m.shoeX)/2,.508,0,m.shoeX-inner,.136,2*m.shoeZ);
+    box(0xbab09e,k*(inner+.485)/2,.605,0,.485-inner,.058,.72);
+    box(stone,k*(inner+outer)/2,(y+.634)/2,0,outer-inner,y-.634,2*r);
+    const point=(x,a,radius=r)=>[s*m.offset+k*x,y+radius*Math.sin(a),m.z-templeTower.z+radius*Math.cos(a)];
+    const l=point(inner,0,0),h=point(outer,0,0);
+    for(let i=0;i<16;i++){
+      const a=i*Math.PI/16,b=(i+1)*Math.PI/16;
+      const p=point(inner,a),q=point(inner,b),u=point(outer,a),v=point(outer,b);
+      pos.push(...p,...u,...v,...p,...v,...q,...l,...p,...q,...h,...v,...u);
+    }
+    bar(0x645d52,.123,[k*outer,1.46,0],[k*.49,1.46,0]);
+    bar(iron,.084,[k*.49,1.46,0],[k*m.pinX,1.46,0],'oct');
+  }
+  bar(iron,.065,[-m.stoneX,1.46,0],[m.stoneX,1.46,0]);
+  const geo=new T.BufferGeometry();
+  geo.setAttribute('position',new T.Float32BufferAttribute(pos,3));geo.computeVertexNormals();
+  const caps=new T.Mesh(geo,new T.MeshStandardMaterial({color:stone,side:T.DoubleSide}));
+  caps.castShadow=caps.receiveShadow=true;root.add(caps);
+}
 function buildTempleForecourt(T,scene,pines){
   const b=templeTower,m=templeMast,root=new T.Group();
   root.name='正觉寺 · 楼前旗杆与石路';
@@ -1376,14 +1400,8 @@ function buildTempleForecourt(T,scene,pines){
     pivot(s*m.offset,0,m.z-b.z);
     // 图上杆下为横长矩形。条石横铺，中央夹杆，南北留出绕行处。
     mastBase(box,m,stone);
-    for(const k of [-1,1]){
-      box(0xaba393,k*.318,.537,0,2*(m.shoeX-.318),.194,2*m.shoeZ);
-      box(stone,k*.315,1.09,0,.285,1.34,.59);
-      add('rod',stone,k*.315,1.76,0,.295,.285,.295,0,0,Math.PI/2);
-      add('rod',iron,k*.49,1.46,0,.102,.056,.102,0,0,Math.PI/2);
-    }
-    bar(iron,.065,[-.51,1.46,0],[.51,1.46,0]);
-    add('tapered',wood,0,6.34,0,.18,11.8,.18);
+    mastCheeks(T,root,s,box,bar,m,stone,iron);
+    add('tapered',wood,0,6.34,0,m.shaft,11.8,m.shaft);
     for(const y of [2.2,6.2,10.1,11.9]){
       const r=.2-.006*y;
       add('rod',iron,0,y,0,r,.115,r);
