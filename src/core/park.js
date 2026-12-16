@@ -1062,6 +1062,23 @@ function towerTiles(box,bar,rows,count){
     }
   }
 }
+// 四面外栏共享角柱。栏板下留空，纵向小柱落在沿边地栿上。
+function towerRails(box){
+  const half=3.21,top=5.24,post=.085;
+  box(0x763328,half,top+.459,half,2*post,.918,2*post);
+  box(0x61291f,half,top+.075,half,.21,.15,.21);
+  box(0x9d4030,half,top+.939,half,.203,.054,.203);
+  box(0x7e3326,half,top+.982,half,.151,.036,.151);
+  const run=2*(half-post);
+  box(0x6c3024,0,top+.048,half,run,.096,.14);
+  box(0x903528,0,5.53,half,run,.092,.102);
+  box(0xa23e2f,0,6.06,half,run,.118,.139);
+  for(let i=-4;i<=4;i++){
+    const x=half*i/5;
+    box(0x743026,x,5.668,half,.098,.668,.091);
+    box(0x8c392a,x,5.369,half,.134,.07,.125);
+  }
+}
 function buildTempleTowers(T,scene){
   const b=templeTower,root=new T.Group();
   root.name='正觉寺 · 钟鼓楼';
@@ -1181,8 +1198,7 @@ function buildTempleTowers(T,scene){
         box(0x276258,3.28*k,4.31,3.48,.52,.178,.246);
         box(0x82452c,3.43*k,4.386,3.43,.218,.135,.218);
       }
-      for(const y of [5.53,6.06])box(red,0,y,3.21,6.55,.11,.11);
-      for(let k=-5;k<5;k++)box(dark,k*.642,5.67,3.21,.108,.92,.108);
+      towerRails(box);
       for(const k of [-1,1])box(jade,2.78*k,4.02,3.61,.46,.29,.85);
     }
   }
