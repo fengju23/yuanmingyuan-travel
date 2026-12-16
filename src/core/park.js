@@ -564,20 +564,10 @@ function templeShell(T,scene,units,z,width,name,plan=1){
   const verts=xyz.clone(),indices=[],counts=[];
   const roof=i=>xyz.getY(i)*m.elements[5]+m.elements[13]>=5.03;
   if(width!==1)for(let i=232;i<xyz.count;i++)if(roof(i))verts.setX(i,xyz.getX(i)*width);
-  // 0/30 的南面五步、踏面与两条垂带。只让净宽对准门前石路，垂带保留原厚。
-  if(z===zhengTemple.south){
-    const ratio=templeStreet.stem/Math.abs(xyz.getX(40)*m.elements[0]);
-    for(let i=40;i<120;i++)verts.setX(i,xyz.getX(i)*ratio);
-    for(let i=120;i<136;i++){
-      const x=xyz.getX(i);
-      verts.setX(i,x-Math.sign(x)*Math.abs(xyz.getX(40))*(1-ratio));
-    }
-  }
-  // 台基止于232号顶点之前。按原索引分档，剔除五间隔扇和旧柱网。
+  // 两座只取 0/30 五层台基、瓦顶。南北踏石与垂带分别按院路净宽重铺。
   for(let i=0;i<unit.counts[2];i+=3){
     const a=index.getX(i),b=index.getX(i+1),c=index.getX(i+2);
-    // 天王殿和山门北阶另铺。山门保留收窄后的南阶。
-    if(Math.max(a,b,c)<(z===kingHall.z?40:136)||roof(a)&&roof(b)&&roof(c))indices.push(a,b,c);
+    if(Math.max(a,b,c)<40||roof(a)&&roof(b)&&roof(c))indices.push(a,b,c);
     if(unit.counts.includes(i+3))counts.push(indices.length);
   }
   const lods=unit.lods.map((part,i)=>{
@@ -598,6 +588,7 @@ function buildTempleGate(T,scene,units){
   const {box,bar,finish}=courtBuilder(T,root);
   const red=0x9b392a,edge=0x843122,stone=0xd5ccba,grey=0x827b6f;
   kingSteps(T,root,box,-1);
+  kingSteps(T,root,box,1,gateStair);
   const pos=[],colors=[];
   function panel(a,b,c,d,tint){
     pos.push(...a,...b,...c,...a,...c,...d);
@@ -1108,11 +1099,10 @@ function buildTempleForecourt(T,scene,pines){
 // 北门至天王殿约367格，图宽约65格，依现有南北门距校正台明宽度。
 const kingHall={z:668.97,plan:.73,columns:[1.98,5.62,8.93],front:4.21};
 // 据 0/30 矩阵换算，横纵尚未乘 plan。首级含出沿，外口与北甬路共线。
-const kingStair={head:5.35339,toe:7.02048,half:5.70788,outer:6.01008,run:.33071,steps:5};
+const kingStair={head:5.35339,toe:7.02048,half:5.70788,outer:6.01008,run:.33071,steps:5,blocks:6};
 function kingTreadHeight(i){return .78023-i*.1455}
 // 天王殿、山门同取 0/30。此处只接收扣除各自平面缩放的距离。
-function kingStairHeight(x,d){
-  const h=kingStair;
+function kingStairHeight(x,d,h=kingStair){
   if(x>=h.outer||d<h.head||d>=h.toe)return null;
   if(x>=h.half)return kingCheekHeight(d);
   const i=h.steps-1-Math.floor((h.toe-d)/h.run);
@@ -1122,8 +1112,8 @@ function kingCheekHeight(d){
   const h=kingStair;
   return kingTreadHeight(0)+.064-.60*(d-h.head)/(h.toe-h.head);
 }
-function kingSteps(T,root,box,side){
-  const h=kingStair,slab=2*h.half/6;
+function kingSteps(T,root,box,side,h=kingStair){
+  const slab=2*h.half/h.blocks;
   const tones=[0xd2c7b4,0xd8cebd,0xd6cbb9];
   // 垂带随踏石齐头收脚，台身伸入两侧盖石的退收处。
   for(const s of [-1,1])stairCheek(T,root,s*(h.half+h.outer)/2,side*h.head,
@@ -1134,7 +1124,7 @@ function kingSteps(T,root,box,side){
     // 灰底退入踏石，错缝的踏面和踢面在同一块上。
     box(0x988f80,0,(top+.04)/2,side*((start+end)/2-.01),2*h.half+.034,top-.064,depth-.004);
     const shift=i%2*.5;
-    for(let j=0;j<6+shift;j++){
+    for(let j=0;j<h.blocks+shift;j++){
       const l=Math.max(-h.half,(j-shift)*slab-h.half);
       const edge=Math.min(h.half,(j+1-shift)*slab-h.half);
       box(tones[(i+j)%3],(l+edge)/2,top-.079,side*(start+end)/2,edge-l-.012,.158,depth);
@@ -4130,7 +4120,9 @@ function dressTempleWalls(T,scene,unit){
 }
 // 盛时平面图：门心至石路中线约112格，寺内南北两门约447格。
 // 两侧路缘与铺石共用地形采样。只随坡铺筑，不把图上平面当成水平高程。
-const templeStreet={start:694.20,z:712.72,half:2.05,stem:1.84,west:414.36,east:540.36};
+const templeStreet={start:zhengTemple.south+kingStair.toe,z:712.72,half:2.05,stem:1.84,west:414.36,east:540.36};
+// 南阶净宽跟石路，两侧保留原垂带厚度。步数与北阶一致。
+const gateStair={...kingStair,half:templeStreet.stem,outer:templeStreet.stem+(kingStair.outer-kingStair.half),blocks:2};
 function clearTempleStreet(trees,ground){
   const r=templeStreet;
   for(const group of Object.values(trees))for(const tree of group){
@@ -4859,12 +4851,8 @@ function qichunEntryHeight(x,z,ground,walker){
     if(dist<1.15&&d<0)return .065;
     if(Math.abs(d)<.61&&offset>w.outer)return 0;
   }
-  if(fromGate>=5.35&&fromGate<=7.12&&offset<6.2){
-    // 退出原宽阶的两翼碰撞。垂带随阶坡，中央沿用五级踏面高度。
-    if(offset>templeStreet.stem+.28)return ground(x,z);
-    const t=Math.max(0,(fromGate-5.355)/.331);
-    if(offset>templeStreet.stem)return Math.max(.05,.84-.157*t);
-    return t<5?.78-.145*Math.floor(t):ground(x,z);
+  if(fromGate>=gateStair.head&&fromGate<=7.12&&offset<6.2){
+    return kingStairHeight(offset,fromGate,gateStair)??ground(x,z);
   }
   if(offset<10.47&&Math.abs(fromGate)<kingStair.head){
     if(offset>6.77&&offset<7.32&&Math.abs(fromGate)<4.15)return 5.16;

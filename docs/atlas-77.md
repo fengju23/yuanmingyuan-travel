@@ -2156,3 +2156,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49692331016)通过。启动入园，沿 X489.72 南行至 Z678.52，沿 X457.80 北行至 Z675.97，越过两处丁字口，起止脚高均 0.072，查 east、west、corner、cross，返回首页。
 
+### 绮春园 · 正觉寺山门北阶分石与横路口逐级脚高
+
+乾隆三十八年建寺后至咸丰十年前。依[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)山门与双楼相对位置，对照[前版 north、corner、gate](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49692331016)。北阶按原 0/30 未缩放宽度分石，垂带下补斜帮，补齐五步踏面与两侧斜面的脚高。阶宽与分块推拟，开放穿门为游园设定。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49693071572)通过。启动入园，沿 X474.20 从横路登至北券内 Z682.89，沿 X468.88 下至 Z678.60，脚高 0.072 至 0.80 再至 0.072，查 corner、cross、north、gate，返回首页。
+
