@@ -982,6 +982,29 @@ function towerPlinth(box,stone){
 const towerLower=[[4.87,4.16,.51],[4.18,4.31,.27],[3.55,4.55,.12],[2.53,5.13,0]];
 const towerUpper=[[4.43,8.12,.61],[3.45,8.31,.31],[2.23,8.84,.15],[1.1,9.59,.05],[.08,10.46,0]];
 function towerPoint([r,y,lift],u){return [r*u,y+lift*Math.abs(u)**3,r]}
+// 椽排在望板下面。中部直出，靠近角梁逐根外撇，角梁由相邻两坡共用。
+function towerRafters(bar,rows,seat,folds,count){
+  const radius=rows[0][0],straight=seat-.91;
+  function point(row,u,drop){
+    const [x,y,z]=towerPoint(row,u);
+    return [x,y-drop,z];
+  }
+  for(let i=0;i<count;i++){
+    const end=(2*(i+.5)/count-1)*(radius-.115);
+    const base=Math.sign(end)*Math.min(straight,Math.abs(end));
+    const spread=(end-base)/(radius-straight);
+    let tip;
+    for(let j=0;j<=folds;j++){
+      const row=rows[j],r=row[0],u=(base+spread*(r-straight))/r;
+      const next=point(row,u,.185);
+      if(tip)bar(0x8d422c,.053,tip,next);
+      else bar(0xb48752,.054,next,[next[0],next[1]-.006,next[2]+.028]);
+      tip=next;
+    }
+  }
+  for(let j=0;j<folds;j++)
+    bar(0x602b22,.103,point(rows[j],1,.225),point(rows[j+1],1,.225));
+}
 function buildTempleTowers(T,scene){
   const b=templeTower,root=new T.Group();
   root.name='正觉寺 · 钟鼓楼';
@@ -1093,6 +1116,12 @@ function buildTempleTowers(T,scene){
     }
     for(let j=0;j<4;j++){
       pivot(x,0,0,j*Math.PI/2);
+      towerRafters(bar,towerLower,3.55,2,34);
+      box(0x6f3025,0,4.24,3.49,7.12,.137,.155);
+      for(const k of [-1,1]){
+        box(0x276258,3.28*k,4.31,3.48,.52,.178,.246);
+        box(0x82452c,3.43*k,4.386,3.43,.218,.135,.218);
+      }
       for(const y of [5.53,6.06])box(red,0,y,3.21,6.55,.11,.11);
       for(let k=-5;k<5;k++)box(dark,k*.642,5.67,3.21,.108,.92,.108);
       for(const k of [-1,1])box(jade,2.78*k,4.02,3.61,.46,.29,.85);
