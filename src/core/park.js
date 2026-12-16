@@ -630,6 +630,26 @@ function gatePierStones(box,edge,f,side,z){
     stones(p.inner+w,p.corner-w,n,y,h,d);
   }
 }
+// 两道券下用通长门石，内侧错缝，向外各放宽一排接踏跺。
+function gatePassage(box){
+  const half=gateSeat.clear,outer=4.12+gateSeat.depth,inner=4.12-gateSeat.depth;
+  const stones=[0xd2c7b4,0xd8cebd,0xd6cbb9];
+  function row(z,d,w,n,shift,i){
+    box(0x9c9386,0,.778,z,w*2,.05,d);
+    const step=w*2/n;
+    for(let j=0;j<n+shift;j++){
+      const a=Math.max(0,j-shift)*step-w,b=Math.min(n,j+1-shift)*step-w;
+      box(stones[(i+j)%3],(a+b)/2,.781,z,b-a-.012,.058,d-.012);
+    }
+  }
+  const count=11,d=inner*2/count;
+  for(let i=0;i<count;i++)row((i+.5)*d-inner,d,half,2,i%2*.5,i);
+  for(const s of [-1,1]){
+    row(s*4.12,outer-inner,half,1,0,1);
+    const stair=s<0?kingStair:gateStair;
+    row(s*(stair.head+outer)/2,stair.head-outer,stair.half,stair.blocks,.5,0);
+  }
+}
 function buildTempleGate(T,scene,units){
   (units[0].retired??=new Set()).add(30);
   templeShell(T,scene,units,zhengTemple.south,.806,'正觉寺 · 山门台基与歇山');
@@ -639,6 +659,7 @@ function buildTempleGate(T,scene,units){
   const red=0x9b392a,edge=0x843122,stone=0xd5ccba,grey=0x827b6f;
   kingSteps(T,root,box,-1);
   kingSteps(T,root,box,1,gateStair);
+  gatePassage(box);
   const pos=[],colors=[];
   function panel(a,b,c,d,tint){
     pos.push(...a,...b,...c,...a,...c,...d);
