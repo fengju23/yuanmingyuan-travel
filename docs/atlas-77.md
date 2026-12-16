@@ -2072,3 +2072,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49679197257)通过。启动入园，东廊沿 X485.83 北行至 Z640.32，西廊沿 X461.69 南行至 Z638.52，脚高 1.12，查 east、west、along、return、corner，返回首页。
 
+### 绮春园 · 正觉寺三圣殿北檐两段排椽避让抱厦垂脊
+
+乾隆三十八年建寺后至咸丰十年前。据[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)与[论文](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=22)正殿后出三间，对照[前版 corner、north、join](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49679197257)。南北檐共用排椽方法，北檐分东西两段，按两顶交线、抱厦垂脊斜率与正殿横向缩放计算让口。伸出量、分排和净距推拟。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49680115605)通过。启动入园，沿 Z632.91 自东向西走至 X480.62，沿 Z632.94 自西向东走至 X467.56，查 north、corner、inside、hip、join，复核南檐 beam，返回首页。
+

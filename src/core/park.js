@@ -1284,27 +1284,37 @@ function sanSideWall(p,s){
       p.box(c,x,base+y,span*(i+.5)-w.half,width,dy,span-.009);
   }
 }
-// 正殿南檐。各间分排，尽间椽头随檐口外展，角梁落在角柱伸出的承木上。
-function sanFrontEaves(p){
+// 南檐通排。北檐在抱厦两侧分别起排，连檐内收处也要避开向外展开的垂脊。
+function sanLongEaves(p,s){
   const r=sanRoof,posts=sanHall.posts,corner=posts[3];
-  const xs=[...posts.map(x=>-x).reverse(),...posts];
   const end=x=>x+Math.sign(x)*(r.w-.12-corner)*Math.max(0,(Math.abs(x)-posts[2])/(corner-posts[2]));
   const edge=x=>r.y+hipLift(r.rise,0,x/r.w);
-  const seat=6.79,tip=r.d-.093;
-  for(const x of xs){
+  const seat=s*6.79,tip=s*(r.d-.093);
+  const slope=(annexRoof.w-annexRoof.ridge)/annexRoof.d;
+  const gap=s<0?(sanRoofJoint().half+.223*slope+.15)/sanHall.scaleX:0;
+  const supports=gap?posts.slice(1):posts;
+  const xs=gap?[gap,...posts.slice(2)]:posts;
+  for(const dir of [-1,1])for(const post of supports){
+    const x=dir*post;
     p.box(0x85422a,x,6.79,seat,.84,.18,.23);
     p.box(0x26635c,x,6.894,seat,.99,.094,.29);
   }
-  p.box(0x633425,0,6.958,seat,2*corner+.6,.103,.165);
-  for(let i=1;i<xs.length;i++){
-    const a=xs[i-1],b=xs[i],count=Math.ceil((end(b)-end(a))*sanHall.scaleX/.269);
+  const span=corner+.3-gap;
+  if(gap){
+    for(const dir of [-1,1])p.box(0x633425,dir*(gap+span/2),6.958,seat,span,.103,.165);
+  }else p.box(0x633425,0,6.958,seat,2*span,.103,.165);
+  const line=xs.map(x=>-x).reverse().concat(xs);
+  for(let i=1;i<line.length;i++){
+    const a=line[i-1],b=line[i];
+    if(gap&&a<0&&b>0)continue;
+    const count=Math.ceil((end(b)-end(a))*sanHall.scaleX/.269);
     for(let j=0;j<count;j++){
       const x=a+(b-a)*(j+.5)/count,u=end(x),y=edge(u)-.184;
       const foot=x+Math.sign(x)*(14.22-corner)*Math.max(0,(Math.abs(x)-posts[2])/(corner-posts[2]));
-      p.bar(0x963c2d,.077,[foot,7.055,seat-.06],[u,y,tip]);
-      p.bar(0xc79b5c,.066,[u,y,tip-.01],[u,y,tip+.042]);
+      p.bar(0x963c2d,.077,[foot,7.055,seat-s*.06],[u,y,tip]);
+      p.bar(0xc79b5c,.066,[u,y,tip-s*.01],[u,y,tip+s*.042]);
       const l=end(a+(b-a)*j/count),v=end(a+(b-a)*(j+1)/count);
-      p.bar(0x703225,.074,[l,edge(l)-.096,tip-.13],[v,edge(v)-.096,tip-.13]);
+      p.bar(0x703225,.074,[l,edge(l)-.096,tip-s*.13],[v,edge(v)-.096,tip-s*.13]);
     }
   }
 }
@@ -1399,6 +1409,7 @@ function buildSanHall(T,scene,units){
   for(const s of [-1,1]){
     sanSideWall(p,s);
     sanSideEaves(p,s);
+    sanLongEaves(p,s);
     box(green,13.25*s,6.65,0,.77,.55,12.84);
     const z=5.74*s;
     box(green,0,6.6,z,27.65,.68,.69);
@@ -1420,7 +1431,6 @@ function buildSanHall(T,scene,units){
     }
   }
   box(0x674431,0,6.96,0,28.8,.22,13.12);
-  sanFrontEaves(p);
   templeHip(T,root,p,sanRoof,templeYellow);
   finish();
 }
