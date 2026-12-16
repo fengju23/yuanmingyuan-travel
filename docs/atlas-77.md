@@ -2168,3 +2168,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49693845831)通过。启动入园，沿 X474.51 由石路北上至 Z691.39，沿 X473.02 南下至 Z695.08，脚高 0.103 至 0.80 再回 0.103，查 street、sill、south、bend，返回首页。
 
+### 绮春园 · 正觉寺钟鼓楼对向三阶分石与横路两缘衔接
+
+乾隆三十八年建寺后至咸丰十年前。按[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)双楼与山门方位，对照[前版 foot、end、bell、drum](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49693845831)。三阶踏石逐级错缝，两侧补斜帮，净宽与横路心石同为 2.56，边条接压顶，脚高按踏石与斜面分算。三阶、朝向及尺寸沿游戏试排。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49694635480)通过。启动入园，东楼沿 Z678.37 东行至 X493.11，西楼沿 Z679.46 西行至 X454.31，脚高均从 0.072 升至 0.48，查 foot、end、step、bell，返回首页。
+

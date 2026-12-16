@@ -898,6 +898,25 @@ function openZhengNorth(T,scene,unit){
 // 山门内东西各一楼。楼位、层高、屋面曲线暂按现院宽度试排。
 // 盛时图南北门间447格，双楼距山门约36格，各离轴约101格。
 const templeTower={offset:23.02,z:678.9,base:4.12,wall:3.2};
+const towerSteps={run:1.015,half:1.28,outer:1.44,levels:[.445,.305,.165]};
+function towerCheek(d){return .493-.287*d/towerSteps.run}
+function towerStair(T,root,box,s){
+  const b=templeTower,h=towerSteps,depth=h.run/h.levels.length;
+  // box 已转向院心。斜帮石单独挂在双楼的共同根节点上。
+  for(const k of [-1,1]){
+    stairCheek(T,root,s*(b.offset-b.base),k*(h.half+h.outer)/2,s>0?Math.PI:0,
+      h.outer-h.half,h.run,towerCheek(0),towerCheek(h.run));
+  }
+  for(const [j,y] of h.levels.entries()){
+    const mid=b.base+(j+.5)*depth;
+    box(0x978e80,0,y/2,mid-.011,h.half*2+.034,y-.024,depth-.006);
+    const joints=j%2?[-h.half,-.58,.58,h.half]:[-h.half,0,h.half];
+    for(let i=1;i<joints.length;i++){
+      const l=joints[i-1],r=joints[i];
+      box((j+i)%2?0xc4bcac:0xcec6b6,(l+r)/2,y-.073,mid,r-l-.012,.146,depth);
+    }
+  }
+}
 // 楼内陈设依游戏净空试拟，回转截面逐段取色，外皮和端面共用口沿。
 function towerVessel(T,root,x,y,profile,horizontal){
   const pos=[],colors=[],n=48;
@@ -962,7 +981,7 @@ function buildTempleTowers(T,scene){
     pivot(x,0,0,-s*Math.PI/2);
     box(0x928b80,0,.21,0,8,.38,8);
     box(stone,0,.41,0,b.base*2,.14,b.base*2);
-    for(let j=0;j<3;j++)box(stone,0,.095+.07*j,b.base+.84-.32*j,2.76,.14+.14*j,.35);
+    towerStair(T,root,box,s);
     box(red,0,2.23,0,6.4,3.5,6.4);
     box(0x857e73,0,.69,0,6.49,.42,6.49);
     box(0x48271e,0,1.88,3.24,2.28,2.8,.12);
@@ -3769,7 +3788,7 @@ const northTurn={z:cornerLink.south-1.1,outer:cornerLink.front-.02,inner:rearPat
 // 铺装与走法为游园推定。每段为起止、轴线、半宽、横向，转角另记纵路方向（南正北负）。
 const annexLanding=[annexToe,pavilionWalk.turn+1.1,sanAnnex.door,annexApron,true];
 const annexBranch=[annexLanding[1],sanCourt.door-1,sanAnnex.door,1.1,true];
-const towerPath={half:1.44,end:templeTower.offset-templeTower.base-1.015};
+const towerPath={half:towerSteps.outer,end:templeTower.offset-templeTower.base-towerSteps.run};
 const commonLanes=[
   // 掖门与三圣殿侧门不在同一直线上，各自止于南配殿中阶横路。
   [kingHall.z+1.53,templeTower.z-towerPath.half,kingCourt.gate,1,false],
@@ -4838,8 +4857,10 @@ function qichunEntryHeight(x,z,ground,walker){
      (offset>kingStair.outer||z<=kingWalk.end))return .072;
   if(bz<templeTower.wall&&Math.abs(bx)<templeTower.wall)return 4.16;
   if(bz<templeTower.base&&Math.abs(bx)<templeTower.base)return .48;
-  if(bz<1.38&&bx>=templeTower.base&&bx<templeTower.base+1.015)
-    return bx<templeTower.base+.36 ? .445 : bx<templeTower.base+.68 ? .305 : .165;
+  if(bz<=towerSteps.outer&&bx>=templeTower.base&&bx<templeTower.base+towerSteps.run){
+    const d=bx-templeTower.base,levels=towerSteps.levels;
+    return bz>=towerSteps.half?towerCheek(d):levels[Math.min(levels.length-1,Math.floor(d/towerSteps.run*levels.length))];
+  }
   if(offset>=templeWing.inner&&offset<14.55&&Math.abs(fromGate-templeWing.wall)<4.19){
     const w=templeWing,dist=Math.abs(offset-w.door),d=fromGate-w.wall;
     const t=Math.min(1,(offset-w.inner)/(w.outer-w.inner));
