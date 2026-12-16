@@ -1199,6 +1199,29 @@ function atKingFront(x,z){
   if(x>=h.columns[0]&&x<=h.columns[2]&&Math.abs(d)<=.12)return true;
   return h.columns.some(p=>(x-p)**2+d*d<=kingFoot*kingFoot);
 }
+// 明间双扇向内开，轴心与半扇宽一致，枕石外侧止于圆础前。
+const kingLeaf={axis:1.51,inset:.22,half:.12};
+function kingOpenDoor(box,bar,s,dir){
+  const h=kingHall,l=kingLeaf,z=s*h.front,x=dir*l.axis,pin=z-s*l.inset;
+  const gap=h.columns[0]-kingFoot-l.axis,wood=0x742b20;
+  box(0xc8beac,x,.87,z-s*.094,.27,.14,.55);
+  box(wood,x+dir*gap/2,1.005,z,gap,.13,.218);
+  const width=h.columns[0]-.15-l.axis;
+  box(wood,x+dir*width/2,2.695,z,width,3.25,.218);
+  box(0xa14330,x+dir*.06,2.63,z+s*.125,.095,3.38,.032);
+  box(wood,x,4.31,pin,.32,.155,.53);
+  bar(0x59261c,.078,[x,.94,pin],[x,4.24,pin]);
+  const mid=pin-s*l.axis/2;
+  box(0x923426,x,2.60,mid,.13,3.25,l.axis);
+  for(const end of [.072,l.axis-.072])box(wood,x,2.60,pin-s*end,.18,3.25,.144);
+  for(const y of [1.05,2.07,3.66,4.15])box(wood,x,y,mid,2*l.half,.15,l.axis-.288);
+  box(0xa18147,x-dir*.092,2.5,pin-s*(l.axis-.24),.073,.16,.124);
+}
+function atKingDoor(x,z){
+  const l=kingLeaf,d=kingHall.front-z;
+  return (d>=-.181&&d<=.369&&x>=l.axis-.135&&x<=kingHall.columns[0]-.15)||
+    (d>=l.inset&&d<=l.inset+l.axis&&Math.abs(x-l.axis)<=.13);
+}
 function buildKingHall(T,scene,units){
   const h=kingHall,root=new T.Group();
   templeShell(T,scene,units,h.z,1,'正觉寺 · 天王殿台基与单檐',h.plan);
@@ -1231,8 +1254,7 @@ function buildKingHall(T,scene,units){
         for(const y of [2.15,3.69,4.27])box(stile,x,y,z,w,.095,.23);
         for(let i=0;i<4;i++)box(stile,dir*(a+(i+.5)*w/4),1.46,z,w/4-.13,1.04,.24);
       }
-      box(red,dir*1.73,2.56,z-s*.84,.15,3.53,1.67);
-      box(0xa18147,dir*1.73,2.5,z-s*1.42,.19,.19,.22);
+      kingOpenDoor(box,bar,s,dir);
     }
   }
   box(0x624432,0,5.19,0,17.96,.12,8.51);
@@ -4892,7 +4914,7 @@ function qichunEntryHeight(x,z,ground,walker){
   if(kx<10.19&&ky<kingStair.head){
     if(Math.abs(kx-8.93)<.35&&ky<4.42)return 5.19;
     if(atKingFront(kx,ky))return 5.19;
-    if(Math.abs(kx-1.73)<.19&&ky>2.46&&ky<4.21)return 4.32;
+    if(atKingDoor(kx,ky))return 4.32;
     return .80;
   }
   const step=kingStairHeight(kx,ky);if(step!==null)return step;

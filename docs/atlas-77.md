@@ -2186,3 +2186,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49696562658)通过。启动入园，沿 Z682.53 走过东楼南沿、Z675.26 走过西楼北沿，起止脚高均为 0.48，查 base、side、south、wing，返回首页。
 
+### 绮春园 · 正觉寺天王殿十二圆础与台沿通行
+
+乾隆三十八年建寺后至咸丰十年前。据[园方五间记载](https://www.yuanmingyuanpark.cn/cgll/zyjd/qcy/201101/t20110105_231479.html)和[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)，对照[前版 post、king](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49696562658)及[早版 foot、front](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49689020905)。保留原柱网，前后十二圆础分出底脚、鼓身和上口，按圆周与窗下分别限行。方圆未定，层次与尺寸推拟。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49698400800)通过。启动入园，南沿 Z672.56 东行至 X479.53，北沿 Z665.38 西行至 X467.98，起止脚高均为 0.80，查 post、foot、low，返回首页。
+
