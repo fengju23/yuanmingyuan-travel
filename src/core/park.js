@@ -3201,11 +3201,25 @@ function kingGateTimber(T,root,box,offset){
 }
 // 横墙下碱只砌到殿座和廊座。掖门端三层分别平柱座的下枋、束腰和压石。
 const kingWallFoot={half:.36,top:.408};
+// 13/190 与 196 的内柱偏北 .15，柱心距轴 33.10。方座止于廊台，贴柱处收窄。
+const kingWallEnd={start:32.46,edge:32.79,half:.405};
+function kingWallReturn(box,s){
+  const h=kingWallEnd,k=kingCourt,w=h.edge-h.start;
+  const x=-s*(k.end-h.edge+w/2);
+  box(0xb3a998,x,.071,0,w,.142,2*h.half);
+  box(0x998e80,x,.245,0,w,.206,.735);
+  box(0xd0c5b5,x,.394,0,w,.092,.798);
+  box(0x8b362b,x,1.465,0,w-.036,2.05,.635);
+  box(0x73382d,x,2.53,0,w+.012,.105,.694);
+  // 门侧下碱低于廊台，压石在此换高。灰带贴住廊柱内面，不横穿栏杆。
+  box(0x963b2d,0,1.534,-.15,.09,2.068,.232);
+  box(0x65433a,-s*.048,2.617,0,.088,.176,.803);
+}
 function kingWallBase(box,s,a,b){
   const k=kingCourt,h=kingWallFoot;
   // 0/30 台身半宽约 10.15，13/190、196 廊座内面离中线约 32.79。
   const start=(a<k.gate ? 10.15*kingHall.plan-.035 : a)-(a+b)/2;
-  const end=(b===k.end ? b-.13 : b)-(a+b)/2;
+  const end=(b===k.end ? kingWallEnd.start : b)-(a+b)/2;
   const span=end-start,n=Math.ceil(span/1.52);
   box(0x8b8175,s*(start+end)/2,h.top/2,0,span,h.top,.582);
   for(const [count,lo,hi,half,c] of [[n,0,.142,h.half,0xb3a998],
@@ -3258,6 +3272,10 @@ function buildKingCourt(T,scene,pines){
       kingWallBase(box,s,a,b);
       box(red,0,(kingWallFoot.top+2.65)/2,0,w,2.65-kingWallFoot.top,.54);
       kingWallTiles(box,bar,s,a,b);
+      if(b===k.end){
+        pivot(s*k.end,0,0);
+        kingWallReturn(box,s);
+      }
     }
     pivot(s*k.gate,0,0);
     const r=k.clear,outer=r+.208,top=3.67,spring=2.03;
@@ -3310,6 +3328,7 @@ function kingCourtHeight(x,z){
   const k=kingCourt,dx=Math.abs(x-k.gate);
   const h=kingHinge;
   if(x<6.52||x>k.end||Math.abs(z)>h.z+h.axis)return null;
+  if(x>=kingWallEnd.start&&x<=kingWallEnd.edge&&Math.abs(z)<=kingWallEnd.half)return 2.65;
   if(z>=h.z&&Math.abs(dx-h.axis)<=h.edge+.015)return 1.945;
   if(z>=.665&&z<=.969&&Math.abs(dx-1.226)<=.17)return 2.03;
   if(dx<k.clear&&Math.abs(z)<=k.apron){
