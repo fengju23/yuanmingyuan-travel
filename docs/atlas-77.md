@@ -2330,3 +2330,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49726829040)通过。启动入园，东楼沿 Z678.74 西下，西楼沿 Z679.05 东下，均从 .48 走回 .072，查 entry、plate、under、back，返回首页。
 
+### 绮春园 · 正觉寺钟鼓楼南旗杆石座错缝条石与夹杆石脚高
+
+乾隆三十八年建寺后至咸丰十年前。据[园方说明](https://www.yuanmingyuanpark.cn/cgll/zyjd/qcy/201101/t20110105_231479.html)楼前旗杆一对，沿用[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)横长矩形的试排，对照[前版 base、west](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49726829040)。低座三排错缝，中央压石分两块接夹杆石，脚高判定区分 .44 的压石与 .634 的石脚露面。矩形所指、层数及铺法推拟。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49727694532)通过。启动入园，东杆座南缘沿 Z685.17 东行、西杆座北缘沿 Z683.71 西行，实测脚高均 .25，查 row、south、base。未逐层实走中央压石与石脚，返回首页。
+
