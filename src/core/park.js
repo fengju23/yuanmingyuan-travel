@@ -1352,6 +1352,27 @@ function sanSideEaves(p,s){
     }
   }
 }
+const sanRearPanels=4;
+function sanRearBase(box){
+  const h=sanHall,a=sanAnnex,outer=h.half*h.scaleX,lip=h.top-.18;
+  const z=-h.depth,inner=a.half;
+  // 抱厦台面止在正殿北边。台身向北补齐退进量，封住两座下方横缝。
+  box(0x958d81,0,lip/2,z+.02,2*(inner-.075)/h.scaleX,lip,.04);
+  box(0xcac1b1,0,lip+.09,z+.18,2*inner/h.scaleX,.18,.36);
+  for(const s of [-1,1]){
+    function row(count,left,right,y,height,depth,at,tint){
+      const pitch=(right-left)/count;
+      for(let i=0;i<count;i++)
+        box(tint,s*(left+(i+.5)*pitch)/h.scaleX,y,z+at,(pitch-.008)/h.scaleX,height,depth);
+    }
+    row(sanRearPanels,inner,outer,lip+.09,.18,.36,.18,0xcac1b1);
+    for(let i=0;i<3;i++){
+      const step=(lip-.012)/3,depth=i===0?.026:.014;
+      row(sanRearPanels+i%2,inner-.075,outer-.075*h.scaleX,.012+(i+.5)*step,step-.008,
+          depth,.04-depth/2,[0xaba395,0x9c9488,0xa49b8e][i]);
+    }
+  }
+}
 function buildSanHall(T,scene,units){
   const h=sanHall,root=new T.Group();
   root.name='正觉寺 · 三圣殿';root.position.set(zhengTemple.x,0,h.z);scene.add(root);
@@ -1372,7 +1393,8 @@ function buildSanHall(T,scene,units){
   const red=0x9a392b,stone=0xcac1b1,green=0x27544f;
   const t=sanTerrace;
   box(0x958d81,0,.51,0,2*h.half-.15,.99,2*h.depth-.08);
-  box(stone,0,1.03,0,2*h.half,.18,2*h.depth);
+  box(stone,0,1.03,.18,2*h.half,.18,2*h.depth-.36);
+  sanRearBase(box);
   const midZ=h.depth+t.depth/2,lip=h.top-.18;
   // 月台台身向北抵殿座，正阶口向南贴首级。两边石缝随栏板分段。
   box(0x958d81,0,lip/2,midZ-.04,2*t.half-.15,lip,t.depth);
@@ -2840,7 +2862,7 @@ function layoutSanRails(){
     run(terrace*s,lip,terrace*s,front,Math.ceil(sanTerrace.depth/2.2));
     run(terrace*s,front,edge*s,front,2);
     run(edge*s,front,edge*s,back,8);
-    run(edge*s,back,wing*s,back,4);
+    run(edge*s,back,wing*s,back,sanRearPanels);
     const postOffset=a.clear+a.strip/2;
     run(wing*s,back,wing*s,a.door+postOffset,1,1);
     run(wing*s,a.door-postOffset,wing*s,end,1,0);
