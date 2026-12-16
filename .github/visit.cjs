@@ -66,30 +66,29 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(497.54,684.51);
-    {const [,y]=await walk("s",685.09);assert(y>=0.235&&y<=0.265)}
+    await place(475.57,692.09);
+    {const [,y]=await walk("d",476.94);assert(y>=0.78&&y<=0.82)}
     await page.keyboard.up("Shift");
-    await place(449.98,684.36);
-    {const [,y]=await walk("w",683.79);assert(y>=0.235&&y<=0.265)}
+    await place(471.89,682.31);
+    {const [,y]=await walk("a",470.53);assert(y>=0.78&&y<=0.82)}
     await page.keyboard.up("Shift");
-    console.log("PASS Windows Chrome: step off both capstones and inspect the paired flagpole lines");
+    console.log("PASS Windows Chrome: walk past the south and north pilasters of the temple gate");
     for(const [name,...coords] of [
-      ["rope",451.46,2.4,685.29,450.88,2.19,684.44],
-      ["top",498.24,12.57,686.61,496.84,11.84,684.44],
-      ["pole",454.51,6.93,690.76,450.79,7.49,684.39],
-      ["wheel",497.42,11.31,684.98,497.04,11.48,684.45],
-      ["tie",497.64,2.29,684.88,497.05,2.215,684.44],
       ["gate",480.97,3.74,699.34,473.81,3.71,687.18],
       ["posts",476.11,1.49,693.6,475.28,1.11,691.42],
       ["north",470.81,1.44,681.76,471.23,1.08,683.21],
-      ["pass",473.76,1.62,692.16,473.76,1.44,686.29]
+      ["pass",473.76,1.62,692.16,473.76,1.44,686.29],
+      ["sill",475.65,1.24,692.81,476.22,1.15,691.63],
+      ["corner",481.93,1.97,693.77,480.62,1.25,691.54],
+      ["end",465.33,1.5,681.34,466.83,1.21,683.53],
+      ["back",477.69,1.63,685.01,476.53,1.19,683.01]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: step off both capstones and inspect the paired flagpole lines, return to title");
+    console.log("PASS: walk past the south and north pilasters of the temple gate, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;
