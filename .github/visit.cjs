@@ -47,20 +47,22 @@ const assert = require("node:assert/strict");
     const place=async(x,z)=>{
       await page.evaluate(c=>window.place(c),[x,z]);
       console.log("Crossing start",JSON.stringify(await state()));
-      await page.keyboard.down("Shift");
+      await page.keyboard.up("Shift");
     };
     const walk=async(k,t)=>{
       await page.keyboard.down(k);
+      let crossed;
       try{
-        await page.waitForFunction(([k,t])=>{
+        crossed=await page.waitForFunction(([k,t])=>{
           const [x,y,z]=window.stateGate();
-          return k==="w"?z<t:k==="s"?z>t:k==="a"?x<t:x>t;
+          return (k==="w"?z<t:k==="s"?z>t:k==="a"?x<t:x>t)?[x,y,z]:false;
         },[k,t],{timeout:145000});
       }finally{
         await page.keyboard.up(k);
         console.log("Crossing "+k,JSON.stringify(await state()));
       }
-      const p=await state();
+      const p=await crossed.jsonValue();
+      console.log("Crossing target",JSON.stringify(p));
       assert(p.every(Number.isFinite));
       return p;
     };
