@@ -2360,3 +2360,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49740712889)通过。启动入园，沿东山 X481.54 北行、西山 X465.98 南行，越线脚高均 .80，查 corner、end、east、west，返回首页。
 
+### 绮春园 · 正觉寺山门中券四座分层退身与券口净宽
+
+乾隆三十八年建寺后至咸丰十年前。依[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)山门中路，沿用[晚清旧照](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=5)既有判读，对照[前版 foot、inner](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49740712889)。南北四座由整块改为上下出沿、中段退入，与壁柱间的短石接齐。以座内缘距轴 1.325 取代原通行判定 1.37，游戏净宽 2.65。尺度、分层推拟，中券常开供游园。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49741712159)通过。启动入园，沿 X474.70 从 Z692.12 向北连续穿南北两券，越线时 Z682.13，脚高 .80，查 foot、return、inner，返回首页。
+
