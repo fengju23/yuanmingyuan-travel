@@ -1352,7 +1352,31 @@ function sanSideEaves(p,s){
     }
   }
 }
-const sanRearPanels=4;
+const sanRearPanels=4,sanSidePanels=8;
+function sanSideBase(box){
+  const h=sanHall,cap=.36/h.scaleX,lip=h.top-.18,half=h.depth-.36;
+  const pitch=2*half/sanSidePanels;
+  box(0xcac1b1,0,lip+.09,0,2*(h.half-cap),.18,2*half);
+  box(0xcac1b1,0,lip+.09,h.depth-.18,2*h.half,.18,.36);
+  for(const s of [-1,1]){
+    for(let i=0;i<sanSidePanels;i++)
+      box(0xcac1b1,s*(h.half-cap/2),lip+.09,(i+.5)*pitch-half,cap-.008,.18,pitch-.008);
+    // 墙脚抵台面外沿，台身略退。补足三种进深的交口，石缝在墙前后各自起排。
+    const joint=sanCourt.z-h.z,back=h.half-.075;
+    for(const [color,y,height,depth] of [[0x8e8378,.21,.43,.65],[0xb7ad9b,.437,.087,.697],
+      [0x9e3a2c,(lip+.465)/2,lip-.465,.49]])
+      box(color,s*(back+.0375),y,joint,.075,height,depth);
+    for(let row=0;row<3;row++){
+      const w=(row?.014:.026)/h.scaleX,step=(lip-.012)/3,margin=[.325,.3485,.245][row];
+      for(const [start,end] of [[-h.depth+.04,joint-margin],[joint+margin,h.depth-.04]]){
+        const count=Math.ceil((end-start)/pitch)+row%2,len=(end-start)/count;
+        for(let i=0;i<count;i++)
+          box([0xaba395,0x9c9488,0xa49b8e][row],s*(back+w/2),.012+step*(row+.5),
+            start+len*(i+.5),w,step-.008,len-.008);
+      }
+    }
+  }
+}
 function sanRearBase(box){
   const h=sanHall,a=sanAnnex,outer=h.half*h.scaleX,lip=h.top-.18;
   const z=-h.depth,inner=a.half;
@@ -1393,7 +1417,7 @@ function buildSanHall(T,scene,units){
   const red=0x9a392b,stone=0xcac1b1,green=0x27544f;
   const t=sanTerrace;
   box(0x958d81,0,.51,0,2*h.half-.15,.99,2*h.depth-.08);
-  box(stone,0,1.03,.18,2*h.half,.18,2*h.depth-.36);
+  sanSideBase(box);
   sanRearBase(box);
   const midZ=h.depth+t.depth/2,lip=h.top-.18;
   // 月台台身向北抵殿座，正阶口向南贴首级。两边石缝随栏板分段。
@@ -2861,7 +2885,7 @@ function layoutSanRails(){
     run(sanTerrace.railX*s,lip,terrace*s,lip,3,0);
     run(terrace*s,lip,terrace*s,front,Math.ceil(sanTerrace.depth/2.2));
     run(terrace*s,front,edge*s,front,2);
-    run(edge*s,front,edge*s,back,8);
+    run(edge*s,front,edge*s,back,sanSidePanels);
     run(edge*s,back,wing*s,back,sanRearPanels);
     const postOffset=a.clear+a.strip/2;
     run(wing*s,back,wing*s,a.door+postOffset,1,1);
