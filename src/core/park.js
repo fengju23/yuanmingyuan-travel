@@ -576,10 +576,8 @@ function templeShell(T,scene,units,z,width,name,plan=1){
   // 台基止于232号顶点之前。按原索引分档，剔除五间隔扇和旧柱网。
   for(let i=0;i<unit.counts[2];i+=3){
     const a=index.getX(i),b=index.getX(i+1),c=index.getX(i+2);
-    // 仅天王殿另铺踏石。保留 0/30 台身和南北两对斜垂带。
-    const last=Math.max(a,b,c);
-    const tread=z===kingHall.z&&((last>=40&&last<120)||(last>=136&&last<216));
-    if((last<232&&!tread)||roof(a)&&roof(b)&&roof(c))indices.push(a,b,c);
+    // 天王殿另作两阶与垂带，只取原台基五层。山门保留原阶。
+    if(Math.max(a,b,c)<(z===kingHall.z?40:232)||roof(a)&&roof(b)&&roof(c))indices.push(a,b,c);
     if(unit.counts.includes(i+3))counts.push(indices.length);
   }
   const lods=unit.lods.map((part,i)=>{
@@ -1093,16 +1091,23 @@ function buildTempleForecourt(T,scene,pines){
 // 北门至天王殿约367格，图宽约65格，依现有南北门距校正台明宽度。
 const kingHall={z:668.97,plan:.73,columns:[1.98,5.62,8.93],front:4.21};
 // 据 0/30 矩阵换算，横纵尚未乘 plan。首级含出沿，外口与北甬路共线。
-const kingStair={head:5.35339,toe:7.02048,half:5.70788,run:.33071,steps:5};
+const kingStair={head:5.35339,toe:7.02048,half:5.70788,outer:6.01008,run:.33071,steps:5};
 function kingTreadHeight(i){return .78023-i*.1455}
-function kingSteps(box,side){
+function kingCheekHeight(d){
+  const h=kingStair;
+  return kingTreadHeight(0)+.064-.60*(d-h.head)/(h.toe-h.head);
+}
+function kingSteps(T,root,box,side){
   const h=kingStair,slab=2*h.half/6;
   const tones=[0xd2c7b4,0xd8cebd,0xd6cbb9];
+  // 垂带随踏石齐头收脚，台身伸入两侧盖石的退收处。
+  for(const s of [-1,1])stairCheek(T,root,s*(h.half+h.outer)/2,side*h.head,
+    -side*Math.PI/2,h.outer-h.half,h.toe-h.head,kingCheekHeight(h.head),kingCheekHeight(h.toe));
   for(let i=0;i<h.steps;i++){
     const end=h.toe-(h.steps-1-i)*h.run,start=i?end-h.run:h.head;
     const top=kingTreadHeight(i),depth=end-start;
     // 灰底退入踏石，错缝的踏面和踢面在同一块上。
-    box(0x988f80,0,(top+.04)/2,side*((start+end)/2-.01),2*h.half,top-.064,depth-.004);
+    box(0x988f80,0,(top+.04)/2,side*((start+end)/2-.01),2*h.half+.034,top-.064,depth-.004);
     const shift=i%2*.5;
     for(let j=0;j<6+shift;j++){
       const l=Math.max(-h.half,(j-shift)*slab-h.half);
@@ -1120,7 +1125,7 @@ function buildKingHall(T,scene,units){
   const {box,bar,finish}=courtBuilder(T,root);
   const red=0x923426,stile=0x783023,stone=0xb8afa1,green=0x225451;
   for(const s of [-1,1]){
-    kingSteps(box,s);
+    kingSteps(T,root,box,s);
     box(red,s*8.93,2.99,0,.34,4.4,8.43);
     box(stone,s*8.93,1.04,0,.41,.5,8.46);
     box(green,s*8.93,5.03,0,.55,.43,8.82);
@@ -4773,7 +4778,8 @@ function qichunEntryHeight(x,z,ground,walker){
     if(Math.abs(kx-1.73)<.19&&ky>2.46&&ky<4.21)return 4.32;
     return .80;
   }
-  if(kx<kingStair.half&&ky>=kingStair.head&&ky<kingStair.toe){
+  if(kx<kingStair.outer&&ky>=kingStair.head&&ky<kingStair.toe){
+    if(kx>=kingStair.half)return kingCheekHeight(ky);
     const i=kingStair.steps-1-Math.floor((kingStair.toe-ky)/kingStair.run);
     return kingTreadHeight(Math.max(0,i));
   }

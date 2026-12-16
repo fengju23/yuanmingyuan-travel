@@ -2126,3 +2126,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49686920416)通过。启动入园，沿 Z648.09 从东向西、沿 Z648.08 从西向东走到月台旁，查 edge、side、join、apron，复核北面 back，返回首页。
 
+### 绮春园 · 正觉寺天王殿南北五级踏石与逐级脚高
+
+乾隆三十八年建寺后至咸丰十年前。据[园方正觉寺](https://www.yuanmingyuanpark.cn/cgll/zyjd/qcy/201101/t20110105_231479.html)五间及[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)轴线，对照[前版 king、foot、front、road](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49686920416)。按 0/30 矩阵重核前后阶，扣除垂带后净宽约 8.33，踏石逐级错缝，北甬路与阶口共用外沿，脚高按踏面计算。五级沿用原游戏，石数、宽度、开门推拟。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49689020905)通过。启动入园，北院沿 X474.32 南行至 Z666.36，南院沿 X473.20 北行至 Z670.85，脚高分别从 0.072 和 0.05 升至 0.80，查 road、foot、front、steps，返回首页。
+

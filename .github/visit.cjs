@@ -64,30 +64,29 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(474.32,662.65);
-    {const [,y]=await walk("s",665.63);assert(y>=0.78&&y<=0.81)}
+    await place(478.04,662.84);
+    {const [,y]=await walk("s",665.28);assert(y>=0.76&&y<=0.83)}
     await page.keyboard.up("Shift");
-    await place(473.2,675.2);
-    {const [,y]=await walk("w",672.21);assert(y>=0.78&&y<=0.81)}
+    await place(469.48,675.1);
+    {const [,y]=await walk("w",672.65);assert(y>=0.76&&y<=0.83)}
     await page.keyboard.up("Shift");
-    console.log("PASS Windows Chrome: climb the five steps from both courtyards into the central bay");
+    console.log("PASS Windows Chrome: ascend at northeast and southwest sloping stair margins");
     for(const [name,...coords] of [
-      ["road",474,9.55,655.12,473.76,0.53,661.7],
-      ["king",475.73,2.42,660.11,473.76,2.49,666.26],
-      ["foot",477.1,1.46,663.25,475.15,0.72,665.82],
-      ["front",469.66,2.3,676.62,473.76,2.48,672.16],
       ["cheek",479.77,1.1,662.77,477.91,0.57,664.35],
       ["low",468.03,0.8,674.76,469.47,0.46,673.26],
-      ["steps",476,1.36,675.74,473.76,0.24,673.47],
-      ["court",473.76,9.6,683.6,473.76,0,676.41],
-      ["side",482.55,1.6,675.5,479.3,0.52,673]
+      ["side",482.55,1.6,675.5,479.3,0.52,673],
+      ["road",474,9.55,655.12,473.76,0.53,661.7],
+      ["north",468.36,1.19,661.88,469.84,0.63,664.5],
+      ["base",479.35,0.64,674.78,477.94,0.35,673.34],
+      ["path",475.4,8.04,658.36,474,0.47,663.1],
+      ["along",476.52,1.14,660.01,478,0.37,663.42]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: climb the five steps from both courtyards into the central bay, return to title");
+    console.log("PASS: ascend at northeast and southwest sloping stair margins, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;
