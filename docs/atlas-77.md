@@ -2366,3 +2366,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49741712159)通过。启动入园，沿 X474.70 从 Z692.12 向北连续穿南北两券，越线时 Z682.13，脚高 .80，查 foot、return、inner，返回首页。
 
+### 绮春园 · 正觉寺山门中路错缝铺石接南北两阶
+
+乾隆三十八年建寺后至咸丰十年前。据[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)中轴及[晚清旧照](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=5)正面踏跺，参照[前版 road、in](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49741712159)。两券下各设整条门石，中段十一排错缝，南口放至净宽 3.68，北口按原宽阶接齐。铺法、分块及宽度均为游园推拟。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49742617996)通过。启动入园，从 X472.82、Z682.28 向南穿过两券，越线 Z692.27，脚高 .80，查 through、road、north、sill，返回首页。
+

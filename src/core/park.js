@@ -630,6 +630,32 @@ function gatePierStones(box,edge,f,side,z){
     stones(p.inner+w,p.corner-w,n,y,h,d);
   }
 }
+// 门内两侧的地面独立于原台身，边条在券座、短石和壁柱座前分段收止。
+function gateBayFloor(box,f){
+  const p=gatePier,a=gateSeat.clear,b=gateGable.inner,edge=3.36;
+  const tones=[0xc6bfae,0xc9c2b1,0xc3bcad];
+  function strip(l,r,lo,hi,n,i){
+    const d=(r-l)/n,z=(lo+hi)/2;
+    box(0x8f897e,f*(l+r)/2,.778,z,r-l,.05,hi-lo);
+    for(let j=0;j<n;j++)
+      box(tones[(i+j)%3],f*(l+(j+.5)*d),.781,z,d-.012,.058,hi-lo-.012);
+  }
+  const rim=.31,rows=10,d=2*edge/rows;
+  for(let i=0;i<rows;i++)
+    strip(a+rim,b-rim,i*d-edge,(i+1)*d-edge,7,i);
+  for(const x of [a,b-rim])for(let i=0;i<5;i++)
+    strip(x,x+rim,2*i*d-edge,2*(i+1)*d-edge,1,i);
+  for(const s of [-1,1]){
+    function border(l,r,depth,n){
+      const z=s*(4.12-depth);
+      strip(l,r,Math.min(s*edge,z),Math.max(s*edge,z),n,1);
+    }
+    border(a,gateSeat.outer,gateSeat.depth,1);
+    border(gateSeat.outer,p.inner-p.half,gateCourses[0][2],1);
+    border(p.inner-p.half,p.inner+p.half,p.depth-.05,1);
+    border(p.inner+p.half,b,gateCourses[0][2],4);
+  }
+}
 // 两道券下用通长门石，内侧错缝，向外各放宽一排接踏跺。
 function gatePassage(box){
   const half=gateSeat.clear,outer=4.12+gateSeat.depth,inner=4.12-gateSeat.depth;
@@ -660,6 +686,7 @@ function buildTempleGate(T,scene,units){
   kingSteps(T,root,box,-1);
   kingSteps(T,root,box,1,gateStair);
   gatePassage(box);
+  for(const f of [-1,1])gateBayFloor(box,f);
   const pos=[],colors=[];
   function panel(a,b,c,d,tint){
     pos.push(...a,...b,...c,...a,...c,...d);
