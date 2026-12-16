@@ -2150,3 +2150,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49691522657)通过。启动入园，沿 X477.98 下南阶东垂带至 Z675.35，沿 Z678.10 从西横路东行至 X472.57，脚高均 0.072，查 approach、tower、meet、cross，返回首页。
 
+### 绮春园 · 正觉寺钟鼓楼横路分石接掖门纵路与山门北阶
+
+乾隆三十八年建寺后至咸丰十年前。据[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)双楼与两掖门位置，对照[前版 lane、corner、cross](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49691522657)。横路两排石面按掖门纵路两缘断开北侧边石，南侧遇山门北阶提前收束，横路尽端与楼阶脚平接。道宽、石数和铺法推拟。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49692331016)通过。启动入园，沿 X489.72 南行至 Z678.52，沿 X457.80 北行至 Z675.97，越过两处丁字口，起止脚高均 0.072，查 east、west、corner、cross，返回首页。
+

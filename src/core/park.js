@@ -576,8 +576,8 @@ function templeShell(T,scene,units,z,width,name,plan=1){
   // 台基止于232号顶点之前。按原索引分档，剔除五间隔扇和旧柱网。
   for(let i=0;i<unit.counts[2];i+=3){
     const a=index.getX(i),b=index.getX(i+1),c=index.getX(i+2);
-    // 天王殿另作两阶与垂带，只取原台基五层。山门保留原阶。
-    if(Math.max(a,b,c)<(z===kingHall.z?40:232)||roof(a)&&roof(b)&&roof(c))indices.push(a,b,c);
+    // 天王殿和山门北阶另铺。山门保留收窄后的南阶。
+    if(Math.max(a,b,c)<(z===kingHall.z?40:136)||roof(a)&&roof(b)&&roof(c))indices.push(a,b,c);
     if(unit.counts.includes(i+3))counts.push(indices.length);
   }
   const lods=unit.lods.map((part,i)=>{
@@ -597,6 +597,7 @@ function buildTempleGate(T,scene,units){
   root.position.set(zhengTemple.x,0,zhengTemple.south);scene.add(root);
   const {box,bar,finish}=courtBuilder(T,root);
   const red=0x9b392a,edge=0x843122,stone=0xd5ccba,grey=0x827b6f;
+  kingSteps(T,root,box,-1);
   const pos=[],colors=[];
   function panel(a,b,c,d,tint){
     pos.push(...a,...b,...c,...a,...c,...d);
@@ -1109,6 +1110,14 @@ const kingHall={z:668.97,plan:.73,columns:[1.98,5.62,8.93],front:4.21};
 // 据 0/30 矩阵换算，横纵尚未乘 plan。首级含出沿，外口与北甬路共线。
 const kingStair={head:5.35339,toe:7.02048,half:5.70788,outer:6.01008,run:.33071,steps:5};
 function kingTreadHeight(i){return .78023-i*.1455}
+// 天王殿、山门同取 0/30。此处只接收扣除各自平面缩放的距离。
+function kingStairHeight(x,d){
+  const h=kingStair;
+  if(x>=h.outer||d<h.head||d>=h.toe)return null;
+  if(x>=h.half)return kingCheekHeight(d);
+  const i=h.steps-1-Math.floor((h.toe-d)/h.run);
+  return kingTreadHeight(Math.max(0,i));
+}
 function kingCheekHeight(d){
   const h=kingStair;
   return kingTreadHeight(0)+.064-.60*(d-h.head)/(h.toe-h.head);
@@ -4827,12 +4836,9 @@ function qichunEntryHeight(x,z,ground,walker){
     if(Math.abs(kx-1.73)<.19&&ky>2.46&&ky<4.21)return 4.32;
     return .80;
   }
-  if(kx<kingStair.outer&&ky>=kingStair.head&&ky<kingStair.toe){
-    if(kx>=kingStair.half)return kingCheekHeight(ky);
-    const i=kingStair.steps-1-Math.floor((kingStair.toe-ky)/kingStair.run);
-    return kingTreadHeight(Math.max(0,i));
-  }
+  const step=kingStairHeight(kx,ky);if(step!==null)return step;
   const fromGate=z-zhengTemple.south;
+  const northStep=kingStairHeight(offset,-fromGate);if(northStep!==null)return northStep;
   const bx=templeTower.offset-offset,bz=Math.abs(z-templeTower.z);
   const foot=mastFoot(Math.abs(offset-templeMast.offset),Math.abs(z-templeMast.z));
   if(foot!==null)return foot;
@@ -4860,7 +4866,7 @@ function qichunEntryHeight(x,z,ground,walker){
     if(offset>templeStreet.stem)return Math.max(.05,.84-.157*t);
     return t<5?.78-.145*Math.floor(t):ground(x,z);
   }
-  if(offset<10.47&&Math.abs(fromGate)<5.35){
+  if(offset<10.47&&Math.abs(fromGate)<kingStair.head){
     if(offset>6.77&&offset<7.32&&Math.abs(fromGate)<4.15)return 5.16;
     if(offset>1.37&&offset<7.32&&Math.abs(Math.abs(fromGate)-4.12)<.34)return 5.16;
     if(offset<10.19)return .80;
