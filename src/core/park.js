@@ -1352,12 +1352,11 @@ function sanSideEaves(p,s){
     }
   }
 }
-const sanRearPanels=4,sanSidePanels=8;
+const sanRearPanels=4,sanSidePanels=8,sanFrontPanels=2;
 function sanSideBase(box){
   const h=sanHall,cap=.36/h.scaleX,lip=h.top-.18,half=h.depth-.36;
   const pitch=2*half/sanSidePanels;
   box(0xcac1b1,0,lip+.09,0,2*(h.half-cap),.18,2*half);
-  box(0xcac1b1,0,lip+.09,h.depth-.18,2*h.half,.18,.36);
   for(const s of [-1,1]){
     for(let i=0;i<sanSidePanels;i++)
       box(0xcac1b1,s*(h.half-cap/2),lip+.09,(i+.5)*pitch-half,cap-.008,.18,pitch-.008);
@@ -1377,22 +1376,25 @@ function sanSideBase(box){
     }
   }
 }
-function sanRearBase(box){
-  const h=sanHall,a=sanAnnex,outer=h.half*h.scaleX,lip=h.top-.18;
-  const z=-h.depth,inner=a.half;
-  // 抱厦台面止在正殿北边。台身向北补齐退进量，封住两座下方横缝。
-  box(0x958d81,0,lip/2,z+.02,2*(inner-.075)/h.scaleX,lip,.04);
-  box(0xcac1b1,0,lip+.09,z+.18,2*inner/h.scaleX,.18,.36);
+function sanEndBase(box,dir){
+  const h=sanHall,outer=h.half*h.scaleX,lip=h.top-.18,rear=dir<0;
+  // 月台跟随正殿横向缩放，抱厦独立。统一换算后再按栏板分石。
+  const z=h.depth*dir,inner=rear?sanAnnex.half:sanTerrace.half*h.scaleX;
+  const panels=rear?sanRearPanels:sanFrontPanels;
+  const foot=inner-.075*(rear?1:h.scaleX);
+  // 南面已有月台伸入，北面补齐退进量。
+  if(rear)box(0x958d81,0,lip/2,z+.02,2*foot/h.scaleX,lip,.04);
+  box(0xcac1b1,0,lip+.09,z-dir*.18,2*inner/h.scaleX,.18,.36);
   for(const s of [-1,1]){
     function row(count,left,right,y,height,depth,at,tint){
       const pitch=(right-left)/count;
       for(let i=0;i<count;i++)
-        box(tint,s*(left+(i+.5)*pitch)/h.scaleX,y,z+at,(pitch-.008)/h.scaleX,height,depth);
+        box(tint,s*(left+(i+.5)*pitch)/h.scaleX,y,z-dir*at,(pitch-.008)/h.scaleX,height,depth);
     }
-    row(sanRearPanels,inner,outer,lip+.09,.18,.36,.18,0xcac1b1);
+    row(panels,inner,outer,lip+.09,.18,.36,.18,0xcac1b1);
     for(let i=0;i<3;i++){
       const step=(lip-.012)/3,depth=i===0?.026:.014;
-      row(sanRearPanels+i%2,inner-.075,outer-.075*h.scaleX,.012+(i+.5)*step,step-.008,
+      row(panels+i%2,foot,outer-.075*h.scaleX,.012+(i+.5)*step,step-.008,
           depth,.04-depth/2,[0xaba395,0x9c9488,0xa49b8e][i]);
     }
   }
@@ -1418,7 +1420,7 @@ function buildSanHall(T,scene,units){
   const t=sanTerrace;
   box(0x958d81,0,.51,0,2*h.half-.15,.99,2*h.depth-.08);
   sanSideBase(box);
-  sanRearBase(box);
+  for(const dir of [-1,1])sanEndBase(box,dir);
   const midZ=h.depth+t.depth/2,lip=h.top-.18;
   // 月台台身向北抵殿座，正阶口向南贴首级。两边石缝随栏板分段。
   box(0x958d81,0,lip/2,midZ-.04,2*t.half-.15,lip,t.depth);
@@ -2884,7 +2886,7 @@ function layoutSanRails(){
   for(const s of [-1,1]){
     run(sanTerrace.railX*s,lip,terrace*s,lip,3,0);
     run(terrace*s,lip,terrace*s,front,Math.ceil(sanTerrace.depth/2.2));
-    run(terrace*s,front,edge*s,front,2);
+    run(terrace*s,front,edge*s,front,sanFrontPanels);
     run(edge*s,front,edge*s,back,sanSidePanels);
     run(edge*s,back,wing*s,back,sanRearPanels);
     const postOffset=a.clear+a.strip/2;
