@@ -1020,6 +1020,28 @@ function towerUpperFrame(box,bar){
   }
   box(0x632f27,0,8.051,3.326,5.71,.109,.166);
 }
+// 筒瓦从檐口平行入坡，遇角脊即停，避免全坡瓦垄挤向宝顶。
+function towerTiles(box,bar,rows,count){
+  const edge=rows[0],r=edge[0],pitch=(r-.22)/count;
+  for(let i=-count;i<=count;i++){
+    const x=i*pitch,y=towerPoint(edge,x/r)[1];
+    let p=[x,y+.016,r];
+    for(let j=1;j<rows.length;j++){
+      const a=rows[j-1],b=rows[j],z=Math.max(b[0],Math.abs(x));
+      const t=(a[0]-z)/(a[0]-b[0]);
+      const height=z===b[0]?towerPoint(b,x/z)[1]:(1-t)*(a[1]+a[2])+t*(b[1]+b[2]);
+      const tip=[x,height+.016,z];
+      bar(0x535b60,.048,p,tip);
+      if(z===Math.abs(x))break;
+      p=tip;
+    }
+    bar(0x606869,.071,[x,y+.01,r-.044],[x,y-.018,r+.098]);
+    if(i<count){
+      const u=x+pitch/2;
+      box(0x495154,u,towerPoint(edge,u/r)[1]-.061,r+.043,.122,.086,.086,.24);
+    }
+  }
+}
 function buildTempleTowers(T,scene){
   const b=templeTower,root=new T.Group();
   root.name='正觉寺 · 钟鼓楼';
@@ -1051,7 +1073,6 @@ function buildTempleTowers(T,scene){
             lining.push(...p,...q,...at(a,v),...p,...at(a,v),...at(a,u));
             roofBar(grey,.071,at(a,u),at(a,v));
           }
-          if(i%2===0)roofBar(grey,.038,at(a,u),at(b,u));
         }
         roofBar(0x687075,.11,at(a,1),at(b,1));
       }
@@ -1133,6 +1154,8 @@ function buildTempleTowers(T,scene){
       pivot(x,0,0,j*Math.PI/2);
       towerRafters(bar,towerLower,3.55,2,34);
       towerUpperFrame(box,bar);
+      towerTiles(box,bar,towerLower,19);
+      towerTiles(box,bar,towerUpper,17);
       box(0x6f3025,0,4.24,3.49,7.12,.137,.155);
       for(const k of [-1,1]){
         box(0x276258,3.28*k,4.31,3.48,.52,.178,.246);
