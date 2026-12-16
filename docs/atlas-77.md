@@ -2114,3 +2114,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49685346119)通过。启动入园，东段沿 Z630.52 东行至 X487.82，西段沿 Z630.50 东行至 X465.35，查 base、end、turn、top、joint，返回首页。
 
+### 绮春园 · 正觉寺三圣殿两侧台身分石接横墙下碱
+
+乾隆三十八年建寺后至咸丰十年前。据[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)横墙抵殿座关系，对照[前版 flank、wallbase、turn](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49685346119)。殿座两侧阶条石按每侧八段栏板分排，墙前后分别错缝，按下碱、压石、墙身三种宽度补台身退进处。砌法、石数与墙脚宽度推拟。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49686174120)通过。启动入园，东侧沿 X487.38 南行至 Z641.96，西侧沿 X460.19 北行至 Z643.65，查 flank、wallbase、end、south，返回首页。
+
