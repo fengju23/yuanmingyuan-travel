@@ -3151,6 +3151,30 @@ function kingGatePier(box,f){
     for(let j=0;j<n;j++)box(c,f*(a+(j+.5)*step),y,0,step-.009,dy,d);
   }
 }
+const sideGateRoof={angle:.407,half:3.59,rise:3.89,mid:.845,thick:.095,run:.935};
+function sideGateSlope(d){
+  const r=sideGateRoof;
+  return r.rise+(r.mid-d)*Math.tan(r.angle);
+}
+function kingGateTimber(T,root,box,offset){
+  const r=sideGateRoof,under=d=>sideGateSlope(d)-r.thick/Math.cos(r.angle);
+  const points=[],g=new T.BufferGeometry();
+  for(const s of [-1,1]){
+    // 两山沿瓦底收合。封板底端落在门墙上，两檐分别出椽。
+    const x=s*kingCourt.half,z=.687;
+    const a=[x,3.58,-z],b=[x,3.58,z],c=[x,under(z)+.012,z],
+      d=[x,under(0)+.012,0],e=[x,c[1],-z];
+    points.push(...a,...b,...c,...a,...c,...d,...a,...d,...e);
+    box(0x713127,0,3.625,s*.629,6.99,.204,.224);
+    box(0x542a20,0,3.755,s*.715,6.94,.087,.158);
+    for(let j=-14;j<=14;j++)
+      box(0x853c2e,j*.238,under(1.114)-.048,s*1.114,.091,.107,1.17,s*r.angle);
+    box(0x57281f,0,under(1.596)-.094,s*1.596,7.035,.123,.09,s*r.angle);
+  }
+  g.setAttribute('position',new T.Float32BufferAttribute(points,3));g.computeVertexNormals();
+  const board=new T.Mesh(g,new T.MeshStandardMaterial({color:0x79342a,side:T.DoubleSide}));
+  board.position.x=offset;board.castShadow=board.receiveShadow=true;root.add(board);
+}
 function buildKingCourt(T,scene,pines){
   const k=kingCourt,root=new T.Group();
   root.name='正觉寺 · 天王殿掖门与横墙';
@@ -3181,10 +3205,11 @@ function buildKingCourt(T,scene,pines){
       for(let j=0;j<4;j++)box(j%2?stone:0xd7cfbe,jamb,(j+.5)*spring/4,0,.208,spring/4-.009,1.23);
       box(stone,f*(r+.122),.216,0,.292,.432,1.34);
       kingGateLeaf(box,bar,f);
-      box(tile,0,3.89,f*.845,7.18,.19,1.87,f*.407);
+      const roof=sideGateRoof;
+      box(tile,0,roof.rise,f*roof.mid,2*roof.half,2*roof.thick,2*roof.run,f*roof.angle);
       for(let j=-15;j<=15;j++)bar(0x55595b,.052,[j*.23,4.295,0],[j*.23,3.568,f*1.72]);
     }
-    box(0x713127,0,3.602,0,6.98,.205,3.14);
+    kingGateTimber(T,root,box,s*k.gate);
     box(tile,0,4.312,0,7.29,.212,.215);
     // 券脚与直腿共用两条边，按径向分缝，避免矩形券块在洞内交叠。
     const pos=[],colors=[];
@@ -3213,7 +3238,6 @@ function buildKingCourt(T,scene,pines){
     arch.setAttribute('color',new T.Float32BufferAttribute(colors,3));arch.computeVertexNormals();
     const ring=new T.Mesh(arch,new T.MeshStandardMaterial({side:T.DoubleSide,vertexColors:true,roughness:.93}));
     ring.position.x=s*k.gate;ring.castShadow=ring.receiveShadow=true;root.add(ring);
-    for(let j=0;j<7;j++)box(0x713127,0,3.736+.08*j,0,6.81,.083,2.63-j*.38);
   }
   finish();
 }
