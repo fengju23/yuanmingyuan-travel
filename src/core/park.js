@@ -1300,14 +1300,40 @@ function sanFrontEaves(p){
     const a=xs[i-1],b=xs[i],count=Math.ceil((end(b)-end(a))*sanHall.scaleX/.269);
     for(let j=0;j<count;j++){
       const x=a+(b-a)*(j+.5)/count,u=end(x),y=edge(u)-.184;
-      p.bar(0x963c2d,.077,[x,7.055,seat-.06],[u,y,tip]);
+      const foot=x+Math.sign(x)*(14.22-corner)*Math.max(0,(Math.abs(x)-posts[2])/(corner-posts[2]));
+      p.bar(0x963c2d,.077,[foot,7.055,seat-.06],[u,y,tip]);
       p.bar(0xc79b5c,.066,[u,y,tip-.01],[u,y,tip+.042]);
       const l=end(a+(b-a)*j/count),v=end(a+(b-a)*(j+1)/count);
       p.bar(0x703225,.074,[l,edge(l)-.096,tip-.13],[v,edge(v)-.096,tip-.13]);
     }
   }
-  for(const s of [-1,1])
-    p.bar(0x265650,.125,[s*corner,7.01,seat-.14],[s*(r.w-.086),edge(r.w-.086)-.198,tip]);
+}
+// 两山的承木横出至角梁，南北檐共用梁头。沿进深排椽，靠角处向两端展开。
+function sanSideEaves(p,s){
+  const r=sanRoof,corner=sanHall.posts[3],seat=14.22,tip=r.w-.108;
+  const edge=z=>r.y+hipLift(r.rise,0,z/r.d);
+  const end=z=>z+Math.sign(z)*(r.d-.14-6.79)*Math.max(0,(Math.abs(z)-3.4)/(6.79-3.4));
+  for(const z of [-5.74,-2.87,0,2.87,5.74]){
+    p.box(0x27544f,s*(corner+seat)/2,6.76,z,seat-corner+.36,.37,.53);
+    p.box(0x85422a,s*seat,6.79,z,.23,.18,.72);
+    p.box(0x26635c,s*seat,6.894,z,.29,.094,.85);
+  }
+  p.box(0x633425,s*seat,6.958,0,.165,.103,13.58);
+  for(const dir of [-1,1]){
+    p.box(0x633425,s*(corner+.3+seat)/2,6.958,dir*6.79,seat-corner-.3,.103,.165);
+    p.bar(0x265650,.125,[s*corner,6.87,dir*5.74],[s*seat,7.01,dir*6.79]);
+    p.bar(0x265650,.125,[s*seat,7.01,dir*6.79],[s*(r.w-.086),edge(r.d-.06)-.198,dir*(r.d-.093)]);
+  }
+  for(let i=-2;i<2;i++){
+    const a=i*3.395,b=a+3.395,n=Math.ceil((end(b)-end(a))/.269);
+    for(let j=0;j<n;j++){
+      const z=a+(b-a)*(j+.5)/n,u=end(z),y=edge(u)-.184;
+      p.bar(0x963c2d,.077,[s*(seat-.06),7.055,z],[s*tip,y,u]);
+      p.bar(0xc79b5c,.066,[s*(tip-.01),y,u],[s*(tip+.048),y,u]);
+      const l=end(a+(b-a)*j/n),v=end(a+(b-a)*(j+1)/n);
+      p.bar(0x703225,.074,[s*(tip-.15),edge(l)-.096,l],[s*(tip-.15),edge(v)-.096,v]);
+    }
+  }
 }
 function buildSanHall(T,scene,units){
   const h=sanHall,root=new T.Group();
@@ -1372,6 +1398,7 @@ function buildSanHall(T,scene,units){
   }
   for(const s of [-1,1]){
     sanSideWall(p,s);
+    sanSideEaves(p,s);
     box(green,13.25*s,6.65,0,.77,.55,12.84);
     const z=5.74*s;
     box(green,0,6.6,z,27.65,.68,.69);
