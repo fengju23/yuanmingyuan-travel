@@ -2258,3 +2258,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49709159737)通过。启动入园，沿东廊 X508.41 向北、西廊 X439.11 向南过墙端，越线脚高均 .45，查 gallery、foot、cap，返回首页。
 
+### 绮春园 · 正觉寺钟鼓楼上下檐随翼角封瓦底
+
+乾隆三十八年建寺后至咸丰十年前。按[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)和[园方论文印刷页 5](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=7)保留山门内两楼，对照[前版 east、up、high](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49709159737)。上下两檐原为单面薄片，仰看能见瓦垄背部。现随每段坡折、翼角加木色望板和外缘封口。两楼顶式、望板厚度和色彩推拟，未套用承德殊像寺楼制。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49710017960)通过。启动入园，沿东楼北沿 Z675.23 东行、西楼南沿 Z682.57 西行，越线均为 .48，查 east、up、high、lip，未登楼，返回首页。
+
