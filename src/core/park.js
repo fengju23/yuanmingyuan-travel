@@ -1389,6 +1389,27 @@ function mastCheeks(T,root,s,box,bar,m,stone,iron){
   const caps=new T.Mesh(geo,new T.MeshStandardMaterial({color:stone,side:T.DoubleSide}));
   caps.castShadow=caps.receiveShadow=true;root.add(caps);
 }
+// 旗杆位置有图，横木、滑轮与下方系绳做法均试拟。绳绕轮折返，不常悬幡。
+function mastLine(bar,add,wood,iron){
+  const cord=0x987950,x=.32,top=11.378,r=.057;
+  bar(wood,.064,[-.42,11.54,0],[.42,11.54,0]);
+  for(const s of [-1,1]){
+    const z=s*.044;
+    bar(iron,.074,[s*.373,11.54,0],[s*.426,11.54,0]);
+    bar(iron,.024,[x,11.52,z],[x,top,z]);
+    bar(iron,.125,[0,11.54+s*.062,0],[0,11.54+s*.117,0]);
+  }
+  bar(0x69533b,.049,[x,top,-.026],[x,top,.026]);
+  bar(iron,.019,[x,top,-.078],[x,top,.078]);
+  const at=t=>[x+r*Math.cos(t),top+r*Math.sin(t),0];
+  for(let j=0;j<8;j++)bar(cord,.013,at(j*Math.PI/8),at((j+1)*Math.PI/8));
+  bar(iron,.034,[.164,2.2,0],[.361,2.2,0]);
+  bar(iron,.023,[.324,2.106,0],[.324,2.341,0]);
+  bar(cord,.013,at(0),[.343,2.237,0]);
+  bar(cord,.013,at(Math.PI),[.288,2.237,0]);
+  for(let j=-1;j<=1;j++)
+    add('ring',cord,.29+j*.03,2.2,0,.049,.049,.164,0,Math.PI/2);
+}
 function buildTempleForecourt(T,scene,pines){
   const b=templeTower,m=templeMast,root=new T.Group();
   root.name='正觉寺 · 楼前旗杆与石路';
@@ -1406,8 +1427,9 @@ function buildTempleForecourt(T,scene,pines){
       const r=.2-.006*y;
       add('rod',iron,0,y,0,r,.115,r);
     }
-    bar(wood,.064,[-.42,11.54,0],[.42,11.54,0]);
-    bar(0x887655,.018,[.32,11.54,0],[.17,2.24,0]);
+    mastLine(bar,add,wood,iron);
+    add('rod',0x795838,0,12.116,0,.137,.073,.137);
+    add('oct',0xa17d4a,0,12.178,0,.152,.062,.152);
     ball(0xa88955,0,12.34,0,.168,.24,.168);
     pivot();
   }

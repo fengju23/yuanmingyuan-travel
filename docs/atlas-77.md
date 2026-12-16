@@ -2336,3 +2336,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49727694532)通过。启动入园，东杆座南缘沿 Z685.17 东行、西杆座北缘沿 Z683.71 西行，实测脚高均 .25，查 row、south、base。未逐层实走中央压石与石脚，返回首页。
 
+### 绮春园 · 正觉寺钟鼓楼南夹杆石退让木杆与圆头穿栓
+
+乾隆三十八年建寺后至咸丰十年前。依[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)与[园方所记楼前双杆](https://www.yuanmingyuanpark.cn/ymyyj/yj005/201012/t20101223_229313.html)沿用杆位，对照[前版 south、iron、cap](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49727694532)。原石脚内缘离杆心 .133，小于杆底半径 .18，分层退至 .18。夹石从脚面起，顶端改用半圆弧，穿栓两侧垫片贴石，通行边界分别按夹石、栓端计算。石形与栓件皆试拟。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49728480888)通过。启动入园，东杆沿 X497.53 北行、西杆沿 X449.99 南行，均从 .25 踏上 .44 压石，查 south、edge、iron、cap，未逐级踩踏窄石脚，返回首页。
+
