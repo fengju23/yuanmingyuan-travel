@@ -66,27 +66,30 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(456.49,679.04);
-    {const [,y]=await walk("a",454.65);assert(y>=0.46&&y<=0.5)}
-    {const [,y]=await walk("d",456.3);assert(y>=0.06&&y<=0.09)}
+    await place(497.84,682.58);
+    {const [,y]=await walk("a",495.96);assert(y>=0.46&&y<=0.5)}
     await page.keyboard.up("Shift");
-    console.log("PASS Windows Chrome: ascend and descend the west terrace and inspect drum supports");
+    await place(449.74,675.26);
+    {const [,y]=await walk("d",451.62);assert(y>=0.46&&y<=0.5)}
+    await page.keyboard.up("Shift");
+    console.log("PASS Windows Chrome: walk the two plinths and inspect upper floorboards and joists");
     for(const [name,...coords] of [
-      ["cradle",453.1,5.88,677.38,451.22,5.51,678.7],
-      ["legs",449.83,5.58,680.86,450.57,5.49,679.06],
-      ["base",451.98,5.375,678.89,450.78,5.45,678.86],
-      ["drum",453.56,6.67,684.14,451.73,5.76,681.41],
-      ["foot",452.91,5.78,679.23,451.31,5.55,679.02],
-      ["side",451.01,5.78,676.71,450.81,5.66,678.86],
       ["deck",455.03,5.61,676.93,453.92,5.33,676.17],
-      ["lip",494.6,5.37,683.73,495.33,5.15,682.08]
+      ["lip",494.6,5.37,683.73,495.33,5.15,682.08],
+      ["seat",498.03,5.97,680.45,499.35,5.29,681.55],
+      ["plank",452.69,6.36,681.77,451.29,5.14,679.92],
+      ["bracket",496.53,4.87,682.92,496.85,5.01,682.04],
+      ["wall",452.04,1.36,684.57,451.95,0.71,682.18],
+      ["door",491.97,1.05,680.86,493.51,0.77,680.11],
+      ["stone",500.35,0.87,681.91,500.03,0.64,680.36],
+      ["floor",455.69,1.06,676.72,453.83,1.69,677.45]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: ascend and descend the west terrace and inspect drum supports, return to title");
+    console.log("PASS: walk the two plinths and inspect upper floorboards and joists, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;

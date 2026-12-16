@@ -2306,3 +2306,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49723717507)通过。启动入园，沿 Z678.78 东上西下，脚高 .072 至 .48 再回 .072，沿 X500.46 南行 .48。检查机位看 pair、tenon、loop，未登楼，返回首页。
 
+### 绮春园 · 正觉寺西鼓楼弧形托木随鼓腹收合与四脚落座
+
+乾隆三十八年建寺后至咸丰十年前。依[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)、[园方记述](https://www.yuanmingyuanpark.cn/ymyyj/yj005/201012/t20101223_229313.html)保留两楼相对位置，对照[前版 cradle、legs](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49723717507)。两道托木按鼓腔同一截面折线和 48 分圆取下弧，四脚各增垫木接通底木，横枨收在脚内侧。西楼置鼓、方向、架式和尺寸为游戏推拟。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49724640314)通过。启动入园，沿 Z679.04 西登台东退回横路，脚高 .072、.48、.072，检查机位看 cradle、legs、foot、side，未登楼，返回首页。
+
