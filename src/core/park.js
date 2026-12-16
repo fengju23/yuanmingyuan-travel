@@ -1517,12 +1517,13 @@ function annexPlatform(box,mid){
   }
 }
 // 侧门只据两侧阶口定位置，抱框与三格横披试拟。门下留平，维持横穿抱厦的走线。
+const annexJamb={half:.96,post:.07,stone:.095};
 function annexFrame(box,x,z){
-  const wood=0x753124,red=0x963a28,half=.96,base=sanHall.top;
+  const wood=0x753124,red=0x963a28,{half,post,stone}=annexJamb,base=sanHall.top;
   for(const s of [-1,1]){
-    const jamb=z+s*(half+.07);
-    box(0xcac1b1,x,base+.115,jamb,.39,.23,.19);
-    box(wood,x,3.285,jamb,.33,3.87,.14);
+    const jamb=z+s*(half+post);
+    box(0xcac1b1,x,base+.115,jamb,.39,.23,2*stone);
+    box(wood,x,3.285,jamb,.33,3.87,2*post);
     for(const face of [-1,1])
       box(red,x+face*.175,3.285,jamb,.026,3.87,.077);
   }
@@ -1599,12 +1600,28 @@ function annexRear(p,rear){
   }
   annexNorthEaves(p,rear,xs);
 }
+function annexSideWall(box,x,rear,inner,door){
+  const {half,post,stone}=annexJamb,base=sanHall.top;
+  // 北端接抱厦角柱，南端接正殿次间柱。门枕和抱框宽度不同，逐层让口。
+  for(const dir of [-1,1]){
+    const from=door+dir*(half+post),to=dir<0?rear:inner;
+    function strip(tint,rise,height,width,head,tail){
+      const a=from+dir*head,b=to-dir*tail;
+      box(tint,x,base+rise+height/2,(a+b)/2,width,height,Math.abs(b-a));
+    }
+    strip(0xb7aca0,0,.17,.31,stone,dir<0?annexFoot:sanFoot);
+    strip(0xd6ccbb,.17,.06,.35,stone,dir<0?.23:.285);
+    strip(0xd6ccbb,.23,.02,.35,post,dir<0?.23:.285);
+    strip(0x943829,.25,4.01,.24,post,dir<0?.145:.19);
+  }
+  annexFrame(box,x,door);
+}
 function buildSanAnnex(T,scene){
   const a=sanAnnex,h=sanHall,root=new T.Group();
   const front=h.z-5.74,mid=annexCenter;
   root.name='三圣殿 · 后抱厦';root.position.set(zhengTemple.x,0,mid);scene.add(root);
   const parts=courtBuilder(T,root),{box,finish}=parts;
-  const red=0x943829,jade=0x27544f,stone=0xcac1b1;
+  const jade=0x27544f,stone=0xcac1b1;
   annexPlatform(box,mid);
   const rear=a.wall-mid,inner=front-mid;
   box(jade,0,5.6,rear,11.68,.57,.52);
@@ -1614,10 +1631,7 @@ function buildSanAnnex(T,scene){
     const x=s*a.post;
     box(jade,x,5.61,(inner+rear)/2,.51,.51,inner-rear+.52);
     annexSideEaves(parts,s,rear);
-    const left=a.door-mid-1.03,right=a.door-mid+1.03;
-    for(const [l,r] of [[rear,left],[right,inner]])
-      box(red,x,3.25,(l+r)/2,.24,4.26,r-l);
-    annexFrame(box,x,a.door-mid);
+    annexSideWall(box,x,rear,inner,a.door-mid);
     // 台身退在挑出的阶条石下，补足首级背后的空隙。两端方石分别承接垂带和望柱。
     const setback=.075,course=h.top-.18;
     box(0x958d81,s*(a.half-setback/2),course/2,a.door-mid,setback,course,2*a.clear);
@@ -1650,7 +1664,10 @@ function annexHeight(x,z){
   if(z>=sanHall.z-5.74-.17&&x<sanAnnex.half&&Math.abs(x-a.post)>=.23)return null;
   if(x<a.half){
     if(Math.abs(z-a.wall)<annexFoot&&annexPostX.some(u=>Math.abs(x-u)<annexFoot))return 5.46;
-    if(Math.abs(z-a.wall)<.175&&x<a.post||Math.abs(x-a.post)<.23&&side>.89)return 5.46;
+    if(Math.abs(z-a.wall)<.175&&x<a.post)return 5.46;
+    const j=annexJamb,frame=j.half+j.post;
+    if(Math.abs(x-a.post)<.195&&Math.abs(side-frame)<=j.stone)return 5.46;
+    if(Math.abs(x-a.post)<.175&&side>frame+j.stone&&z>a.wall)return 5.46;
     return sanHall.top;
   }
   const run=x-a.half,t=sanTerrace;
