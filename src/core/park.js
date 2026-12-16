@@ -1132,7 +1132,8 @@ function buildKingHall(T,scene,units){
 // 盛时平面图南北门间约447格。三圣殿距北门约238格，台明宽约110格。
 const sanHall={z:639.5,scaleX:.86,half:14.75,depth:7.48,top:1.12,posts:[2.14,6.08,9.82,13.25]};
 // 盛时图纸上月台约宽87、前出23格，图未分出阶级。取近似比例，阶脚止于横路北沿。
-const sanTerrace={half:9.9,depth:4.33,step:.34,count:7,clear:3.59,railX:3.26};
+const sanTerrace={half:9.9,depth:4.33,step:.34,count:7,rise:.15,clear:3.59,railX:3.26};
+function sanStepTop(i){return sanHall.top-sanTerrace.rise*i}
 // 正殿横向缩放，栏杆按世界坐标布置。帮石中线取望柱心，内缘贴踏面。
 const sanStrip=2*(sanTerrace.railX/sanHall.scaleX-sanTerrace.clear);
 const sanLip=sanHall.depth+sanTerrace.depth;
@@ -1405,7 +1406,7 @@ function buildSanHall(T,scene,units){
     sanCheek(T,root,x,sanLip,-Math.PI/2,sanStrip);
   }
   for(let j=0;j<t.count;j++){
-    const top=h.top-.15*j,z=sanLip+t.step*(j+.5);
+    const top=sanStepTop(j),z=sanLip+t.step*(j+.5);
     box(0xaca394,0,(top-.064)/2,z,2*t.clear,top-.064,t.step);
     // 正阶踏石错开立缝，中央通行处保留整石。
     const mid=t.clear*(j%2?.39:.30);
@@ -1453,7 +1454,7 @@ function sanHeight(worldOffset,z){
   }
   if(offset<sanTerrace.half&&d>=h.depth&&d<sanLip)return h.top;
   if(offset<sanTerrace.clear+sanStrip&&d>=sanLip&&d<sanToe)
-    return offset<sanTerrace.clear ? h.top-.15*Math.floor((d-sanLip)/sanTerrace.step) : sanCheekHeight(d-sanLip);
+    return offset<sanTerrace.clear ? sanStepTop(Math.floor((d-sanLip)/sanTerrace.step)) : sanCheekHeight(d-sanLip);
   // 仅清除原6/6台明、月台及三路踏跺的旧碰撞，不侵入两侧配殿。
   if(worldOffset<19.98&&z>603.88&&z<636.13||worldOffset<15.98&&z>=636.13&&z<639.5)
     return worldOffset<3.57 ? .04:.02;
@@ -1465,7 +1466,7 @@ const annexCenter=(sanHall.z-sanHall.depth+sanAnnex.back)/2;
 // 高台的阶侧收在望柱座下。按净宽外缘作梯形帮石，斜面自首级顶落至末级。
 function sanCheekHeight(run){
   const t=sanTerrace;
-  return sanHall.top+.04-.15*(t.count-1)*run/(t.step*t.count);
+  return sanHall.top+.04-t.rise*(t.count-1)*run/(t.step*t.count);
 }
 function sanCheek(T,root,x,z,yaw,width){
   const run=sanTerrace.step*sanTerrace.count;
@@ -1616,12 +1617,28 @@ function annexSideWall(box,x,rear,inner,door){
   }
   annexFrame(box,x,door);
 }
+// 踏石的立面同踏面一体，缝下留灰底。两端伸入垂带下退进的台身。
+function annexSteps(box,s,z){
+  const a=sanAnnex,t=sanTerrace;
+  for(let j=0;j<t.count;j++){
+    const top=sanStepTop(j),u=s*(a.half+t.step*(j+.5));
+    const base=top-t.rise;
+    box(0x9b9284,u,base/2,z,t.step,base,2*a.clear+.032);
+    box(0xa89e90,u-s*.008,top-t.rise/2,z,t.step-.016,t.rise-.014,2*a.clear);
+    const joint=a.clear*(j%2?-.21:.21);
+    for(const dir of [-1,1]){
+      const span=a.clear-dir*joint;
+      box(dir===1?0xcac1b1:0xc6bdaa,u,top-t.rise/2+.002,z+joint+dir*span/2,
+        t.step-.006,t.rise-.004,span-.008);
+    }
+  }
+}
 function buildSanAnnex(T,scene){
   const a=sanAnnex,h=sanHall,root=new T.Group();
   const front=h.z-5.74,mid=annexCenter;
   root.name='三圣殿 · 后抱厦';root.position.set(zhengTemple.x,0,mid);scene.add(root);
   const parts=courtBuilder(T,root),{box,finish}=parts;
-  const jade=0x27544f,stone=0xcac1b1;
+  const jade=0x27544f;
   annexPlatform(box,mid);
   const rear=a.wall-mid,inner=front-mid;
   box(jade,0,5.6,rear,11.68,.57,.52);
@@ -1642,11 +1659,7 @@ function buildSanAnnex(T,scene){
       box(0xd7cebd,s*(a.half-a.strip/2),h.top+rise/2,z,a.strip,rise,a.strip);
       sanCheek(T,root,s*a.half,z,s>0?0:Math.PI,a.strip);
     }
-    for(let j=0;j<sanTerrace.count;j++){
-      const top=h.top-.15*j,step=sanTerrace.step,u=s*(a.half+step*(j+.5));
-      box(0xaca394,u,(top-.064)/2,a.door-mid,step,top-.064,2*a.clear);
-      box(stone,u,top-.032,a.door-mid,step-.006,.064,2*a.clear);
-    }
+    annexSteps(box,s,a.door-mid);
   }
   // 顶板沿两侧檐枋入正殿北额枋，横木在两端落在侧枋上。
   const north=rear-.82,tie=annexRoof.d;
@@ -1672,7 +1685,7 @@ function annexHeight(x,z){
   }
   const run=x-a.half,t=sanTerrace;
   if(run<t.count*t.step&&side<a.clear+a.strip)
-    return side<a.clear ? sanHall.top-.15*Math.floor(run/t.step) : sanCheekHeight(run);
+    return side<a.clear ? sanStepTop(Math.floor(run/t.step)) : sanCheekHeight(run);
   return null;
 }
 // 盛时图中抱厦以北、后楼以南为八方重檐亭。量表只取室内高与单边之比。
