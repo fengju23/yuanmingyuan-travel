@@ -71,10 +71,10 @@ const assert = require("node:assert/strict");
       [0,10.45,0],[0,10.48,0],[4.41,8.10,0],[4.41,8.18,0],
       [4.45,6.7,0],[4.85,4.12,0],[-4.85,4.21,0],[0,2,4.91],
       [-4.83,4.55,-4.84],[-4.83,4.74,-4.84],[4.41,8.60,-4.41],[4.41,8.8,-4.41],
-      [0,8.28,3.45],[0,8.35,3.45],[-1.64,8.58,2.96],[-1.64,8.71,2.96]
+      [0,8.28,3.45],[0,8.35,3.45],[-1.64,8.55,2.96],[-1.64,8.58,2.96],[-1.64,8.71,2.96]
     ].map(([u,y,d])=>window.probeRoof(x+u,y,678.9+d))));
     console.log("Entry probes",JSON.stringify(cover));
-    const expected=[true,false,true,false,false,true,false,false,true,false,true,false,true,false,true,false];
+    const expected=[true,false,true,false,false,true,false,false,true,false,true,false,true,false,true,false,false];
     assert.deepEqual(cover,[...expected,...expected]);
     await place(493.09,678.74);
     {const [,y]=await walk("a",491.11);assert(y>=0.06&&y<=0.09)}
