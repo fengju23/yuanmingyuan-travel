@@ -34,7 +34,6 @@ const assert = require("node:assert/strict");
     assert.equal(src.split(mark).length,2);
     fs.writeFileSync("dist/qa.html",src.replace(mark,`
       window.place=([x,z])=>df(x,z,0);
-      window.probeRoof=underSummitRoof;
       window.stateGate=()=>[we.x,we.y,we.z,mt.ground(474,728),mt.ground(541,726),mt.ground(474,736)];
 
       window.viewGate=(x,y,z,u,v,w)=>{
@@ -67,39 +66,28 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    const cover=await page.evaluate(()=>[496.78,450.74].flatMap(x=>[
-      [0,10.45,0],[0,10.48,0],[4.41,8.10,0],[4.41,8.18,0],
-      [4.45,6.7,0],[4.85,4.12,0],[-4.85,4.21,0],[0,2,4.91],
-      [-4.83,4.55,-4.84],[-4.83,4.74,-4.84],[4.41,8.60,-4.41],[4.41,8.8,-4.41],
-      [0,8.28,3.45],[0,8.35,3.45],[-1.64,8.55,2.96],[-1.64,8.58,2.96],[-1.64,8.71,2.96]
-    ].map(([u,y,d])=>window.probeRoof(x+u,y,678.9+d))));
-    console.log("Entry probes",JSON.stringify(cover));
-    const expected=[true,false,true,false,false,true,false,false,true,false,true,false,true,false,true,false,false];
-    assert.deepEqual(cover,[...expected,...expected]);
-    await place(493.09,678.74);
-    {const [,y]=await walk("a",491.11);assert(y>=0.06&&y<=0.09)}
+    await place(500.42,679.49);
+    {const [,y]=await walk("w",678.14);assert(y>=0.46&&y<=0.5)}
     await page.keyboard.up("Shift");
-    await place(454.41,679.05);
-    {const [,y]=await walk("d",456.43);assert(y>=0.06&&y<=0.09)}
+    await place(447.09,678.18);
+    {const [,y]=await walk("s",679.54);assert(y>=0.46&&y<=0.5)}
     await page.keyboard.up("Shift");
-    console.log("PASS Windows Chrome: survey both tiled roofs and descend both tower stairs");
+    console.log("PASS Windows Chrome: walk both terraces and inspect the balcony rail joints");
     for(const [name,...coords] of [
-      ["high",501.72,6.48,684.5,497.38,7.74,681.81],
-      ["corner",502.34,4.89,684.6,501.1,4.38,682.9],
       ["span",497.87,6.14,684.01,496.58,6.03,682.04],
-      ["lower",449.97,4.56,672.72,451.31,4.16,674.37],
-      ["roof",444.15,12.99,675.73,451.01,8.41,677.92],
       ["walk",456.81,6.19,675.97,453.97,5.54,676.21],
       ["post",491.76,5.75,682.91,493.59,5.72,682.04],
       ["drum",453.56,6.67,684.14,451.73,5.76,681.41],
-      ["base",494.39,5.83,676.24,494.25,5.24,676.68]
+      ["bell",493.04,6.66,677.89,495.86,6.21,678.79],
+      ["deck",455.03,5.61,676.93,453.92,5.33,676.17],
+      ["seat",498.03,5.97,680.45,499.35,5.29,681.55]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: survey both tiled roofs and descend both tower stairs, return to title");
+    console.log("PASS: walk both terraces and inspect the balcony rail joints, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;
