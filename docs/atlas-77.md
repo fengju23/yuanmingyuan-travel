@@ -2192,3 +2192,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49698400800)通过。启动入园，南沿 Z672.56 东行至 X479.53，北沿 Z665.38 西行至 X467.98，起止脚高均为 0.80，查 post、foot、low，返回首页。
 
+### 绮春园 · 正觉寺天王殿明间抱框、门枕与内开双扇
+
+乾隆三十八年建寺后至咸丰十年前。按[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)中轴和[前版 axis、hinge、king](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49698400800)，将明间门扇移离柱础，门枕承转轴，抱框接柱，内开扇补边梃、横带及把手。门式和尺寸推定，南北均开供游园。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49699030768)通过。启动入园，沿 X474.46 北入至 Z669.92、X473.06 南入至 Z668.02，脚高均 0.80，查 axis、pin、inside、open，返回首页。
+
