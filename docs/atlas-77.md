@@ -2216,3 +2216,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49701820655)通过。启动入园，东门 X490.32 北行至 Z666.96，西门 X457.20 南行至 Z671.06，起止脚高均 0.072，查 south、north、axis，返回首页。
 
+### 绮春园 · 正觉寺天王殿掖门板扇退让券脚与上下轴
+
+乾隆三十八年建寺后至咸丰十年前。据[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)两侧通口，对照[前版 axis、door、top](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49701820655)。南开板扇退到券脚外，枕石承下轴，上轴接侧木，扇顶低于起券处，按门枕与横带留距。门向、券式及木作均推拟。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49702757645)通过。启动入园，偏轴 0.75，东门 X488.97 北行至 Z667.03、西门 X458.55 南行至 Z671.31，查 door、axis、leaf、top，返回首页。
+

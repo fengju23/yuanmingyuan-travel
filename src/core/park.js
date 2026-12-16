@@ -3119,6 +3119,23 @@ function kingPassage(box){
     start=end;
   }
 }
+// 沿用向南敞开，门轴移到券脚以外。扇下留出门枕净高，上轴接门侧承木。
+const kingHinge={axis:1.155,z:.78,edge:.096};
+function kingGateLeaf(box,bar,f){
+  const h=kingHinge,x=f*h.axis,z=h.z,mid=z+h.axis/2,wood=0x73291e;
+  box(0xbfb5a5,f*1.226,.083,.817,.34,.166,.304);
+  box(0xd1c7b6,x,.185,z,.18,.038,.178);
+  box(wood,f*1.254,2.031,.695,.392,.118,.39);
+  bar(0x59241b,.061,[x,.204,z],[x,1.975,z]);
+  for(let j=0;j<5;j++)box(j%2?0x8c3424:0x953b2b,x,1.086,
+    z+(j+.5)*h.axis/5,.105,1.718,h.axis/5-.007);
+  for(const end of [.057,h.axis-.057])box(wood,x,1.086,z+end,.136,1.718,.114);
+  for(const y of [.327,1.014,1.845]){
+    box(wood,x+f*.023,y,mid,.146,.109,h.axis-.034);
+    for(const d of [-.364,.364])bar(0xad8451,.026,
+      [x+f*.093,y,mid+d],[x+f*.111,y,mid+d]);
+  }
+}
 function buildKingCourt(T,scene,pines){
   const k=kingCourt,root=new T.Group();
   root.name='正觉寺 · 天王殿掖门与横墙';
@@ -3148,7 +3165,7 @@ function buildKingCourt(T,scene,pines){
       box(base,jamb,spring/2,0,.19,spring,1.19);
       for(let j=0;j<4;j++)box(j%2?stone:0xd7cfbe,jamb,(j+.5)*spring/4,0,.208,spring/4-.009,1.23);
       box(stone,f*(r+.122),.216,0,.292,.432,1.34);
-      box(0x85332a,f*(r+.085),1.12,1.14,.148,2.07,1.22);
+      kingGateLeaf(box,bar,f);
       box(0x7b3026,f*(k.half-.23),1.91,0,.28,3.3,1.25);
       box(tile,0,3.89,f*.845,7.18,.19,1.87,f*.407);
       for(let j=-15;j<=15;j++)bar(0x55595b,.052,[j*.23,4.295,0],[j*.23,3.568,f*1.72]);
@@ -3188,11 +3205,14 @@ function buildKingCourt(T,scene,pines){
 }
 function kingCourtHeight(x,z){
   const k=kingCourt,dx=Math.abs(x-k.gate);
-  if(x<6.52||x>k.end||Math.abs(z)>1.78)return null;
+  const h=kingHinge;
+  if(x<6.52||x>k.end||Math.abs(z)>h.z+h.axis)return null;
+  if(z>=h.z&&Math.abs(dx-h.axis)<=h.edge+.015)return 1.945;
+  if(z>=.665&&z<=.969&&Math.abs(dx-1.226)<=.17)return 2.03;
   if(dx<k.clear&&Math.abs(z)<=k.apron){
     for(const [end,half,y] of kingPaving)if(Math.abs(z)<=end&&dx<half)return y;
   }
-  if(Math.abs(dx-k.clear)<.16&&z>=-.59)return 2.12;
+  if(Math.abs(z)<=.67&&Math.abs(dx-k.clear-.122)<=.146)return 2.03;
   if(dx<k.half&&Math.abs(z)<.61||Math.abs(z)<.31)return 2.76;
   return null;
 }
