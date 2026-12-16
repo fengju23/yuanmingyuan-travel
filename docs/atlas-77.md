@@ -2096,3 +2096,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49682668625)通过。启动入园，偏离阶心 0.49，东侧沿 Z630.99 西入至 X477.23，西侧沿 Z630.01 东入至 X469.81，脚高均由 0.072 升至 1.12，查 end、side、door、west，返回首页。
 
+### 绮春园 · 正觉寺三圣殿抱厦两阶踏石错缝与垂带下台身
+
+乾隆三十八年建寺后至咸丰十年前。据[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)殿后抱厦，对照[前版 tread、door](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49682668625)。两侧每级踏面与立面合为同一块石材，左右两块逐级错缝，灰底伸入垂带下。正阶与侧阶共用步高计算。现有级数、阶宽、分石仍为游园推拟。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49683598868)通过。启动入园，沿 Z630.50 分别从抱厦向东下至 X483.13、向西下至 X464.44，脚高由 1.12 回到 0.072，查 low、tread、door、west，返回首页。
+
