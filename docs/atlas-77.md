@@ -2120,3 +2120,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49686174120)通过。启动入园，东侧沿 X487.38 南行至 Z641.96，西侧沿 X460.19 北行至 Z643.65，查 flank、wallbase、end、south，返回首页。
 
+### 绮春园 · 正觉寺三圣殿南栏两段石脚折回月台
+
+乾隆三十八年建寺后至咸丰十年前。据[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)正殿与月台范围，对照[前版 edge、side、join](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49686174120)。南边短台身按每侧两段栏板分石，三层错缝折回月台。按正殿横向缩放区分南月台和北抱厦的退进量。栏板数、石材分块推拟。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49686920416)通过。启动入园，沿 Z648.09 从东向西、沿 Z648.08 从西向东走到月台旁，查 edge、side、join、apron，复核北面 back，返回首页。
+
