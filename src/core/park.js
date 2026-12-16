@@ -978,6 +978,10 @@ function towerPlinth(box,stone){
       inner*((j+.5)*2/5-1),w-inner-.01,.128,2*inner/5-.01);
   }
 }
+// 钟鼓楼两层共用的四坡折线，每行依次为离心距、正中瓦高、角端起翘。
+const towerLower=[[4.87,4.16,.51],[4.18,4.31,.27],[3.55,4.55,.12],[2.53,5.13,0]];
+const towerUpper=[[4.43,8.12,.61],[3.45,8.31,.31],[2.23,8.84,.15],[1.1,9.59,.05],[.08,10.46,0]];
+function towerPoint([r,y,lift],u){return [r*u,y+lift*Math.abs(u)**3,r]}
 function buildTempleTowers(T,scene){
   const b=templeTower,root=new T.Group();
   root.name='正觉寺 · 钟鼓楼';
@@ -985,7 +989,7 @@ function buildTempleTowers(T,scene){
   const {pivot,box,bar,ball,add,finish}=courtBuilder(T,root);
   const stone=0xc4bcac,red=0x993828,dark=0x6c2d21,jade=0x295c55,grey=0x535b60;
   // 共用一套屋面。檐口四角起翘，下檐内缘止于楼身，上檐收至宝顶。
-  const pos=[];
+  const pos=[],lining=[];
   function roofBar(color,r,a,b){
     for(const s of [-1,1]){
       pivot(s*templeTower.offset,0,0);
@@ -995,25 +999,37 @@ function buildTempleTowers(T,scene){
   function eaves(rows){
     for(let face=0;face<4;face++){
       const turn=([x,y,z])=>[[x,y,z],[z,y,-x],[-x,y,-z],[-z,y,x]][face];
-      const at=([r,y,lift],u)=>turn([r*u,y+lift*Math.pow(Math.abs(u),3),r]);
+      const at=(row,u)=>turn(towerPoint(row,u));
+      const under=([x,y,z])=>[x,y-.142,z];
       for(let j=1;j<rows.length;j++){
         const a=rows[j-1],b=rows[j];
         for(let i=-12;i<12;i++){
           const u=i/12,v=(i+1)/12;
           pos.push(...at(a,u),...at(a,v),...at(b,v),...at(a,u),...at(b,v),...at(b,u));
-          if(j===1)roofBar(grey,.095,at(a,u),at(a,v));
+          // 瓦底与瓦面共用分段和对角线。外沿封檐，内缘埋入楼身或顶板。
+          const p=under(at(a,u)),q=under(at(a,v)),m=under(at(b,u)),n=under(at(b,v));
+          lining.push(...p,...n,...q,...p,...m,...n);
+          if(j===1){
+            lining.push(...p,...q,...at(a,v),...p,...at(a,v),...at(a,u));
+            roofBar(grey,.071,at(a,u),at(a,v));
+          }
           if(i%2===0)roofBar(grey,.038,at(a,u),at(b,u));
         }
         roofBar(0x687075,.11,at(a,1),at(b,1));
       }
     }
   }
-  eaves([[4.87,4.16,.51],[4.18,4.31,.27],[3.55,4.55,.12],[2.53,5.13,0]]);
-  eaves([[4.43,8.12,.61],[3.45,8.31,.31],[2.23,8.84,.15],[1.1,9.59,.05],[.08,10.46,0]]);
+  eaves(towerLower);
+  eaves(towerUpper);
   const g=new T.BufferGeometry();
   g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.computeVertexNormals();
   const roof=new T.Mesh(g,new T.MeshStandardMaterial({color:0x394249,side:T.DoubleSide}));
   roof.castShadow=roof.receiveShadow=true;
+  const deck=new T.BufferGeometry();
+  deck.setAttribute('position',new T.Float32BufferAttribute(lining,3));deck.computeVertexNormals();
+  const boards=new T.Mesh(deck,new T.MeshStandardMaterial({color:0x793e2d,side:T.DoubleSide}));
+  boards.castShadow=boards.receiveShadow=true;
+  roof.add(boards);
   for(const s of [-1,1]){
     const x=s*b.offset;
     const top=roof.clone();top.position.x=x;root.add(top);

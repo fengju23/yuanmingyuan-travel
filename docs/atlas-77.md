@@ -2252,3 +2252,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49708339382)通过。启动入园，沿西内墙北侧 Z668.08 西行、东外墙南侧 Z669.87 东行，查 wall、roof、row、down，返回首页。
 
+### 绮春园 · 正觉寺天王殿横墙两端错台压石与廊柱接缝
+
+乾隆三十八年建寺后至咸丰十年前。依[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)两翼分隔，对照[前版 gallery、edge、cap](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49708339382)。13/190、196 内柱心比横墙偏北 .15，原廊台高约 .44。墙端另作短座，压石从 .408 换高接廊台，上部贴柱收窄，保留原柱和栏杆。两廊用途待核，接缝、构件及尺度推拟。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49709159737)通过。启动入园，沿东廊 X508.41 向北、西廊 X439.11 向南过墙端，越线脚高均 .45，查 gallery、foot、cap，返回首页。
+

@@ -66,30 +66,29 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(508.41,670.49);
-    await walk("w",667.77);
+    await place(496.01,675.23);
+    {const [,y]=await walk("d",497.86);assert(y>=0.46&&y<=0.5)}
     await page.keyboard.up("Shift");
-    await place(439.11,667.54);
-    await walk("s",670.05);
+    await place(451.57,682.57);
+    {const [,y]=await walk("a",449.56);assert(y>=0.46&&y<=0.5)}
     await page.keyboard.up("Shift");
-    console.log("PASS Windows Chrome: pass both inner columns in the east and west galleries");
+    console.log("PASS Windows Chrome: walk the bell and drum tower terraces under the eaves");
     for(const [name,...coords] of [
-      ["gallery",504.24,1.14,670.89,506.74,0.49,669.1],
-      ["cap",504.3,3.61,666.77,506.6,2.76,668.95],
-      ["roof",463.87,3.61,666.94,466.68,2.8,668.76],
-      ["foot",441.97,1.04,667.5,440.91,0.48,668.68],
       ["east",490.23,1.76,681.51,493.29,3.83,679.05],
       ["west",459.61,5.39,684.03,450.92,4.35,678.95],
       ["up",453.48,1.96,683.05,454.85,4.44,682.87],
       ["high",501.72,6.48,684.5,497.38,7.74,681.81],
-      ["corner",502.34,4.89,684.6,501.1,4.38,682.9]
+      ["corner",502.34,4.89,684.6,501.1,4.38,682.9],
+      ["beam",496.46,2.64,675.18,496.71,4.09,674.38],
+      ["rid",445.1,7.04,675.81,447.27,8.18,676.21],
+      ["lip",447.03,3.03,682.95,446.46,4.3,682.54]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: pass both inner columns in the east and west galleries, return to title");
+    console.log("PASS: walk the bell and drum tower terraces under the eaves, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;
