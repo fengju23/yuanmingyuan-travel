@@ -2342,3 +2342,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49728480888)通过。启动入园，东杆沿 X497.53 北行、西杆沿 X449.99 南行，均从 .25 踏上 .44 压石，查 south、edge、iron、cap，未逐级踩踏窄石脚，返回首页。
 
+### 绮春园 · 正觉寺钟鼓楼南双杆横木、绳轮与杆箍系绳
+
+乾隆三十八年建寺后至咸丰十年前。据[园方说明](https://www.yuanmingyuanpark.cn/cgll/zyjd/qcy/201101/t20110105_231479.html)、[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)沿用楼南双杆，对照[前版 rope、top](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49728480888)。单根斜线改为绕横木下绳轮折返的双绳，杆箍上加系绳短木，补横木端箍和杆顶承座。器件、绳路及尺度试拟，不常挂幡，不推定纹样。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49729206707)通过。启动入园，东杆沿 X497.54 南行、西杆沿 X449.98 北行，均从 .44 退下至 .25，查 wheel、tie、rope、pole，返回首页。
+
