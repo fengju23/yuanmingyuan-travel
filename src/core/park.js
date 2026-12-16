@@ -3199,6 +3199,22 @@ function kingGateTimber(T,root,box,offset){
   const board=new T.Mesh(g,new T.MeshStandardMaterial({color:0x79342a,side:T.DoubleSide}));
   board.position.x=offset;board.castShadow=board.receiveShadow=true;root.add(board);
 }
+// 横墙下碱只砌到殿座和廊座。掖门端三层分别平柱座的下枋、束腰和压石。
+const kingWallFoot={half:.36,top:.408};
+function kingWallBase(box,s,a,b){
+  const k=kingCourt,h=kingWallFoot;
+  // 0/30 台身半宽约 10.15，13/190、196 廊座内面离中线约 32.79。
+  const start=(a<k.gate ? 10.15*kingHall.plan-.035 : a)-(a+b)/2;
+  const end=(b===k.end ? b-.13 : b)-(a+b)/2;
+  const span=end-start,n=Math.ceil(span/1.52);
+  box(0x8b8175,s*(start+end)/2,h.top/2,0,span,h.top,.582);
+  for(const [count,lo,hi,half,c] of [[n,0,.142,h.half,0xb3a998],
+    [n+1,.142,.322,.316,0xa29788],[n,.322,h.top,.345,0xccc1af]]){
+    const pitch=span/count;
+    for(let j=0;j<count;j++)
+      box(c,s*(start+(j+.5)*pitch),(lo+hi)/2,0,pitch-.012,hi-lo,2*half);
+  }
+}
 function buildKingCourt(T,scene,pines){
   const k=kingCourt,root=new T.Group();
   root.name='正觉寺 · 天王殿掖门与横墙';
@@ -3213,8 +3229,8 @@ function buildKingCourt(T,scene,pines){
     for(const [a,b] of [[6.51,k.gate-k.half],[k.gate+k.half,k.end]]){
       const w=b-a;
       pivot(s*(a+b)/2,0,0);
-      box(base,0,.23,0,w,.47,.72);
-      box(red,0,1.54,0,w,2.22,.54);
+      kingWallBase(box,s,a,b);
+      box(red,0,(kingWallFoot.top+2.65)/2,0,w,2.65-kingWallFoot.top,.54);
       for(const f of [-1,1])box(tile,0,2.73,f*.25,w,.14,.57,f*.39);
       box(0x56595b,0,2.88,0,w,.16,.17);
     }
@@ -3276,7 +3292,7 @@ function kingCourtHeight(x,z){
   }
   if(Math.abs(z)<=.67&&Math.abs(dx-k.clear-.122)<=.146)return 2.03;
   if(Math.abs(dx-kingPier.post)<=kingPier.seat&&Math.abs(z)<=kingPier.depth)return 3.556;
-  if(dx<k.half&&Math.abs(z)<.626||Math.abs(z)<.31)return 2.76;
+  if(dx<k.half&&Math.abs(z)<.626||Math.abs(z)<=kingWallFoot.half)return 2.76;
   return null;
 }
 // 正觉寺东西配殿共用7号五间原型。只动核过中心的实例，保留三档与其余院落。
