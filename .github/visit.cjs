@@ -66,31 +66,27 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(491.02,678.78);
-    {const [,y]=await walk("d",492.86);assert(y>=0.46&&y<=0.5)}
-    {const [,y]=await walk("a",491.11);assert(y>=0.06&&y<=0.09)}
+    await place(456.49,679.04);
+    {const [,y]=await walk("a",454.65);assert(y>=0.46&&y<=0.5)}
+    {const [,y]=await walk("d",456.3);assert(y>=0.06&&y<=0.09)}
     await page.keyboard.up("Shift");
-    await place(500.46,677.73);
-    {const [,y]=await walk("s",679.62);assert(y>=0.46&&y<=0.5)}
-    await page.keyboard.up("Shift");
-    console.log("PASS Windows Chrome: climb and leave the bell tower terrace and inspect the suspension");
+    console.log("PASS Windows Chrome: ascend and descend the west terrace and inspect drum supports");
     for(const [name,...coords] of [
-      ["corner",451.58,5.91,677.51,453.31,5.46,676.29],
-      ["beam",495.31,6.84,679.19,496.79,7.65,681.31],
-      ["loop",495.54,7.48,679.25,496.78,7.49,678.93],
-      ["head",500.02,6.25,682.13,496.9,7.5,679.89],
-      ["pair",493.45,6.01,678.92,497.13,7.64,678.9],
-      ["tenon",495.46,6.93,680.5,496.87,7.54,681.43],
       ["cradle",453.1,5.88,677.38,451.22,5.51,678.7],
       ["legs",449.83,5.58,680.86,450.57,5.49,679.06],
-      ["base",451.98,5.375,678.89,450.78,5.45,678.86]
+      ["base",451.98,5.375,678.89,450.78,5.45,678.86],
+      ["drum",453.56,6.67,684.14,451.73,5.76,681.41],
+      ["foot",452.91,5.78,679.23,451.31,5.55,679.02],
+      ["side",451.01,5.78,676.71,450.81,5.66,678.86],
+      ["deck",455.03,5.61,676.93,453.92,5.33,676.17],
+      ["lip",494.6,5.37,683.73,495.33,5.15,682.08]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: climb and leave the bell tower terrace and inspect the suspension, return to title");
+    console.log("PASS: ascend and descend the west terrace and inspect drum supports, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;

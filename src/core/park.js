@@ -939,6 +939,40 @@ function towerVessel(T,root,x,y,profile,horizontal){
   if(horizontal)body.rotation.z=-Math.PI/2;
   body.position.set(x,y,0);body.castShadow=body.receiveShadow=true;root.add(body);
 }
+// 鼓架按两道底木的位置取鼓腹下弧。与鼓腔共用 48 分圆及鼓腰折点。
+function drumStand(T,root,x,box,profile){
+  const faces=[],seat=6.58;
+  const quad=(a,b,c,d)=>faces.push(...a,...b,...c,...a,...c,...d);
+  for(const dir of [-1,1]){
+    const z=dir*.58;
+    box(0x6c2d21,0,5.34,z,2,.2,.23);
+    for(const f of [-1,1]){
+      box(0x85402a,f*.66,5.473,z,.252,.066,.218);
+      box(0x793228,f*.66,5.611,z,.18,.21,.18);
+    }
+    box(0x6c2d21,dir*.66,5.571,0,.128,.112,.98);
+    function edge(d,j){
+      const i=profile.findIndex(([r,u])=>u>=d),[r,u]=profile[i-1],[s,v]=profile[i];
+      const radius=r+(s-r)*(d-u)/(v-u),a=j*Math.PI/24;
+      const w=radius*Math.sin(a),y=seat-radius*Math.cos(a);
+      return [[x+dir*d,y,w],[x+dir*d,Math.min(y-.119,5.602+.145*Math.abs(w)),w]];
+    }
+    const cuts=[.465,.59,.695];
+    for(let i=1;i<cuts.length;i++)for(let j=-8;j<8;j++){
+      const [a,b]=edge(cuts[i-1],j),[c,d]=edge(cuts[i],j);
+      const [e,f]=edge(cuts[i-1],j+1),[g,h]=edge(cuts[i],j+1);
+      quad(a,c,g,e);quad(b,f,h,d);
+      if(i===1)quad(a,e,f,b);
+      if(i===2)quad(c,d,h,g);
+      if(j===-8)quad(a,b,d,c);
+      if(j===7)quad(e,g,h,f);
+    }
+  }
+  const g=new T.BufferGeometry();
+  g.setAttribute('position',new T.Float32BufferAttribute(faces,3));g.computeVertexNormals();
+  const cradle=new T.Mesh(g,new T.MeshStandardMaterial({color:0x713326,side:T.DoubleSide}));
+  cradle.castShadow=cradle.receiveShadow=true;root.add(cradle);
+}
 // 两楼朝院的闭门按原洞口试拟，门槛、门枕和铜环分别留出净距。
 const towerDoor={outer:1.25,leaf:1.065,sill:3.41,foot:3.47,ring:3.512};
 function towerLeaves(box,bar,add){
@@ -1186,22 +1220,18 @@ function buildTempleTowers(T,scene){
     }else{
       // 西鼓面向院心。蒙皮压在鼓腔两端，木架从两侧承托鼓腹。
       const skin=0xc79b6b,hide=0xb28254,lip=0x6d3827;
-      towerVessel(T,root,x,6.58,[
+      const profile=[
         [0,-.98],[.81,-.98,skin],[.855,-.956,hide],[.9,-.806,hide],[.909,-.77,lip],
         [.941,-.59,red],[.975,-.31,red],[.99,0,red],[.975,.31,red],[.941,.59,red],
         [.909,.77,red],[.9,.806,lip],[.855,.956,hide],[.81,.98,hide],[0,.98,skin]
-      ],true);
+      ];
+      towerVessel(T,root,x,6.58,profile,true);
+      drumStand(T,root,x,box,profile);
       for(const k of [-1,1]){
         for(let j=0;j<36;j++){
           const a=j*Math.PI/18;
           ball(0x614536,.883*Math.cos(a),6.58+.883*Math.sin(a),k*.864,.032);
         }
-        box(dark,0,5.34,k*.58,2,.2,.23);
-        for(const f of [-1,1]){
-          box(0x793228,f*.72,5.64,k*.58,.19,.52,.18);
-          box(dark,f*.62,5.83,k*.58,.65,.14,.23,0,0,f*.68);
-        }
-        box(dark,k*.72,5.52,0,.14,.15,1.54);
       }
     }
     for(let j=0;j<4;j++){

@@ -2300,3 +2300,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49723082960)通过。启动入园，东楼沿 Z675.23 东行、西楼沿 Z682.57 西行，脚高均 .48，检查机位看 seat、corner、deck、drum，未登楼，返回首页。
 
+### 绮春园 · 正觉寺东钟楼悬钟梁横接四柱与穿销吊耳
+
+乾隆三十八年建寺后至咸丰十年前。据[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)、[园方记述](https://www.yuanmingyuanpark.cn/ymyyj/yj005/201012/t20101223_229313.html)定位山门内两楼，沿用游戏东钟西鼓。对照[前版 head、beam、loop](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49723082960)，原悬梁两端只接顶板。南北两道横梁分别连两柱头，梁中承木托起悬梁，缩短吊耳并补穿销两端，梁下避开钟纽。梁架、钟形与尺寸推拟。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49723717507)通过。启动入园，沿 Z678.78 东上西下，脚高 .072 至 .48 再回 .072，沿 X500.46 南行 .48。检查机位看 pair、tenon、loop，未登楼，返回首页。
+
