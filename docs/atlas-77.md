@@ -2288,3 +2288,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49713306434)通过。启动入园，两楼各 17 点核对遮挡函数，沿 Z678.74 西行及 Z679.05 东行下两楼台阶，脚高 .48 至 .072，查 roof、corner、lower，未登楼，返回首页。
 
+### 绮春园 · 正觉寺钟鼓楼上层四角合柱与栏下地栿
+
+乾隆三十八年建寺后至咸丰十年前。依[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)和[盛时图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=7)取山门内两楼位置，对照[前版 walk、post、drum](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49713306434)。将四面相穿的栏杆收在共用角柱之间，底下通地栿，分格小柱补脚，保持钟鼓和四根楼柱位置。外栏形式、分格和高度均为游戏推拟。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49714075735)通过。启动入园，东楼 X500.42 北行、西楼 X447.09 南行，脚高均 .48，检查机位看 post、deck、span、drum，未登楼，返回首页。
+
