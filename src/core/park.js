@@ -975,6 +975,33 @@ function drumStand(T,root,x,box,profile){
 }
 // 两楼朝院的闭门按原洞口试拟，门槛、门枕和铜环分别留出净距。
 const towerDoor={outer:1.25,leaf:1.065,sill:3.41,foot:3.47,ring:3.512};
+// 正面下两层止于门枕，压石退到抱框。相邻层交替用正面、侧面通长石压角。
+const towerSkirt=templeTower.wall+.085;
+function towerWallFoot(box){
+  const wall=templeTower.wall;
+  function row(low,high,r,turn,colors,n){
+    const y=(low+high)/2,h=high-low,d=(wall+r)/2,w=r-wall;
+    const end=turn?wall:r,side=turn?r:wall;
+    function course(a,b,count,s,across){
+      const step=(b-a)/count;
+      for(let i=0;i<count;i++){
+        const u=a+step*(i+.5),length=step-.008,c=colors[i%2];
+        if(across)box(c,u,y,s*d,length,h,w);
+        else box(c,s*d,y,u,w,h,length);
+      }
+    }
+    for(const s of [-1,1]){
+      course(-side,side,n,s,false);
+      const stop=low<.752?towerDoor.outer+.022:towerDoor.outer;
+      course(s<0?-end:stop,s<0?-stop:end,2,1,true);
+    }
+    course(-end,end,n,-1,true);
+  }
+  row(.48,.57,towerSkirt,false,[0x958c7d,0x9c9486],5);
+  row(.57,.752,wall+.047,true,[0x857e73,0x8f887c],6);
+  row(.752,.846,wall+.074,false,[0xb0a795,0xaaa18f],5);
+  row(.846,.9,wall+.027,true,[0x988f80,0x918879],6);
+}
 function towerLeaves(box,bar,add){
   const h=towerDoor,wood=0x762b1d,metal=0xb18a46;
   box(0x472119,0,1.95,3.238,2.19,2.74,.10);
@@ -1096,7 +1123,6 @@ function towerTiles(box,bar,rows,count){
     }
   }
 }
-// 四面外栏共享角柱。栏板下留空，纵向小柱落在沿边地栿上。
 // 平座板面与原地栿、柱脚同高。四边的板头收入边框，角部留给通长边木。
 function towerDeck(box){
   const half=3.47,inner=3.08,pitch=2*inner/21;
@@ -1116,6 +1142,7 @@ function towerDeck(box){
     }
   }
 }
+// 四面外栏共享角柱。栏板下留空，纵向小柱落在沿边地栿上。
 function towerRails(box){
   const half=3.21,top=5.24,post=.085;
   box(0x763328,half,top+.459,half,2*post,.918,2*post);
@@ -1186,7 +1213,7 @@ function buildTempleTowers(T,scene){
     towerPlinth(box,stone);
     towerStair(T,root,box,s);
     box(red,0,2.23,0,6.4,3.5,6.4);
-    box(0x857e73,0,.69,0,6.49,.42,6.49);
+    towerWallFoot(box);
     towerLeaves(box,bar,add);
     box(jade,0,3.96,0,7.14,.44,7.14);
     box(dark,0,4.55,0,5.94,1.03,5.94);
@@ -5305,7 +5332,7 @@ function qichunEntryHeight(x,z,ground,walker){
   if(foot!==null)return foot;
   if(bz<=towerPath.half&&offset>sanWalk.half&&offset<towerPath.end&&
      (offset>kingStair.outer||z<=kingWalk.end))return .072;
-  if(bz<templeTower.wall&&Math.abs(bx)<templeTower.wall)return 4.16;
+  if(bz<towerSkirt&&Math.abs(bx)<towerSkirt)return 4.16;
   if(bx>=templeTower.wall&&bz<towerDoor.outer+.022){
     const stop=bz<.31?towerDoor.ring:bz>.95?towerDoor.foot:towerDoor.sill;
     if(bx<=stop)return 3.46;

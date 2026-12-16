@@ -2312,3 +2312,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49724640314)通过。启动入园，沿 Z679.04 西登台东退回横路，脚高 .072、.48、.072，检查机位看 cradle、legs、foot、side，未登楼，返回首页。
 
+### 绮春园 · 正觉寺钟鼓楼上层平座分板与四边挑木
+
+乾隆三十八年建寺后至咸丰十年前。依[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)和[盛时图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=7)取两楼位置与上下层关系，对照[前版 deck、lip](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49724640314)。平座面仍高 5.24，两楼各排 21 道板，板端收入地栿下边框，四面补挑木承接边木，避让角脊。板数、挑出及色泽为游戏推拟。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49725231022)通过。启动入园，东楼沿 Z682.58 西行，西楼沿 Z675.26 东行，脚高均 .48，检查机位看 plank、seat、lip、bracket，未登楼，返回首页。
+

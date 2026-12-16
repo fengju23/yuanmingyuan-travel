@@ -66,30 +66,30 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(497.84,682.58);
-    {const [,y]=await walk("a",495.96);assert(y>=0.46&&y<=0.5)}
+    await place(500.34,677.84);
+    {const [,y]=await walk("s",679.81);assert(y>=0.46&&y<=0.5)}
     await page.keyboard.up("Shift");
-    await place(449.74,675.26);
-    {const [,y]=await walk("d",451.62);assert(y>=0.46&&y<=0.5)}
+    await place(447.18,679.87);
+    {const [,y]=await walk("w",678.03);assert(y>=0.46&&y<=0.5)}
     await page.keyboard.up("Shift");
-    console.log("PASS Windows Chrome: walk the two plinths and inspect upper floorboards and joists");
+    console.log("PASS Windows Chrome: walk close to both rear wall bases and inspect corner and door stones");
     for(const [name,...coords] of [
-      ["deck",455.03,5.61,676.93,453.92,5.33,676.17],
-      ["lip",494.6,5.37,683.73,495.33,5.15,682.08],
-      ["seat",498.03,5.97,680.45,499.35,5.29,681.55],
-      ["plank",452.69,6.36,681.77,451.29,5.14,679.92],
-      ["bracket",496.53,4.87,682.92,496.85,5.01,682.04],
       ["wall",452.04,1.36,684.57,451.95,0.71,682.18],
       ["door",491.97,1.05,680.86,493.51,0.77,680.11],
       ["stone",500.35,0.87,681.91,500.03,0.64,680.36],
-      ["floor",455.69,1.06,676.72,453.83,1.69,677.45]
+      ["floor",455.69,1.06,676.72,453.83,1.69,677.45],
+      ["edge",501.06,1.23,683.25,499.97,0.66,681.92],
+      ["join",454.89,0.85,677.02,454.01,0.76,677.72],
+      ["high",492.05,2.96,677.24,493.63,3.87,678.81],
+      ["back",447.89,2.16,673.47,449.45,3.63,675.7],
+      ["under",500.69,2.59,682.89,499.86,3.84,681.68]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: walk the two plinths and inspect upper floorboards and joists, return to title");
+    console.log("PASS: walk close to both rear wall bases and inspect corner and door stones, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;
