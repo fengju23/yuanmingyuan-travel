@@ -939,6 +939,26 @@ function towerVessel(T,root,x,y,profile,horizontal){
   if(horizontal)body.rotation.z=-Math.PI/2;
   body.position.set(x,y,0);body.castShadow=body.receiveShadow=true;root.add(body);
 }
+// 两楼朝院的闭门按原洞口试拟，门槛、门枕和铜环分别留出净距。
+const towerDoor={outer:1.25,leaf:1.065,sill:3.41,foot:3.47,ring:3.512};
+function towerLeaves(box,bar,add){
+  const h=towerDoor,wood=0x762b1d,metal=0xb18a46;
+  box(0x472119,0,1.95,3.238,2.19,2.74,.10);
+  box(0x5f271b,0,.578,3.299,h.leaf*2,.196,.222);
+  box(wood,0,3.355,3.29,h.outer*2+.1,.205,.25);
+  for(const s of [-1,1]){
+    const post=s*(h.outer+h.leaf)/2;
+    box(0xb2a896,post,.616,3.325,.229,.272,.29);
+    box(wood,post,2.01,3.29,h.outer-h.leaf,2.516,.222);
+    box(0x63261c,s*.535,1.96,3.3,1.044,2.576,.066);
+    for(let i=0;i<4;i++)box(i%2?0x8a3021:0x913626,s*(.143+i*.261),1.96,3.333,.254,2.54,.061);
+    for(const y of [.784,3.115])box(wood,s*.535,y,3.36,1.052,.138,.063);
+    const x=s*.204;
+    bar(0x89632c,.113,[x,1.76,3.36],[x,1.76,3.39]);
+    bar(metal,.046,[x,1.76,3.39],[x,1.76,3.496]);
+    add('ring',metal,x,1.672,3.47,.091,.104,.096);
+  }
+}
 function buildTempleTowers(T,scene){
   const b=templeTower,root=new T.Group();
   root.name='正觉寺 · 钟鼓楼';
@@ -984,11 +1004,7 @@ function buildTempleTowers(T,scene){
     towerStair(T,root,box,s);
     box(red,0,2.23,0,6.4,3.5,6.4);
     box(0x857e73,0,.69,0,6.49,.42,6.49);
-    box(0x48271e,0,1.88,3.24,2.28,2.8,.12);
-    for(const k of [-1,1]){
-      box(dark,k*.535,1.85,3.32,1.04,2.71,.08);
-      ball(0xbd9043,k*.17,1.65,3.39,.075);
-    }
+    towerLeaves(box,bar,add);
     box(jade,0,3.96,0,7.14,.44,7.14);
     box(dark,0,4.55,0,5.94,1.03,5.94);
     box(0x795741,0,5.13,0,6.94,.22,6.94);
@@ -4856,6 +4872,10 @@ function qichunEntryHeight(x,z,ground,walker){
   if(bz<=towerPath.half&&offset>sanWalk.half&&offset<towerPath.end&&
      (offset>kingStair.outer||z<=kingWalk.end))return .072;
   if(bz<templeTower.wall&&Math.abs(bx)<templeTower.wall)return 4.16;
+  if(bx>=templeTower.wall&&bz<towerDoor.outer+.022){
+    const stop=bz<.31?towerDoor.ring:bz>.95?towerDoor.foot:towerDoor.sill;
+    if(bx<=stop)return 3.46;
+  }
   if(bz<templeTower.base&&Math.abs(bx)<templeTower.base)return .48;
   if(bz<=towerSteps.outer&&bx>=templeTower.base&&bx<templeTower.base+towerSteps.run){
     const d=bx-templeTower.base,levels=towerSteps.levels;

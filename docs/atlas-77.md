@@ -2174,3 +2174,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49694635480)通过。启动入园，东楼沿 Z678.37 东行至 X493.11，西楼沿 Z679.46 西行至 X454.31，脚高均从 0.072 升至 0.48，查 foot、end、step、bell，返回首页。
 
+### 绮春园 · 正觉寺钟鼓楼闭门抱框、门枕和铜环避让
+
+乾隆三十八年建寺后至咸丰十年前。按[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)双楼方位，对照[前版 door、leaf、base](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49694635480)。两楼门扇按板分缝，补抱框、门枕、木槛和铜环，闭门边界按各件出挑留距。朝向、木作、铜饰推拟，保留楼内不开放的游园设定。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49695501381)通过。启动入园，东楼沿 Z678.70、西楼沿 Z679.10 走上台明，分别在闭门前停稳，均退回横路，脚高从 0.48 回到 0.072，查 door、pair、ring、leaf，返回首页。
+
