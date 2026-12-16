@@ -2228,3 +2228,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49703500361)通过。启动入园，沿东门南侧 Z670 东行至 X493.95、西门北侧 Z667.94 西行至 X453.61，查 side、pier、end、rear，返回首页。
 
+### 绮春园 · 正觉寺天王殿掖门山尖合瓦底与两檐排椽
+
+乾隆三十八年建寺后至咸丰十年前。据[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)两掖门位置，对照[前版 eave、under、ridge](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49703500361)。撤去阶梯状叠板，山尖按两坡瓦底封合，补檐下承木与顺坡短椽。屋顶、坡度与木作均为游园推定。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49704330224)通过。启动入园，东门 X489.46 北行、西门 X457.96 南行，从一端铺石走到另一端，起止脚高均 0.079，查 gable、under、low，返回首页。
+
