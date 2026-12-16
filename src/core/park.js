@@ -1097,6 +1097,25 @@ function towerTiles(box,bar,rows,count){
   }
 }
 // 四面外栏共享角柱。栏板下留空，纵向小柱落在沿边地栿上。
+// 平座板面与原地栿、柱脚同高。四边的板头收入边框，角部留给通长边木。
+function towerDeck(box){
+  const half=3.47,inner=3.08,pitch=2*inner/21;
+  box(0x483026,0,5.086,0,6.68,.132,6.68);
+  for(let i=-10;i<=10;i++)
+    box([0x80583e,0x845e45,0x79543f][(i+10)%3],i*pitch,5.196,0,pitch-.008,.088,2*inner-.008);
+  for(const s of [-1,1]){
+    const edge=s*(inner+half)/2;
+    box(0x7c4631,0,5.196,edge,2*half,.088,half-inner);
+    box(0x74402c,edge,5.196,0,half-inner,.088,2*inner-.006);
+    box(0x692c22,0,5.064,s*3.405,6.94,.176,.13);
+    box(0x692c22,s*3.405,5.064,0,.13,.176,6.68);
+    // 挑木从楼身接至边木下，避开四角起翘的斜脊。
+    for(let i=-4;i<=4;i++){
+      box(0x753a28,i*.66,4.932,s*3.18,.154,.176,.524);
+      box(0x753a28,s*3.18,4.932,i*.66,.524,.176,.154);
+    }
+  }
+}
 function towerRails(box){
   const half=3.21,top=5.24,post=.085;
   box(0x763328,half,top+.459,half,2*post,.918,2*post);
@@ -1171,7 +1190,7 @@ function buildTempleTowers(T,scene){
     towerLeaves(box,bar,add);
     box(jade,0,3.96,0,7.14,.44,7.14);
     box(dark,0,4.55,0,5.94,1.03,5.94);
-    box(0x795741,0,5.13,0,6.94,.22,6.94);
+    towerDeck(box);
     for(const k of [-1,1])for(const l of [-1,1]){
       // 楼板上试排低木垫与圆箍，外沿距地栿 .34，柱身止于柱头承木。
       const u=k*2.55,v=l*2.55;
