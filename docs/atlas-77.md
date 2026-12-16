@@ -2180,3 +2180,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49695501381)通过。启动入园，东楼沿 Z678.70、西楼沿 Z679.10 走上台明，分别在闭门前停稳，均退回横路，脚高从 0.48 回到 0.072，查 door、pair、ring、leaf，返回首页。
 
+### 绮春园 · 正觉寺钟鼓楼台明分石接阶帮
+
+乾隆三十八年建寺后至咸丰十年前。据[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)两楼位置，对照[前版 base、side、south、wing](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49695501381)。台明按原有轮廓叠出底脚和压石，阶条石到垂带处分缝，补齐阶帮后的退进处。分块与退进尺寸推拟。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49696562658)通过。启动入园，沿 Z682.53 走过东楼南沿、Z675.26 走过西楼北沿，起止脚高均为 0.48，查 base、side、south、wing，返回首页。
+
