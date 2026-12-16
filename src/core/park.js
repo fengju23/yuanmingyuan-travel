@@ -582,6 +582,23 @@ function templeShell(T,scene,units,z,width,name,plan=1){
 }
 // 山门正背面沿原八根壁柱分石，券座宽于券脚，第一排退至座边。
 const gatePier={inner:2.54,corner:7.05,half:.17,depth:.383};
+const gateGable={inner:6.735,outer:7.345};
+// 石脚各层沿正背墙端部转过两山，长石收至壁柱座侧面。
+const gateCourses=[
+  [.861,.122,.328,4,1.775,gatePier.half,0],
+  [1.094,.344,.298,5,1.775,.1425,.018],
+  [1.302,.072,.328,4,1.67,.162,0]
+];
+function gateGableStones(box,f){
+  for(const [y,h,d,n,,w,inset] of gateCourses){
+    const a=gateGable.inner+inset,b=gateGable.outer-inset,c=gatePier.corner+w;
+    const end=4.12-d,count=n+2,step=2*end/count;
+    for(let j=0;j<count;j++)
+      box(j%2?0x989083:0xa49b8d,f*(a+b)/2,y,(j+.5)*step-end,b-a,h,step-.009);
+    for(const side of [-1,1])
+      box(0x989083,f*(b+c)/2,y,side*4.12,b-c,h,2*d);
+  }
+}
 function gatePierStones(box,edge,f,side,z){
   const p=gatePier;
   function stones(a,b,n,y,h,depth){
@@ -597,11 +614,9 @@ function gatePierStones(box,edge,f,side,z){
     box(edge,u,3.192,z+side*.27,.21,3.62,.116);
   }
   box(0x989083,f*1.7225,1.245,z,.105,.042,.596);
-  for(const [y,h,d,n,start,w] of [[.861,.122,.328,4,1.775,p.half],
-      [1.094,.344,.298,5,1.775,.1425],[1.302,.072,.328,4,1.67,.162]]){
+  for(const [y,h,d,n,start,w] of gateCourses){
     stones(start,p.inner-w,1,y,h,d);
     stones(p.inner+w,p.corner-w,n,y,h,d);
-    stones(p.corner+w,7.31,1,y,h,d);
   }
 }
 function buildTempleGate(T,scene,units){
@@ -647,9 +662,7 @@ function buildTempleGate(T,scene,units){
   for(const side of [-1,1]){
     const z=side*4.12;
     box(red,side*7.04,3,0,.54,4.46,8.24);
-    box(grey,side*7.04,1.068,0,.61,.57,8.25);
-    for(const end of [-1,1])
-      box(grey,side*7.04,1.068,end*4.246,.61,.57,.242);
+    gateGableStones(box,side);
     box(0x26554e,0,5.14,z,15.09,.31,.5);
     box(0x763027,0,5.315,z,15.46,.12,.65);
     for(const f of [-1,1]){
@@ -5456,7 +5469,7 @@ function qichunEntryHeight(x,z,ground,walker){
     return kingStairHeight(offset,fromGate,gateStair)??ground(x,z);
   }
   if(offset<10.47&&Math.abs(fromGate)<kingStair.head){
-    if(offset>6.77&&offset<7.32&&Math.abs(fromGate)<4.15)return 5.16;
+    if(offset>gateGable.inner&&offset<gateGable.outer&&Math.abs(fromGate)<4.448)return 5.16;
     const p=gatePier,byPost=Math.abs(offset-p.inner)<p.half||Math.abs(offset-p.corner)<p.half;
     const depth=offset<1.775?.395:byPost?p.depth:.34;
     if(offset>1.37&&offset<7.32&&Math.abs(Math.abs(fromGate)-4.12)<depth)return 5.16;
