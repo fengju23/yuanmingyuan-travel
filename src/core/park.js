@@ -4661,7 +4661,7 @@ function templeScreenWall(p,start,end,{greyCap=false,meetEast=false,abutWest=fal
   // 东墙残段记一层拨檐砖、青灰抹顶。只试用于跨院最外侧，内隔墙仍用瓦。
   if(greyCap){
     // 单层拨檐砖越过墙角，灰坡盖过两边瓦口。残段未提供转角详图。
-    start-=.525;end+=.525;
+    start-=eastPlaster.overhang;end+=eastPlaster.overhang;
     const x=(start+end)/2,w=end-start;
     const count=Math.ceil(w/.49),step=w/count;
     p.box(0x787776,x,2.65,0,w,.15,.684);
@@ -4669,12 +4669,11 @@ function templeScreenWall(p,start,end,{greyCap=false,meetEast=false,abutWest=fal
       const tone=[0x656460,0x6b6b68,0x626464][j%3];
       p.box(tone,start+step*(j+.5),2.65,0,step-.009,.14,.72);
     }
-    const rise=.145,run=.383,angle=Math.atan2(rise,run);
-    for(let i=0;i<8;i++)p.box(0x687173,x,2.714+rise*(i+.5)/8,0,w,rise/8+.005,.72*(1-i/8));
-    for(const s of [-1,1]){
-      p.box(0x687173,x,2.754+rise/2,s*run/2,w,.093,Math.hypot(rise,run)+.014,s*angle);
-    }
-    p.box(0x687173,x,2.89,0,w,.093,.069);
+    // 两坡共顶线，南北端各用一块三角面贴合坡底，单层拨檐砖上连续抹灰。
+    const {T,root}=greyCap,{half,peak,slope}=eastPlaster,base=peak-half*slope;
+    const matrix=p.group.matrix.clone().multiply(new T.Matrix4().makeTranslation(x,0,0));
+    p.box(0x687173,x,(2.72+base)/2,0,w,base-2.72,half*2);
+    doorGableMesh(T,root,matrix,0x687173,w/2,base,peak,slope);
     return;
   }
   if(meetEast)end-=eastCapInset;
@@ -5634,6 +5633,8 @@ function buildStreetBridge(T,scene,b){
 }
 // 正觉寺盛时平面图，东跨院北端止于后楼一带。南墙缺口仅供游园。
 const eastYard={west:512.61,east:527.08,north:594.32,south:689.295,entry:517.08,clear:1.4};
+// 只在跨院外缘试拟调查所记青灰两坡顶，沿用旧坡比和出梢。
+const eastPlaster={overhang:.525,half:.386,peak:2.949,slope:.145/.383};
 // 图中南段横墙的小矩形，按门道试排。保留东侧夹道。
 const yardSpine=524.64,spineEnd=675.84,annexDoor={x:517.08,z:660.18};
 // 北配殿对面两道横隔，靠主院一侧留出游园通道，图中未明示门式。
@@ -5684,6 +5685,9 @@ function underRoomTiles(d,y,run){
   return y<=roomRoof.eave+.079+Math.max(0,run-d)*roomRoof.pitch;
 }
 function underMonkRoof(x,y,z){
+  const cap=eastPlaster,d=Math.abs(x-eastYard.east);
+  if(d<=cap.half&&z>=eastYard.north-cap.overhang&&z<=eastYard.south+cap.overhang&&
+     y<=cap.peak-d*cap.slope)return true;
   if(x<monkWestEave||x>monkBack+.4||y>5)return false;
   for(const roof of monkRoofs){
     if(z<roof.north)return false;
@@ -6432,7 +6436,7 @@ function buildEastYard(T,scene,trees,land){
   templeScreenWall(p,entry+opening,east,{yardSide:1,meetEast:true,tiles:yardSouthRoofs[1]});
   for(const s of [-1,1])monkWallEnd(p,entry+s*opening,s);
   p.pivot(east,0,0,-Math.PI/2);
-  templeScreenWall(p,north,south,{greyCap:true});
+  templeScreenWall(p,north,south,{greyCap:{T,root}});
   p.pivot(yardSpine,0,0,-Math.PI/2);
   // 夹道内墙沿南北通长。局部正面向西，北院南界与横门墙从西侧接入。
   const [first,second]=monkCourt.walls,mid=(second+annexDoor.z)/2;
