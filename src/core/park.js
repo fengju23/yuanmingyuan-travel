@@ -4643,7 +4643,7 @@ function sanWallJoint(T,root,p,start,end,join,side,at=sanReturn.offset,bend=fals
   const roof=new T.Mesh(g,new T.MeshStandardMaterial({color:0x42494c,side:T.DoubleSide}));
   roof.castShadow=roof.receiveShadow=true;root.add(roof);
 }
-function templeScreenWall(p,start,end,{greyCap=false,meetEast=false,abutWest=false,footStart=start,footEnd=end,valley=false,bodyOnly=false,diagonal=null}={}){
+function templeScreenWall(p,start,end,{greyCap=false,meetEast=false,abutWest=false,footStart=start,footEnd=end,valley=false,bodyOnly=false,tiles=null}={}){
   // 跨院东墙通长，南北墙各层到东墙内皮止。其余院墙仍按原端点绘制。
   function course(color,y,height,depth,left=start,right=end){
     const half=depth/2;
@@ -4673,14 +4673,14 @@ function templeScreenWall(p,start,end,{greyCap=false,meetEast=false,abutWest=fal
     p.box(0x687173,x,2.89,0,w,.093,.069);
     return;
   }
-  if(meetEast)end-=.346;
+  if(meetEast)end-=eastCapInset;
   const x=(start+end)/2,w=end-start;
   for(const s of [-1,1]){
     p.box(0x6b433a,x,2.545,s*.271,w,.122,.133);
     if(valley&&s>0)continue;
     p.box(0x42494c,x,2.694,s*.24,w,.125,.54,s*.424);
-    if(diagonal){
-      linkRolls(p,diagonal,1,s);
+    if(tiles){
+      linkRolls(p,tiles,1,s);
       continue;
     }
     // 主院东墙伸出的平檐下，灰带沿两坡贴墙，末垄筒瓦退到灰带之外。
@@ -5981,8 +5981,17 @@ const diagonalRoofs=templeWings.map(g=>{
     frame:post,ridgeEnd:edge,valley:g.side<0};
 });
 const yardOpening=eastYard.clear+monkEnd.width/2-monkEnd.inset;
-const valleyLength=eastYard.entry-yardOpening-eastYard.west;
-const yardValley=valleyRows(valleyLength,valleyLength-.07);
+// 南口西半墙南坡另算共谷。三面整坡的边垄退过口边封瓦，东尽头留出灰顶接缝的圆棱。
+const eastCapInset=.346,yardEndSpace=.07;
+const yardSouthRoofs=[
+  [eastYard.west,eastYard.entry-yardOpening,.665,yardEndSpace],
+  [eastYard.entry+yardOpening,eastYard.east-eastCapInset,yardEndSpace,.091]
+].map(([frame,edge,a,b])=>{
+  const first=frame+a,stop=edge-b,rolls=Math.ceil((stop-first)/.225);
+  return {frame,edge,first,stop,rolls,pitch:(stop-first)/rolls};
+});
+const valleyLength=yardSouthRoofs[0].edge-eastYard.west;
+const yardValley=valleyRows(valleyLength,valleyLength-yardEndSpace);
 const gateValley=valleyRows(diagonalRoofs[1].length-diagonalRoofs[1].post,
   diagonalRoofs[1].length-diagonalRoofs[1].first);
 function linkRolls(p,t,s,f){
@@ -6241,7 +6250,7 @@ function buildTempleOuterGates(T,scene,trees,land){
     p.pivot(diagonal.x,0,z,Math.atan2(-dz,dx));
     const step=outerCornerStones(T,root,g,Math.abs(dx),Math.abs(dz),len);
     templeScreenWall(p,diagonal.post,diagonal.edge,
-      {footStart:wingPier.joint,footEnd:len-outerStepEnd,valley:side<0,diagonal});
+      {footStart:wingPier.joint,footEnd:len-outerStepEnd,valley:side<0,tiles:diagonal});
     if(side<0)outerValley(T,root,p,len,diagonal.post);
     outerStepStone(p,len-outerStepEnd,len-step);
     p.pivot(endX,0,endZ);
@@ -6374,10 +6383,10 @@ function buildEastYard(T,scene,trees,land){
   p.pivot(0,0,south);
   // 南口只为游园通行，两侧墙身各退至压石边，保留原有净宽和斜墙外通路。
   const opening=yardOpening;
-  templeScreenWall(p,west,entry-opening,{footStart:west+outerStepEnd,valley:true});
+  templeScreenWall(p,west,entry-opening,{footStart:west+outerStepEnd,valley:true,tiles:yardSouthRoofs[0]});
   outerValley(T,root,p,west,entry-opening);
   outerStepStone(p,west+eastStepJoint,west+outerStepEnd);
-  templeScreenWall(p,entry+opening,east,{meetEast:true});
+  templeScreenWall(p,entry+opening,east,{meetEast:true,tiles:yardSouthRoofs[1]});
   for(const s of [-1,1])monkWallEnd(p,entry+s*opening,s);
   p.pivot(east,0,0,-Math.PI/2);
   templeScreenWall(p,north,south,{greyCap:true});

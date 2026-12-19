@@ -2676,3 +2676,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50547619155)通过。启动入园，沿 X517.08 从 Z688.09 南出至 690.43，核 gutter、seam、below、play，返回首页。
 
+### 绮春园 · 正觉寺两道外斜墙与东南共谷分坡遮挡花叶雨雪
+
+乾隆三十八年建寺后至咸丰十年前。沿用[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)两道斜线作墙的推定。对照[斜墙三坡](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50547095927)和[东南角两坡](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50547619155)，花叶雨雪按各墙方向、平脊、筒瓦、瓦当和滴水高度遮挡。谷线两侧分别取面，沟口外留空。属游戏效果，屋面细部未见清代实测。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50548302182)通过。启动入园，五坡 57 个遮挡与留空点均符合预期，沿 Z698.19 从 X525.35 东行至 527.90，核 ridge、gate、seam 与 play，返回首页。
+
