@@ -2604,3 +2604,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50541520213)通过。启动入园，沿 Z700.92 自 X421.98 西至 418.78，核 east、north、west、back、axis，返回首页。
 
+### 绮春园 · 正觉寺两横门四段短墙承托贴瓦底，筒瓦退让门檐与柱帽
+
+乾隆三十八年建寺后至咸丰十年前。据[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)斜线两端小矩形与短墙关系，沿用两处试拟横门。对照[前版 short、low、high](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50541520213)，墙顶承托按瓦底坡度补齐，瓦坡与平脊分接两层柱帽。檐外至柱帽之间每坡排六垄，收住瓦口，不填高檐挑空。垄数、材料及门式推定。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50541961127)通过。启动入园，沿 Z698.19 自 X525.35 东行至 528.77，查 short、low、inner、outer、bend，front 局部受松枝遮挡，返回首页。
+
