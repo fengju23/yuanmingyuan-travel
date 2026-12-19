@@ -4747,13 +4747,13 @@ function underCourtGate(u,d,y){
   if(d<=.1055&&u<=1.825)return y<=r.high;
   return u<=r.half&&d<=r.eave&&y<=r.crest-d*r.slope;
 }
-function templeWallDoor(p,{T,root,outer=false}){
+function templeWallDoor(p,{T,root,fitted=false}){
   const {box,bar}=p,red=0x953328,stone=0xc5bca9;
-  returnDoorFloor(p,outer);
+  returnDoorFloor(p,fitted);
   for(const s of [-1,1]){
     box(red,s*1.294,1.416,0,.441,2.84,.86);
     box(stone,s*1.29,.241,0,.46,.491,.995);
-    if(outer)outerGateJamb(p,s);
+    if(fitted)fittedGateJamb(p,s);
     else box(0x672c21,s*1.095,1.49,0,.138,2.79,.55);
     returnDoorLeaf(p,s);
     box(0x454c50,0,3.133,s*.505,2*courtRoof.half,.147,1.135,.45*s);
@@ -4833,12 +4833,12 @@ function returnDoorGable(T,root,p,red){
   }
 }
 // 折墙门向廊侧开启。铺地越过门扇端头才交还给横路，横石两端坐在门枕之间。
-function returnDoorFloor(p,outer=false){
+function returnDoorFloor(p,fitted=false){
   const h=courtSill;
   p.box(0x928a7b,0,.028,(h.inner-h.outer)/2,2*h.half,.094,h.inner+h.outer);
   p.box(0xcfc6b4,0,.092,0,2*h.half,.036,.312);
   for(const s of [-1,1]){
-    if(!outer)p.box(0xb6ad9d,s*(h.half+.073),.065,0,.146,.13,.978);
+    if(!fitted)p.box(0xb6ad9d,s*(h.half+.073),.065,0,.146,.13,.978);
     const depth=(s>0?h.inner:h.outer)-.16;
     for(const f of [-1,1]){
       const w=h.half-.14;
@@ -6227,8 +6227,8 @@ function nearTempleWall(x,z,a,b,u,v){
   const dx=u-a,dz=v-b,t=Math.max(0,Math.min(1,((x-a)*dx+(z-b)*dz)/(dx*dx+dz*dz)));
   return Math.hypot(x-a-t*dx,z-b-t*dz)<.39;
 }
-// 仅门外两横门。门枕夹在横石与柱座之间，背口沿敞扇轴套退让。
-function outerGateJamb(p,s){
+// 寺外两横门及东跨院横门。门枕夹在横石与柱座之间，背口沿敞扇轴套退让。
+function fittedGateJamb(p,s){
   const edge=courtSill.half,seat=1.29-.46/2;
   const post=1.294-.441/2,shoulder=foldLeaf.axis+.052+.01;
   const split=-foldLeaf.hinge+.062;
@@ -6322,7 +6322,7 @@ function buildTempleOuterGates(T,scene,trees,land){
       outerGateLink(T,root,p,s);
       wingCorner(p,s*wingPier.axis,side<0&&s>0?bankHalf:wingPier.half);
     }
-    templeWallDoor(p,{T,root,outer:true});
+    templeWallDoor(p,{T,root,fitted:true});
     const diagonal=diagonalRoofs[i],{dx,dz,length:len}=diagonal;
     p.pivot(diagonal.x,0,z,Math.atan2(-dz,dx));
     const step=outerCornerStones(T,root,g,Math.abs(dx),Math.abs(dz),len);
@@ -6595,7 +6595,7 @@ function buildEastYard(T,scene,trees,land){
   p.pivot(0,0,annexDoor.z);
   eastYardReturn(p,yardDoorRoof);
   p.pivot(annexDoor.x,0,annexDoor.z);
-  templeWallDoor(p,{T,root});
+  templeWallDoor(p,{T,root,fitted:true});
   for(const row of monkRows)buildMonkRoom(T,root,p,row);
   p.finish();
   // 移开压墙与第二组房基的树，保持北侧水口和门道通畅。
