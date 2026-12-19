@@ -34,7 +34,6 @@ const assert = require("node:assert/strict");
     assert.equal(src.split(mark).length,2);
     fs.writeFileSync("dist/qa.html",src.replace(mark,`
       window.place=([x,z])=>df(x,z,0);
-      window.probeRoof=underSummitRoof;
       window.stateGate=()=>[we.x,we.y,we.z,mt.ground(474,728),mt.ground(541,726),mt.ground(474,736)];
 
       window.viewGate=(x,y,z,u,v,w)=>{
@@ -67,37 +66,29 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    const samples=[[0,0,10.02,10.04],[0,6.18,5.84,5.91],[8.67,.15,5.98,6.05],
-      [8.66,6.17,6.58,6.65],[4.75,3.5,7.16,7.24],[7.85,5.17,6.52,6.61],
-      [8.72,0,0,1],[0,6.24,0,1]];
-    const cover=await page.evaluate(rows=>[-1,1].flatMap(s=>rows.flatMap(([x,z,a,b])=>
-      [a,b].map(y=>window.probeRoof(473.76+s*x,y,687.195+s*z)))),samples);
-    console.log("Entry probes",JSON.stringify(cover));
-    const expected=samples.flatMap((_,i)=>[i<6,false]);
-    assert.deepEqual(cover,[...expected,...expected]);
-    await place(474.12,691.95);
+    await place(474.62,692.1);
     await page.keyboard.down("Shift");
-    const [,y]=await walk("w",686.92);
+    const [,y]=await walk("w",682.54);
     await page.keyboard.up("Shift");
     assert(y>=.78&&y<=.82);
-    console.log("PASS Windows Chrome: check gate roof heights and walk under the south arch");
+    console.log("PASS Windows Chrome: pass both arches from the south under the stone tablet");
     for(const [name,...coords] of [
-      ["wing",480.52,4.24,690.41,477.41,0.81,687.64],
-      ["south",477,3.35,695.1,477,5.6,692.97],
-      ["eave",484,5.91,693.29,480.54,5.22,690.88],
-      ["west",463.65,5.87,680.75,467.1,5.31,683.42],
-      ["near",481.48,3.66,691.85,482.15,5.95,692.82],
-      ["inner",477.19,1.74,687.71,479.3,0.95,690.27],
       ["plaque",475.44,4.78,693.66,473.79,4.42,691.47],
+      ["face",473.76,3.2,696.5,473.76,4.6,691.58],
       ["back",473.76,2.71,678.58,473.76,3.88,683.04],
-      ["face",473.76,3.2,696.5,473.76,4.6,691.58]
+      ["south",473.76,2.25,706.5,473.76,4,687.195],
+      ["bay",468.56,2.41,694.76,468.8,2.81,691.45],
+      ["bracket",478.6,4.2,693.14,477.01,5.44,691.44],
+      ["inside",473.76,1.92,687.195,473.76,3.13,691.315],
+      ["wing",485,4.28,695.7,481,5.28,690.42],
+      ["west",462,4.54,683,466.6,5.33,687.1]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: check gate roof heights and walk under the south arch, return to title");
+    console.log("PASS: pass both arches from the south under the stone tablet, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;

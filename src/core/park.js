@@ -716,6 +716,26 @@ function gatePassage(box){
     row(s*(stair.head+outer)/2,stair.head-outer,stair.half,stair.blocks,.5,0);
   }
 }
+// 园方记石额在外檐。正面马车照可辨横额边框，御书四体字形未核。
+function gateTablet(panel,z,bottom,height){
+  const half=1.21;
+  // 石边四角共点，从墙面向外出棱，再斜收至素心。
+  function frame(inset,depth){
+    const w=half-inset,y=bottom+inset,h=bottom+height-inset,d=z+depth;
+    return [[-w,y,d],[w,y,d],[w,h,d],[-w,h,d]];
+  }
+  let ring=frame(0,0);
+  for(const [inset,depth,tint] of [[0,.063,0x908578],[.026,.091,0xc4b9a8],
+    [.089,.091,0xd5ccba],[.117,.066,0x9c9080]]){
+    const next=frame(inset,depth);
+    for(let i=0;i<4;i++){
+      const j=(i+1)%4;
+      panel(ring[i],ring[j],next[j],next[i],tint);
+    }
+    ring=next;
+  }
+  panel(...ring,0xb5a994);
+}
 function buildTempleGate(T,scene,units){
   (units[0].retired??=new Set()).add(30);
   const shell=templeShell(T,scene,units,zhengTemple.south,.806,'正觉寺 · 山门台基与歇山');
@@ -734,10 +754,13 @@ function buildTempleGate(T,scene,units){
     for(let k=0;k<6;k++)colors.push(col.r,col.g,col.b);
   }
   gateEaves(shell,panel,box);
-  const rad=1.39,outer=1.67,spring=2.91;
+  // 正面照中石额约四比一。保留券径和台明，额上下各留一道墙面。
+  const rad=1.39,outer=1.67,tabletH=.60,tabletBottom=4.985-.045-tabletH;
+  const spring=tabletBottom-.05-outer;
+  gateTablet(panel,4.12+.265,tabletBottom,tabletH);
   // 南面马车照中，次间券口约为明间六成宽，底下仍有墙。深度未定，暂留底面。
   function sideArch(x){
-    const face=4.385,sill=1.88,r=.81,R=1.055,field=0xc4b9a4;
+    const face=4.385,sill=1.88,spring=2.91,r=.81,R=1.055,field=0xc4b9a4;
     const rim=0xdad1c0,shadow=0x9d9280;
     const point=(a,width,d)=>[x+width*Math.cos(a),spring+width*Math.sin(a),face+d];
     // 弧券与两脚共用同一断面，内斜面自素心起，外缘倒棱折回朱墙。
@@ -803,9 +826,6 @@ function buildTempleGate(T,scene,units){
       if(i)voussoir(a,a+seam,0xa49c8f,0x968d7e);
       voussoir(a+seam,b,[0xd4cab9,0xcfc5b2,0xded6c4][i%3],i%2?0xc2b9a8:0xb9b09f);
     }
-    // 原额四体字形未核，石额留素面。
-    box(grey,0,4.784,z+side*.3,2.42,.415,.146);
-    box(stone,0,4.784,z+side*.384,2.3,.328,.062);
   }
   box(0x632b20,0,5.215,0,14.79,.38,8.77);
   box(0x414749,0,9.713,0,11.62,.32,.352);
