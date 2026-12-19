@@ -5819,7 +5819,7 @@ const westReturns=[[413.04,699.78],[410.4,703.05],[405.3,706.17],[392.2,710.6]];
 // 图中双格北缘向东达水边。岸路是游戏原路，断墙让行，不推定水上白带的构造。
 const eastReturns=[[531.91,534.32,false],[539.56,542.03,true]],eastLine=697.04,bankHalf=.41;
 // 门旁斜墙比短墙低，柱帽下分两层承接瓦端，石座向坡下延伸。
-const wingPier={axis:3.58,half:.44};
+const wingPier={axis:3.58,half:.44,stone:.506,joint:1.045};
 // 97/0 四角各有两根 1.10 × .61 的壁柱十字叠放。上下端按原墙的压顶分别处理。
 const outerJoint={offset:38.85,shaft:.566,base:.598,lip:.624,cap:.724};
 const frontRoof=(()=>{
@@ -5862,32 +5862,40 @@ function outerStepStone(p,a,b){
   p.box(0x80796f,x,.239,0,b-a,.51,.668);
   p.box(0xb5ad9d,x,.543,0,b-a,.098,.708);
 }
-function outerCornerStones(T,root,g,ux,uz){
+function outerCornerStones(T,root,g,ux,uz,length){
   const v=new T.BoxGeometry().toNonIndexed().attributes.position,pos=[],colors=[];
   const east=g.side<0,split=uz/(1+ux),step=east?eastStepJoint:1.065;
-  function course(tone,half,post,lo,hi,straight=false){
+  function course(tone,half,post,lo,hi,wall){
+    const gate=wall==="gate",straight=wall==="yard";
     const c=new T.Color(tone);
+    const fork=east&&!gate,stop=gate?wingPier.joint:step;
     // b 朝夹角内为正。两柱面转折与分角线各占一个切点，避免直切露出三角缺口。
     const cuts=[-half,post*(uz-ux)];
-    if(east)cuts.push(post*split);
+    if(fork)cuts.push(post*split);
     cuts.push(half);
     for(let j=1;j<cuts.length;j++)for(let i=0;i<v.count;i++){
       const b=v.getZ(i)>0?cuts[j]:cuts[j-1];
       const atPost=Math.min((post-uz*b)/ux,(post+ux*b)/uz);
-      const start=east?Math.max(atPost,b/split):atPost;
+      const start=fork?Math.max(atPost,b/split):atPost;
       const y=v.getY(i)>0?hi:lo;
-      const r=v.getX(i)*g.side>0?step:start;
       if(straight){
         // 直墙与斜墙镜像，换向以保持朝外法线。
         pos.push(g.endX+(v.getX(i)>0?step:start),y,g.endZ+b);
-      }else pos.push(g.endX-g.side*(r*ux+b*uz),y,g.endZ+r*uz-b*ux);
+      }else{
+        // 横门端从另一头起算。纵横轴一同翻转，压石顶与各自横门柱脚齐平。
+        const t=v.getX(i)*g.side>0?stop:start,r=gate?length-t:t,d=gate?-b:b;
+        pos.push(g.endX-g.side*(r*ux+d*uz),y,g.endZ+r*uz-d*ux);
+      }
       colors.push(c.r,c.g,c.b);
     }
   }
-  for(const straight of east?[false,true]:[false]){
-    course(0x79746c,.342,outerJoint.base,-.018,.587,straight);
-    course(0xaea799,.363,outerJoint.lip,.587,.711,straight);
+  for(const wall of east?["diagonal","yard"]:["diagonal"]){
+    course(0x79746c,.342,outerJoint.base,-.018,.587,wall);
+    course(0xaea799,.363,outerJoint.lip,.587,.711,wall);
   }
+  const cap=g.base+wingPier.stone;
+  course(0x837b70,.33,wingPier.half-.02,-.014,cap-.104,"gate");
+  course(0xb5ab99,.352,wingPier.half,cap-.104,cap,"gate");
   const geom=new T.BufferGeometry();
   geom.setAttribute('position',new T.Float32BufferAttribute(pos,3));
   geom.setAttribute('color',new T.Float32BufferAttribute(colors,3));
@@ -5927,7 +5935,7 @@ function outerValley(T,root,p,corner,far){
 function wingCorner(p,x,half=wingPier.half){
   const foot=2*half-.04;
   p.box(0x746e66,x,.012,0,foot,.79,foot);
-  p.box(0xb5ab99,x,.454,0,2*half,.104,2*half);
+  p.box(0xb5ab99,x,wingPier.stone-.052,0,2*half,.104,2*half);
   p.box(0x90382b,x,1.518,0,.742,2.056,.742);
   p.box(0x754236,x,2.515,0,.824,.13,.824);
   p.box(0x474e50,x,2.675,0,1.042,.25,1.042);
@@ -5973,8 +5981,8 @@ function buildTempleOuterGates(T,scene,trees,land){
     // 瓦出半宽约 .51，斜切至方帽时两边都要入柱。按两轴投影取较短的退距。
     const ux=Math.abs(dx)/len,uz=Math.abs(dz)/len;
     const inset=Math.min((outerJoint.shaft-.51*uz)/ux,(outerJoint.shaft-.51*ux)/uz);
-    const step=outerCornerStones(T,root,g,ux,uz);
-    templeScreenWall(p,.14,len-inset+.02,{footEnd:len-outerStepEnd,valley:side<0});
+    const step=outerCornerStones(T,root,g,ux,uz,len);
+    templeScreenWall(p,.14,len-inset+.02,{footStart:wingPier.joint,footEnd:len-outerStepEnd,valley:side<0});
     if(side<0)outerValley(T,root,p,len,.14);
     outerStepStone(p,len-outerStepEnd,len-step);
     p.pivot(endX,0,endZ);
