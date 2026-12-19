@@ -2526,3 +2526,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50530309289)通过。启动入园，沿 Z692.09 自 X467.43 向东过西次间至中券前，越线 X472.51、脚高 .80，核 front、bay、rim、bottom，返回首页。
 
+### 绮春园 · 正觉寺山门两次间券底浅带随南面壁柱折接中券
+
+乾隆三十八年建寺后至咸丰十年前。[园方刊载的 1939 年山门正视照](https://www.sohu.com/a/206479899_660430)可见两侧浅带接到中券脚边，1909 年斜照不足以分清是下碱压石还是另道线脚。对照[前版 front、bay、bottom](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50530309289)，仅南面按现有券底 1.746 至 1.88 试接浅带，沿墙退入、遇壁柱折出，保留券下挑沿及下碱顶 1.338。借晚期轮廓，清代位置、材质和工法待核，券心点纹未定，留素。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50533104419)通过。启动入园，沿 Z692.09 自 X480.09 向西过东次间至中券前，越线 X475.01、脚高 .80，复核 front、bay、stone、bottom、pier，返回首页。
+
