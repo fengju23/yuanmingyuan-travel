@@ -2402,3 +2402,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50508329804)通过。启动入园，沿 X474.62 从 Z692.10 连穿两道券北行，越线 Z682.11、脚高 .80，查 plaque、face、back、south，返回首页。
 
+### 绮春园 · 正觉寺山门三间檐下承木按壁柱线出挑
+
+乾隆三十八年建寺后至咸丰十年前。据[园方所记三间歇山](https://www.yuanmingyuanpark.cn/ymyyj/yj005/201012/t20101223_229313.html)与[1909 年西南斜照](https://media.bjnews.com.cn/image/2021/02/24/5028689240079278897.jpg)的通檐轮廓，对照[前版 bracket、wing](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50508329804)。0/30 原五间柱头及金线仍在三间墙上错位露出，按山门局部范围剔去旧下架残片，前后枋按四条柱线接两山，挑木上承平板。天王殿及共用原型不动。照片檐下不清，承木数、断面与颜色推拟，翼角仰视仍有灰面待核。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50509016377)通过。启动入园，沿 X472.91 从 Z682.29 南行穿北券，越线 Z687.92、脚高 .80，查 bracket、mitre、gables、ceiling、south，返回首页。
+
