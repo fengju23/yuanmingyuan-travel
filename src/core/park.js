@@ -798,7 +798,7 @@ function gateFrame(box){
     }
   }
 }
-// 园方记石额在外檐。正面马车照可辨横额边框，御书四体字形未核。
+// 园方记石额在外檐。1939 年正视照可辨横额边框，御书四体字形未核。
 function gateTablet(panel,z,bottom,height,half){
   // 石边四角共点，从墙面向外出棱，再斜收至素心。
   function frame(inset,depth){
@@ -930,9 +930,11 @@ function buildTempleGate(T,scene,units){
   const rad=1.39,outer=1.67,tabletH=.60,tabletBottom=4.985-.045-tabletH;
   const spring=tabletBottom-.05-outer;
   gateTablet(panel,4.12+.265,tabletBottom,tabletH,outer*.55);
-  // 次间券下仍有墙。六成净宽为既有游戏推拟，原引车队照不足以量券，暂留底面。
+  // 1939 年正视照中两次间券外宽约为中券的 .85。只借宽比，不按晚期横带改券底。
   function sideArch(x){
-    const face=4.385,sill=1.88,spring=2.91,r=.81,R=1.055,field=0xc4b9a4;
+    const face=4.385,sill=1.88,crown=3.965,field=0xc4b9a4;
+    // 外弧顶、底石与原版同高，弧脚随半径下移。窗心深度和分缝仍为推拟。
+    const R=outer*.85,r=rad*.85,spring=crown-R;
     const rim=0xdad1c0,shadow=0x9d9280;
     const point=(a,width,d)=>[x+width*Math.cos(a),spring+width*Math.sin(a),face+d];
     // 弧券与两脚共用同一断面，内斜面自素心起，外缘倒棱折回朱墙。

@@ -2520,3 +2520,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50529779941)通过。启动入园，沿 X474.62 从 Z692.10 连穿两券北行，越线 Z682.11、脚高 .80，查同机位 south、face、plaque 和正视 front，返回首页。
 
+### 绮春园 · 正觉寺山门两次间券按正视照校宽并下移起券线
+
+乾隆三十八年建寺后至咸丰十年前。参[1939 年正视照](https://www.sohu.com/a/206479899_660430)，刊图两次间券外宽各约 60 像素，明间约 69 像素。对照[前版 front、bay、stone](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50529779941)，撤去车队照六成宽说，按晚期轮廓暂取外宽比 .85，券顶 3.965、底石上沿 1.88 不动，起券线由 2.91 移至 2.5455，底石随券脚放宽。内宽同比为推拟。旧照券下横带与现下碱高度关系未明，未改标高。券心纹理、进深和清代尺寸待核。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50530309289)通过。启动入园，沿 Z692.09 自 X467.43 向东过西次间至中券前，越线 X472.51、脚高 .80，核 front、bay、rim、bottom，返回首页。
+
