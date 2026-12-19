@@ -2414,3 +2414,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50509724973)通过。启动入园，沿 X481.72 从 Z692.15 北行至八字墙前，越线 Z689.25、脚高 .80，复查 se、sw、nw、ne、wing 未再见灰片，返回首页。
 
+### 绮春园 · 正觉寺山门四角梁沿角脊接回两向短椽
+
+乾隆三十八年建寺后至咸丰十年前。据[园方所记歇山](https://www.yuanmingyuanpark.cn/ymyyj/yj005/201012/t20101223_229313.html)与[1909 年西南照](https://media.bjnews.com.cn/image/2021/02/24/5028689240079278897.jpg)的翼角轮廓，对照[前版 se、sw、nw、ne](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50509724973)。山门屋顶横向已收至 .806，依收窄后的角脊投影，从平板折边顺两处瓦坡折点斜接两向短椽，保留瓦口。旧照不辨梁身，截面、折线、材色按现有模型推拟。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50510185555)通过。启动入园，沿 X465.80 自 Z682.45 南行，越线 Z685.90、脚高 .80，查四角同机位及 corner、wing，返回首页。
+
