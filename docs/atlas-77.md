@@ -2634,3 +2634,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50543770871)通过。启动入园，沿 X538.56 南行穿过岸路，核 38 个遮挡采样点和玩家视角，返回首页。
 
+### 绮春园 · 正觉寺东南水湾两段墙脚错缝落坡，压石分接四柱
+
+乾隆三十八年建寺后至咸丰十年前。按[园方盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)横线与水湾关系，保留岸路断口。对照[前版 touch、west](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50543770871)，原垫块在低处露出通长台阶，现下层两块伸到坡下，上层三块错缝贴柱，靠东横门一块随柱高出 .04。尺寸、石块排法与断墙均推拟，不改水岸。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50544195636)通过。启动入园，沿 X538.58 北行至 Z695.59，核 touch、west、water、low。俯视 reach 在机位高 4.30 时两角再次出现浅蓝遮挡，同处升至 4.62 的 high 画面正常，原因待查，返回首页。
+
