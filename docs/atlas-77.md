@@ -2664,3 +2664,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50546367473)通过。启动入园，沿 Z710.08 从 X397.41 东行至 400.83，核 long、edge、south、stone、last 及两处转角，返回首页。
 
+### 绮春园 · 正觉寺两道外斜墙顺方柱净距排筒瓦，三面瓦口接滴水
+
+乾隆三十八年建寺后至咸丰十年前。依[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)保留两道斜线与院角、横门的位置，斜线作墙仍推拟。对照[前版 ridge、fork](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50546367473)，两端按方帽投影留出净长，重排西侧两坡与东侧外坡的筒瓦，接瓦当、滴水。东侧内坡仍按共谷线另算，瓦口做法推拟。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50547095927)通过。启动入园，[初测](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50546812373)起点落在墙顶，高 2.87，不作地面实走。仅移机位起点并检查脚高，同版沿 Z699.62 自 X422.18 东行到 425.38，脚高 .136 至 .125，核 play、fork、gate、low，返回首页。
+
