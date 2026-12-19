@@ -66,30 +66,31 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(476.78,692.09);
-    {const [,y]=await walk("d",479.88);assert(y>=0.78&&y<=0.82)}
-    await page.keyboard.up("Shift");
-    await place(470.76,692.08);
-    {const [,y]=await walk("a",467.65);assert(y>=0.78&&y<=0.82)}
-    await page.keyboard.up("Shift");
-    console.log("PASS Windows Chrome: walk under both side arches on the south front");
+    for(const [x,z,k,t] of [[481.72,691.83,"w",687.92],[465.8,682.58,"s",686.55]]){
+      await place(x,z);
+      await page.keyboard.down("Shift");
+      const [,y]=await walk(k,t);
+      await page.keyboard.up("Shift");
+      assert(y>=.78&&y<=.82);
+    }
+    console.log("PASS Windows Chrome: walk along both gable eaves from opposite corners");
     for(const [name,...coords] of [
       ["front",473.76,2.69,705.55,473.76,3.88,691.3],
-      ["side",481.17,2.87,694.84,478.7,2.66,691.6],
-      ["rise",477.1,3.07,692.45,477.87,2.94,691.54],
-      ["curve",479.67,4.26,692.17,479.13,3.65,691.52],
-      ["west",469.29,2.46,694.39,468.97,2.94,691.68],
-      ["ceiling",475.33,2.56,687.73,472.31,5.1,690.95],
       ["wing",480.52,4.24,690.41,477.41,0.81,687.64],
       ["south",477,3.35,695.1,477,5.6,692.97],
-      ["eave",484,5.91,693.29,480.54,5.22,690.88]
+      ["eave",484,5.91,693.29,480.54,5.22,690.88],
+      ["west",463.65,5.87,680.75,467.1,5.31,683.42],
+      ["near",481.48,3.66,691.85,482.15,5.95,692.82],
+      ["inner",477.19,1.74,687.71,479.3,0.95,690.27],
+      ["plaque",475.44,4.78,693.66,473.79,4.42,691.47],
+      ["back",473.76,2.71,678.58,473.76,3.88,683.04]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: walk under both side arches on the south front, return to title");
+    console.log("PASS: walk along both gable eaves from opposite corners, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;

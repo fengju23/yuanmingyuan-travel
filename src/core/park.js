@@ -579,6 +579,34 @@ function templeShell(T,scene,units,z,width,name,plan=1){
     mesh.castShadow=part.castShadow;mesh.receiveShadow=true;scene.add(mesh);return mesh;
   });
   units.push({lods,counts,ctr:[bounds],ms:new Float32Array(m.elements),num:1,tree:false});
+  return {verts,index,m:m.elements};
+}
+// 0/30 首档的南坡及西撒头、北坡及东撒头。仅取瓦面，跳过山花和装饰脊。
+function gateTileFaces(shell,visit){
+  const {verts,index,m}=shell;
+  function at(i){
+    const j=index.getX(i);
+    return [verts.getX(j)*m[0],verts.getY(j)*m[5]+m[13],verts.getZ(j)*m[10]];
+  }
+  for(const start of [1360,2304])for(let i=start*3;i<(start+604)*3;i+=3)
+    visit(at(i),at(i+1),at(i+2));
+}
+function gateEaves(shell,panel,box){
+  // 从平板上沿接到每段瓦口下方；两向共用角点，让望板随翼角抬起。
+  const w=8.6943,d=6.1993,half=7.887,depth=5.197;
+  const inner=([x,y,z])=>[x*(half-.012)/w,5.742,z*(depth-.012)/d];
+  const lip=([x,y,z])=>[x,y-.082,z];
+  function edge(a,b){
+    if(!(Math.abs(a[0])>w-.001&&Math.abs(a[0]-b[0])<.001||
+         Math.abs(a[2])>d-.001&&Math.abs(a[2]-b[2])<.001))return;
+    panel(inner(a),inner(b),lip(b),lip(a),0x653624);
+    panel(lip(a),lip(b),b,a,0x572c20);
+  }
+  gateTileFaces(shell,(a,b,c)=>{edge(a,b);edge(b,c);edge(c,a)});
+  for(const s of [-1,1]){
+    box(0x613022,0,5.624,s*depth,2*half+.09,.116,.09);
+    box(0x613022,s*half,5.624,0,.09,.116,2*depth);
+  }
 }
 // 山门正背面沿原八根壁柱分石，券座宽于券脚，第一排退至座边。
 const gatePier={inner:2.54,corner:7.05,half:.17,depth:.383};
@@ -678,7 +706,7 @@ function gatePassage(box){
 }
 function buildTempleGate(T,scene,units){
   (units[0].retired??=new Set()).add(30);
-  templeShell(T,scene,units,zhengTemple.south,.806,'正觉寺 · 山门台基与歇山');
+  const shell=templeShell(T,scene,units,zhengTemple.south,.806,'正觉寺 · 山门台基与歇山');
   const root=new T.Group();root.name='正觉寺 · 三间山门';
   root.position.set(zhengTemple.x,0,zhengTemple.south);scene.add(root);
   const {box,bar,finish}=courtBuilder(T,root);
@@ -693,6 +721,7 @@ function buildTempleGate(T,scene,units){
     const col=new T.Color(tint);
     for(let k=0;k<6;k++)colors.push(col.r,col.g,col.b);
   }
+  gateEaves(shell,panel,box);
   const rad=1.39,outer=1.67,spring=2.91;
   // 南面马车照中，次间券口约为明间六成宽，底下仍有墙。深度未定，暂留底面。
   function sideArch(x){

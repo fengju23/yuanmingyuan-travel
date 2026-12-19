@@ -2378,3 +2378,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49743415267)通过。启动入园，自中路沿 Z690.47 东行、Z683.94 西行，分别到 X479.56 和 X467.95，脚高均 .80，查 wing、west、seat、rim，返回首页。
 
+### 绮春园 · 正觉寺山门两次间小券按正面旧照收窄并接顺弧脚
+
+乾隆三十八年建寺后至咸丰十年前。据[山门正面马车照](https://media.bjnews.com.cn/image/2021/02/24/5028689240125418893.jpg)和[1909 年西南斜照](https://media.bjnews.com.cn/image/2021/02/24/5028689240079278897.jpg)（[图注](https://m.bjnews.com.cn/detail/161415712115022.html)），南面中券落地，两次间券下仍有墙。对照[前版 side、rise](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49743415267)，按正面照片目估两侧开口约为中券六成，内宽从 2.08 收至 1.62，中券仍为 2.78。券心对准两壁柱间中点，直脚与弧石的内外倒棱相接。正面照未注年，旧照仅辅助判形。下槛高、分石、色泽推拟，深度和是否贯通未定，暂留底面。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50505650972)通过。启动入园，沿南面 Z692.09 东行至 X480.09，沿 Z692.08 西行至 X467.45，脚高均 .80，查 front、west、rise、curve，返回首页。
+
