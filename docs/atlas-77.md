@@ -2486,3 +2486,11 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50527343862)通过。启动入园，沿 X487.32 自南北穿东角门，脚高 0、.375、.065，顺脊核 east、west 及斜向 joint，返回首页。
 
+### 绮春园 · 正觉寺山门角门两坡筒瓦接檐口与两山封边
+
+乾隆三十八年建寺后至咸丰十年前。[1909 年西南照](https://media.bjnews.com.cn/image/2021/02/24/5028689240079278897.jpg)只取左右角门檐高于翼墙的关系。对照[前版 lip、back](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50527343862)，两面各十七垄顺原坡接到瓦口，补瓦当、垄间滴水及两山封边。垄数、做法及尺度属游戏推拟。
+
+图证勘误：前文 57f3abb、6be7572、045fa7e、4e2c267 引[车队照](https://media.bjnews.com.cn/image/2021/02/24/5028689240125418893.jpg)作正面照，本次打开仅见车队、墙及楼顶，不能据此量三券、石额或中阶。次间六成宽、额约四比一及阶宽均待正面原片复核，暂不改尺寸。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50527824274)通过。启动入园，沿 X460.17 自院内南出西角门，脚高 .065、.375、0，查 lip、back、ridge、seam，返回首页。
+
