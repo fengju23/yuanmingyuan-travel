@@ -6031,13 +6031,26 @@ const westSegments=westReturns.slice(1).map(([u,v],i)=>{
 // 折墙起柱沿上一段，首柱沿横门。平脊两边插入方帽，整垄留在方帽投影以外。
 const westRoofs=westSegments.map(({dx,dz,length},i)=>{
   const prev=i?westSegments[i-1]:{dx:-1,dz:0};
-  const c=Math.abs(dx*prev.dx+dz*prev.dz),s=Math.abs(dz*prev.dx-dx*prev.dz);
+  const turn=dz*prev.dx-dx*prev.dz;
+  const c=Math.abs(dx*prev.dx+dz*prev.dz),s=Math.abs(turn);
   const inset=(half,d)=>Math.min((half-d*s)/c,(half-d*c)/s);
   const first=wingPier.upper*(c+s),stop=length-wingPier.upper;
   const rolls=Math.ceil((stop-first)/.225);
+  // 从瓦口逆推到最先碰到的柱帽侧面。低处接下层，高处收进上层挑檐。
+  const pitch=(stop-first)/rolls,ends=[];
+  for(const face of [-1,1]){
+    const across=face*turn>0,k=across?c:s,r=across?s:c;
+    for(let j=0;j<rolls;j++){
+      const x=first-(j+.5)*pitch;
+      const low=(wingPier.lower-r*x)/k,high=(wingPier.upper-r*x)/k;
+      if(x<.06||low>linkRun-.08)break;
+      const from=Math.max(0,Math.max(low,Math.min((2.878-2.75)/.434,high))-.012);
+      ends.push({face,x,from});
+    }
+  }
   return {post:inset(wingPier.lower,.51)-.015,edge:length-wingPier.lower,
     timberStart:inset(.412,.338)-.015,timberEnd:length-.412,
-    frame:inset(wingPier.upper,.095)-.01,first,stop,rolls,pitch:(stop-first)/rolls};
+    frame:inset(wingPier.upper,.095)-.01,first,stop,rolls,pitch,ends};
 });
 function nearTempleWall(x,z,a,b,u,v){
   const dx=u-a,dz=v-b,t=Math.max(0,Math.min(1,((x-a)*dx+(z-b)*dz)/(dx*dx+dz*dz)));
@@ -6124,6 +6137,11 @@ function buildTempleOuterGates(T,scene,trees,land){
     p.pivot(x,.105,z,Math.atan2(-dz,dx));
     templeScreenWall(p,.14,length-.31,{bodyOnly:true});
     outerGateLink(T,root,p,1,westRoofs[i]);
+    for(const {face,x:u,from} of westRoofs[i].ends){
+      p.bar(0x596066,.046,[u,2.878-.434*from,face*from],[u,2.661,face*linkRun]);
+      p.bar(0x404849,.056,[u,2.667,face*.484],[u,2.65,face*.525]);
+      p.box(0x555d60,u+westRoofs[i].pitch/2,2.588,face*.498,.115,.048,.055,face*linkAngle);
+    }
     wingCorner(p,length);
   }
   p.pivot(0,0,eastLine);
