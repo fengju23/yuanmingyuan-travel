@@ -66,31 +66,35 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    for(const [x,z,key,end] of [[487.53,691.62,"w",687.1],[459.99,687.02,"s",691.34]]){
-      await place(x,z);
-      await page.keyboard.down("Shift");
-      const [,y]=await walk(key,key==="w"?689.44:689.15);
-      assert(y>.37&&y<.38);
-      await walk(key,end);
-      await page.keyboard.up("Shift");
-    }
-    console.log("PASS Windows Chrome: pass both corner doors off centre in opposite directions");
+    await place(486.96,691.52);
+    await page.evaluate(()=>{
+      window.levels=[];
+      const sample=()=>{
+        const [x,y,z]=window.stateGate();
+        if(window.levels.at(-1)?.[1]!==y)window.levels.push([z,y]);
+        if(z>688.86)requestAnimationFrame(sample);
+      };
+      sample();
+    });
+    const [,y]=await walk("w",688.93);
+    console.log("Crossing levels",JSON.stringify(await page.evaluate(()=>window.levels)));
+    assert(y>.37&&y<.38);
+    console.log("PASS Windows Chrome: walk up both outer steps of the east corner gate to its sill");
     for(const [name,...coords] of [
-      ["door",487.5,1.66,692.96,486.4,1.36,689.3],
-      ["pin",486.88,0.98,687.52,485.946,0.64,689.27],
-      ["post",487.14,1.22,690.82,488.12,0.65,689.57],
-      ["head",486.92,1.61,688.02,487.96,3.08,689.27],
-      ["west",460.38,1.21,690.93,459.42,0.65,689.53],
+      ["steps",462,1.12,692.69,460.65,0.27,690.82],
       ["sill",460.42,1.66,686.02,460.48,0.47,689.24],
-      ["axis",486.8,0.75,689.78,486.04,0.52,689.21],
-      ["steps",462,1.12,692.69,460.65,0.27,690.82]
+      ["landing",487.28,2.71,691.85,486.98,0.37,689.25],
+      ["low",488.96,0.51,692.17,488.14,0.2,690.86],
+      ["inside",485.19,1.55,685.82,486.96,0.26,687.68],
+      ["walk",460.62,3.9,686.06,460.56,0,685.52],
+      ["line",486.93,3.8,686,486.96,0,684.64]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: pass both corner doors off centre in opposite directions, return to title");
+    console.log("PASS: walk up both outer steps of the east corner gate to its sill, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;
