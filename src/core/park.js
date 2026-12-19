@@ -4704,7 +4704,6 @@ function templeScreenWall(p,start,end,{greyCap=false,meetEast=false,abutWest=fal
     if(valley&&s>0)continue;
     p.box(0x42494c,x,2.694,s*.24,w,.125,.54,s*.424);
     // 主院东墙伸出的平檐下，灰带沿两坡贴墙，末垄筒瓦退到灰带之外。
-    const edge=abutWest ? .136 : 0;
     if(abutWest){
       p.box(0x74746d,start+.052,2.726,s*.247,.125,.175,.568,s*.424);
       p.bar(0x545c5d,.041,[start+.116,2.923,0],[start+.116,2.695,s*.51]);
@@ -4713,14 +4712,10 @@ function templeScreenWall(p,start,end,{greyCap=false,meetEast=false,abutWest=fal
       linkRolls(p,tiles,1,s);
       continue;
     }
-    const n=Math.ceil((w-edge)/.225);
+    const n=Math.ceil(w/.225);
     for(let j=0;j<n;j++){
-      const u=start+edge+(j+.5)*(w-edge)/n;
+      const u=start+(j+.5)*w/n;
       p.bar(0x596066,.046,[u,2.878,0],[u,2.661,s*.5]);
-      if(abutWest){
-        p.bar(0x404849,.056,[u,2.667,s*.484],[u,2.65,s*.525]);
-        if(j)p.box(0x555d60,u-(w-edge)/(2*n),2.588,s*.498,.115,.048,.055,s*.424);
-      }
     }
   }
   if(meetEast){
@@ -6028,6 +6023,9 @@ const yardSouthRoofs=[
 ];
 // 北墙西端先让开主墙贴坡灰带与圆棱，东端两面都按抹顶接缝留边。
 const yardNorthRoof=yardTileLayout(eastYard.west+.4,yardEastEdge,.175,.091);
+// 两道北隔墙的西端相同，另一端为方柱封瓦。横门西墙则让出门顶挑檐。
+const yardOpeningRoof=yardTileLayout(eastYard.west+.4,monkCourt.walk-monkCourt.half,.175,yardEndSpace);
+const yardDoorRoof=yardTileLayout(eastYard.west+.4,annexDoor.x-1.5,.175,courtRoof.half-1.5);
 const valleyLength=yardSouthRoofs[0].edge-eastYard.west;
 const yardValley=valleyRows(valleyLength,valleyLength-yardEndSpace);
 const gateValley=valleyRows(diagonalRoofs[1].length-diagonalRoofs[1].post,
@@ -6431,7 +6429,7 @@ function monkFloor(x,z){
 }
 // 97/0 东墙石脚比墙面东出 .08，压石顶高 .70。横墙按层靠接，
 // 两块错台石将压石降至 .48，不沿主墙增设一排等距壁柱。
-function eastYardReturn(p,end,meetEast=false){
+function eastYardReturn(p,tiles){
   const x=eastYard.west;
   let start=x+.46;
   for(const [width,depth,top] of [[.31,.734,.70],[.288,.71,.593]]){
@@ -6440,7 +6438,8 @@ function eastYardReturn(p,end,meetEast=false){
     p.box(0xb1aa9b,mid,top-.047,0,width,.094,depth);
     start+=width;
   }
-  templeScreenWall(p,x+.4,end,{meetEast,abutWest:true,tiles:meetEast?yardNorthRoof:null,footStart:start});
+  const meetEast=tiles===yardNorthRoof;
+  templeScreenWall(p,tiles.frame,meetEast?eastYard.east:tiles.edge,{meetEast,abutWest:true,tiles,footStart:start});
 }
 // 错台石止处起排。压石、下碱分层抵东墙，缝内留衬底，避免上下两层通缝。
 function yardStoneCourse(p,a,b,count,depth,lo,top,tones){
@@ -6556,7 +6555,7 @@ function buildEastYard(T,scene,trees,land){
   root.name='正觉寺 · 东跨院';scene.add(root);
   const {west,east,north,south,entry}=eastYard;
   p.pivot(0,0,north);
-  eastYardReturn(p,east,true);
+  eastYardReturn(p,yardNorthRoof);
   p.pivot(0,0,south);
   // 南口只为游园通行，两侧墙身各退至压石边，保留原有净宽和斜墙外通路。
   const opening=yardOpening;
@@ -6578,12 +6577,12 @@ function buildEastYard(T,scene,trees,land){
   for(const z of monkCourt.walls){
     const h=monkCourt.half;
     p.pivot(0,0,z);
-    eastYardReturn(p,monkCourt.walk-h);
+    eastYardReturn(p,yardOpeningRoof);
     p.pivot(monkCourt.walk,0,z);
     for(const s of [-1,1])monkWallEnd(p,s*h,s);
   }
   p.pivot(0,0,annexDoor.z);
-  eastYardReturn(p,annexDoor.x-1.5);
+  eastYardReturn(p,yardDoorRoof);
   p.pivot(annexDoor.x,0,annexDoor.z);
   templeWallDoor(p,{T,root});
   for(const row of monkRows)buildMonkRoom(T,root,p,row);

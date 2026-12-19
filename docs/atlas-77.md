@@ -2742,3 +2742,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50553788556)通过。启动入园，转角、两处丁字口、封瓦及通口等 61 点断言通过，沿 X516.42 自 Z618.66 南穿至 621.43，核 south、joint、entry、play，south 补见先前受遮的南丁字口，返回首页。
 
+### 绮春园 · 正觉寺东跨院三道西短墙石脚避开错台，压石分接通口柱与横门座
+
+乾隆三十八年建寺后至咸丰十年前。按[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)附院分隔，对照[前版 foot、step](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50553788556)，两处通口西短墙撤去穿入错台与方柱的通长石脚。柱旁下碱一块托两块压石，分层止于柱座，南列横门西墙另用两下三上接门柱。开口为游园保留，石长和台差按余宽推定。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50554123703)通过。启动入园，沿 X515.35 自 Z609.91 北行至 606.93，核 west、step、post、base、play，返回首页。
+
