@@ -2480,3 +2480,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50523231206)通过。启动入园，沿 X460.91 自 Z687.03 南出西角门，门中脚高 .375，核 landing、sill、axis、low，返回首页。
 
+### 绮春园 · 正觉寺山门两角门山尖随瓦底直收至承木
+
+乾隆三十八年建寺后至咸丰十年前。按[园方所记左右角门](https://www.yuanmingyuanpark.cn/ymyyj/yj005/201012/t20101223_229313.html)及[盛时图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=7)保留两侧位置。[前版 eave、end](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50523231206)邻墙遮挡，按瓦底复算，原四级木块外角伸入瓦层约 .126 至 .141。两门改用连续三角山面，下接承木，上边按两坡瓦底放样。坡角、材色和山尖构造沿游戏尺度推拟，非清代实测。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50527343862)通过。启动入园，沿 X487.32 自南北穿东角门，脚高 0、.375、.065，顺脊核 east、west 及斜向 joint，返回首页。
+

@@ -1171,6 +1171,25 @@ function cornerGateSlope(d){
   const r=cornerGateRoof;
   return r.y+(r.mid-d)*Math.tan(r.angle);
 }
+const cornerGateLip=cornerGateRoof.mid+cornerGateRoof.run*Math.cos(cornerGateRoof.angle)
+  +cornerGateRoof.thick*Math.sin(cornerGateRoof.angle);
+function cornerGateTop(d){
+  const r=cornerGateRoof;
+  return cornerGateSlope(d)+r.thick/Math.cos(r.angle);
+}
+// 保留原十七垄和檐宽。瓦当中心贴坡线，滴水在相邻瓦当之间，末垄外留封边。
+function cornerGateTiles(box,bar,f){
+  const r=cornerGateRoof,d=cornerGateLip,y=cornerGateTop(d),pitch=.21;
+  box(0x444c4e,0,r.y,f*r.mid,2*r.half,2*r.thick,2*r.run,f*r.angle);
+  for(let j=-8;j<=8;j++){
+    const x=j*pitch;
+    bar(0x636965,.05,[x,cornerGateTop(.085),f*.085],[x,y,f*d]);
+    bar(0x575e5e,.067,[x,y-.012,f*(d-.042)],[x,y-.045,f*(d+.033)]);
+    if(j<8)box(0x505657,x+pitch/2,y-.068,f*d,.103,.075,.078,f*r.angle);
+  }
+  for(const end of [-1,1])
+    box(0x515859,end*(r.half-.04),r.y+.025,f*r.mid,.088,.204,2*r.run+.014,f*r.angle);
+}
 function cornerGateGable(T,root,group){
   const r=cornerGateRoof,top=cornerGateSlope(0)-r.thick/Math.cos(r.angle),base=3.19;
   const depth=(top-base)/Math.tan(r.angle),x=1.605;
@@ -1226,9 +1245,7 @@ function buildTempleWings(T,scene,unit){
     for(const f of [-1,1]){
       wingJamb(box,f);
       cornerGateLeaf(box,bar,f);
-      const r=cornerGateRoof;
-      box(tile,0,r.y,f*r.mid,2*r.half,2*r.thick,2*r.run,f*r.angle);
-      for(let j=-8;j<=8;j++)bar(0x636965,.05,[j*.21,3.681,0],[j*.21,3.201,f*.87]);
+      cornerGateTiles(box,bar,f);
     }
     box(wood,0,2.843,0,3.118,.338,1.046);
     box(0x2a554e,0,3.1,0,3.346,.18,1.211);
