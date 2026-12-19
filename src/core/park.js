@@ -3239,6 +3239,8 @@ function underSummitRoof(x,y,z){
   }
   if(x>=eastYard.west&&x<=eastYard.east&&y<=2.9425&&
      Math.abs(z-eastYard.south)<=.55&&underYardSouth(x,y,z-eastYard.south))return true;
+  if(x>=yardNorthRoof.frame-.011&&x<=eastYard.east&&y<=2.97&&
+     Math.abs(z-eastYard.north)<=.55&&underYardNorth(x,y,Math.abs(z-eastYard.north)))return true;
   if(x>391&&x<414&&z>699&&z<711.5&&y<=3.124&&underWestReturns(x,y,z))return true;
   const hut=westHut;
   if(Math.abs(x-hut.x)<=hut.w/2+.035&&Math.abs(z-hut.z)<=hut.d/2+.4)
@@ -6084,14 +6086,23 @@ function underYardSouth(x,y,z){
     (Math.abs(u)<=.037&&underLinkBoard(d,y,.25,2.691,.2735,.0725,Math.atan(.434))))return true;
   if(u<.022||y>2.939)return false;
   if(west&&z>0)return underValley(yardValley,x-t.frame,d,y);
-  if(!west&&x>t.edge-.091){
-    // 东端两段收缝棱。第一段沿灰顶和瓦坡的交线斜行，第二段与筒瓦同向。
-    const a=x-t.edge-.195,b=d-.07,len=Math.hypot(.238,.156);
-    if((x<=t.edge+eastRidgeLap&&d<=.095)||
-      underOuterRoll((.156*a+.238*b)/len,(.156*b-.238*a)/len,y,.047,0,2.889,len,2.806)||
-      underOuterRoll(x-t.edge+.043,d,y,.04,.226,2.806,.503,2.666))return true;
-  }
+  if(!west&&underEastSeam(x,d,y))return true;
   return underLinkTiles(t,x,d,y);
+}
+// 东端两段收缝棱。第一段沿灰顶和瓦坡的交线斜行，第二段与筒瓦同向。
+function underEastSeam(x,d,y){
+  if(x<=yardEastEdge-.091||y>2.939)return false;
+  const a=x-yardEastEdge-.195,b=d-.07,len=Math.hypot(.238,.156);
+  return (x<=yardEastEdge+eastRidgeLap&&d<=.095)||
+    underOuterRoll((.156*a+.238*b)/len,(.156*b-.238*a)/len,y,.047,0,2.889,len,2.806)||
+    underOuterRoll(x-yardEastEdge+.043,d,y,.04,.226,2.806,.503,2.666);
+}
+function underYardNorth(x,y,d){
+  const u=x-yardNorthRoof.frame;
+  // 贴坡灰带与圆棱高过正脊，单独取面，避免把檐外和主墙一并遮住。
+  if(u<.16&&((Math.abs(u-.052)<=.0625&&underLinkBoard(d,y,.247,2.726,.284,.0875))||
+     underOuterRoll(u-.116,d,y,.041,0,2.923,.51,2.695)))return true;
+  return underEastSeam(x,d,y)||(u>=0&&underLinkTiles(yardNorthRoof,x,d,y));
 }
 function underLinkBoard(d,y,z,h,run,half,angle=linkAngle){
   const c=Math.cos(angle),s=Math.sin(angle);
