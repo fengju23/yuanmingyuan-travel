@@ -3233,6 +3233,11 @@ const summitRoof={half:12.97,depth:4.63,y:8.62,rise:3.12};
 const wingRoof={half:5.49,depth:3.8,y:4.56,rise:2.16};
 // 用同一组举折拦住瓦下的四季粒子，保留屋顶上方和檐外的飘落。
 function underSummitRoof(x,y,z){
+  if(z>688&&z<701&&y<=2.939){
+    if(x>419&&x<436&&underDiagonalRoof(diagonalRoofs[0],x,y,z))return true;
+    if(x>512&&x<526&&(underDiagonalRoof(diagonalRoofs[1],x,y,z)||
+      underValley(yardValley,x-eastYard.west,z-eastYard.south,y)))return true;
+  }
   if(x>391&&x<414&&z>699&&z<711.5&&y<=3.124&&underWestReturns(x,y,z))return true;
   const hut=westHut;
   if(Math.abs(x-hut.x)<=hut.w/2+.035&&Math.abs(z-hut.z)<=hut.d/2+.4)
@@ -5972,7 +5977,8 @@ const diagonalRoofs=templeWings.map(g=>{
   const c=Math.abs(dx),s=Math.abs(dz),inset=Math.min((outerJoint.shaft-.51*s)/c,(outerJoint.shaft-.51*c)/s);
   const post=.14,edge=length-inset+.02,first=wingPier.upper*(c+s),stop=length-.665*(c+s);
   const rolls=Math.ceil((stop-first)/.225);
-  return {x,z,dx,dz,length,post,edge,first,stop,rolls,pitch:(stop-first)/rolls};
+  return {x,z,dx,dz,length,post,edge,first,stop,rolls,pitch:(stop-first)/rolls,
+    frame:post,ridgeEnd:edge,valley:g.side<0};
 });
 const yardOpening=eastYard.clear+monkEnd.width/2-monkEnd.inset;
 const valleyLength=eastYard.entry-yardOpening-eastYard.west;
@@ -6013,23 +6019,47 @@ function underOuterLink(x,d,y){
   if(x>wingPier.axis+wingPier.upper||x<outerLink.post||d>wingPier.upper||y>3.019)return false;
   return underWingPier(x-wingPier.axis,d,y)||underLinkTiles(outerLink,x,d,y);
 }
+function underDiagonalRoof(t,x,y,z){
+  const a=x-t.x,b=z-t.z,u=a*t.dx+b*t.dz,v=b*t.dx-a*t.dz;
+  if(u<t.post||u>t.length||Math.abs(v)>.55)return false;
+  if(t.valley&&v>0){
+    if(u<=t.edge&&v<=.095)return true;
+    return underValley(gateValley,t.length-u,v,y);
+  }
+  return underLinkTiles(t,u,Math.abs(v),y);
+}
+// 同一条谷线两侧分别投影。越过短垄端面时由另一坡判断，沟口外不作整片遮挡。
+function underValley(t,r,d,y){
+  if(r<0||r>t.length||d<0||d>.55)return false;
+  if(t===yardValley&&d<=.095)return true;
+  if(d>r*t.split)return false;
+  if(d<=.5&&y<=2.694+(.24-d)*Math.tan(linkAngle)+.0625/Math.cos(linkAngle))return true;
+  for(const row of t.rows){
+    const u=r-row.r;
+    if(r<row.seam-.0575)break;
+    if(u>.046)continue;
+    if(underOuterRoll(u,d,y,.046,0,2.878,row.run,2.878-.434*row.run)||
+      (row.lip&&underOuterRoll(u,d,y,.056,.484,2.667,.525,2.65))||
+      (row.drip&&Math.abs(r-row.seam)<=.0575&&underLinkBoard(d,y,.498,2.588,.0275,.024)))return true;
+  }
+  return false;
+}
+function underLinkBoard(d,y,z,h,run,half){
+  const c=Math.cos(linkAngle),s=Math.sin(linkAngle);
+  const v=d-z;
+  return Math.abs(v)<=run*c+half*s&&y<=h+Math.min((half-v*s)/c,(run-v*c)/s);
+}
 function underLinkTiles(t,x,d,y,face=0){
   if(x>t.edge||y>2.939)return false;
-  if(x>=t.frame&&x<=t.stop&&d<=.095)return true;
-  const c=Math.cos(linkAngle),s=Math.sin(linkAngle);
-  // 斜板上面与檐口端面在最外一段相交。
-  function board(z,h,run,half){
-    const v=d-z;
-    return Math.abs(v)<=run*c+half*s&&y<=h+Math.min((half-v*s)/c,(run-v*c)/s);
-  }
-  if(board(.24,2.694,.27,.0625))return true;
+  if(x>=t.frame&&x<=(t.ridgeEnd??t.stop)&&d<=.095)return true;
+  if(underLinkBoard(d,y,.24,2.694,.27,.0625))return true;
   if(t.ends&&x<t.first+.058){
     for(const end of t.ends){
       if(end.face!==face)continue;
       const u=x-end.x,a=end.from;
       if(underOuterRoll(u,d,y,.046,a,2.878-.434*a,linkRun,2.661)||
          underOuterRoll(u,d,y,.056,.484,2.667,.525,2.65)||
-         (Math.abs(u-t.pitch/2)<=.0575&&board(.498,2.588,.0275,.024)))return true;
+         (Math.abs(u-t.pitch/2)<=.0575&&underLinkBoard(d,y,.498,2.588,.0275,.024)))return true;
     }
   }
   const i=Math.floor((x-t.first)/t.pitch);
@@ -6039,7 +6069,7 @@ function underLinkTiles(t,x,d,y,face=0){
      underOuterRoll(u,d,y,.056,.484,2.667,.525,2.65))return true;
   const seam=Math.round((x-t.first)/t.pitch);
   return seam>0&&seam<t.rolls&&Math.abs(x-t.first-seam*t.pitch)<=.0575&&
-    board(.498,2.588,.0275,.024);
+    underLinkBoard(d,y,.498,2.588,.0275,.024);
 }
 function outerGateLink(T,root,p,s,t=outerLink){
   const {box}=p;
