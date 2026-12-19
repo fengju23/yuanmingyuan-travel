@@ -4747,9 +4747,9 @@ function underCourtGate(u,d,y){
   if(d<=.1055&&u<=1.825)return y<=r.high;
   return u<=r.half&&d<=r.eave&&y<=r.crest-d*r.slope;
 }
-function templeWallDoor(p,{T,root,fitted=false}){
+function templeWallDoor(p,{T,root,fitted=false,annex=false}){
   const {box,bar}=p,red=0x953328,stone=0xc5bca9;
-  returnDoorFloor(p,fitted);
+  returnDoorFloor(p,fitted,annex);
   for(const s of [-1,1]){
     box(red,s*1.294,1.416,0,.441,2.84,.86);
     box(stone,s*1.29,.241,0,.46,.491,.995);
@@ -4833,13 +4833,27 @@ function returnDoorGable(T,root,p,red){
   }
 }
 // 折墙门向廊侧开启。铺地越过门扇端头才交还给横路，横石两端坐在门枕之间。
-function returnDoorFloor(p,fitted=false){
+function returnDoorFloor(p,fitted=false,annex=false){
   const h=courtSill;
   p.box(0x928a7b,0,.028,(h.inner-h.outer)/2,2*h.half,.094,h.inner+h.outer);
   p.box(0xcfc6b4,0,.092,0,2*h.half,.036,.312);
   for(const s of [-1,1]){
     if(!fitted)p.box(0xb6ad9d,s*(h.half+.073),.065,0,.146,.13,.978);
     const depth=(s>0?h.inner:h.outer)-.16;
+    if(annex){
+      // 东跨院横门南短北长，按门枕外沿断边石。横石外两排错开中缝。
+      const end=s>0?h.inner:h.outer,w=h.half-.14;
+      for(const f of [-1,1]){
+        for(const [a,b] of [[.16,.489],[.489,end]])
+          p.box(0xa79f92,f*(w+.07),.092,s*(a+b)/2,.136,.036,b-a-.008);
+      }
+      for(let i=0;i<2;i++){
+        const count=i===0?2:3,step=2*w/count,z=s*(.16+(i+.5)*depth/2);
+        for(let j=0;j<count;j++)
+          p.box((i+j)%2?0xc4bba9:0xbfb6a5,(j+.5)*step-w,.092,z,step-.009,.036,depth/2-.008);
+      }
+      continue;
+    }
     for(const f of [-1,1]){
       const w=h.half-.14;
       p.box(0xc4bba9,f*w/2,.092,s*(.16+depth/2),w-.009,.036,depth-.008);
@@ -6595,7 +6609,7 @@ function buildEastYard(T,scene,trees,land){
   p.pivot(0,0,annexDoor.z);
   eastYardReturn(p,yardDoorRoof);
   p.pivot(annexDoor.x,0,annexDoor.z);
-  templeWallDoor(p,{T,root,fitted:true});
+  templeWallDoor(p,{T,root,fitted:true,annex:true});
   for(const row of monkRows)buildMonkRoom(T,root,p,row);
   p.finish();
   // 移开压墙与第二组房基的树，保持北侧水口和门道通畅。

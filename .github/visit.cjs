@@ -66,26 +66,29 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(516.49,658.86);
+    await place(517.62,661.58);
     assert((await state())[1]<.8);
-    await walk("s",661.27);
+    const sill=await walk("w",660.55);
+    assert(Math.abs(sill[1]-.11)<.01);
+    await walk("w",658.77);
     await page.screenshot({path:"dist/qa-play.jpg",type:"jpeg",quality:90});
-    console.log("PASS Windows Chrome: walk south past the west hinge of the east court gate");
+    console.log("PASS Windows Chrome: step north across the transverse sill and both staggered landings");
     for(const [name,...coords] of [
-      ["hinge",516.7,1.01,658.31,516.05,0.46,660],
       ["seat",517.52,0.61,659.58,518.09,0.15,660.05],
       ["post",516.77,1.07,661.13,516.03,0.34,660.15],
-      ["turn",517.34,2.04,659.48,518.08,2.47,660.06],
       ["floor",517.18,2.46,661.35,517.08,0.08,660.18],
       ["north",517.39,0.56,658.43,518.07,0.1,659.43],
-      ["south",517.21,1.57,662.67,517.21,1.08,660.14]
+      ["inner",517.03,2.2,659.37,517.08,0.1,660.13],
+      ["outside",517.05,0.51,661.97,517.04,0.1,660.65],
+      ["yard",515.88,5.53,665.23,519.32,1.16,658.87],
+      ["back",525.56,1.72,676.98,524.25,0.59,675.22]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: walk south past the west hinge of the east court gate, return to title");
+    console.log("PASS: step north across the transverse sill and both staggered landings, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;
