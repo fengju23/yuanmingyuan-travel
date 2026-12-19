@@ -2474,3 +2474,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50522819359)通过。启动入园，沿 X486.96 从 Z691.52 北上东角门，逐次记录脚高 0、.125、.25、.375，至 Z688.86，核 steps、low、inside、sill，未逐级踩边帮，返回首页。
 
+### 绮春园 · 正觉寺山门角门分排门石避让四柱与门枕
+
+乾隆三十八年建寺后至咸丰十年前。据[园方所记左右角门](https://www.yuanmingyuanpark.cn/ymyyj/yj005/201012/t20101223_229313.html)和[盛时平面](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)保留门位。对照[前版 landing、sill](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50522819359)，两角门原通长台面改为门心三块、内外两排接阶帮，四座落到台身，门枕下不分缝。沿用 .375 台高，铺法、分块与材色按游园推拟，未据旧照定原尺。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50523231206)通过。启动入园，沿 X460.91 自 Z687.03 南出西角门，门中脚高 .375，核 landing、sill、axis、low，返回首页。
+

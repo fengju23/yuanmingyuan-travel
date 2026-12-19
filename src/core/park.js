@@ -1088,7 +1088,7 @@ function wingDoorClear(d){
 }
 function wingJamb(box,f){
   const p=wingPost,x=f*p.x;
-  box(0xa59c8e,x,.164,0,p.width,.132,p.depth);
+  box(0xa59c8e,x,.112,0,p.width,.236,p.depth);
   box(0xb5ac9c,x+f*.009,.345,0,p.width-.018,.23,p.depth-.052);
   box(0xc3b9a7,x,.5365,0,p.width,.153,p.depth);
   box(0x753024,x,1.794,0,p.timber,2.362,.91);
@@ -1135,15 +1135,34 @@ function cornerGateSteps(box,f){
   for(let j=0;j<2;j++){
     const d=half+(j+.5)*tread,h=wingSillHeight(d),z=f*d;
     // 踏面与踢面为一块，外级错半石。芯部退到石缝下，内级后沿接台身。
-    const fill=j===0 ? .04 : 0;
-    box(0x918c81,0,h/2-.014,z-f*fill/2,clear*2,h+.008,tread+fill-.012);
+    box(0x918c81,0,h/2-.014,z,clear*2,h+.008,tread-.012);
     gateStoneRow(-clear,clear,j*.5,(x,len,odd)=>
       box(odd?0xc6bcab:0xc0b6a5,x,h-rise/2,z,len,rise,tread-.006));
     for(const k of [-1,1]){
       const x=k*(clear+outer)/2,bottom=h+curb-.087;
-      box(0x998f80,x,(bottom-.012)/2,z-f*fill/2,outer-clear-.014,bottom+.012,tread+fill);
+      box(0x998f80,x,(bottom-.012)/2,z,outer-clear-.014,bottom+.012,tread);
       box(0xb5ac9c,x,bottom+.0435,z,outer-clear,.087,tread-.004);
     }
+  }
+}
+function cornerGateLanding(box){
+  const {top,half,clear}=wingSill,p=wingPost;
+  const edge=p.x+p.width/2,inside=p.x-p.width/2,side=p.depth/2;
+  // 台身直接承柱座；轴脚下两侧各一整块，石缝不穿门枕。
+  box(0x827c70,0,(top-.124)/2,0,2*edge,top-.084,2*half);
+  function slab(x0,x1,z0,z1,tone){
+    box(tone,(x0+x1)/2,top-.052,(z0+z1)/2,x1-x0-.009,.104,z1-z0-.009);
+  }
+  const a=0xc4baaa,b=0xbeb4a2;
+  slab(-inside,-.52,-side,side,b);
+  slab(-.52,.52,-side,side,a);
+  slab(.52,inside,-side,side,b);
+  for(const f of [-1,1]){
+    const lo=f<0?-half:side,hi=f<0?-side:half;
+    slab(-edge,-clear,lo,hi,b);
+    slab(-clear,0,lo,hi,a);
+    slab(0,clear,lo,hi,b);
+    slab(clear,edge,lo,hi,a);
   }
 }
 function buildTempleWings(T,scene,unit){
@@ -1164,7 +1183,7 @@ function buildTempleWings(T,scene,unit){
     }
   }
   a.needsUpdate=true;
-  const red=0x9b392a,wood=0x753024,stone=0xb5ac9c,tile=0x444c4e;
+  const red=0x9b392a,wood=0x753024,tile=0x444c4e;
   const dx=w.outer-w.inner,dz=w.wall-w.z,len=Math.hypot(dx,dz);
   wingFoot(T,root);
   for(const s of [-1,1]){
@@ -1196,8 +1215,7 @@ function buildTempleWings(T,scene,unit){
     for(let i=0;i<4;i++)box(wood,0,3.232+i*.092,0,3.21,.097,1.35-.316*i);
     box(tile,0,3.704,0,3.83,.173,.23);
     pivot(s*w.door,0,w.wall);
-    box(0x827c70,0,.128,0,2.68,.312,2*half-.08);
-    box(stone,0,top-.052,0,2.77,.104,2*half);
+    cornerGateLanding(box);
     for(const f of [-1,1])cornerGateSteps(box,f);
     for(let j=0;j<4;j++){
       for(let k=-1;k<=1;k++)box((j+k)%2?0xb9af9e:0xb0a997,k*.768,.016,-half-2*tread-.57*(j+.5),.754,.097,.557);
@@ -5855,7 +5873,7 @@ function qichunEntryHeight(x,z,ground,walker){
       const gap=offset<w.outer-d*wingTurn?(fromGate-w.z-(offset-w.inner)*wingSlope)/wingSpan:d;
       if(Math.abs(gap)<wingCap)return 3.14;
     }
-    if(dist<1.39&&Math.abs(d)<=wingSill.half+2*wingSill.tread){
+    if(dist<wingPost.x+wingPost.width/2&&Math.abs(d)<=wingSill.half+2*wingSill.tread){
       if(dist>wingDoorClear(d))return 3.04;
       if(Math.abs(d)>wingSill.half){
         if(dist>wingSill.outer)return ground(x,z);
