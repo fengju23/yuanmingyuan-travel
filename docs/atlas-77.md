@@ -2568,3 +2568,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50536913331)通过。启动入园，沿 X460.12 从院内向南穿西角门，脚高 .055、门内 .375、下阶后 Z691.68 为 0。同机位查 east、lane，近查 post、outside、inner、outer，返回首页。
 
+### 绮春园 · 正觉寺山门南垣墙顶分层退接角门两枋，筒瓦让出高檐
+
+乾隆三十八年建寺后至咸丰十年前。据[盛时图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=7)及[园方所记角门](https://www.yuanmingyuanpark.cn/ymyyj/yj005/201012/t20101223_229313.html)保留南垣接两角门的布局。[前版 face、east](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50536913331)里墙瓦伸到门枋正面。两侧墙顶下层收至木柱，枭砖止于下枋，瓦坡与平脊接上枋，筒瓦从角门高檐外重排。南角原有短垄保留。旧照不足以定枋端做法，以上尺寸及瓦距为游戏推拟。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50537318317)通过。启动入园，沿 X487.36 北穿东角门，从草地 0 经门内 .375 走至 Z684.50 院坪 0。查 face、east、joint、back、ridge、tile、corner，背面高檐下仍可见窄空隙，返回首页。
+
