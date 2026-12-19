@@ -1125,10 +1125,26 @@ function wingFoot(T,root){
   mesh.castShadow=mesh.receiveShadow=true;root.add(mesh);
 }
 // 角门外短阶落在草地，内侧接院中铺石。门扇与门枕随台明抬起。
-const wingSill={top:.375,half:1.12,tread:.39,rise:.125};
+const wingSill={top:.375,half:1.12,tread:.39,rise:.125,clear:1.18,outer:1.365,curb:.025};
 function wingSillHeight(d){
   const {top,half,tread,rise}=wingSill;
   return top-rise*Math.max(0,Math.ceil((Math.abs(d)-half)/tread));
+}
+function cornerGateSteps(box,f){
+  const {half,tread,rise,clear,outer,curb}=wingSill;
+  for(let j=0;j<2;j++){
+    const d=half+(j+.5)*tread,h=wingSillHeight(d),z=f*d;
+    // 踏面与踢面为一块，外级错半石。芯部退到石缝下，内级后沿接台身。
+    const fill=j===0 ? .04 : 0;
+    box(0x918c81,0,h/2-.014,z-f*fill/2,clear*2,h+.008,tread+fill-.012);
+    gateStoneRow(-clear,clear,j*.5,(x,len,odd)=>
+      box(odd?0xc6bcab:0xc0b6a5,x,h-rise/2,z,len,rise,tread-.006));
+    for(const k of [-1,1]){
+      const x=k*(clear+outer)/2,bottom=h+curb-.087;
+      box(0x998f80,x,(bottom-.012)/2,z-f*fill/2,outer-clear-.014,bottom+.012,tread+fill);
+      box(0xb5ac9c,x,bottom+.0435,z,outer-clear,.087,tread-.004);
+    }
+  }
 }
 function buildTempleWings(T,scene,unit){
   const w=templeWing,root=new T.Group();
@@ -1182,12 +1198,7 @@ function buildTempleWings(T,scene,unit){
     pivot(s*w.door,0,w.wall);
     box(0x827c70,0,.128,0,2.68,.312,2*half-.08);
     box(stone,0,top-.052,0,2.77,.104,2*half);
-    for(const f of [-1,1])for(let j=0;j<2;j++){
-      const d=half+(j+.5)*tread,h=wingSillHeight(d);
-      box(0x918c81,0,h/2-.042,f*d,2.45,h-.06,tread);
-      box(j?0xb6ad9e:0xc6bcab,0,h-.045,f*d,2.49,.09,tread+.026);
-      for(const k of [-1,1])box(stone,k*1.272,h/2,f*d,.185,h+.05,tread);
-    }
+    for(const f of [-1,1])cornerGateSteps(box,f);
     for(let j=0;j<4;j++){
       for(let k=-1;k<=1;k++)box((j+k)%2?0xb9af9e:0xb0a997,k*.768,.016,-half-2*tread-.57*(j+.5),.754,.097,.557);
     }
@@ -5846,6 +5857,10 @@ function qichunEntryHeight(x,z,ground,walker){
     }
     if(dist<1.39&&Math.abs(d)<=wingSill.half+2*wingSill.tread){
       if(dist>wingDoorClear(d))return 3.04;
+      if(Math.abs(d)>wingSill.half){
+        if(dist>wingSill.outer)return ground(x,z);
+        if(dist>=wingSill.clear)return wingSillHeight(d)+wingSill.curb;
+      }
       return wingSillHeight(d);
     }
     if(dist<1.15&&d<0)return .065;

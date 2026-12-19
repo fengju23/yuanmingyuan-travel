@@ -2468,3 +2468,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50522227473)通过。启动入园，东门 X487.53 北入、西门 X459.99 南出，距门心各 .57，过门均高 .375，至院内 .065、门外 0，查 axis、pin、head、door，返回首页。
 
+### 绮春园 · 正觉寺山门两角门内外短阶错缝踏石与阶帮分界
+
+乾隆三十八年建寺后至咸丰十年前。据[园方左右角门记载](https://www.yuanmingyuanpark.cn/ymyyj/yj005/201012/t20101223_229313.html)和[盛时平面](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)取位置。[前版 steps、sill](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50522227473)踏石每侧伸入阶帮约 .066。两门内外各两级改为踏面、踢面同石，半宽 1.18 处止于阶帮，外级错半石，帮石高出 .025 并同步脚高。级数、净宽与分缝为游园推定。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50522819359)通过。启动入园，沿 X486.96 从 Z691.52 北上东角门，逐次记录脚高 0、.125、.25、.375，至 Z688.86，核 steps、low、inside、sill，未逐级踩边帮，返回首页。
+
