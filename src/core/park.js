@@ -694,30 +694,40 @@ function buildTempleGate(T,scene,units){
     for(let k=0;k<6;k++)colors.push(col.r,col.g,col.b);
   }
   const rad=1.39,outer=1.67,spring=2.91;
-  // 约1880年南面旧照可辨中券两旁浅色小券。暂以封闭浅龛表现，背面不外推。
+  // 南面马车照中，次间券口约为明间六成宽，底下仍有墙。深度未定，暂留底面。
   function sideArch(x){
-    const face=4.385,sill=2.06,r=1.04,R=1.41,field=0xc4b9a4;
+    const face=4.385,sill=1.88,r=.81,R=1.055,field=0xc4b9a4;
     const rim=0xdad1c0,shadow=0x9d9280;
     const point=(a,width,d)=>[x+width*Math.cos(a),spring+width*Math.sin(a),face+d];
-    const band=(a,b,u,v,f,g,tint)=>panel(point(a,u,f),point(b,u,f),point(b,v,g),point(a,v,g),tint);
+    // 弧券与两脚共用同一断面，内斜面自素心起，外缘倒棱折回朱墙。
+    function trim(a,b,tint){
+      function band(u,v,f,g,c){panel(a(u,f),b(u,f),b(v,g),a(v,g),c)}
+      band(r,r+.055,.034,.128,tint===grey?grey:shadow);
+      band(r+.055,R-.044,.128,.128,tint);
+      band(R-.044,R,.128,.082,tint);
+      band(R,R,.082,0,tint);
+    }
+    const section=a=>(w,d)=>point(a,w,d);
     box(field,x,(sill+spring)/2,face+.013,2*r,spring-sill,.042);
     for(let j=0;j<17;j++){
-      const a=j*Math.PI/17,b=(j+1)*Math.PI/17;
-      band(a,b,0,r,.034,.034,field);
-      band(a,b,r,r+.055,.034,.128,shadow);
-      band(a,b,r+.055,R-.044,.128,.128,j%2?stone:rim);
-      band(a,b,R-.044,R,.128,.082,rim);
-      band(a,b,R,R,.082,0,stone);
+      const a=j*Math.PI/17,b=(j+1)*Math.PI/17,m=a+(j ? .007 : 0);
+      pos.push(...point(a,0,.034),...point(a,r,.034),...point(b,r,.034));
+      const c=new T.Color(field);
+      for(let i=0;i<3;i++)colors.push(c.r,c.g,c.b);
+      if(j)trim(section(a),section(m),grey);
+      trim(section(m),section(b),j%2?stone:rim);
     }
     for(const s of [-1,1]){
-      const y=(sill+spring)/2;
-      box(shadow,x+s*(r+.028),y,face+.059,.056,spring-sill,.129);
-      box(rim,x+s*(r+R+.011)/2,y,face+.06,R-r-.099,spring-sill,.136);
-      box(stone,x+s*(R-.022),y,face+.038,.044,spring-sill,.088);
+      const leg=y=>(w,d)=>[x+s*w,y,face+d];
+      const mid=(spring+sill)/2;
+      trim(leg(sill),leg(mid-.009),stone);
+      trim(leg(mid-.009),leg(mid),grey);
+      trim(leg(mid),leg(spring-.009),rim);
+      trim(leg(spring-.009),leg(spring),grey);
     }
     box(stone,x,sill-.067,face+.084,2*R+.09,.134,.19);
   }
-  for(const s of [-1,1])sideArch(s*4.94);
+  for(const s of [-1,1])sideArch(s*(gatePier.inner+gatePier.corner)/2);
   for(const side of [-1,1]){
     const z=side*4.12;
     box(red,side*7.04,3,0,.54,4.46,8.24);

@@ -2372,3 +2372,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49742617996)通过。启动入园，从 X472.82、Z682.28 向南穿过两券，越线 Z692.27，脚高 .80，查 through、road、north、sill，返回首页。
 
+### 绮春园 · 正觉寺山门内两次间铺地随券座与壁柱收边
+
+乾隆三十八年建寺后至咸丰十年前。按[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)与[园方所记三间山门](https://www.yuanmingyuanpark.cn/ymyyj/yj005/201012/t20101223_229313.html)保留两次间及中路，对照[前版 bay、wing](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49742617996)。两侧试铺十排方砖，与中券长石用窄条分开，靠墙边条逐段抵住券座、下碱与壁柱。图未给出室内砖料及分格，均属推拟。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49743415267)通过。启动入园，自中路沿 Z690.47 东行、Z683.94 西行，分别到 X479.56 和 X467.95，脚高均 .80，查 wing、west、seat、rim，返回首页。
+

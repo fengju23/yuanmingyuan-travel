@@ -66,31 +66,30 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    for(const [x,z,k,t] of [[473.39,690.47,"d",479.52],[474.12,683.94,"a",467.97]]){
-      await place(x,z);
-      await page.keyboard.down("Shift");
-      const [,y]=await walk(k,t);
-      await page.keyboard.up("Shift");
-      assert(y>=.78&&y<=.82);
-    }
-    console.log("PASS Windows Chrome: cross the paving to the east and west gables");
+    await place(476.78,692.09);
+    {const [,y]=await walk("d",479.88);assert(y>=0.78&&y<=0.82)}
+    await page.keyboard.up("Shift");
+    await place(470.76,692.08);
+    {const [,y]=await walk("a",467.65);assert(y>=0.78&&y<=0.82)}
+    await page.keyboard.up("Shift");
+    console.log("PASS Windows Chrome: walk under both side arches on the south front");
     for(const [name,...coords] of [
-      ["bay",474.1,2.94,688.67,479.52,0.85,685.67],
-      ["wing",480.52,4.24,690.41,477.41,0.81,687.64],
+      ["front",473.76,2.69,705.55,473.76,3.88,691.3],
       ["side",481.17,2.87,694.84,478.7,2.66,691.6],
-      ["post",477.34,1.82,692.93,478.49,1.69,691.62],
-      ["west",472.77,2.68,686.4,468.35,0.8,688.75],
-      ["seat",476.48,1.74,684.77,475.68,0.83,683.28],
-      ["rim",468.77,2.6,689.07,467.62,0.91,690.79],
-      ["rise",476.93,3.07,692.32,477.82,2.94,691.54],
-      ["curve",479.87,4.26,692.17,479.34,3.75,691.52]
+      ["rise",477.1,3.07,692.45,477.87,2.94,691.54],
+      ["curve",479.67,4.26,692.17,479.13,3.65,691.52],
+      ["west",469.29,2.46,694.39,468.97,2.94,691.68],
+      ["ceiling",475.33,2.56,687.73,472.31,5.1,690.95],
+      ["wing",480.52,4.24,690.41,477.41,0.81,687.64],
+      ["south",477,3.35,695.1,477,5.6,692.97],
+      ["eave",484,5.91,693.29,480.54,5.22,690.88]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: cross the paving to the east and west gables, return to title");
+    console.log("PASS: walk under both side arches on the south front, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;
