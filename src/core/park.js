@@ -1279,7 +1279,7 @@ function wingPanelFrame(T,len){
   return frame;
 }
 // 八字墙在山墙和角门承木处均沿南北线截断。d 是垂直墙心的距离，南为正。
-const wingWallRoof={angle:.418,mid:.307,y:3.214,run:.345,thick:.0575,ridge:.1125,top:3.4865};
+const wingWallRoof={angle:.418,mid:.307,y:3.214,run:.345,thick:.0575,ridge:.1125,top:3.4865,edge:.145};
 const wingLip=wingWallRoof.mid+wingWallRoof.run*Math.cos(wingWallRoof.angle)+wingWallRoof.thick*Math.sin(wingWallRoof.angle);
 const wingWallRoofEnd=templeWing.door-1.673;
 function wingTileTop(d){
@@ -1294,15 +1294,29 @@ function wingTiles(T,root,group,box,bar,s,len){
   const profile=[[-low,bottom],[-lip,y],[-r.ridge,wingTileTop(r.ridge)],[-r.ridge,r.top],
     [r.ridge,r.top],[r.ridge,wingTileTop(r.ridge)],[lip,y],[low,bottom],[0,peak]];
   const point=(u,[d,h])=>[s*(u+wingSlope*d),h,d],pos=[];
-  for(let i=0;i<profile.length;i++){
-    const a=profile[i],b=profile[(i+1)%profile.length];
-    const p=point(-half,a),q=point(-half,b),v=point(end,b),w=point(end,a);
-    if(s>0)pos.push(...p,...q,...v,...p,...v,...w);
-    else pos.push(...p,...v,...q,...p,...w,...v);
+  function sweep(line,faces,left,right){
+    const a=s>0?left:right,b=s>0?right:left;
+    for(let i=0;i<line.length;i++){
+      const m=line[i],n=line[(i+1)%line.length];
+      const p=point(a,m),q=point(a,n),v=point(b,n),w=point(b,m);
+      pos.push(...p,...q,...v,...p,...v,...w);
+    }
+    for(const [i,j,k] of faces){
+      pos.push(...point(b,line[i]),...point(b,line[j]),...point(b,line[k]));
+      pos.push(...point(a,line[i]),...point(a,line[k]),...point(a,line[j]));
+    }
   }
-  for(const [a,b,c] of [[0,1,2],[0,2,8],[8,2,5],[8,5,7],[7,5,6],[2,3,4],[2,4,5]]){
-    for(const i of [a,b,c])pos.push(...point(s>0?end:-half,profile[i]));
-    for(const i of [a,c,b])pos.push(...point(s>0?-half:end,profile[i]));
+  sweep(profile,[[0,1,2],[0,2,8],[8,2,5],[8,5,7],[7,5,6],[2,3,4],[2,4,5]],-half,end);
+  // 斜墙两端顺山面封边。上口入脊脚，前端包住瓦口，留出筒瓦斜截的余量。
+  for(const f of [-1,1]){
+    const head=r.ridge-.008;
+    const line=[[head,wingTileTop(head)+.06],[lip+.022,y+.05],
+      [lip+.022,bottom-.014],[low-.006,bottom-.014],[head,wingTileTop(head)-.065]];
+    for(const p of line)p[0]*=f;
+    if(f<0)line.reverse();
+    const faces=[[0,1,2],[0,2,3],[0,3,4]];
+    sweep(line,faces,-half-.008,-half+r.edge);
+    sweep(line,faces,end-r.edge,end+.008);
   }
   const g=new T.BufferGeometry();
   g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.computeVertexNormals();
@@ -1313,15 +1327,16 @@ function wingTiles(T,root,group,box,bar,s,len){
   for(const f of [-1,1]){
     for(let j=-11;j<=11;j++){
       const u=j*pitch,k=f*wingSlope;
-      const a=(-half-u)/k,b=(end-u)/k;
+      // 垄心在坡面距离 d 处的沿墙投影为 u-k*d，取它与两条封边中线的交点。
+      const a=(u+half-r.edge/2)/k,b=(u-end+r.edge/2)/k;
       const start=Math.max(.09,Math.min(a,b)),stop=Math.min(lip,Math.max(a,b));
       if(stop-start>.02)
         bar(0x5f6767,.046,[s*u,wingTileTop(start),f*start],[s*u,wingTileTop(stop),f*stop]);
       const edge=u-k*lip;
-      if(edge>=-half&&edge<=end)
+      if(edge>=-half+r.edge&&edge<=end-r.edge)
         bar(0x575e5e,.056,[s*u,y-.005,f*(lip-.032)],[s*u,y-.031,f*(lip+.025)]);
       const gap=edge+pitch/2;
-      if(gap>-half+.055&&gap<end-.055)
+      if(gap>-half+r.edge&&gap<end-r.edge)
         box(0x505657,s*(u+pitch/2),y-.054,f*lip,.106,.063,.048,f*r.angle);
     }
   }
