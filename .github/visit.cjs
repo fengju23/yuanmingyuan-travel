@@ -34,6 +34,7 @@ const assert = require("node:assert/strict");
     assert.equal(src.split(mark).length,2);
     fs.writeFileSync("dist/qa.html",src.replace(mark,`
       window.place=([x,z])=>df(x,z,0);
+      window.probeRoof=underSummitRoof;
       window.stateGate=()=>[we.x,we.y,we.z,mt.ground(474,728),mt.ground(541,726),mt.ground(474,736)];
 
       window.viewGate=(x,y,z,u,v,w)=>{
@@ -66,29 +67,51 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(517.08,688.09);
+    const cover=await page.evaluate(()=>{
+      const slopes=[[420.2,699.78,434.91,689.295,1],[420.2,699.78,434.91,689.295,-1],[524.75,697.04,512.61,689.295,-1]];
+      const tests=slopes.map(([x,z,X,Z,f])=>{
+        const l=Math.hypot(X-x,Z-z),dx=(X-x)/l,dz=(Z-z)/l,k=Math.abs(dx)+Math.abs(dz);
+        const w=l-1.233*k,pitch=w/Math.ceil(w/.225),roll=.568*k+16.5*pitch,seam=roll+pitch/2;
+        return [[seam,0,2.938,true],[seam,0,2.94,false],[seam,.32,2.72,true],[seam,.32,2.73,false],
+          [roll,.32,2.78,true],[roll,.32,2.8,false],[roll,.53,2.69,true],[roll,.55,2.5,false],
+          [seam,.52,2.58,true],[seam,.54,2.5,false],[roll,.59,1,false]]
+          .map(([a,b,y,ok])=>window.probeRoof(x+a*dx-f*b*dz,y,z+a*dz+f*b*dx)===ok);
+      });
+      for(const yard of [true,false]){
+        const len=Math.hypot(12.14,7.745),dx=12.14/len,dz=7.745/len;
+        tests.push([[1.64,0,2.938,true],[1.64,0,2.94,false],[1.64,.32,2.78,true],[1.64,.32,2.8,false],
+          [1.53,.32,2.72,true],[1.53,.32,2.73,false],[2.08,.53,2.69,true],[2.08,.55,2.5,false],
+          [1.97,.52,2.58,true],[1.97,.54,2.5,false],[1.64,.47,2.71,false],[1.64,.47,2.65,true]]
+          .map(([r,d,y,ok])=>window.probeRoof(512.61+(yard?r:r*dx+d*dz),y,689.295+(yard?d:r*dz-d*dx))===ok));
+      }
+      return tests;
+    });
+    console.log("Crossing cover",JSON.stringify(cover));
+    assert(cover.flat().every(Boolean));
+    await place(525.35,698.19);
     assert((await state())[1]<.8);
-    await walk("s",690.27);
+    await walk("d",527.69);
     await page.screenshot({path:"dist/qa-play.jpg",type:"jpeg",quality:90});
-    console.log("PASS Windows Chrome: walk south through the east court opening beside the tile valley");
+    console.log("PASS Windows Chrome: walk east in front of the southeast cross gate and check the five tile slopes");
     for(const [name,...coords] of [
+      ["ridge",431.84,4.6,689.01,433.4,2.38,690.21],
+      ["fork",420.79,3.94,701.41,420.54,2.74,699.64],
+      ["west",421.34,3.85,701.44,420,2.09,699.54],
+      ["gate",526.48,4.05,695,524.87,2.48,697.02],
+      ["outer",520.86,3.18,697.32,521.7,2.46,695.29],
+      ["inside",428.6,3.24,691.18,429.4,2.47,693.22],
+      ["low",424.08,1.1,698.98,423.7,2.53,697.36],
       ["gutter",515.43,3.28,690.11,513.68,2.72,689.6],
-      ["top",514.14,5.57,689.93,514.06,2.5,689.67],
-      ["tiles",514.56,4.22,690.07,513.31,2.58,689.54],
-      ["below",516,1.53,690.45,514.35,2.41,689.83],
-      ["entrance",517.52,3.89,691.64,514.38,2.56,689.4],
       ["seam",515.88,3.01,690.24,514.71,2.64,689.91],
-      ["inside",522.84,3.82,694.89,524.45,2.5,697.05],
-      ["bank",515.7,3.6,691.43,515.19,2.48,689.55],
-      ["return",513.69,3.2,687.12,514.33,2.73,689.31],
-      ["edge",516.69,2.94,688.66,515.43,2.47,689.29]
+      ["east",520.14,3.15,690.8,519.24,2.51,689.35],
+      ["cap",525.13,3.51,690.32,526.75,2.63,689.29]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: walk south through the east court opening beside the tile valley, return to title");
+    console.log("PASS: walk east in front of the southeast cross gate and check the five tile slopes, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;
