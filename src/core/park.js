@@ -4677,7 +4677,7 @@ function templeScreenWall(p,start,end,{greyCap=false,meetEast=false,abutWest=fal
     p.box(color,(a+b)/2,y,0,b-a,height,depth);
   }
   if(yardSide)yardSouthFoot(p,yardSide);
-  else if(abutWest&&meetEast)yardNorthFoot(p,footStart,footEnd);
+  else if(abutWest)yardReturnFoot(p,footStart,footEnd,meetEast);
   else{
     course(0x8e8378,.21,.43,.65,footStart,footEnd);
     course(0xb7ad9b,.437,.087,.697,footStart,footEnd);
@@ -6440,8 +6440,7 @@ function eastYardReturn(p,end,meetEast=false){
     p.box(0xb1aa9b,mid,top-.047,0,width,.094,depth);
     start+=width;
   }
-  templeScreenWall(p,x+.4,end,{meetEast,abutWest:true,tiles:meetEast?yardNorthRoof:null,
-    footStart:meetEast?start:x+.4});
+  templeScreenWall(p,x+.4,end,{meetEast,abutWest:true,tiles:meetEast?yardNorthRoof:null,footStart:start});
 }
 // 错台石止处起排。压石、下碱分层抵东墙，缝内留衬底，避免上下两层通缝。
 function yardStoneCourse(p,a,b,count,depth,lo,top,tones){
@@ -6453,9 +6452,16 @@ function yardStoneCourse(p,a,b,count,depth,lo,top,tones){
     p.box(tones[i%2],(l+r)/2,(lo+y)/2,0,Math.abs(r-l),y-lo,depth);
   }
 }
-function yardNorthFoot(p,start,end){
-  yardStoneCourse(p,start,end-.325,12,.65,-.025,()=>.3935,[0x8e8378,0x887e73]);
-  yardStoneCourse(p,start,end-.3485,11,.697,.3935,()=>.4805,[0xb7ad9b,0xb5ab99]);
+function yardReturnFoot(p,start,end,north){
+  // 通口短墙在两级错台与方柱之间仅余约 .8，整块下碱托两块压石。
+  // 横门西口的门柱座比墙端多出 .02，分层都抵柱座，保留原门宽。
+  const opening=!north&&end===monkCourt.walk-monkCourt.half;
+  const foot=north?.325:opening?monkEnd.inset+monkEnd.baseWidth/2:.02;
+  const cap=north?.3485:opening?monkEnd.inset+monkEnd.width/2:.02;
+  const bed=opening?.451:.3935;
+  yardStoneCourse(p,start,end-foot,north?12:opening?1:2,.65,-.025,()=>bed,[0x8e8378,0x887e73]);
+  yardStoneCourse(p,start,end-cap,north?11:opening?2:3,.697,bed,
+    i=>opening?.546:!north&&i===0?.534:.4805,[0xb7ad9b,0xb5ab99]);
 }
 // 南口柱脚与压石各有出头。西短段对接角柱第二级，东长段分级落至东墙下碱。
 function yardSouthFoot(p,side){

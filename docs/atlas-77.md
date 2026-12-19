@@ -2736,3 +2736,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50553276875)通过。启动入园，沿 X525.82 从 Z606.93 南行至 610.35，核 corner、joint、edge、cap、play，南丁字口 ridge 仍受僧房屋面遮挡，返回首页。
 
+### 绮春园 · 正觉寺东夹道内墙过转角、丁字沟和通口封瓦分坡遮挡花叶雨雪
+
+乾隆三十八年建寺后至咸丰十年前。按[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)院界和[上轮短垄](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50553276875)取面。内墙与三段横墙分别按斜交线、内外坡、瓦当、滴水和封瓦遮挡，北组通口及夹道南端外侧留空。僧房屋面仍独立计算。墙顶推拟，飘落为游戏效果。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50553788556)通过。启动入园，转角、两处丁字口、封瓦及通口等 61 点断言通过，沿 X516.42 自 Z618.66 南穿至 621.43，核 south、joint、entry、play，south 补见先前受遮的南丁字口，返回首页。
+

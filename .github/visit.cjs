@@ -34,7 +34,6 @@ const assert = require("node:assert/strict");
     assert.equal(src.split(mark).length,2);
     fs.writeFileSync("dist/qa.html",src.replace(mark,`
       window.place=([x,z])=>df(x,z,0);
-      window.probeRoof=underSummitRoof;
       window.stateGate=()=>[we.x,we.y,we.z,mt.ground(474,728),mt.ground(541,726),mt.ground(474,736)];
 
       window.viewGate=(x,y,z,u,v,w)=>{
@@ -67,53 +66,28 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    const cover=await page.evaluate(()=>{
-      const samples=[],x=524.64;
-      for(const z of [608.42,620.18,660.18]){
-        for(const [r,d,y,ok] of [[0,0,2.938,true],[0,0,2.94,false],[.30,.30,2.77,true],
-          [.30,.30,2.79,false],[.436,.25,2.81,true],[.436,.25,2.83,false],
-          [.436,.53,2.5,true],[.656,.53,2.68,true],[.656,.55,2.5,false],
-          [.766,.52,2.58,true],[.766,.54,2.5,false]]){
-          if(z===608.42&&r>.40)continue;
-          samples.push([x-d,y,z+r,ok]);
-        }
-      }
-      for(const z of [608.42,620.18]){
-        for(const f of [-1,1]){
-          samples.push([518.1,2.72,z+.3*f,true],[518.1,2.95,z+.3*f,false],
-            [516.968,2.941,z,true],[516.90,2.6,z,false],[515.92,2,z,false],
-            [516.968,2.68,z+.51*f,true],[516.968,2.6,z+.55*f,false]);
-        }
-      }
-      samples.push([x+.3,2.77,608.12,true],[x+.3,2.81,608.12,false],
-        [x+.53,2.68,608.306,true],[x+.55,2.5,608.306,false],
-        [x,2.941,675.862,true],[x,2.6,675.93,false],[x+.6,2.49,644,false]);
-      return samples.map(([x,y,z,ok])=>window.probeRoof(x,y,z)===ok);
-    });
-    console.log("Crossing cover",JSON.stringify(cover));
-    assert(cover.every(Boolean));
-    await place(516.42,618.66);
+    await place(515.35,609.91);
     assert((await state())[1]<.8);
-    await walk("s",621.32);
+    await walk("w",607.17);
     await page.screenshot({path:"dist/qa-play.jpg",type:"jpeg",quality:90});
-    console.log("PASS Windows Chrome: check the joint and short tile shadows and walk south through the second opening");
+    console.log("PASS Windows Chrome: walk north past the western post of the first court opening");
     for(const [name,...coords] of [
-      ["corner",525.91,4.56,607.21,524.55,2.68,608.56],
-      ["joint",523.18,3.68,621.3,524.38,2.68,620.18],
-      ["end",525.59,3.66,677.21,524.64,2.53,675.68],
-      ["south",523.16,3.78,661.84,524.6,2.68,660.19],
-      ["outer",525.73,3.67,661.55,524.46,2.64,660.19],
       ["entry",515.91,3.51,618.14,515.84,2.15,620.18],
       ["foot",515.98,1.05,621.84,514.78,0.41,620.3],
       ["step",515.3,0.81,607.18,514.12,0.4,608.24],
-      ["door",515.61,3.86,661.76,515.21,2.57,660.1]
+      ["door",515.61,3.86,661.76,515.21,2.57,660.1],
+      ["west",515.68,0.82,609.47,514.15,0.39,608.63],
+      ["post",514.66,0.85,659.03,515.47,0.39,659.96],
+      ["base",515.35,0.74,661.44,514.51,0.43,660.47],
+      ["north",514.44,3.63,609.64,513.79,2.58,608.44],
+      ["close",513.99,3.14,619.13,514.7,2.68,620.12]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: check the joint and short tile shadows and walk south through the second opening, return to title");
+    console.log("PASS: walk north past the western post of the first court opening, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;
