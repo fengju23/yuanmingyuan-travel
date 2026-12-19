@@ -34,6 +34,7 @@ const assert = require("node:assert/strict");
     assert.equal(src.split(mark).length,2);
     fs.writeFileSync("dist/qa.html",src.replace(mark,`
       window.place=([x,z])=>df(x,z,0);
+      window.probeRoof=underSummitRoof;
       window.stateGate=()=>[we.x,we.y,we.z,mt.ground(474,728),mt.ground(541,726),mt.ground(474,736)];
 
       window.viewGate=(x,y,z,u,v,w)=>{
@@ -66,26 +67,38 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(535.29,698.54);
-    await walk("w",695.77);
-    console.log("PASS Windows Chrome: walk the west edge of the east bank path north between both wall ends");
+    const cover=await page.evaluate(()=>[[531.91,534.32,.04],[539.56,542.03,0]].map(([a,b,h])=>{
+      const mid=(a+b)/2,roll=mid+(b-a-1.136)/12;
+      return [
+        [a,.43,3.01+h,true],[a,.43,3.03+h,false],[b,.55,2.94,true],[b,.55,2.95,false],
+        [mid,0,2.938,true],[mid,0,2.94,false],[mid,.32,2.72,true],[mid,.32,2.73,false],
+        [roll,-.32,2.78,true],[roll,-.32,2.80,false],[roll,.53,2.69,true],[roll,.55,2.5,false],
+        [mid,-.52,2.58,true],[mid,-.54,2.5,false],[536.85,0,1,false],[b+.58,.23,1,false],
+        [a-.55,-.56,2.94+h,true],[528.33+2.279,.32,2.82,true],[528.33+2.279,.32,2.84,false]
+      ].map(([x,d,y,want])=>window.probeRoof(x,y,697.04+d)===want);
+    }));
+    console.log("Crossing cover",JSON.stringify(cover));
+    assert(cover.flat().every(Boolean));
+    await place(538.56,695.48);
+    await walk("s",698.21);
+    await page.screenshot({path:"dist/qa-play.jpg",type:"jpeg",quality:90});
+    console.log("PASS Windows Chrome: walk south by the water side and check 38 points across the bank roofs and path");
     for(const [name,...coords] of [
       ["banktop",540.72,4.65,695.2,540.81,2.67,697.17],
       ["inner",533.16,4.4,698.79,533.07,2.63,697.1],
-      ["reach",536.92,4.3,700.09,536.8,1.28,696.95],
-      ["edge",534.32,1.1,698.84,533.91,0.44,697.04],
-      ["shore",540.99,1.07,698.94,541.5,0.36,697.06],
-      ["below",532.89,2.01,695.62,532.18,2.57,696.85],
-      ["outer",540.69,1.77,695.21,541.54,2.53,697.08],
-      ["water",544.59,2.7,699.4,541.75,0.9,696.98],
-      ["end",537.95,1.67,698.32,539.7,1.1,697.1]
+      ["road",536.94,1.64,700.46,536.94,1.45,695.81],
+      ["north",536.84,1.66,693.05,536.82,1.19,697.96],
+      ["high",536.88,5.6,694.66,536.87,1.16,697.02],
+      ["touch",540.12,1.16,698.93,540.49,0.38,696.86],
+      ["west",532.96,1.05,695.2,532.16,0.49,697],
+      ["rock",544.78,1.26,696.2,541.79,0.08,697.17]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: walk the west edge of the east bank path north between both wall ends, return to title");
+    console.log("PASS: walk south by the water side and check 38 points across the bank roofs and path, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;
