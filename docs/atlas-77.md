@@ -2390,3 +2390,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50506852541)通过。启动入园，[首测](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50506321178)东山路线终点越过八字墙，角色停在 Z688.43 超时，仅改路线。复测沿 X481.72 北行、465.80 南行后各自折返，脚高均 .80，查 eave、west、near、south，返回首页。
 
+### 绮春园 · 正觉寺山门望板贴椽背与四坡花叶雨雪遮挡
+
+乾隆三十八年建寺后至咸丰十年前。沿用[园方所记歇山](https://www.yuanmingyuanpark.cn/ymyyj/yj005/201012/t20101223_229313.html)和[1909 年西南斜照](https://media.bjnews.com.cn/image/2021/02/24/5028689240079278897.jpg)外形，对照[前版 south、near](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50506852541)。望板内缘按原型瓦面高度抬至椽背，向下折回平板。用同一组瓦面及正脊判定檐下遮挡。望板厚度和折边推拟，飘落为游戏效果。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50507466539)通过。启动入园，沿 X474.12 从 Z691.95 北穿南券，越线 Z686.87、脚高 .80，抽查正脊、瓦坡、翼角和檐外共 32 个位置，查 south、near、eave、west，返回首页。
+
