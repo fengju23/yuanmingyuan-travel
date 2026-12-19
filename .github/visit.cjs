@@ -81,7 +81,7 @@ const assert = require("node:assert/strict");
           }
           if(!gate)samples.push([514.872,2.94,z,true],[514.872,2.68,z+.51*f,true],
             [514.93,2.59,z,false],[515.38,2,z,false]);
-          else samples.push([515.28,2.99,z,false],[515.36,2.99,z,true]);
+          else samples.push([515.28,2.99,z,true],[515.28,2.99,z+.2*f,false],[515.36,2.99,z+.2*f,true]);
         }
       }
       return samples.map(([x,y,z,ok])=>window.probeRoof(x,y,z)===ok);
