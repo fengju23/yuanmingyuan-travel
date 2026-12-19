@@ -597,11 +597,34 @@ function gateTileFaces(shell,visit){
   for(const start of [1360,2304])for(let i=start*3;i<(start+604)*3;i+=3)
     visit(at(i),at(i+1),at(i+2));
 }
-const gateTiles=new Map(),gateRoof={w:8.6943,d:6.1993};
+const gateTiles=new Map(),gateRoof={w:8.6943,d:6.1993,widthScale:.806};
 function gateTileHeight(x,z){
   if(x>gateRoof.w||z>gateRoof.d)return -Infinity;
   if(x<=5.81&&z<=.176)return z<=.12?9.907+Math.sqrt(.12*.12-z*z):9.873;
   return tileFaceHeight(gateTiles,x,z,5.864);
+}
+// 0/30 横向缩至 .806，角脊平面投影也随之收窄。角梁从平板折边
+// 伸入两排短椽交会处，沿瓦坡末两折上挑。梁身下皮与断面推拟。
+function gateHipBeams(panel){
+  const sections=[[5.09,5.98],[5.185,5.996],[5.4553,6.063],[5.8892,6.19],[6.098,6.257]];
+  for(const sx of [-1,1])for(const sz of [-1,1]){
+    let last;
+    for(const [z,low] of sections){
+      const x=gateRoof.w-(gateRoof.d-z)*gateRoof.widthScale;
+      const high=gateTileHeight(x,z)-.087;
+      const at=(d,y)=>[sx*(x+d),y,sz*(z-d*gateRoof.widthScale)];
+      const row=[at(-.07,low),at(.07,low),at(.07,high),at(-.07,high)];
+      if(!last)panel(...row,0x52291e);
+      else{
+        for(let i=0;i<4;i++){
+          const j=(i+1)%4;
+          panel(last[i],last[j],row[j],row[i],i===0?0x52291e:0x623124);
+        }
+      }
+      last=row;
+    }
+    panel(...last,0x763e2b);
+  }
 }
 function gateEaves(shell,panel,box){
   const {w,d}=gateRoof,half=7.887,depth=5.197;
@@ -792,7 +815,7 @@ function gateTablet(panel,z,bottom,height){
 }
 function buildTempleGate(T,scene,units){
   (units[0].retired??=new Set()).add(30);
-  const shell=templeShell(T,scene,units,zhengTemple.south,.806,'正觉寺 · 山门台基与歇山');
+  const shell=templeShell(T,scene,units,zhengTemple.south,gateRoof.widthScale,'正觉寺 · 山门台基与歇山');
   const root=new T.Group();root.name='正觉寺 · 三间山门';
   root.position.set(zhengTemple.x,0,zhengTemple.south);scene.add(root);
   const {box,bar,finish}=courtBuilder(T,root);
@@ -809,6 +832,7 @@ function buildTempleGate(T,scene,units){
     for(let k=0;k<(d?6:3);k++)colors.push(col.r,col.g,col.b);
   }
   gateEaves(shell,panel,box);
+  gateHipBeams(panel);
   gateFrame(box);
   // 正面照中石额约四比一。保留券径和台明，额上下各留一道墙面。
   const rad=1.39,outer=1.67,tabletH=.60,tabletBottom=4.985-.045-tabletH;

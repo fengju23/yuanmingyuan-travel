@@ -2408,3 +2408,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50509016377)通过。启动入园，沿 X472.91 从 Z682.29 南行穿北券，越线 Z687.92、脚高 .80，查 bracket、mitre、gables、ceiling、south，返回首页。
 
+### 绮春园 · 正觉寺山门四角望板逐片贴瓦坡，消除瓦垄穿板
+
+乾隆三十八年建寺后至咸丰十年前。沿用[1909 年西南照](https://media.bjnews.com.cn/image/2021/02/24/5028689240079278897.jpg)单檐翼角外形。对照[前版 wing](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50509016377)和[东南角仰视 near](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50507466539)，直板跨过瓦坡弯折处漏出瓦垄。按 0/30 原瓦面折回 456 片板底，内缘裁出 156 段接平板，四边长合计 52.24，角点闭合。瓦顶轮廓和飘落判定不变，板厚和分段只用于游戏，非清代构件计数。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50509724973)通过。启动入园，沿 X481.72 从 Z692.15 北行至八字墙前，越线 Z689.25、脚高 .80，复查 se、sw、nw、ne、wing 未再见灰片，返回首页。
+
