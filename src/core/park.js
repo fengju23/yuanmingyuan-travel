@@ -3235,9 +3235,10 @@ const wingRoof={half:5.49,depth:3.8,y:4.56,rise:2.16};
 function underSummitRoof(x,y,z){
   if(z>688&&z<701&&y<=2.939){
     if(x>419&&x<436&&underDiagonalRoof(diagonalRoofs[0],x,y,z))return true;
-    if(x>512&&x<526&&(underDiagonalRoof(diagonalRoofs[1],x,y,z)||
-      underValley(yardValley,x-eastYard.west,z-eastYard.south,y)))return true;
+    if(x>512&&x<526&&underDiagonalRoof(diagonalRoofs[1],x,y,z))return true;
   }
+  if(x>=eastYard.west&&x<=eastYard.east&&y<=2.9425&&
+     Math.abs(z-eastYard.south)<=.55&&underYardSouth(x,y,z-eastYard.south))return true;
   if(x>391&&x<414&&z>699&&z<711.5&&y<=3.124&&underWestReturns(x,y,z))return true;
   const hut=westHut;
   if(Math.abs(x-hut.x)<=hut.w/2+.035&&Math.abs(z-hut.z)<=hut.d/2+.4)
@@ -4706,7 +4707,7 @@ function templeScreenWall(p,start,end,{greyCap=false,meetEast=false,abutWest=fal
       p.bar(0x606970,.04,[end-.043,2.806,s*.226],[end-.043,2.666,s*.503]);
     }
   }
-  const extra=meetEast?.243:0;
+  const extra=meetEast?eastRidgeLap:0;
   p.box(0x424548,x+extra/2,2.874,0,w+extra,.13,.19);
 }
 // 横墙与折墙的门顶共用局部坐标。瓦面上缘随坡降至檐口，正脊另按实际宽高截取。
@@ -5982,13 +5983,13 @@ const diagonalRoofs=templeWings.map(g=>{
 });
 const yardOpening=eastYard.clear+monkEnd.width/2-monkEnd.inset;
 // 南口西半墙南坡另算共谷。三面整坡的边垄退过口边封瓦，东尽头留出灰顶接缝的圆棱。
-const eastCapInset=.346,yardEndSpace=.07;
+const eastCapInset=.346,eastRidgeLap=.243,yardEndSpace=.07;
 const yardSouthRoofs=[
   [eastYard.west,eastYard.entry-yardOpening,.665,yardEndSpace],
   [eastYard.entry+yardOpening,eastYard.east-eastCapInset,yardEndSpace,.091]
 ].map(([frame,edge,a,b])=>{
   const first=frame+a,stop=edge-b,rolls=Math.ceil((stop-first)/.225);
-  return {frame,edge,first,stop,rolls,pitch:(stop-first)/rolls};
+  return {frame,edge,first,stop,rolls,pitch:(stop-first)/rolls,ridgeEnd:edge};
 });
 const valleyLength=yardSouthRoofs[0].edge-eastYard.west;
 const yardValley=valleyRows(valleyLength,valleyLength-yardEndSpace);
@@ -6053,8 +6054,26 @@ function underValley(t,r,d,y){
   }
   return false;
 }
-function underLinkBoard(d,y,z,h,run,half){
-  const c=Math.cos(linkAngle),s=Math.sin(linkAngle);
+function underYardSouth(x,y,z){
+  const west=x<eastYard.entry,t=yardSouthRoofs[west?0:1],d=Math.abs(z);
+  // 封瓦中心在墙端之外，封脊比通长平脊稍高。只延到封瓦外皮，口内仍能飘落。
+  const u=(west?t.edge-x:x-t.frame)+.022;
+  if(Math.abs(u)<=.051&&d<=.0975)return true;
+  if(underOuterRoll(u,d,y,.048,0,2.876,.52,2.65)||
+    (Math.abs(u)<=.037&&underLinkBoard(d,y,.25,2.691,.2735,.0725,Math.atan(.434))))return true;
+  if(u<.022||y>2.939)return false;
+  if(west&&z>0)return underValley(yardValley,x-t.frame,d,y);
+  if(!west&&x>t.edge-.091){
+    // 东端两段收缝棱。第一段沿灰顶和瓦坡的交线斜行，第二段与筒瓦同向。
+    const a=x-t.edge-.195,b=d-.07,len=Math.hypot(.238,.156);
+    if((x<=t.edge+eastRidgeLap&&d<=.095)||
+      underOuterRoll((.156*a+.238*b)/len,(.156*b-.238*a)/len,y,.047,0,2.889,len,2.806)||
+      underOuterRoll(x-t.edge+.043,d,y,.04,.226,2.806,.503,2.666))return true;
+  }
+  return underLinkTiles(t,x,d,y);
+}
+function underLinkBoard(d,y,z,h,run,half,angle=linkAngle){
+  const c=Math.cos(angle),s=Math.sin(angle);
   const v=d-z;
   return Math.abs(v)<=run*c+half*s&&y<=h+Math.min((half-v*s)/c,(run-v*c)/s);
 }
