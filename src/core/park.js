@@ -6039,10 +6039,12 @@ const westSegments=westReturns.slice(1).map(([u,v],i)=>{
   return {x,z,u,v,length,dx:(u-x)/length,dz:(v-z)/length};
 });
 // 折墙起柱沿上一段，首柱沿横门。平脊两边插入方帽，整垄留在方帽投影以外。
-const westRoofs=westSegments.map(({dx,dz,length},i)=>{
+function westTurn({dx,dz},i){
   const prev=i?westSegments[i-1]:{dx:-1,dz:0};
-  const turn=dz*prev.dx-dx*prev.dz;
-  const c=Math.abs(dx*prev.dx+dz*prev.dz),s=Math.abs(turn);
+  return {c:dx*prev.dx+dz*prev.dz,turn:dz*prev.dx-dx*prev.dz};
+}
+const westRoofs=westSegments.map((seg,i)=>{
+  const {length}=seg,{c,turn}=westTurn(seg,i),s=Math.abs(turn);
   const inset=(half,d)=>Math.min((half-d*s)/c,(half-d*c)/s);
   const first=wingPier.upper*(c+s),stop=length-wingPier.upper;
   const rolls=Math.ceil((stop-first)/.225);
@@ -6115,6 +6117,39 @@ function bankWallFoot(p,a,b,raised){
       start+(i+1)*third-(i<2?.004:0),bed,top,.708);
   }
 }
+// 西折墙下碱与压石分层贴柱。按来向方石的两个侧面切首块，末块正接本段柱座。
+function westWallFoot(T,root,p,i){
+  const seg=westSegments[i],{c,turn}=westTurn(seg,i),s=Math.abs(turn);
+  const pos=[],colors=[],v=new T.BoxGeometry().toNonIndexed().attributes.position;
+  function course(half,post,lo,hi,shift,dark,light){
+    const stop=seg.length-post;
+    p.box(0x776f65,(stop+.1)/2,(lo+hi-.006)/2,0,stop-.1,hi-lo-.006,half*2-.026);
+    gateStoneRow(post,stop,shift,(x,w,alt)=>{
+      const tone=alt?light:dark;
+      if(x-w/2>post+.01){
+        p.box(tone,x,(lo+hi)/2,0,w,hi-lo,2*half);
+        return;
+      }
+      const color=new T.Color(tone),corner=Math.sign(turn)*post*(c-s);
+      const cuts=Math.abs(corner)<half?[-half,corner,half]:[-half,half];
+      for(let j=1;j<cuts.length;j++)for(let k=0;k<v.count;k++){
+        const z=v.getZ(k)>0?cuts[j]:cuts[j-1];
+        const edge=Math.min((post+turn*z)/c,(post-Math.sign(turn)*c*z)/s);
+        pos.push(v.getX(k)>0?x+w/2:edge,v.getY(k)>0?hi:lo,z);
+        colors.push(color.r,color.g,color.b);
+      }
+    });
+  }
+  const bed=wingPier.stone-.104;
+  course(.325,wingPier.half-.02,-.21,bed,0,0x8e8378,0x887f73);
+  course(.3485,wingPier.half,bed,wingPier.stone,.5,0xb7ad9b,0xb3aa99);
+  const geom=new T.BufferGeometry();
+  geom.setAttribute('position',new T.Float32BufferAttribute(pos,3));
+  geom.setAttribute('color',new T.Float32BufferAttribute(colors,3));
+  geom.applyMatrix4(p.group.matrix);geom.computeVertexNormals();
+  const mesh=new T.Mesh(geom,new T.MeshStandardMaterial({vertexColors:true,roughness:.9}));
+  mesh.castShadow=mesh.receiveShadow=true;root.add(mesh);
+}
 function buildTempleOuterGates(T,scene,trees,land){
   // 留出门扇、墙帽和石路；沿用原树的种类、大小和朝向。
   for(const [group,x,z,toX,toZ] of [
@@ -6157,7 +6192,8 @@ function buildTempleOuterGates(T,scene,trees,land){
   }
   for(const [i,{x,z,length,dx,dz}] of westSegments.entries()){
     p.pivot(x,templeWings[0].base,z,Math.atan2(-dz,dx));
-    templeScreenWall(p,.14,length-.31,{bodyOnly:true});
+    westWallFoot(T,root,p,i);
+    p.box(0x9e3a2c,(length-.17)/2,1.53,0,length-.45,2.13,.49);
     outerGateLink(T,root,p,1,westRoofs[i]);
     for(const {face,x:u,from} of westRoofs[i].ends){
       p.bar(0x596066,.046,[u,2.878-.434*from,face*from],[u,2.661,face*linkRun]);
