@@ -2456,3 +2456,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50521207572)通过。启动入园，沿 X481.72 北行至 Z689.25、X465.80 南行至 Z685.90，脚高均 .80，复查 west、edge、east、join，返回首页。
 
+### 绮春园 · 正觉寺山门角门四柱分层落座与南垣端柱退接
+
+乾隆三十八年建寺后至咸丰十年前。据[园方转录《成府村志》稿](https://www.yuanmingyuanpark.cn/ymyyj/yj005/201012/t20101223_229313.html)左右角门及[盛时图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=7)，旧照不辨柱座。[前版 post](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50521207572)见原南垣端柱脚横穿门座。97/0 仅门端按木柱、石座两缘分别收墙，保留下一壁柱，两门四座分层承柱。退距、柱座分层和材色均按模型推拟。门扇仍待避让座边。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50521672031)通过。启动入园，沿 X459.99 由院内南出西角门，Z687.02、689.38、691.56 脚高依次 .065、.375、0，查 post、west、outer、wall，返回首页。
+

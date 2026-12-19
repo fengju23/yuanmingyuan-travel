@@ -1064,6 +1064,28 @@ function wingFootHalf(layer){return layer<2 ? .415 : wingCap}
 const wingTurn=wingSlope/(wingSpan+1);
 const wingPost={x:1.177,width:.405,depth:1.08,timber:.315};
 const wingSeatEnd=templeWing.door+wingPost.x+wingPost.width/2;
+// 角门向院内敞开供游园。扇宽取半个轴距，横带朝门心，外皮避让柱座。
+const wingLeaf={axis:.903,z:-.052,pin:.058,board:.098,rail:.039};
+function cornerGateLeaf(box,bar,f){
+  const h=wingLeaf,x=f*h.axis,z=h.z,wood=0x753024;
+  const width=h.axis-h.pin,mid=z-h.pin-width/2;
+  box(0xbeb4a2,x,.123,z,.138,.05,.192);
+  box(wood,x,2.648,z,.166,.052,.196);
+  bar(0x59241b,h.pin,[x,.148,z],[x,2.622,z]);
+  for(let j=0;j<5;j++){
+    const lap=j===0 ? .032 : 0;
+    box(j%2?0x953829:0x993b2a,x,1.386,z-h.pin-(j+.5)*width/5+lap/2,
+      h.board,2.428,width/5-.005+lap);
+  }
+  for(const y of [.36,1.37,2.41])
+    box(wood,x-f*(h.board+h.rail)/2,y,mid,h.rail,.084,width-.026);
+}
+function wingDoorClear(d){
+  const h=wingLeaf;
+  if(d>=h.z-h.axis&&d<=h.z-h.pin)return h.axis-h.board/2-h.rail;
+  if(Math.abs(d-h.z)<=.096)return h.axis-.069;
+  return Math.abs(d)<=wingPost.depth/2?wingPost.x-wingPost.width/2:Infinity;
+}
 function wingJamb(box,f){
   const p=wingPost,x=f*p.x;
   box(0xa59c8e,x,.164,0,p.width,.132,p.depth);
@@ -1149,8 +1171,7 @@ function buildTempleWings(T,scene,unit){
     pivot(s*w.door,top-.098,w.wall);
     for(const f of [-1,1]){
       wingJamb(box,f);
-      box(red,f*.976,1.385,-.47,.11,2.56,1.026);
-      for(const y of [.36,1.37,2.41])box(wood,f*.899,y,-.47,.05,.069,1.02);
+      cornerGateLeaf(box,bar,f);
       box(tile,0,3.372,f*.421,3.676,.136,.997,f*.503);
       for(let j=-8;j<=8;j++)bar(0x636965,.05,[j*.21,3.681,0],[j*.21,3.201,f*.87]);
     }
@@ -5816,7 +5837,7 @@ function qichunEntryHeight(x,z,ground,walker){
     const d=bx-templeTower.base,levels=towerSteps.levels;
     return bz>=towerSteps.half?towerCheek(d):levels[Math.min(levels.length-1,Math.floor(d/towerSteps.run*levels.length))];
   }
-  if(offset>=templeWing.inner&&offset<14.55&&Math.abs(fromGate-templeWing.wall)<4.19){
+  if(offset>=templeWing.inner&&offset<wingSeatEnd&&Math.abs(fromGate-templeWing.wall)<4.19){
     const w=templeWing,dist=Math.abs(offset-w.door),d=fromGate-w.wall;
     if(offset<=w.door-wingPost.x+wingPost.width/2){
       if(offset>=w.door-wingPost.x-wingPost.width/2&&Math.abs(d)<wingPost.depth/2)return 3.14;
@@ -5824,7 +5845,7 @@ function qichunEntryHeight(x,z,ground,walker){
       if(Math.abs(gap)<wingCap)return 3.14;
     }
     if(dist<1.39&&Math.abs(d)<=wingSill.half+2*wingSill.tread){
-      if(dist>.87&&d>-.995&&d<.61)return 3.04;
+      if(dist>wingDoorClear(d))return 3.04;
       return wingSillHeight(d);
     }
     if(dist<1.15&&d<0)return .065;
