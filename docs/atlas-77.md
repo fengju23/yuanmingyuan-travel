@@ -2396,3 +2396,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50507466539)通过。启动入园，沿 X474.12 从 Z691.95 北穿南券，越线 Z686.87、脚高 .80，抽查正脊、瓦坡、翼角和檐外共 32 个位置，查 south、near、eave、west，返回首页。
 
+### 绮春园 · 正觉寺山门石额归南外檐，券顶与额枋留缝
+
+乾隆三十八年建寺后至咸丰十年前。据[园方论文印刷页 5](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=7)三间南山门外檐四体石额、[正面马车旧照](https://media.bjnews.com.cn/image/2021/02/24/5028689240125418893.jpg)，对照[前版 plaque、face、back](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50507466539)。南额仍宽 2.42，连边高从 .415 调至 .60，约四比一，边缘斜收至素心。中券半径不变，两道起拱高从 2.91 降至 2.62，南额上下留墙面，次间不动。[2009 年修缮期内侧照](https://commons.wikimedia.org/wiki/File:Gate_of_Zheng_Jue_Temple,_Old_Summer_Palace,_Beijing.jpg)未见同额，撤去北面复制件。清代北面待核，旧照仅作形制参考，尺寸、边框、后券推拟，未摹写御书。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50508329804)通过。启动入园，沿 X474.62 从 Z692.10 连穿两道券北行，越线 Z682.11、脚高 .80，查 plaque、face、back、south，返回首页。
+
