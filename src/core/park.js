@@ -4669,6 +4669,7 @@ function templeScreenWall(p,start,end,{greyCap=false,meetEast=false,abutWest=fal
     p.box(color,(a+b)/2,y,0,b-a,height,depth);
   }
   if(yardSide)yardSouthFoot(p,yardSide);
+  else if(abutWest&&meetEast)yardNorthFoot(p,footStart,footEnd);
   else{
     course(0x8e8378,.21,.43,.65,footStart,footEnd);
     course(0xb7ad9b,.437,.087,.697,footStart,footEnd);
@@ -6416,7 +6417,6 @@ function monkFloor(x,z){
 // 两块错台石将压石降至 .48，不沿主墙增设一排等距壁柱。
 function eastYardReturn(p,end,meetEast=false){
   const x=eastYard.west;
-  templeScreenWall(p,x+.4,end,{meetEast,abutWest:true,tiles:meetEast?yardNorthRoof:null});
   let start=x+.46;
   for(const [width,depth,top] of [[.31,.734,.70],[.288,.71,.593]]){
     const mid=start+width/2;
@@ -6424,6 +6424,22 @@ function eastYardReturn(p,end,meetEast=false){
     p.box(0xb1aa9b,mid,top-.047,0,width,.094,depth);
     start+=width;
   }
+  templeScreenWall(p,x+.4,end,{meetEast,abutWest:true,tiles:meetEast?yardNorthRoof:null,
+    footStart:meetEast?start:x+.4});
+}
+// 错台石止处起排。压石、下碱分层抵东墙，缝内留衬底，避免上下两层通缝。
+function yardStoneCourse(p,a,b,count,depth,lo,top,tones){
+  const step=(b-a)/count,side=Math.sign(step),low=top(count-1)-.006;
+  p.box(0x756e66,(a+b)/2,(lo+low)/2,0,Math.abs(b-a),low-lo,depth-.025);
+  for(let i=0;i<count;i++){
+    const l=a+i*step+(i?side*.004:0),r=a+(i+1)*step-(i<count-1?side*.004:0);
+    const y=top(i);
+    p.box(tones[i%2],(l+r)/2,(lo+y)/2,0,Math.abs(r-l),y-lo,depth);
+  }
+}
+function yardNorthFoot(p,start,end){
+  yardStoneCourse(p,start,end-.325,12,.65,-.025,()=>.3935,[0x8e8378,0x887e73]);
+  yardStoneCourse(p,start,end-.3485,11,.697,.3935,()=>.4805,[0xb7ad9b,0xb5ab99]);
 }
 // 南口柱脚与压石各有出头。西短段对接角柱第二级，东长段分级落至东墙下碱。
 function yardSouthFoot(p,side){
@@ -6431,15 +6447,7 @@ function yardSouthFoot(p,side){
   const west=side<0,turn=eastYard.west+outerStepEnd;
   function course(depth,half,count,lo,top,tones){
     const a=edge+side*(monkEnd.inset+half),b=west?turn:eastYard.east-depth/2;
-    const step=Math.abs(b-a)/count;
-    // 石缝内退衬底，分块端面只和相邻石相接。
-    const low=top(count-1)-.006;
-    p.box(0x756e66,(a+b)/2,(lo+low)/2,0,Math.abs(b-a),low-lo,depth-.025);
-    for(let i=0;i<count;i++){
-      const l=a+side*(i*step+(i?.004:0)),r=a+side*((i+1)*step-(i<count-1?.004:0));
-      const y=top(i);
-      p.box(tones[i%2],(l+r)/2,(lo+y)/2,0,Math.abs(r-l),y-lo,depth);
-    }
+    yardStoneCourse(p,a,b,count,depth,lo,top,tones);
   }
   const bed=west?.494:.3935;
   course(.65,monkEnd.baseWidth/2,west?2:9,-.025,()=>bed,[0x8e8378,0x887e73]);
