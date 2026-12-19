@@ -2586,3 +2586,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50540167541)通过。启动入园，沿 X436.23 从西南角院内向南走到 Z688.04，核 inside、plan、east、join。初测末幅贴墙截图未过，仅移开 foot 机位同版重跑，返回首页。
 
+### 绮春园 · 正觉寺两道外斜墙石脚分层靠柱，东南角与跨院南墙斜接
+
+乾隆三十八年建寺后至咸丰十年前。[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)南垣两角向外斜出，东侧另与跨院南墙相交。沿用原斜墙解释，图中不能确认东南斜线构造。对照[前版 foot](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50540167541)，两角压石由 .4805 经 .592 接至柱脚 .711，随方柱两面折切。东南夹角两块石面共缝。错台与分块据现有墙高推拟，不移墙线、游园口。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50540639016)通过。启动入园，沿 Z690.19 从 X516.76 西行至 515.07，东返至 517.16，核 foot、fork、yard、outside、wall，返回首页。
+
