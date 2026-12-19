@@ -2682,3 +2682,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50548302182)通过。启动入园，五坡 57 个遮挡与留空点均符合预期，沿 Z698.19 从 X525.35 东行至 527.90，核 ridge、gate、seam 与 play，返回首页。
 
+### 绮春园 · 正觉寺东跨院南口三面瓦垄退让封边和灰顶，檐口接瓦当滴水
+
+乾隆三十八年建寺后至咸丰十年前。据[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)东附院南界，通口为游园保留，净宽仍为 2.8。对照[前版 east、cap](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50548302182)和[前版 return、edge](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50547619155)，西段北坡从主院角柱帽外起垄，东段两坡止于灰顶收缝棱前。两段末垄均退让通口封瓦，补瓦当和滴水。分垄及檐口构造推拟。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50548826535)通过。启动入园，沿 X517.08 从 Z690.55 北入至 688.21，核 east、cap、return、grey、play，返回首页。
+
