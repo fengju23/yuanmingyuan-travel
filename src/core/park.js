@@ -1138,7 +1138,7 @@ function wingMasonry(T,root){
   course(w.inner,b.paving,.79532,.895,wingCap,0xb5ac9c);
   course(b.paving,b.edge,.78023,.895,wingCap,0xb5ac9c);
   // 墙身和檐下承托沿石脚的角平分线转折，分别止于门柱和额枋侧。
-  const post=w.door-wingPost.x-wingPost.timber/2,lintel=w.door-1.559;
+  const post=w.door-wingPost.x-wingPost.timber/2,lintel=w.door-cornerFrame.lower;
   const base=cornerGateBase+2.843-.169;
   course(w.inner,w.outer,.732,base,.35,0x9b392a);
   course(w.outer,post,.732,base,.35,0x9b392a);
@@ -1313,7 +1313,8 @@ function wingPanelFrame(T,len){
 const wingWallRoof={angle:.418,mid:.307,y:3.214,run:.345,thick:.0575,ridge:.1125,top:3.4865,
   edge:.145,pitch:.226,radius:.046};
 const wingLip=wingWallRoof.mid+wingWallRoof.run*Math.cos(wingWallRoof.angle)+wingWallRoof.thick*Math.sin(wingWallRoof.angle);
-const wingWallRoofEnd=templeWing.door-1.673;
+const cornerFrame={lower:1.559,upper:1.673};
+const wingWallRoofEnd=templeWing.door-cornerFrame.upper;
 function wingTileTop(d){
   const r=wingWallRoof;
   return r.y+(r.mid-Math.abs(d))*Math.tan(r.angle)+r.thick/Math.cos(r.angle);
@@ -1425,8 +1426,8 @@ function buildTempleWings(T,scene,unit){
       cornerGateLeaf(box,bar,f);
       cornerGateTiles(box,bar,f);
     }
-    box(wood,0,2.843,0,3.118,.338,1.046);
-    box(0x2a554e,0,3.1,0,3.346,.18,1.211);
+    box(wood,0,2.843,0,2*cornerFrame.lower,.338,1.046);
+    box(0x2a554e,0,3.1,0,2*cornerFrame.upper,.18,1.211);
     cornerGateGable(T,root,group);
     cornerGateRidge(T,root,group,box);
     pivot(s*w.door,0,w.wall);
@@ -5290,31 +5291,37 @@ function templeFrontEaves(p,a,m,first){
     }
   }
   a.needsUpdate=true;
-  // 角门端仍出 .095。外端铺至南角方帽外皮，内坡留出侧墙原有的平脊。
+  // 角门端分层退接。下两层到门柱，枭砖止于下枋，瓦坡接上枋，筒瓦让出高檐。
   const side=Math.sign(x),corner=templeWings[side<0?0:1].endX-m[12];
-  const edge=corner+side*(outerJoint.cap-.012),inner=x-side*(len/2+.095);
+  const post=side*(templeWing.door+wingPost.x+wingPost.timber/2);
+  const lintel=side*(templeWing.door+cornerFrame.lower);
+  const inner=side*(templeWing.door+cornerFrame.upper),roll=side*(templeWing.door+cornerGateRoof.half);
+  const edge=corner+side*(outerJoint.cap-.012);
   const w=Math.abs(edge-inner),mid=(inner+edge)/2,slate=0x454b50,lead=0x606765;
-  // 逐层出挑，枭砖处收曲。宽度和层数均为场景拟设。
-  box(0x736d64,mid,2.867,z,w,.092,1.056);
-  box(0x9c9382,mid,2.938,z,w,.06,1.14);
+  function course(start,tint,y,h,d,extra=0){
+    box(tint,(start+edge+side*extra)/2,y,z,Math.abs(edge-start)+extra,h,d);
+  }
+  course(post,0x736d64,2.867,.092,1.056);
+  course(post,0x9c9382,2.93,.042,1.14);
   for(let j=0;j<6;j++){
     const t=(j+.5)/6;
-    box(0x807d72,mid,2.966+.144*t,z,w,.026,1.126+.23*t*t);
+    course(lintel,0x807d72,2.951+.159*t,.0265,1.126+.23*t*t);
   }
-  box(0x9a9384,mid,3.147,z,w+.025,.088,1.428);
-  const run=.76,rise=.292,angle=Math.atan2(rise,run),n=Math.ceil(w/.229);
+  course(lintel,0x9a9384,3.147,.088,1.428,.0125);
+  box(0x736d64,(lintel+inner)/2,3.239,z,Math.abs(inner-lintel),.096,1.046);
+  const run=.76,rise=.292,angle=Math.atan2(rise,run),span=Math.abs(edge-roll),n=Math.ceil(span/.229);
   for(let j=0;j<10;j++)box(slate,mid,3.185+rise*(j+.5)/10,z,w,rise/10+.003,1.39*(1-j/10));
   for(const s of [-1,1]){
-    box(slate,mid,3.228+rise/2,z+s*run/2,w+.035,.105,Math.hypot(run,rise),s*angle);
+    box(slate,mid+side*.00875,3.228+rise/2,z+s*run/2,w+.0175,.105,Math.hypot(run,rise),s*angle);
     bar(slate,.066,[edge,3.56,z],[edge,3.25,z+s*.813]);
     for(let j=0;j<n;j++){
-      const u=inner+side*w*(j+.5)/n,offset=Math.abs(u-corner);
+      const u=roll+side*span*(j+.5)/n,offset=Math.abs(u-corner);
       const reach=s>0||offset>.57 ? .795 : offset<.31 ? .24 : .65;
       bar(j%3?0x565e60:lead,.063,[u,3.563,z],[u,3.563-.306*reach/.795,z+s*reach]);
       if(reach===.795)bar(slate,.079,[u,3.267,z+s*.772],[u,3.245,z+s*.816]);
     }
   }
-  box(slate,mid,3.563,z,w+.085,.157,.245);
+  course(inner,slate,3.563,.157,.245,.0425);
   bar(lead,.093,[inner,3.654,z],[edge,3.654,z]);
 }
 // 盛时图的外围朱墙。97/0 还包含院坪与甬道，只改五段墙身和壁柱。

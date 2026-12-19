@@ -66,28 +66,30 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(460.12,686.43);
-    const [,top]=await walk("s",689.13);
+    await place(487.36,692.13);
+    const [,top]=await walk("w",689.48);
     assert(Math.abs(top-.375)<.002);
-    const [,grass]=await walk("s",691.64);
-    assert(Math.abs(grass)<.02);
-    console.log("PASS Windows Chrome: walk beside the west jamb across the landing and down to the grass");
+    const [,yard]=await walk("w",684.64);
+    assert(Math.abs(yard)<.02);
+    console.log("PASS Windows Chrome: north through the east gate beside the south wall and into the court");
     for(const [name,...coords] of [
+      ["face",489.42,1.74,694.32,488.33,1.47,689.27],
       ["east",487.24,3.12,685.51,491.31,0.4,689.55],
-      ["lane",461.38,2.28,683.71,458.23,0.15,689.31],
-      ["post",488.1,1.1,687.7,488.6,0.56,689.29],
-      ["outside",489.72,0.84,691.14,488.32,0.55,689.26],
-      ["inner",458.22,1.31,687.64,459.26,0.58,689.18],
-      ["outer",459.86,0.84,691.27,458.96,0.64,689.4],
-      ["wall",455.97,1.66,691.35,459.66,1.04,689.39],
-      ["face",489.42,1.74,694.32,488.33,1.47,689.27]
+      ["joint",487.79,2.73,691.53,488.67,3.23,689.4],
+      ["beam",489.83,2.02,690.89,488.41,3.06,689.37],
+      ["back",459.66,2.53,687.06,458.83,3.18,689.3],
+      ["ridge",457.7,4.65,687.62,459.09,3.47,689.34],
+      ["tile",488.79,4.51,691.2,488.79,3.43,689.48],
+      ["end",453.9,3.89,689.99,459.11,3.24,689.85],
+      ["corner",515.76,4.94,693.4,512.38,2.53,689.15],
+      ["wall",494.1,2.04,692.67,487.54,2.8,689.22]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: walk beside the west jamb across the landing and down to the grass, return to title");
+    console.log("PASS: north through the east gate beside the south wall and into the court, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;
