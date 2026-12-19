@@ -1156,6 +1156,19 @@ function wingMasonry(T,root){
 }
 // 角门外短阶落在草地，内侧接院中铺石。门扇与门枕随台明抬起。
 const wingSill={top:.375,half:1.12,tread:.39,rise:.125,clear:1.18,outer:1.365,curb:.025};
+// 97/0 院坪南沿 Z685.0943、面高 .0231。只在内阶脚至原院坪之间铺石。
+const cornerPath={start:wingSill.half+2*wingSill.tread,
+  end:zhengTemple.south+templeWing.wall-685.0943,levels:[.065,.055,.044,.033]};
+const cornerRow=(cornerPath.end-cornerPath.start)/cornerPath.levels.length;
+function cornerGatePath(box){
+  const {clear}=wingSill,{start,end,levels}=cornerPath;
+  box(0x908879,0,.001,-(start+end)/2,2*clear-.012,.044,end-start);
+  levels.forEach((h,i)=>{
+    const z=-start-(i+.5)*cornerRow;
+    gateStoneRow(-clear,clear,i%2*.5,(x,len,odd)=>
+      box(odd?0xc0b7a6:0xc8bfae,x,h/2,z,len,h,cornerRow-.008));
+  });
+}
 function wingSillHeight(d){
   const {top,half,tread,rise}=wingSill;
   return top-rise*Math.max(0,Math.ceil((Math.abs(d)-half)/tread));
@@ -1406,7 +1419,6 @@ function buildTempleWings(T,scene,unit){
     for(const y of [.953,2.74])box(0xad5340,0,y,-.36,len-.44,.062,.052);
     for(const k of [-1,1])box(0xad5340,k*(len/2-.22),1.848,-.36,.064,1.845,.052);
     wingTiles(T,root,group,box,bar,s,len);
-    const {half,tread}=wingSill;
     pivot(s*w.door,cornerGateBase,w.wall);
     for(const f of [-1,1]){
       wingJamb(box,f);
@@ -1420,9 +1432,7 @@ function buildTempleWings(T,scene,unit){
     pivot(s*w.door,0,w.wall);
     cornerGateLanding(box);
     for(const f of [-1,1])cornerGateSteps(box,f);
-    for(let j=0;j<4;j++){
-      for(let k=-1;k<=1;k++)box((j+k)%2?0xb9af9e:0xb0a997,k*.768,.016,-half-2*tread-.57*(j+.5),.754,.097,.557);
-    }
+    cornerGatePath(box);
   }
   finish();
 }
@@ -6074,7 +6084,7 @@ function qichunEntryHeight(x,z,ground,walker){
     const d=bx-templeTower.base,levels=towerSteps.levels;
     return bz>=towerSteps.half?towerCheek(d):levels[Math.min(levels.length-1,Math.floor(d/towerSteps.run*levels.length))];
   }
-  if(offset>=templeWing.inner&&offset<wingSeatEnd&&Math.abs(fromGate-templeWing.wall)<4.19){
+  if(offset>=templeWing.inner&&offset<wingSeatEnd&&Math.abs(fromGate-templeWing.wall)<cornerPath.end){
     const w=templeWing,dist=Math.abs(offset-w.door),d=fromGate-w.wall;
     if(offset<=w.door-wingPost.x+wingPost.width/2){
       if(offset>=w.door-wingPost.x-wingPost.width/2&&Math.abs(d)<wingPost.depth/2)return 3.14;
@@ -6089,7 +6099,10 @@ function qichunEntryHeight(x,z,ground,walker){
       }
       return wingSillHeight(d);
     }
-    if(dist<1.15&&d<0)return .065;
+    if(dist<=wingSill.clear&&d< -cornerPath.start){
+      const row=Math.floor((-d-cornerPath.start)/cornerRow);
+      return cornerPath.levels[Math.min(row,cornerPath.levels.length-1)];
+    }
     if(Math.abs(d)<.61&&offset>w.outer)return 0;
   }
   if(fromGate>=gateStair.head&&fromGate<=7.12&&offset<6.2){
