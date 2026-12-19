@@ -2616,3 +2616,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50542481976)通过。启动入园，沿 X528.52 北穿东横门，核 short、inner、outer、bend，四段各 19 点遮挡判定通过，返回首页。
 
+### 绮春园 · 正觉寺两外横门门枕贴柱座，抱框背口避让四扇门轴
+
+乾隆三十八年建寺后至咸丰十年前。依[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)斜线外端小格，仍试作横门。对照[前版 hinge、ramp](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50542481976)，门枕收至柱座，抱框背口让开下轴与上轴，框顶抵门楣。门轴仍偏 .985，保持敞扇通行，构件和开启方向属游戏推拟，不改院内小门。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50542931977)通过。启动入园，沿 X416.01 南穿西门，门石脚高 .215，核 base、heel、top、outside，返回首页。
+
