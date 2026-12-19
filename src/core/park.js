@@ -3233,6 +3233,7 @@ const summitRoof={half:12.97,depth:4.63,y:8.62,rise:3.12};
 const wingRoof={half:5.49,depth:3.8,y:4.56,rise:2.16};
 // 用同一组举折拦住瓦下的四季粒子，保留屋顶上方和檐外的飘落。
 function underSummitRoof(x,y,z){
+  if(x>391&&x<414&&z>699&&z<711.5&&y<=3.124&&underWestReturns(x,y,z))return true;
   const hut=westHut;
   if(Math.abs(x-hut.x)<=hut.w/2+.035&&Math.abs(z-hut.z)<=hut.d/2+.4)
     return underRoomTiles(Math.abs(z-hut.z),y-hut.base,hut.d/2+.31);
@@ -5975,9 +5976,9 @@ function underOuterLink(x,d,y){
   if(x>wingPier.axis+wingPier.upper||x<outerLink.post||d>wingPier.upper||y>3.019)return false;
   return underWingPier(x-wingPier.axis,d,y)||underLinkTiles(outerLink,x,d,y);
 }
-function underLinkTiles(t,x,d,y){
-  if(x>t.stop||y>2.939)return false;
-  if(d<=.095)return true;
+function underLinkTiles(t,x,d,y,face=0){
+  if(x>t.edge||y>2.939)return false;
+  if(x>=t.frame&&x<=t.stop&&d<=.095)return true;
   const c=Math.cos(linkAngle),s=Math.sin(linkAngle);
   // 斜板上面与檐口端面在最外一段相交。
   function board(z,h,run,half){
@@ -5985,6 +5986,15 @@ function underLinkTiles(t,x,d,y){
     return Math.abs(v)<=run*c+half*s&&y<=h+Math.min((half-v*s)/c,(run-v*c)/s);
   }
   if(board(.24,2.694,.27,.0625))return true;
+  if(t.ends&&x<t.first+.058){
+    for(const end of t.ends){
+      if(end.face!==face)continue;
+      const u=x-end.x,a=end.from;
+      if(underOuterRoll(u,d,y,.046,a,2.878-.434*a,linkRun,2.661)||
+         underOuterRoll(u,d,y,.056,.484,2.667,.525,2.65)||
+         (Math.abs(u-t.pitch/2)<=.0575&&board(.498,2.588,.0275,.024)))return true;
+    }
+  }
   const i=Math.floor((x-t.first)/t.pitch);
   if(i<0||i>=t.rolls)return false;
   const u=x-t.first-(i+.5)*t.pitch;
@@ -6052,6 +6062,18 @@ const westRoofs=westSegments.map(({dx,dz,length},i)=>{
     timberStart:inset(.412,.338)-.015,timberEnd:length-.412,
     frame:inset(wingPier.upper,.095)-.01,first,stop,rolls,pitch,ends};
 });
+// 西折墙的各段在西横门台上。起柱归前段，末柱和瓦坡沿本段轴线取投影。
+function underWestReturns(x,y,z){
+  const h=y-templeWings[0].base;
+  for(let i=0;i<westSegments.length;i++){
+    const seg=westSegments[i],t=westRoofs[i],a=x-seg.x,b=z-seg.z;
+    const u=a*seg.dx+b*seg.dz,v=b*seg.dx-a*seg.dz,d=Math.abs(v);
+    if(d>wingPier.upper)continue;
+    if(underWingPier(u-seg.length,d,h))return true;
+    if(u>=t.post&&underLinkTiles(t,u,d,h,Math.sign(v)))return true;
+  }
+  return false;
+}
 function nearTempleWall(x,z,a,b,u,v){
   const dx=u-a,dz=v-b,t=Math.max(0,Math.min(1,((x-a)*dx+(z-b)*dz)/(dx*dx+dz*dz)));
   return Math.hypot(x-a-t*dx,z-b-t*dz)<.39;
@@ -6134,7 +6156,7 @@ function buildTempleOuterGates(T,scene,trees,land){
     outerJointPost(p,true);
   }
   for(const [i,{x,z,length,dx,dz}] of westSegments.entries()){
-    p.pivot(x,.105,z,Math.atan2(-dz,dx));
+    p.pivot(x,templeWings[0].base,z,Math.atan2(-dz,dx));
     templeScreenWall(p,.14,length-.31,{bodyOnly:true});
     outerGateLink(T,root,p,1,westRoofs[i]);
     for(const {face,x:u,from} of westRoofs[i].ends){

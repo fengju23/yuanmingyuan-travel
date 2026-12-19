@@ -2652,3 +2652,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50545488618)通过。启动入园，沿 Z707.88 从 X403.22 东行至 406.45，核 inner、head、left 与三处转接。toe 近景局部被角色挡住，返回首页。
 
+### 绮春园 · 正觉寺西南三折墙沿各段瓦面、短垄和转角柱帽遮挡飘落物
+
+乾隆三十八年建寺后至咸丰十年前。沿用[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)横门以西折线和[前版](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50545488618)试拟的瓦坡。按每段朝向区分脊、坡、短垄、瓦口与方帽，雨雪、花叶按实际覆盖轮廓处理，不扩大人物碰撞。遮挡为游戏效果。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50545968569)通过。启动入园，三段各 20 个高低与檐外采样点均通过。沿 X390.94 从 Z709.43 南行到 711.77，核 play、end、inner 及两折近景，返回首页。
+
