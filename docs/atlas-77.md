@@ -2562,3 +2562,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50536313270)通过。启动入园，沿 X486.96 从东角门内阶前北行，四次越线脚高 .065、.055、.044、.033，入院坪至 Z684.34 回到 0，查 walk、lane、yard、step，返回首页。
 
+### 绮春园 · 正觉寺山门两角门外侧南垣双柱共用石脚并收住柱底红缝
+
+乾隆三十八年建寺后至咸丰十年前。据[盛时图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=7)与[园方所记左右角门](https://www.yuanmingyuanpark.cn/ymyyj/yj005/201012/t20101223_229313.html)保留门位及两侧朱墙。[前版 east、lane](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50536313270)中端柱底部露红，两柱压石间隙仅约 .002。将两侧末两柱的石脚与压石分别连成一段，止于浅色门座外边。端柱下沿提至压石顶 .7095，前后收齐门木。共脚与断面为游戏推定，门净宽不变。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50536913331)通过。启动入园，沿 X460.12 从院内向南穿西角门，脚高 .055、门内 .375、下阶后 Z691.68 为 0。同机位查 east、lane，近查 post、outside、inner、outer，返回首页。
+

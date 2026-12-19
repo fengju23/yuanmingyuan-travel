@@ -1074,7 +1074,7 @@ const wingSpan=Math.hypot(1,wingSlope),wingCap=.435;
 function wingFootHalf(layer){return layer<2 ? .415 : wingCap}
 // 斜墙与角门短墙在两个墙心的交点转折。两面石棱分别交于角平分线。
 const wingTurn=wingSlope/(wingSpan+1);
-const wingPost={x:1.177,width:.405,depth:1.08,timber:.315};
+const wingPost={x:1.177,width:.405,depth:1.08,timber:.315,timberDepth:.91};
 const wingSeatEnd=templeWing.door+wingPost.x+wingPost.width/2;
 // 角门向院内敞开供游园。扇宽取半个轴距，横带朝门心，外皮避让柱座。
 const wingLeaf={axis:.903,z:-.052,pin:.058,board:.098,rail:.039};
@@ -1103,7 +1103,7 @@ function wingJamb(box,f){
   box(0xa59c8e,x,.112,0,p.width,.236,p.depth);
   box(0xb5ac9c,x+f*.009,.345,0,p.width-.018,.23,p.depth-.052);
   box(0xc3b9a7,x,.5365,0,p.width,.153,p.depth);
-  box(0x753024,x,1.794,0,p.timber,2.362,.91);
+  box(0x753024,x,1.794,0,p.timber,2.362,p.timberDepth);
 }
 function wingMasonry(T,root){
   const w=templeWing,b=gateBase,pos=[],colors=[];
@@ -5342,12 +5342,23 @@ function dressTempleWalls(T,scene,unit){
     }
     if(!pier)continue;
     const cx=(x0+x1)/2,cz=(z0+z1)/2,w=x1-x0,d=z1-z0;
-    if(i===856||i===1416){
+    if(i===840||i===1400){
+      // 南垣末两柱间只余 .12，压石间仅余 .002。两柱共脚，接到角门石座外沿。
       const side=Math.sign(cx),end=Math.abs(cx)+w/2;
-      for(const [extra,y,h,c] of [[.072,.286,.602,0x666b69],[.118,.646,.127,0x96988d]]){
+      function band(extra,lo,hi,color){
         const width=end+extra/2-wingSeatEnd;
-        box(c,side*(wingSeatEnd+width/2),y,cz,width,h,d+extra);
+        box(color,side*(wingSeatEnd+width/2),(lo+hi)/2,cz,width,hi-lo,d+extra);
       }
+      band(.072,-.015,.587,0x666b69);
+      band(.118,.587,.7095,0x96988d);
+    }else if(i===856||i===1416){
+      // 端柱外缘比门座深，旧柱身穿过石座窄边。柱底落在共脚上，前后齐门木。
+      for(let j=i;j<i+8;j++){
+        const face=Math.sign(a.getZ(j)*m[10]-cz);
+        a.setZ(j,(cz+face*wingPost.timberDepth/2)/m[10]);
+        if(a.getY(j)*m[5]<.01)a.setY(j,.7095/m[5]);
+      }
+      a.needsUpdate=true;
     }else{
       box(0x666b69,cx,.286,cz,w+.072,.602,d+.072);
       box(0x96988d,cx,.646,cz,w+.118,.127,d+.118);
