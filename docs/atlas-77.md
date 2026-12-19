@@ -2640,3 +2640,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50544195636)通过。启动入园，沿 X538.58 北行至 Z695.59，核 touch、west、water、low。俯视 reach 在机位高 4.30 时两角再次出现浅蓝遮挡，同处升至 4.62 的 high 画面正常，原因待查，返回首页。
 
+### 绮春园 · 正觉寺西南三折墙压顶沿方帽分坡收瓦，平脊按来向斜接
+
+乾隆三十八年建寺后至咸丰十年前。据[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)保留横门西侧先急后缓的三段墙线。对照[前版 bend、return、joint](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50544195636)及[旧版 end](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49605869443)，沿来向投影分开脊、坡与承木的止点，整垄避开方帽，补到檐口。图不辨墙顶，柱帽、筒瓦及间距推拟。起柱旁余坡待核。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50544994591)通过。启动入园，沿 Z704.39 从 X412.39 西行至 409.84，核 bend、joint、end、inner、head。ground 机位低于地面，不作墙脚证据，返回首页。
+

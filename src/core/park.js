@@ -6028,6 +6028,17 @@ const westSegments=westReturns.slice(1).map(([u,v],i)=>{
   const [x,z]=westReturns[i],length=Math.hypot(u-x,v-z);
   return {x,z,u,v,length,dx:(u-x)/length,dz:(v-z)/length};
 });
+// 折墙起柱沿上一段，首柱沿横门。平脊两边插入方帽，整垄留在方帽投影以外。
+const westRoofs=westSegments.map(({dx,dz,length},i)=>{
+  const prev=i?westSegments[i-1]:{dx:-1,dz:0};
+  const c=Math.abs(dx*prev.dx+dz*prev.dz),s=Math.abs(dz*prev.dx-dx*prev.dz);
+  const inset=(half,d)=>Math.min((half-d*s)/c,(half-d*c)/s);
+  const first=wingPier.upper*(c+s),stop=length-wingPier.upper;
+  const rolls=Math.ceil((stop-first)/.225);
+  return {post:inset(wingPier.lower,.51)-.015,edge:length-wingPier.lower,
+    timberStart:inset(.412,.338)-.015,timberEnd:length-.412,
+    frame:inset(wingPier.upper,.095)-.01,first,stop,rolls,pitch:(stop-first)/rolls};
+});
 function nearTempleWall(x,z,a,b,u,v){
   const dx=u-a,dz=v-b,t=Math.max(0,Math.min(1,((x-a)*dx+(z-b)*dz)/(dx*dx+dz*dz)));
   return Math.hypot(x-a-t*dx,z-b-t*dz)<.39;
@@ -6109,9 +6120,10 @@ function buildTempleOuterGates(T,scene,trees,land){
     p.pivot(zhengTemple.x-side*outerJoint.offset,0,zhengTemple.north);
     outerJointPost(p,true);
   }
-  for(const {x,z,length,dx,dz} of westSegments){
+  for(const [i,{x,z,length,dx,dz}] of westSegments.entries()){
     p.pivot(x,.105,z,Math.atan2(-dz,dx));
-    templeScreenWall(p,.14,length-.31);
+    templeScreenWall(p,.14,length-.31,{bodyOnly:true});
+    outerGateLink(T,root,p,1,westRoofs[i]);
     wingCorner(p,length);
   }
   p.pivot(0,0,eastLine);
