@@ -564,10 +564,16 @@ function templeShell(T,scene,units,z,width,name,plan=1){
   const verts=xyz.clone(),indices=[],counts=[];
   const roof=i=>xyz.getY(i)*m.elements[5]+m.elements[13]>=5.03;
   if(width!==1)for(let i=232;i<xyz.count;i++)if(roof(i))verts.setX(i,xyz.getX(i)*width);
+  // 0/30 五间柱头、额枋及金线在收檐后仍伸出三间墙面。仅剔除这个范围
+  // 内的整片，保留跨到半宽 7.887、半深 5.197 的平板和外挑椽。
+  const gate=z===zhengTemple.south;
+  const oldHead=i=>verts.getY(i)*m.elements[5]+m.elements[13]<5.79&&
+    Math.abs(verts.getX(i)*m.elements[0])<7.64&&Math.abs(verts.getZ(i)*m.elements[10])<4.8;
   // 两座只取 0/30 五层台基、瓦顶。南北踏石与垂带分别按院路净宽重铺。
   for(let i=0;i<unit.counts[2];i+=3){
     const a=index.getX(i),b=index.getX(i+1),c=index.getX(i+2);
-    if(Math.max(a,b,c)<40||roof(a)&&roof(b)&&roof(c))indices.push(a,b,c);
+    if(Math.max(a,b,c)<40||roof(a)&&roof(b)&&roof(c)&&
+      !(gate&&oldHead(a)&&oldHead(b)&&oldHead(c)))indices.push(a,b,c);
     if(unit.counts.includes(i+3))counts.push(indices.length);
   }
   const lods=unit.lods.map((part,i)=>{
@@ -716,6 +722,34 @@ function gatePassage(box){
     row(s*(stair.head+outer)/2,stair.head-outer,stair.half,stair.blocks,.5,0);
   }
 }
+// 旧照可辨三间通檐，檐影下的木件断面未明。按壁柱线承托原平板。
+function gateFrame(box){
+  const {inner,corner}=gatePier;
+  // 前后枋压两山端头。内侧封至平板下皮 5.609，避免从门内望穿。
+  function rim(y,h,half,depth,w,tint){
+    for(const s of [-1,1]){
+      box(tint,0,y,s*(depth-w/2),2*half,h,w);
+      box(tint,s*(half-w/2),y,0,w,h,2*(depth-w));
+    }
+  }
+  rim(5.113,.256,7.39,4.445,.65,0x713124);
+  rim(5.266,.05,7.425,4.48,.706,0x285750);
+  rim(5.333,.084,7.474,4.534,.78,0x763027);
+  box(0x582d22,0,5.492,0,14.62,.234,8.77);
+  rim(5.564,.094,7.776,5.06,.196,0x5f3024);
+  for(const s of [-1,1]){
+    for(const x of [-corner,-inner,inner,corner]){
+      box(0x562820,x,5.407,s*4.456,.414,.064,.388);
+      box(0x284f49,x,5.472,s*4.746,.193,.09,.778);
+      box(0x723426,x,5.471,s*4.942,.49,.092,.136);
+    }
+    for(const z of [-4.12,0,4.12]){
+      box(0x562820,s*7.407,5.407,z,.36,.064,.414);
+      box(0x284f49,s*7.53,5.472,z,.609,.09,.193);
+      box(0x723426,s*7.678,5.471,z,.148,.092,.46);
+    }
+  }
+}
 // 园方记石额在外檐。正面马车照可辨横额边框，御书四体字形未核。
 function gateTablet(panel,z,bottom,height){
   const half=1.21;
@@ -754,6 +788,7 @@ function buildTempleGate(T,scene,units){
     for(let k=0;k<6;k++)colors.push(col.r,col.g,col.b);
   }
   gateEaves(shell,panel,box);
+  gateFrame(box);
   // 正面照中石额约四比一。保留券径和台明，额上下各留一道墙面。
   const rad=1.39,outer=1.67,tabletH=.60,tabletBottom=4.985-.045-tabletH;
   const spring=tabletBottom-.05-outer;
@@ -796,8 +831,6 @@ function buildTempleGate(T,scene,units){
     const z=side*4.12;
     box(red,side*7.04,3,0,.54,4.46,8.24);
     gateGableStones(box,side);
-    box(0x26554e,0,5.14,z,15.09,.31,.5);
-    box(0x763027,0,5.315,z,15.46,.12,.65);
     for(const f of [-1,1]){
       // 砌体止于券石外缘，避免在洞内与门框共面。
       box(red,f*(7.31+outer)/2,2.97,z,7.31-outer,4.37,.53);
@@ -827,7 +860,6 @@ function buildTempleGate(T,scene,units){
       voussoir(a+seam,b,[0xd4cab9,0xcfc5b2,0xded6c4][i%3],i%2?0xc2b9a8:0xb9b09f);
     }
   }
-  box(0x632b20,0,5.215,0,14.79,.38,8.77);
   box(0x414749,0,9.713,0,11.62,.32,.352);
   bar(0x5e6664,.12,[-5.86,9.907,0],[5.86,9.907,0]);
   const g=new T.BufferGeometry();
