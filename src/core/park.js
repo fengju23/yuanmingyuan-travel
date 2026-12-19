@@ -5938,9 +5938,16 @@ function outerValley(T,root,p,corner,far){
 // 两横门共四段短墙。墙顶承托接门柱，瓦坡碰柱帽下层，平脊收在上层。
 const outerLink={
   post:1.5145,frame:1.57,edge:wingPier.axis-wingPier.lower,stop:wingPier.axis-wingPier.upper,
-  angle:.424,run:.5,rolls:6,
-  get pitch(){return (this.stop-courtRoof.half)/this.rolls}
+  timberStart:1.5145,timberEnd:wingPier.axis-.412,first:courtRoof.half,rolls:6,
+  get pitch(){return (this.stop-this.first)/this.rolls}
 };
+// 水湾两小段均夹在方柱之间。柱帽上层限脊和筒瓦，下层限瓦坡，枋木贴下口。
+const bankRoofs=eastReturns.map(([a,b])=>{
+  const first=a+wingPier.upper,stop=b-wingPier.upper,rolls=Math.ceil((stop-first)/.225);
+  return {post:a+wingPier.lower,edge:b-wingPier.lower,timberStart:a+.412,timberEnd:b-.412,
+    frame:first,first,stop,rolls,pitch:(stop-first)/rolls};
+});
+const linkAngle=.424,linkRun=.5;
 // 瓦垄的圆截面按轴线投影，端面处只取实际覆盖的部分。
 function underOuterRoll(u,d,y,r,a,hi,b,lo){
   if(Math.abs(u)>r)return false;
@@ -5956,7 +5963,7 @@ function underOuterLink(x,d,y){
   if(edge<=.465&&y<=3.019||edge<=wingPier.upper&&y<=2.942)return true;
   if(x>t.stop||y>2.939)return false;
   if(d<=.095)return true;
-  const c=Math.cos(t.angle),s=Math.sin(t.angle);
+  const c=Math.cos(linkAngle),s=Math.sin(linkAngle);
   // 斜板上面与檐口端面在最外一段相交。
   function board(z,h,run,half){
     const v=d-z;
@@ -5966,28 +5973,27 @@ function underOuterLink(x,d,y){
   const i=Math.floor((x-courtRoof.half)/t.pitch);
   if(i<0||i>=t.rolls)return false;
   const u=x-courtRoof.half-(i+.5)*t.pitch;
-  if(underOuterRoll(u,d,y,.046,0,2.878,t.run,2.661)||
+  if(underOuterRoll(u,d,y,.046,0,2.878,linkRun,2.661)||
      underOuterRoll(u,d,y,.056,.484,2.667,.525,2.65))return true;
   const seam=Math.round((x-courtRoof.half)/t.pitch);
   return seam>0&&seam<t.rolls&&Math.abs(x-courtRoof.half-seam*t.pitch)<=.0575&&
     board(.498,2.588,.0275,.024);
 }
-function outerGateLink(T,root,p,s){
-  const t=outerLink,{box,bar}=p;
+function outerGateLink(T,root,p,s,t=outerLink){
+  const {box,bar}=p;
   const a=t.post,b=t.edge,x=s*(a+b)/2;
-  const slope=Math.tan(t.angle),peak=2.694+.24*slope-.0625/Math.cos(t.angle);
+  const slope=Math.tan(linkAngle),peak=2.694+.24*slope-.0625/Math.cos(linkAngle);
   const matrix=p.group.matrix.clone().multiply(new T.Matrix4().makeTranslation(x,0,0));
   doorGableMesh(T,root,matrix,0x6b433a,(b-a)/2,2.594,peak,slope);
   const pitch=t.pitch;
   for(const f of [-1,1]){
-    const timber=wingPier.axis-.412;
-    box(0x6b433a,s*(a+timber)/2,2.545,f*.271,timber-a,.122,.133);
-    box(0x42494c,x,2.694,f*.24,b-a,.125,.54,f*t.angle);
+    box(0x6b433a,s*(t.timberStart+t.timberEnd)/2,2.545,f*.271,t.timberEnd-t.timberStart,.122,.133);
+    box(0x42494c,x,2.694,f*.24,b-a,.125,.54,f*linkAngle);
     for(let i=0;i<t.rolls;i++){
-      const u=s*(courtRoof.half+(i+.5)*pitch);
-      bar(0x596066,.046,[u,2.878,0],[u,2.661,f*t.run]);
+      const u=s*(t.first+(i+.5)*pitch);
+      bar(0x596066,.046,[u,2.878,0],[u,2.661,f*linkRun]);
       bar(0x404849,.056,[u,2.667,f*.484],[u,2.65,f*.525]);
-      if(i)box(0x555d60,u-s*pitch/2,2.588,f*.498,.115,.048,.055,f*t.angle);
+      if(i)box(0x555d60,u-s*pitch/2,2.588,f*.498,.115,.048,.055,f*linkAngle);
     }
   }
   box(0x424548,s*(t.frame+t.stop)/2,2.874,0,t.stop-t.frame,.13,.19);
@@ -6074,9 +6080,10 @@ function buildTempleOuterGates(T,scene,trees,land){
     wingCorner(p,length);
   }
   p.pivot(0,0,eastLine);
-  for(const [a,b,startPier] of eastReturns){
+  for(const [i,[a,b,startPier]] of eastReturns.entries()){
     // 门旁第一柱已在横门处画出。两段石脚下接坡地，路口仍以原压石外缘为界。
-    templeScreenWall(p,a+.31,b-.31);
+    templeScreenWall(p,a+.31,b-.31,{bodyOnly:true});
+    outerGateLink(T,root,p,1,bankRoofs[i]);
     if(startPier)wingCorner(p,a,bankHalf);
     wingCorner(p,b,bankHalf);
     p.box(0x777468,(a+b)/2,-.18,0,b-a-.62,.4,.68);

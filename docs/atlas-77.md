@@ -2622,3 +2622,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50542931977)通过。启动入园，沿 X416.01 南穿西门，门石脚高 .215，核 base、heel、top、outside，返回首页。
 
+### 绮春园 · 正觉寺东南岸路两段墙顶按柱帽净距分坡收瓦
+
+乾隆三十八年建寺后至咸丰十年前。[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)横线向东到水湾。参[早版 banktop、pair](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49604565052)和[横门短墙](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50541961127)，两段临路墙的承托贴瓦底，平脊、瓦坡分层接柱帽，各按净距排六垄。路口仍供游园，墙顶细部与断口推拟，未据白带增桥改水。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50543400704)通过。启动入园，沿 X535.29 北行，核 banktop、inner、below、outer。reach 俯视两角有浅蓝遮挡，另查两侧近景，返回首页。
+
