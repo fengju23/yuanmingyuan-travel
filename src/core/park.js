@@ -1279,12 +1279,27 @@ function wingPanelFrame(T,len){
   return frame;
 }
 // 八字墙在山墙和角门承木处均沿南北线截断。d 是垂直墙心的距离，南为正。
-const wingWallRoof={angle:.418,mid:.307,y:3.214,run:.345,thick:.0575,ridge:.1125,top:3.4865,edge:.145};
+const wingWallRoof={angle:.418,mid:.307,y:3.214,run:.345,thick:.0575,ridge:.1125,top:3.4865,
+  edge:.145,pitch:.226,radius:.046};
 const wingLip=wingWallRoof.mid+wingWallRoof.run*Math.cos(wingWallRoof.angle)+wingWallRoof.thick*Math.sin(wingWallRoof.angle);
 const wingWallRoofEnd=templeWing.door-1.673;
 function wingTileTop(d){
   const r=wingWallRoof;
   return r.y+(r.mid-Math.abs(d))*Math.tan(r.angle)+r.thick/Math.cos(r.angle);
+}
+// 将东西两片斜墙镜像到同一坐标。先扣平脊和瓦面，再按到最近一垄的横距取筒瓦上缘。
+function underWingWall(x,y,z){
+  const w=templeWing,r=wingWallRoof;
+  const normal=(z-w.z-(x-w.inner)*wingSlope)/wingSpan,d=Math.abs(normal);
+  if(d>wingLip)return false;
+  if(d<=r.ridge)return y<=r.top;
+  const above=y-wingTileTop(d);
+  if(above<=0)return true;
+  const height=above*Math.cos(r.angle);
+  if(height>r.radius)return false;
+  const u=(x-(w.inner+w.outer)/2)*wingSpan+normal*wingSlope;
+  const across=u-Math.round(u/r.pitch)*r.pitch;
+  return across*across+height*height<=r.radius*r.radius;
 }
 function wingTiles(T,root,group,box,bar,s,len){
   const r=wingWallRoof,half=len/2,end=(wingWallRoofEnd-templeWing.inner)*wingSpan-half;
@@ -1323,7 +1338,7 @@ function wingTiles(T,root,group,box,bar,s,len){
   const cap=new T.Mesh(g,new T.MeshStandardMaterial({color:0x444c4e}));
   cap.applyMatrix4(group.matrix);cap.castShadow=cap.receiveShadow=true;root.add(cap);
   // 沿用原瓦距。瓦垄与檐口正交，端垄按各自与两山交点截短。
-  const pitch=.226;
+  const pitch=r.pitch;
   for(const f of [-1,1]){
     for(let j=-11;j<=11;j++){
       const u=j*pitch,k=f*wingSlope;
@@ -1331,7 +1346,7 @@ function wingTiles(T,root,group,box,bar,s,len){
       const a=(u+half-r.edge/2)/k,b=(u-end+r.edge/2)/k;
       const start=Math.max(.09,Math.min(a,b)),stop=Math.min(lip,Math.max(a,b));
       if(stop-start>.02)
-        bar(0x5f6767,.046,[s*u,wingTileTop(start),f*start],[s*u,wingTileTop(stop),f*stop]);
+        bar(0x5f6767,r.radius,[s*u,wingTileTop(start),f*start],[s*u,wingTileTop(stop),f*stop]);
       const edge=u-k*lip;
       if(edge>=-half+r.edge&&edge<=end-r.edge)
         bar(0x575e5e,.056,[s*u,y-.005,f*(lip-.032)],[s*u,y-.031,f*(lip+.025)]);
@@ -3210,6 +3225,9 @@ function underSummitRoof(x,y,z){
     underCornerGate(Math.abs(dx-templeWing.door),y,Math.abs(z-zhengTemple.south-templeWing.wall)))return true;
   if(dx<=gateRoof.w&&Math.abs(z-zhengTemple.south)<=gateRoof.d)
     return y<=gateTileHeight(dx,Math.abs(z-zhengTemple.south));
+  // 封边在山门大檐及角门檐下，两端沿用上方屋面的遮挡。
+  if(y<=wingWallRoof.top&&dx>gateRoof.w&&dx<=wingWallRoofEnd&&
+    underWingWall(dx,y,z-zhengTemple.south))return true;
   if(y<=10.46&&Math.abs(z-templeTower.z)<=towerLower[0][0]&&
     underTowerRoof(dx-templeTower.offset,y,z-templeTower.z))return true;
   if(y<=4.418&&Math.abs(z-kingHall.z)<1.9&&

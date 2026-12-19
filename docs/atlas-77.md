@@ -2544,3 +2544,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50534627189)通过。启动入园，沿 X465.80 从 Z691.77 北行再返回，越线 Z688.87、691.40，脚高均 .80，同机位复核 joint、return、tip 及两端 cap、gable，返回首页。
 
+### 绮春园 · 正觉寺山门八字墙平脊、两坡与筒瓦分高遮挡花叶雨雪
+
+乾隆三十八年建寺后至咸丰十年前。据[园方所录八字明壁与角门](https://www.yuanmingyuanpark.cn/ymyyj/yj005/201012/t20101223_229313.html)，对照[前版 wing、wall、inside](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50534627189)，只改游园飘落效果。山门大檐、角门之间按两片斜墙的法向距离与平脊、瓦面取高，垄顶按距最近筒瓦轴线的横距和圆截面另算。保留两端高屋面优先遮挡，檐外不逐个模拟瓦当、滴水。坡度及瓦距仍属推定。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50535092199)通过。启动入园，沿 X486.96 北穿东角门，脚高 0、.375、.065，查 roof、below、north、street，东西两墙各 22 点遮挡判定均符合预期，返回首页。
+
