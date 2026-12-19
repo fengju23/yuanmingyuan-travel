@@ -4638,7 +4638,7 @@ function sanWallJoint(T,root,p,start,end,join,side,at=sanReturn.offset,bend=fals
   const roof=new T.Mesh(g,new T.MeshStandardMaterial({color:0x42494c,side:T.DoubleSide}));
   roof.castShadow=roof.receiveShadow=true;root.add(roof);
 }
-function templeScreenWall(p,start,end,{greyCap=false,meetEast=false,abutWest=false,footStart=start,footEnd=end,valley=false,bodyOnly=false}={}){
+function templeScreenWall(p,start,end,{greyCap=false,meetEast=false,abutWest=false,footStart=start,footEnd=end,valley=false,bodyOnly=false,diagonal=null}={}){
   // 跨院东墙通长，南北墙各层到东墙内皮止。其余院墙仍按原端点绘制。
   function course(color,y,height,depth,left=start,right=end){
     const half=depth/2;
@@ -4674,6 +4674,10 @@ function templeScreenWall(p,start,end,{greyCap=false,meetEast=false,abutWest=fal
     p.box(0x6b433a,x,2.545,s*.271,w,.122,.133);
     if(valley&&s>0)continue;
     p.box(0x42494c,x,2.694,s*.24,w,.125,.54,s*.424);
+    if(diagonal){
+      linkRolls(p,diagonal,1,s);
+      continue;
+    }
     // 主院东墙伸出的平檐下，灰带沿两坡贴墙，末垄筒瓦退到灰带之外。
     const edge=abutWest ? .136 : 0;
     if(abutWest){
@@ -5950,6 +5954,23 @@ const bankRoofs=eastReturns.map(([a,b])=>{
     frame:first,first,stop,rolls,pitch:(stop-first)/rolls};
 });
 const linkAngle=.424,linkRun=.5;
+// 两道外斜墙从横门端柱算起。沿墙轴投影两端方帽，正垄仅排在净长内。
+const diagonalRoofs=templeWings.map(g=>{
+  const x=g.x+g.side*wingPier.axis,z=g.z;
+  const length=Math.hypot(g.endX-x,g.endZ-z),dx=(g.endX-x)/length,dz=(g.endZ-z)/length;
+  const c=Math.abs(dx),s=Math.abs(dz),inset=Math.min((outerJoint.shaft-.51*s)/c,(outerJoint.shaft-.51*c)/s);
+  const post=.14,edge=length-inset+.02,first=wingPier.upper*(c+s),stop=length-.665*(c+s);
+  const rolls=Math.ceil((stop-first)/.225);
+  return {x,z,dx,dz,length,post,edge,first,stop,rolls,pitch:(stop-first)/rolls};
+});
+function linkRolls(p,t,s,f){
+  for(let i=0;i<t.rolls;i++){
+    const u=s*(t.first+(i+.5)*t.pitch);
+    p.bar(0x596066,.046,[u,2.878,0],[u,2.661,f*linkRun]);
+    p.bar(0x404849,.056,[u,2.667,f*.484],[u,2.65,f*.525]);
+    if(i)p.box(0x555d60,u-s*t.pitch/2,2.588,f*.498,.115,.048,.055,f*linkAngle);
+  }
+}
 // 瓦垄的圆截面按轴线投影，端面处只取实际覆盖的部分。
 function underOuterRoll(u,d,y,r,a,hi,b,lo){
   if(Math.abs(u)>r)return false;
@@ -6005,21 +6026,15 @@ function underLinkTiles(t,x,d,y,face=0){
     board(.498,2.588,.0275,.024);
 }
 function outerGateLink(T,root,p,s,t=outerLink){
-  const {box,bar}=p;
+  const {box}=p;
   const a=t.post,b=t.edge,x=s*(a+b)/2;
   const slope=Math.tan(linkAngle),peak=2.694+.24*slope-.0625/Math.cos(linkAngle);
   const matrix=p.group.matrix.clone().multiply(new T.Matrix4().makeTranslation(x,0,0));
   doorGableMesh(T,root,matrix,0x6b433a,(b-a)/2,2.594,peak,slope);
-  const pitch=t.pitch;
   for(const f of [-1,1]){
     box(0x6b433a,s*(t.timberStart+t.timberEnd)/2,2.545,f*.271,t.timberEnd-t.timberStart,.122,.133);
     box(0x42494c,x,2.694,f*.24,b-a,.125,.54,f*linkAngle);
-    for(let i=0;i<t.rolls;i++){
-      const u=s*(t.first+(i+.5)*pitch);
-      bar(0x596066,.046,[u,2.878,0],[u,2.661,f*linkRun]);
-      bar(0x404849,.056,[u,2.667,f*.484],[u,2.65,f*.525]);
-      if(i)box(0x555d60,u-s*pitch/2,2.588,f*.498,.115,.048,.055,f*linkAngle);
-    }
+    linkRolls(p,t,s,f);
   }
   box(0x424548,s*(t.frame+t.stop)/2,2.874,0,t.stop-t.frame,.13,.19);
 }
@@ -6166,7 +6181,7 @@ function buildTempleOuterGates(T,scene,trees,land){
   }
   const root=new T.Group(),p=courtBuilder(T,root);
   root.name='正觉寺 · 门外斜墙';scene.add(root);
-  for(const g of templeWings){
+  for(const [i,g] of templeWings.entries()){
     const {x,z,base,side,endX,endZ}=g;
     p.pivot(x,base,z);
     for(const s of [-1,1]){
@@ -6176,14 +6191,12 @@ function buildTempleOuterGates(T,scene,trees,land){
       wingCorner(p,s*wingPier.axis,side<0&&s>0?bankHalf:wingPier.half);
     }
     templeWallDoor(p,{T,root,outer:true});
-    const start=x+side*wingPier.axis,dx=endX-start,dz=endZ-z,len=Math.hypot(dx,dz);
-    p.pivot(start,0,z,Math.atan2(-dz,dx));
-    // 瓦出半宽约 .51，斜切至方帽时两边都要入柱。按两轴投影取较短的退距。
-    const ux=Math.abs(dx)/len,uz=Math.abs(dz)/len;
-    const inset=Math.min((outerJoint.shaft-.51*uz)/ux,(outerJoint.shaft-.51*ux)/uz);
-    const step=outerCornerStones(T,root,g,ux,uz,len);
-    templeScreenWall(p,.14,len-inset+.02,{footStart:wingPier.joint,footEnd:len-outerStepEnd,valley:side<0});
-    if(side<0)outerValley(T,root,p,len,.14);
+    const diagonal=diagonalRoofs[i],{dx,dz,length:len}=diagonal;
+    p.pivot(diagonal.x,0,z,Math.atan2(-dz,dx));
+    const step=outerCornerStones(T,root,g,Math.abs(dx),Math.abs(dz),len);
+    templeScreenWall(p,diagonal.post,diagonal.edge,
+      {footStart:wingPier.joint,footEnd:len-outerStepEnd,valley:side<0,diagonal});
+    if(side<0)outerValley(T,root,p,len,diagonal.post);
     outerStepStone(p,len-outerStepEnd,len-step);
     p.pivot(endX,0,endZ);
     outerJointPost(p);

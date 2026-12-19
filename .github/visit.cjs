@@ -66,27 +66,27 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(397.41,710.08);
-    await walk("d",400.51);
-    console.log("PASS Windows Chrome: walk east along the long southwest wall above the stone road");
+    await place(422.18,698.48);
+    await walk("d",425.06);
+    console.log("PASS Windows Chrome: follow the outer slope east from the west gate");
     for(const [name,...coords] of [
-      ["toe",406.68,1.06,707.78,405.39,0.4,706.22],
-      ["edge",410.94,0.8,701.52,410.53,0.42,702.97],
-      ["stone",412.62,0.83,698.14,413.01,0.38,699.79],
-      ["last",393.44,0.7,711.79,392.45,0.38,710.51],
-      ["long",398.4,1.64,710.72,398.2,0.43,708.65],
-      ["base",410.96,0.74,704.99,410.42,0.35,703],
-      ["south",413.97,1.09,701.88,412.87,0.52,700.25],
-      ["west",403.34,0.78,705.33,405.3,0.49,706.17],
       ["ridge",431.84,4.6,689.01,433.4,2.38,690.21],
-      ["fork",420.79,3.94,701.41,420.54,2.74,699.64]
+      ["fork",420.79,3.94,701.41,420.54,2.74,699.64],
+      ["west",421.34,3.85,701.44,420,2.09,699.54],
+      ["gate",526.48,4.05,695,524.87,2.48,697.02],
+      ["outer",520.86,3.18,697.32,521.7,2.46,695.29],
+      ["inside",428.6,3.24,691.18,429.4,2.47,693.22],
+      ["low",424.08,1.1,698.98,423.7,2.53,697.36],
+      ["gutter",515.43,3.28,690.11,513.68,2.72,689.6],
+      ["top",514.14,5.57,689.93,514.06,2.5,689.67],
+      ["tiles",514.56,4.22,690.07,513.31,2.58,689.54]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: walk east along the long southwest wall above the stone road, return to title");
+    console.log("PASS: follow the outer slope east from the west gate, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;
