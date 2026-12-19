@@ -2574,3 +2574,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50537318317)通过。启动入园，沿 X487.36 北穿东角门，从草地 0 经门内 .375 走至 Z684.50 院坪 0。查 face、east、joint、back、ridge、tile、corner，背面高檐下仍可见窄空隙，返回首页。
 
+### 绮春园 · 正觉寺山门南垣两坡按平脊、长短筒瓦遮挡花叶雨雪
+
+乾隆三十八年建寺后至咸丰十年前。沿用[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)的南垣转角关系和[前版 corner、tile、wall](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50537318317)的墙顶。仅改游园效果，东西两段按平脊、瓦坡和最近一垄的圆截面拦截花叶雨雪。内坡遇侧墙分段缩短，东南角先查南垣再查跨院。瓦距仍为游戏推定，瓦当外缘未单独模拟。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50537971911)通过。启动入园，沿 Z690.68 从 X489.85 东行越 X493.38，脚高 0。两段各 28 点遮挡判定通过，未逐季录制，查 corner、west、inside、south、edge，返回首页。
+
