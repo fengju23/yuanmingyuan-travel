@@ -2432,3 +2432,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50514829405)通过。启动入园，沿 X486.96 由南穿东角门，Z689.25 脚高 .375，至 Z686.52 脚高 .065，复查 joint、foot、rear 及西门 inner，返回首页。
 
+### 绮春园 · 正觉寺山门前后台脚落地与阶帮背面合缝
+
+乾隆三十八年建寺后至咸丰十年前。据[山门正面马车照，未注年](https://media.bjnews.com.cn/image/2021/02/24/5028689240125418893.jpg)核中路前阶和两侧台身，参[盛时平面](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)。[前版 step、front](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50514829405)见阶旁台脚透亮。0/30 底面原高 .05249，仅山门这一份下延至 −.028；阶帮后补齐台身内退的 .0944 和 .03785 两层，南北按各自阶宽分石。保留台面、阶高，背面做法与分缝均按模型推拟。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50515363427)通过。启动入园，沿 X474.28 从 Z694.73 登南阶至 Z691.83 再退回 Z694.91，脚高 .103 → .80 → .103，查 step、below、cheek、northstep，返回首页。
+

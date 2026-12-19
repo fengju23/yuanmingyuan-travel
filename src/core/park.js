@@ -826,6 +826,13 @@ const gateSkirt=[
   [gateBase.lip,5.31554,.59098,.67836,0xb6ac9d,0xbcb2a2],
   [gateBase.edge,5.35339,.67836,.78023,0xd2c7b4,0xd8cebd]
 ];
+function gateStoneRow(a,b,shift,lay){
+  const count=Math.max(1,Math.round((b-a)/1.42)),step=(b-a)/count;
+  for(let j=0;j<count+shift;j++){
+    const l=a+Math.max(0,j-shift)*step,r=a+Math.min(count,j+1-shift)*step;
+    lay((l+r)/2,r-l-.009,j%2);
+  }
+}
 function gateEndStone(box,s,stair){
   // 阶帮自最外层起坡，台身中段却内收。补足其背面到台身之间的空隙。
   for(const f of [-1,1]){
@@ -834,12 +841,14 @@ function gateEndStone(box,s,stair){
       const start=i===3?stair.outer:stair.outer-.016;
       if(depth<stair.head)
         box(dark,f*start/2,y,s*(depth+stair.head)/2,start,h,stair.head-depth);
-      const count=Math.round((wide-start)/1.42),step=(wide-start)/count;
-      const shift=i%2*.5;
-      for(let j=0;j<count+shift;j++){
-        const a=start+Math.max(0,j-shift)*step,b=start+Math.min(count,j+1-shift)*step;
-        box(j%2?dark:light,f*(a+b)/2,y,s*(depth-.004),b-a-.009,h-.002,.032);
-      }
+      // 上下层轮流包角。侧面按本层与八字墙的实交位置截断，后段长于前段。
+      const turn=i%2===0,shift=turn?0:.5;
+      gateStoneRow(start,wide+(turn ? .012 : -.020),shift,(x,len,odd)=>
+        box(odd?dark:light,f*x,y,s*(depth-.004),len,h-.002,.032));
+      const axis=templeWing.z+(wide-templeWing.inner)*wingSlope;
+      const stop=s*axis+wingFootHalf(i)*wingSpan;
+      gateStoneRow(stop,depth+(turn?-.020:.012),.5-shift,(z,len,odd)=>
+        box(odd?dark:light,f*(wide-.004),y,s*z,.032,h-.002,len));
     }
   }
 }
@@ -998,6 +1007,7 @@ const templeWing={inner:7.30,outer:11.36,z:.28,wall:2.10,door:13.20};
 // 斜墙按各层实际边线截石，左右山同样处理。
 const wingSlope=(templeWing.wall-templeWing.z)/(templeWing.outer-templeWing.inner);
 const wingSpan=Math.hypot(1,wingSlope),wingCap=.435;
+function wingFootHalf(layer){return layer<2 ? .415 : wingCap}
 // 斜墙与角门短墙在两个墙心的交点转折。两面石棱分别交于角平分线。
 const wingTurn=wingSlope/(wingSpan+1);
 const wingPost={x:1.177,width:.405,depth:1.08};
@@ -1016,14 +1026,12 @@ function wingFoot(T,root){
     }
   }
   const jamb=w.door-wingPost.x-wingPost.width/2;
-  function course(start,lo,hi,d,color){
+  const tones=[0x888174,0x908779,0xb5ac9c,0xb5ac9c];
+  for(const [i,[start,,lo,top]] of gateSkirt.entries()){
+    const hi=Math.min(top,.7325),d=wingFootHalf(i),color=tones[i];
     stone(start,w.outer,lo,hi,d,color);
     stone(w.outer,jamb,lo,hi,d,color);
   }
-  course(b.edge,-.006,.15436,.415,0x888174);
-  course(b.body,.15436,.59098,.415,0x908779);
-  course(b.lip,.59098,.67836,wingCap,0xb5ac9c);
-  course(b.edge,.67836,.7325,wingCap,0xb5ac9c);
   // 台上另起薄压石，外端跨下铺面落到阶条，止于壁心下框之下。
   stone(w.inner,b.paving,.79532,.895,wingCap,0xb5ac9c);
   stone(b.paving,b.edge,.78023,.895,wingCap,0xb5ac9c);
