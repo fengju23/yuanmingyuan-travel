@@ -1278,6 +1278,54 @@ function wingPanelFrame(T,len){
   frame.castShadow=frame.receiveShadow=true;
   return frame;
 }
+// 八字墙在山墙和角门承木处均沿南北线截断。d 是垂直墙心的距离，南为正。
+const wingWallRoof={angle:.418,mid:.307,y:3.214,run:.345,thick:.0575,ridge:.1125,top:3.4865};
+const wingLip=wingWallRoof.mid+wingWallRoof.run*Math.cos(wingWallRoof.angle)+wingWallRoof.thick*Math.sin(wingWallRoof.angle);
+const wingWallRoofEnd=templeWing.door-1.673;
+function wingTileTop(d){
+  const r=wingWallRoof;
+  return r.y+(r.mid-Math.abs(d))*Math.tan(r.angle)+r.thick/Math.cos(r.angle);
+}
+function wingTiles(T,root,group,box,bar,s,len){
+  const r=wingWallRoof,half=len/2,end=(wingWallRoofEnd-templeWing.inner)*wingSpan-half;
+  const lip=wingLip,low=lip-2*r.thick*Math.sin(r.angle),y=wingTileTop(lip);
+  const bottom=y-2*r.thick*Math.cos(r.angle),peak=wingTileTop(0)-2*r.thick/Math.cos(r.angle);
+  // 一条折线贯穿瓦底、两坡和脊背，端面按斜墙投影切齐。
+  const profile=[[-low,bottom],[-lip,y],[-r.ridge,wingTileTop(r.ridge)],[-r.ridge,r.top],
+    [r.ridge,r.top],[r.ridge,wingTileTop(r.ridge)],[lip,y],[low,bottom],[0,peak]];
+  const point=(u,[d,h])=>[s*(u+wingSlope*d),h,d],pos=[];
+  for(let i=0;i<profile.length;i++){
+    const a=profile[i],b=profile[(i+1)%profile.length];
+    const p=point(-half,a),q=point(-half,b),v=point(end,b),w=point(end,a);
+    if(s>0)pos.push(...p,...q,...v,...p,...v,...w);
+    else pos.push(...p,...v,...q,...p,...w,...v);
+  }
+  for(const [a,b,c] of [[0,1,2],[0,2,8],[8,2,5],[8,5,7],[7,5,6],[2,3,4],[2,4,5]]){
+    for(const i of [a,b,c])pos.push(...point(s>0?end:-half,profile[i]));
+    for(const i of [a,c,b])pos.push(...point(s>0?-half:end,profile[i]));
+  }
+  const g=new T.BufferGeometry();
+  g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.computeVertexNormals();
+  const cap=new T.Mesh(g,new T.MeshStandardMaterial({color:0x444c4e}));
+  cap.applyMatrix4(group.matrix);cap.castShadow=cap.receiveShadow=true;root.add(cap);
+  // 沿用原瓦距。瓦垄与檐口正交，端垄按各自与两山交点截短。
+  const pitch=.226;
+  for(const f of [-1,1]){
+    for(let j=-11;j<=11;j++){
+      const u=j*pitch,k=f*wingSlope;
+      const a=(-half-u)/k,b=(end-u)/k;
+      const start=Math.max(.09,Math.min(a,b)),stop=Math.min(lip,Math.max(a,b));
+      if(stop-start>.02)
+        bar(0x5f6767,.046,[s*u,wingTileTop(start),f*start],[s*u,wingTileTop(stop),f*stop]);
+      const edge=u-k*lip;
+      if(edge>=-half&&edge<=end)
+        bar(0x575e5e,.056,[s*u,y-.005,f*(lip-.032)],[s*u,y-.031,f*(lip+.025)]);
+      const gap=edge+pitch/2;
+      if(gap>-half+.055&&gap<end-.055)
+        box(0x505657,s*(u+pitch/2),y-.054,f*lip,.106,.063,.048,f*r.angle);
+    }
+  }
+}
 function buildTempleWings(T,scene,unit){
   const w=templeWing,root=new T.Group();
   root.name='正觉寺 · 八字墙与左右角门';
@@ -1296,7 +1344,7 @@ function buildTempleWings(T,scene,unit){
     }
   }
   a.needsUpdate=true;
-  const red=0x9b392a,wood=0x753024,tile=0x444c4e;
+  const red=0x9b392a,wood=0x753024;
   const dx=w.outer-w.inner,dz=w.wall-w.z,len=Math.hypot(dx,dz);
   const frame=wingPanelFrame(T,len);
   wingFoot(T,root);
@@ -1311,11 +1359,7 @@ function buildTempleWings(T,scene,unit){
     // 院内面没有同期近照，沿用原红框。
     for(const y of [.953,2.74])box(0xad5340,0,y,-.36,len-.44,.062,.052);
     for(const k of [-1,1])box(0xad5340,k*(len/2-.22),1.848,-.36,.064,1.845,.052);
-    for(const f of [-1,1]){
-      box(tile,0,3.214,f*.307,len+.39,.115,.69,f*.418);
-      for(let j=-10;j<=10;j++)bar(0x5f6767,.046,[j*.226,3.396,0],[j*.226,3.129,f*.63]);
-    }
-    box(tile,0,3.412,0,len+.49,.149,.225);
+    wingTiles(T,root,group,box,bar,s,len);
     const {half,tread}=wingSill;
     pivot(s*w.door,0,w.wall);
     box(red,-s*1.492,1.892,0,.87,2.32,.76);

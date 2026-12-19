@@ -66,28 +66,27 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(480.09,692.09);
-    await page.keyboard.down("Shift");
-    const [,y]=await walk("a",475.12);
-    await page.keyboard.up("Shift");
-    assert(y>.79&&y<.81);
-    console.log("PASS Windows Chrome: walk west past the east bay and reach the middle arch");
+    await place(481.72,691.77);
+    const [,y]=await walk("w",689.31);
+    const [,h]=await walk("s",691.4);
+    assert([y,h].every(v=>v>.79&&v<.81));
+    console.log("PASS Windows Chrome: approach the east splayed wall along the raised side paving and walk back");
     for(const [name,...coords] of [
-      ["front",473.76,3.35,702.11,473.76,3.35,691.58],
-      ["bay",478.565,2.78,696.1,478.565,2.78,691.58],
-      ["stone",471.03,2.56,694.36,469.08,2.01,691.58],
-      ["bottom",480.04,1.86,693.33,479.17,1.74,691.56],
-      ["pier",475.51,2.13,692.94,476.3,1.8,691.61],
       ["wing",464.7,3.96,691.02,463.04,3.22,688.61],
       ["wall",481.54,4.34,691.37,483.57,3.21,688.82],
-      ["joint",484.59,3.71,690.02,485.37,3.57,689.35]
+      ["joint",484.59,3.71,690.02,485.37,3.57,689.35],
+      ["inside",485.65,4.22,686.34,484.43,3.23,688.85],
+      ["return",482.43,3.74,685.25,481.48,3.19,687.49],
+      ["tip",483.28,3.21,690.98,484.98,3.21,689.9],
+      ["west",461.47,4.99,685.95,463.34,3.29,688.61],
+      ["south",462.88,1.92,694.45,464.41,2.71,688.44]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: walk west past the east bay and reach the middle arch, return to title");
+    console.log("PASS: approach the east splayed wall along the raised side paving and walk back, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;
