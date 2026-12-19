@@ -5709,6 +5709,11 @@ function underMonkRoof(x,y,z){
   const cap=eastPlaster,d=Math.abs(x-eastYard.east);
   if(d<=cap.half&&z>=eastYard.north-cap.overhang&&z<=eastYard.south+cap.overhang&&
      y<=cap.peak-d*cap.slope)return true;
+  if(y<=2.9425&&x>monkCourt.walk&&x<yardSpine+.55&&z>monkCourt.walls[0]-.55&&z<spineEnd+.08){
+    for(const t of yardJoints){
+      if(t.z==null?underYardJoint(t,z,y,yardSpine-x):underYardJoint(t,x,y,z-t.z))return true;
+    }
+  }
   if(x<monkWestEave||x>monkBack+.4||y>5)return false;
   for(const roof of monkRoofs){
     if(z<roof.north)return false;
@@ -6086,13 +6091,16 @@ function underValley(t,r,d,y){
   }
   return false;
 }
+function underYardEnd(u,d,y){
+  // 封瓦中心在墙端之外，封脊比通长平脊稍高。只延到封瓦外皮，口内仍能飘落。
+  return (Math.abs(u)<=.051&&d<=.0975&&y<=2.9425)||
+    underOuterRoll(u,d,y,.048,0,2.876,.52,2.65)||
+    (Math.abs(u)<=.037&&underLinkBoard(d,y,.25,2.691,.2735,.0725,Math.atan(.434)));
+}
 function underYardSouth(x,y,z){
   const west=x<eastYard.entry,t=yardSouthRoofs[west?0:1],d=Math.abs(z);
-  // 封瓦中心在墙端之外，封脊比通长平脊稍高。只延到封瓦外皮，口内仍能飘落。
   const u=(west?t.edge-x:x-t.frame)+.022;
-  if(Math.abs(u)<=.051&&d<=.0975)return true;
-  if(underOuterRoll(u,d,y,.048,0,2.876,.52,2.65)||
-    (Math.abs(u)<=.037&&underLinkBoard(d,y,.25,2.691,.2735,.0725,Math.atan(.434))))return true;
+  if(underYardEnd(u,d,y))return true;
   if(u<.022||y>2.939)return false;
   if(west&&z>0)return underValley(yardValley,x-t.frame,d,y);
   if(!west&&underEastSeam(x,d,y))return true;
@@ -6506,6 +6514,37 @@ const yardJoints=(()=>{
     })
   ];
 })();
+function underYardJoint(t,u,y,v){
+  const d=Math.abs(v);
+  if(d>.55||u<t.start-.55||u>t.end+.55)return false;
+  if(t.z!=null&&t.z!==annexDoor.z&&underYardEnd(u-t.start+.022,d,y))return true;
+  if(t.end===spineEnd&&underYardEnd(t.end-u+.022,d,y))return true;
+  if(y>2.939)return false;
+  const s=v<0?-1:1,r=Math.abs(u-t.j);
+  const a=t.start+(t.join<0?.095:0),b=t.end-(t.join>0?(t.bend?-.095:.095):0);
+  if(d<=.095&&u>=a&&u<=b)return true;
+  // 交线两侧各取本坡的平面投影，外角延到对角线，内角反向裁去。
+  const cut=t.bend?v:d;
+  if(d<=.5&&y<=2.872-.434*d&&u>=t.start+(t.join<0?cut:0)&&
+     u<=t.end-(t.join>0?cut:0)&&(s!==t.side||r>=d))return true;
+  if((s===t.side||(t.bend&&t.join>0&&s*(t.j-u)>=0))&&
+     underOuterRoll((r-d)/Math.SQRT2,(r+d)/Math.SQRT2,y,t.bend?.04:.036,
+       0,2.872,Math.SQRT1_2,2.655))return true;
+  // 长墙按垄心有序，滴水可偏半个垄距，只查投影附近的几垄。
+  const rows=t.tiles[s];
+  let lo=0,hi=rows.length;
+  while(lo<hi){
+    const m=(lo+hi)>>1;
+    if(rows[m].u<u-.18)lo=m+1;else hi=m;
+  }
+  for(let i=lo;i<rows.length&&rows[i].u<=u+.18;i++){
+    const {u:x,from,run,lip,drip}=rows[i];
+    if(underOuterRoll(u-x,d,y,.046,from,2.878-.434*from,run,2.878-.434*run)||
+       (lip&&underOuterRoll(u-x,d,y,.056,.484,2.667,.525,2.65))||
+       (drip!=null&&Math.abs(u-drip)<=.0575&&underLinkBoard(d,y,.498,2.588,.0275,.024)))return true;
+  }
+  return false;
+}
 function buildEastYard(T,scene,trees,land){
   const root=new T.Group(),p=courtBuilder(T,root);
   root.name='正觉寺 · 东跨院';scene.add(root);
