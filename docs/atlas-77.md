@@ -2724,3 +2724,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50552451713)通过。启动入园，北墙两面及灰顶两坡、南北端内外共 48 点遮挡断言通过，沿 X525.91 从 Z595.40 南行至 598.38，核 seam、cap、play，返回首页。
 
+### 绮春园 · 正觉寺东跨院北墙下碱、压石从西侧错台分层排到东墙
+
+乾隆三十八年建寺后至咸丰十年前。沿[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)所见北界。对照[前版 step、wall、bank](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50552451713)，截去穿入两块错台的通长石脚。下碱十二块、压石十一块错缝，各自退到东墙相应内皮，缝底内收。块数和高差按游戏地面推排，非实测。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50552893374)通过。启动入园，沿 Z595.34 自 X516.77 西行至 513.79，核 step、bank、wall、play，plinth 局部被角色遮住，返回首页。
+
