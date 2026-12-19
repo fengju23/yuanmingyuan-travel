@@ -2420,3 +2420,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50510185555)通过。启动入园，沿 X465.80 自 Z682.45 南行，越线 Z685.90、脚高 .80，查四角同机位及 corner、wing，返回首页。
 
+### 绮春园 · 正觉寺山门八字墙石脚按台明侧缘分层退接
+
+乾隆三十八年建寺后至咸丰十年前。据[园方所记八字明壁](https://www.yuanmingyuanpark.cn/ymyyj/yj005/201012/t20101223_229313.html)及[1909 年西南照](https://media.bjnews.com.cn/image/2021/02/24/5028689240079278897.jpg)核墙与门的关系。对照[前版 base、west](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50510185555)，两壁石脚按原台明各层侧缘斜切，台上薄压石跨过铺面退台，通行边界随斜率取石脚投影。后期照片不能量清代台宽，保留原宽，压石与高差推拟。外端接角门仍有竖红缝。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50514357421)通过。启动入园，沿 X481.72 从 Z692.15 北行至 Z689.25，再南返越 Z691.78，脚高均 .80，查 east、west、rear、joint，返回首页。
+
