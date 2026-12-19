@@ -2718,3 +2718,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50552039187)通过。启动入园，沿 Z595.44 从 X522.08 东行至 525.28，核 seam、outer、west、eave、play，返回首页。
 
+### 绮春园 · 正觉寺东跨院北墙依灰带、筒瓦与灰顶交线分高遮挡花叶雨雪
+
+乾隆三十八年建寺后至咸丰十年前。依[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)院界和[上轮瓦面](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50552039187)，北墙按平脊、贴坡灰带和圆棱、筒瓦、瓦当、滴水分高拦截飘落物。与南墙共用东端两段收缝棱，另查东墙两坡抹顶。压顶细部推定，花叶雨雪为游园效果。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50552451713)通过。启动入园，北墙两面及灰顶两坡、南北端内外共 48 点遮挡断言通过，沿 X525.91 从 Z595.40 南行至 598.38，核 seam、cap、play，返回首页。
+
