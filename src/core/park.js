@@ -4706,13 +4706,14 @@ function underCourtGate(u,d,y){
   if(d<=.1055&&u<=1.825)return y<=r.high;
   return u<=r.half&&d<=r.eave&&y<=r.crest-d*r.slope;
 }
-function templeWallDoor(p,{T,root}){
+function templeWallDoor(p,{T,root,outer=false}){
   const {box,bar}=p,red=0x953328,stone=0xc5bca9;
-  returnDoorFloor(p);
+  returnDoorFloor(p,outer);
   for(const s of [-1,1]){
     box(red,s*1.294,1.416,0,.441,2.84,.86);
     box(stone,s*1.29,.241,0,.46,.491,.995);
-    box(0x672c21,s*1.095,1.49,0,.138,2.79,.55);
+    if(outer)outerGateJamb(p,s);
+    else box(0x672c21,s*1.095,1.49,0,.138,2.79,.55);
     returnDoorLeaf(p,s);
     box(0x454c50,0,3.133,s*.505,2*courtRoof.half,.147,1.135,.45*s);
     for(let i=-8;i<=8;i++){
@@ -4791,12 +4792,12 @@ function returnDoorGable(T,root,p,red){
   }
 }
 // 折墙门向廊侧开启。铺地越过门扇端头才交还给横路，横石两端坐在门枕之间。
-function returnDoorFloor(p){
+function returnDoorFloor(p,outer=false){
   const h=courtSill;
   p.box(0x928a7b,0,.028,(h.inner-h.outer)/2,2*h.half,.094,h.inner+h.outer);
   p.box(0xcfc6b4,0,.092,0,2*h.half,.036,.312);
   for(const s of [-1,1]){
-    p.box(0xb6ad9d,s*(h.half+.073),.065,0,.146,.13,.978);
+    if(!outer)p.box(0xb6ad9d,s*(h.half+.073),.065,0,.146,.13,.978);
     const depth=(s>0?h.inner:h.outer)-.16;
     for(const f of [-1,1]){
       const w=h.half-.14;
@@ -6010,6 +6011,23 @@ function nearTempleWall(x,z,a,b,u,v){
   const dx=u-a,dz=v-b,t=Math.max(0,Math.min(1,((x-a)*dx+(z-b)*dz)/(dx*dx+dz*dz)));
   return Math.hypot(x-a-t*dx,z-b-t*dz)<.39;
 }
+// 仅门外两横门。门枕夹在横石与柱座之间，背口沿敞扇轴套退让。
+function outerGateJamb(p,s){
+  const edge=courtSill.half,seat=1.29-.46/2;
+  const post=1.294-.441/2,shoulder=foldLeaf.axis+.052+.01;
+  const split=-foldLeaf.hinge+.062;
+  function block(tone,a,b,y,h,from,to){
+    p.box(tone,s*(a+b)/2,y,(from+to)/2,b-a,h,to-from);
+  }
+  block(0x928a7b,edge,seat,.039,.142,-.489,.489);
+  block(0xb6ad9d,edge,seat,.12,.02,-.48,.48);
+  // 柱座比上部木柱宽。分段贴住石、木内皮，抱框上端抵门楣下皮。
+  for(const [lo,hi,end] of [[.13,.4865,seat],[.4865,2.579,post]]){
+    const y=(lo+hi)/2;
+    block(0x672c21,1.026,end,y,hi-lo,split,.275);
+    block(0x672c21,shoulder,end,y,hi-lo,-.275,split);
+  }
+}
 function buildTempleOuterGates(T,scene,trees,land){
   // 留出门扇、墙帽和石路；沿用原树的种类、大小和朝向。
   for(const [group,x,z,toX,toZ] of [
@@ -6035,7 +6053,7 @@ function buildTempleOuterGates(T,scene,trees,land){
       outerGateLink(T,root,p,s);
       wingCorner(p,s*wingPier.axis,side<0&&s>0?bankHalf:wingPier.half);
     }
-    templeWallDoor(p,{T,root});
+    templeWallDoor(p,{T,root,outer:true});
     const start=x+side*wingPier.axis,dx=endX-start,dz=endZ-z,len=Math.hypot(dx,dz);
     p.pivot(start,0,z,Math.atan2(-dz,dx));
     // 瓦出半宽约 .51，斜切至方帽时两边都要入柱。按两轴投影取较短的退距。
