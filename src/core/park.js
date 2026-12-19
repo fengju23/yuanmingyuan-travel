@@ -967,6 +967,9 @@ const templeWing={inner:7.30,outer:11.36,z:.28,wall:2.10,door:13.20};
 const gateBase={edge:10.19170,body:10.09725,lip:10.15405,paving:9.96514};
 const wingSlope=(templeWing.wall-templeWing.z)/(templeWing.outer-templeWing.inner);
 const wingSpan=Math.hypot(1,wingSlope),wingCap=.435;
+// 斜墙与角门短墙在两个墙心的交点转折。两面石棱分别交于角平分线。
+const wingTurn=wingSlope/(wingSpan+1);
+const wingPost={x:1.177,width:.405,depth:1.08};
 function wingFoot(T,root){
   const w=templeWing,b=gateBase,pos=[],colors=[];
   const block=new T.BoxGeometry().toNonIndexed(),v=block.attributes.position;
@@ -974,15 +977,22 @@ function wingFoot(T,root){
     const c=new T.Color(tint);
     for(const s of [-1,1])for(let i=0;i<v.count;i++){
       // 只沿 Z 错切，切口与台明侧面平行。反向时同时反转箱体局部 X。
-      const u=s*v.getX(i)>0?end:a;
-      pos.push(s*u,v.getY(i)>0?top:bottom,w.z+(u-w.inner)*wingSlope+v.getZ(i)*2*half*wingSpan);
+      const x=s*v.getX(i)>0?end:a,d=v.getZ(i)*2*half;
+      const u=x===w.outer?x-d*wingTurn:x;
+      const z=x>=w.outer?w.wall+d:w.z+(x-w.inner)*wingSlope+d*wingSpan;
+      pos.push(s*u,v.getY(i)>0?top:bottom,z);
       colors.push(c.r,c.g,c.b);
     }
   }
-  stone(b.edge,w.outer,-.006,.15436,.415,0x888174);
-  stone(b.body,w.outer,.15436,.59098,.415,0x908779);
-  stone(b.lip,w.outer,.59098,.67836,wingCap,0xb5ac9c);
-  stone(b.edge,w.outer,.67836,.7325,wingCap,0xb5ac9c);
+  const jamb=w.door-wingPost.x-wingPost.width/2;
+  function course(start,lo,hi,d,color){
+    stone(start,w.outer,lo,hi,d,color);
+    stone(w.outer,jamb,lo,hi,d,color);
+  }
+  course(b.edge,-.006,.15436,.415,0x888174);
+  course(b.body,.15436,.59098,.415,0x908779);
+  course(b.lip,.59098,.67836,wingCap,0xb5ac9c);
+  course(b.edge,.67836,.7325,wingCap,0xb5ac9c);
   // 台上另起薄压石，外端跨下铺面落到阶条，止于壁心下框之下。
   stone(w.inner,b.paving,.79532,.895,wingCap,0xb5ac9c);
   stone(b.paving,b.edge,.78023,.895,wingCap,0xb5ac9c);
@@ -1033,11 +1043,10 @@ function buildTempleWings(T,scene,unit){
     box(tile,0,3.412,0,len+.49,.149,.225);
     const {top,half,tread}=wingSill;
     pivot(s*w.door,0,w.wall);
-    box(red,-s*1.542,1.532,0,.97,3.04,.76);
-    box(0x888174,-s*1.66,.156,0,.78,.351,.825);
+    box(red,-s*1.492,1.892,0,.87,2.32,.76);
     pivot(s*w.door,top-.098,w.wall);
     for(const f of [-1,1]){
-      box(stone,f*1.177,.333,0,.405,.56,1.08);
+      box(stone,f*wingPost.x,.333,0,wingPost.width,.56,wingPost.depth);
       box(wood,f*1.178,1.688,0,.315,2.59,.91);
       box(red,f*.976,1.385,-.47,.11,2.56,1.026);
       for(const y of [.36,1.37,2.41])box(wood,f*.899,y,-.47,.05,.069,1.02);
@@ -5700,8 +5709,11 @@ function qichunEntryHeight(x,z,ground,walker){
   }
   if(offset>=templeWing.inner&&offset<14.55&&Math.abs(fromGate-templeWing.wall)<4.19){
     const w=templeWing,dist=Math.abs(offset-w.door),d=fromGate-w.wall;
-    if(offset<=w.outer&&Math.abs(fromGate-w.z-(offset-w.inner)*wingSlope)<wingCap*wingSpan)return 3.14;
-    if(offset>w.outer&&offset<=w.door-1&&Math.abs(d)<.46)return 3.14;
+    if(offset<=w.door-wingPost.x+wingPost.width/2){
+      if(offset>=w.door-wingPost.x-wingPost.width/2&&Math.abs(d)<wingPost.depth/2)return 3.14;
+      const gap=offset<w.outer-d*wingTurn?(fromGate-w.z-(offset-w.inner)*wingSlope)/wingSpan:d;
+      if(Math.abs(gap)<wingCap)return 3.14;
+    }
     if(dist<1.39&&Math.abs(d)<=wingSill.half+2*wingSill.tread){
       if(dist>.87&&d>-.995&&d<.61)return 3.04;
       return wingSillHeight(d);
