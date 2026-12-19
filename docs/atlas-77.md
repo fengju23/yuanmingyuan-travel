@@ -2598,3 +2598,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50541102232)通过。启动入园，沿 X517.08 从院内南出，转西至 X515.39，核 tiles、top、gutter、below，返回首页。
 
+### 绮春园 · 正觉寺门外斜墙两端压石依东西横门柱脚高差折接
+
+乾隆三十八年建寺后至咸丰十年前。按[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)斜线接横段关系，保留两处横门的试拟位置。参[早版 post、foot](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49603251635)与[前版 gate、west](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50541102232)，斜墙靠横门一端的石座和压石分别沿方柱两面折切，东顶 .546、西顶 .611，各退至原墙脚 .4805。高差由游戏坡地决定，非清代实测。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50541520213)通过。启动入园，沿 Z700.92 自 X421.98 西至 418.78，核 east、north、west、back、axis，返回首页。
+

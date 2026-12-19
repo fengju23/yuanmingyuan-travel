@@ -4635,7 +4635,7 @@ function sanWallJoint(T,root,p,start,end,join,side,at=sanReturn.offset,bend=fals
   const roof=new T.Mesh(g,new T.MeshStandardMaterial({color:0x42494c,side:T.DoubleSide}));
   roof.castShadow=roof.receiveShadow=true;root.add(roof);
 }
-function templeScreenWall(p,start,end,{greyCap=false,meetEast=false,abutWest=false,footStart=start,footEnd=end,valley=false}={}){
+function templeScreenWall(p,start,end,{greyCap=false,meetEast=false,abutWest=false,footStart=start,footEnd=end,valley=false,bodyOnly=false}={}){
   // 跨院东墙通长，南北墙各层到东墙内皮止。其余院墙仍按原端点绘制。
   function course(color,y,height,depth,left=start,right=end){
     const half=depth/2;
@@ -4645,6 +4645,7 @@ function templeScreenWall(p,start,end,{greyCap=false,meetEast=false,abutWest=fal
   course(0x8e8378,.21,.43,.65,footStart,footEnd);
   course(0xb7ad9b,.437,.087,.697,footStart,footEnd);
   course(0x9e3a2c,1.53,2.13,.49);
+  if(bodyOnly)return;
   // 东墙残段记一层拨檐砖、青灰抹顶。只试用于跨院最外侧，内隔墙仍用瓦。
   if(greyCap){
     // 单层拨檐砖越过墙角，灰坡盖过两边瓦口。残段未提供转角详图。
@@ -5819,7 +5820,7 @@ const westReturns=[[413.04,699.78],[410.4,703.05],[405.3,706.17],[392.2,710.6]];
 // 图中双格北缘向东达水边。岸路是游戏原路，断墙让行，不推定水上白带的构造。
 const eastReturns=[[531.91,534.32,false],[539.56,542.03,true]],eastLine=697.04,bankHalf=.41;
 // 门旁斜墙比短墙低，柱帽下分两层承接瓦端，石座向坡下延伸。
-const wingPier={axis:3.58,half:.44,stone:.506,joint:1.045};
+const wingPier={axis:3.58,half:.44,stone:.506,joint:1.045,lower:.521,upper:.568};
 // 97/0 四角各有两根 1.10 × .61 的壁柱十字叠放。上下端按原墙的压顶分别处理。
 const outerJoint={offset:38.85,shaft:.566,base:.598,lip:.624,cap:.724};
 const frontRoof=(()=>{
@@ -5932,14 +5933,39 @@ function outerValley(T,root,p,corner,far){
   rolls(.65,joint,7);
   rolls(joint,length,Math.ceil((length-joint)/.225));
 }
+// 两横门共四段短墙。墙顶承托接门柱，瓦坡碰柱帽下层，平脊收在上层。
+const outerLink={
+  post:1.5145,frame:1.57,edge:wingPier.axis-wingPier.lower,stop:wingPier.axis-wingPier.upper,
+  angle:.424,run:.5,rolls:6
+};
+function outerGateLink(T,root,p,s){
+  const t=outerLink,{box,bar}=p;
+  const a=t.post,b=t.edge,x=s*(a+b)/2;
+  const slope=Math.tan(t.angle),peak=2.694+.24*slope-.0625/Math.cos(t.angle);
+  const matrix=p.group.matrix.clone().multiply(new T.Matrix4().makeTranslation(x,0,0));
+  doorGableMesh(T,root,matrix,0x6b433a,(b-a)/2,2.594,peak,slope);
+  const pitch=(t.stop-courtRoof.half)/t.rolls;
+  for(const f of [-1,1]){
+    const timber=wingPier.axis-.412;
+    box(0x6b433a,s*(a+timber)/2,2.545,f*.271,timber-a,.122,.133);
+    box(0x42494c,x,2.694,f*.24,b-a,.125,.54,f*t.angle);
+    for(let i=0;i<t.rolls;i++){
+      const u=s*(courtRoof.half+(i+.5)*pitch);
+      bar(0x596066,.046,[u,2.878,0],[u,2.661,f*t.run]);
+      bar(0x404849,.056,[u,2.667,f*.484],[u,2.65,f*.525]);
+      if(i)box(0x555d60,u-s*pitch/2,2.588,f*.498,.115,.048,.055,f*t.angle);
+    }
+  }
+  box(0x424548,s*(t.frame+t.stop)/2,2.874,0,t.stop-t.frame,.13,.19);
+}
 function wingCorner(p,x,half=wingPier.half){
   const foot=2*half-.04;
   p.box(0x746e66,x,.012,0,foot,.79,foot);
   p.box(0xb5ab99,x,wingPier.stone-.052,0,2*half,.104,2*half);
   p.box(0x90382b,x,1.518,0,.742,2.056,.742);
   p.box(0x754236,x,2.515,0,.824,.13,.824);
-  p.box(0x474e50,x,2.675,0,1.042,.25,1.042);
-  p.box(0x596064,x,2.846,0,1.136,.192,1.136);
+  p.box(0x474e50,x,2.675,0,2*wingPier.lower,.25,2*wingPier.lower);
+  p.box(0x596064,x,2.846,0,2*wingPier.upper,.192,2*wingPier.upper);
   p.box(0x41484b,x,2.977,0,.93,.084,.93);
 }
 // 西折墙的柱脚随来向放置。共用各段的方向和长度，转过柱脚时按方石轮廓限行。
@@ -5972,7 +5998,8 @@ function buildTempleOuterGates(T,scene,trees,land){
     p.pivot(x,base,z);
     for(const s of [-1,1]){
       const edge=wingPier.axis-.31;
-      templeScreenWall(p,s<0?-edge:1.5,s<0?-1.5:edge);
+      templeScreenWall(p,s<0?-edge:1.5,s<0?-1.5:edge,{bodyOnly:true});
+      outerGateLink(T,root,p,s);
       wingCorner(p,s*wingPier.axis,side<0&&s>0?bankHalf:wingPier.half);
     }
     templeWallDoor(p,{T,root});
