@@ -5913,10 +5913,26 @@ function outerCornerStones(T,root,g,ux,uz,length){
   mesh.castShadow=mesh.receiveShadow=true;root.add(mesh);
   return step;
 }
+// 两坡同用一条分角线。瓦当出到 .525，连半径在谷线法向的投影也不能越谷。
+function valleyRows(length,stop){
+  const g=templeWings[1],dx=g.x-wingPier.axis-g.endX,dz=g.z-g.endZ;
+  const split=dz/(Math.hypot(dx,dz)+dx),rows=[],joint=2.19;
+  const clearance=.525+.056*Math.hypot(split,.017/Math.hypot(.041,.017));
+  function rolls(from,to,count){
+    const pitch=(to-from)/count;
+    for(let i=0;i<count;i++){
+      const r=from+(i+.5)*pitch,lip=r*split>clearance;
+      const run=lip?.5:Math.min(.5,r*split-.043),seam=r-pitch/2;
+      rows.push({r,run,lip,seam,drip:lip&&(seam-.0575)*split>.534});
+    }
+  }
+  rolls(.65,joint,7);
+  rolls(joint,stop,Math.ceil((stop-joint)/.225));
+  return {length,split,rows};
+}
 // 东跨院南墙和外斜墙的相向瓦坡。局部 +Z 均朝沟内，r 沿各自平脊自角柱起算。
 function outerValley(T,root,p,corner,far){
-  const g=templeWings[1],dx=g.x-wingPier.axis-g.endX,dz=g.z-g.endZ;
-  const split=dz/(Math.hypot(dx,dz)+dx),sign=Math.sign(far-corner);
+  const sign=Math.sign(far-corner),{split,rows}=sign>0?yardValley:gateValley;
   const x=r=>corner+sign*r,top=2.694+.24*Math.tan(.424)+.0625/Math.cos(.424);
   const level=b=>top-b*Math.tan(.424),thick=.125/Math.cos(.424);
   const a=[corner,top,0],b=[far,top,0],c=[far,level(.5),.5],d=[x(.5/split),level(.5),.5];
@@ -5930,16 +5946,11 @@ function outerValley(T,root,p,corner,far){
   geom.applyMatrix4(p.group.matrix);geom.computeVertexNormals();
   const mesh=new T.Mesh(geom,new T.MeshStandardMaterial({color:0x42494c,side:T.DoubleSide}));
   mesh.castShadow=mesh.receiveShadow=true;root.add(mesh);
-  // 短垄对排。筒瓦沿斜坡出挑，半径的横向和纵向投影均须留在本侧。
-  const length=Math.abs(far-corner),joint=2.19;
-  function rolls(from,to,count){
-    for(let i=0;i<count;i++){
-      const r=from+(i+.5)*(to-from)/count,run=Math.min(.5,r*split-.043);
-      p.bar(0x596066,.046,[x(r),2.878,0],[x(r),2.878-.434*run,run]);
-    }
+  for(const {r,run,lip,seam,drip} of rows){
+    p.bar(0x596066,.046,[x(r),2.878,0],[x(r),2.878-.434*run,run]);
+    if(lip)p.bar(0x404849,.056,[x(r),2.667,.484],[x(r),2.65,.525]);
+    if(drip)p.box(0x555d60,x(seam),2.588,.498,.115,.048,.055,linkAngle);
   }
-  rolls(.65,joint,7);
-  rolls(joint,length,Math.ceil((length-joint)/.225));
 }
 // 两横门共四段短墙。墙顶承托接门柱，瓦坡碰柱帽下层，平脊收在上层。
 const outerLink={
@@ -5963,6 +5974,11 @@ const diagonalRoofs=templeWings.map(g=>{
   const rolls=Math.ceil((stop-first)/.225);
   return {x,z,dx,dz,length,post,edge,first,stop,rolls,pitch:(stop-first)/rolls};
 });
+const yardOpening=eastYard.clear+monkEnd.width/2-monkEnd.inset;
+const valleyLength=eastYard.entry-yardOpening-eastYard.west;
+const yardValley=valleyRows(valleyLength,valleyLength-.07);
+const gateValley=valleyRows(diagonalRoofs[1].length-diagonalRoofs[1].post,
+  diagonalRoofs[1].length-diagonalRoofs[1].first);
 function linkRolls(p,t,s,f){
   for(let i=0;i<t.rolls;i++){
     const u=s*(t.first+(i+.5)*t.pitch);
@@ -6327,7 +6343,7 @@ function buildEastYard(T,scene,trees,land){
   eastYardReturn(p,east,true);
   p.pivot(0,0,south);
   // 南口只为游园通行，两侧墙身各退至压石边，保留原有净宽和斜墙外通路。
-  const opening=eastYard.clear+monkEnd.width/2-monkEnd.inset;
+  const opening=yardOpening;
   templeScreenWall(p,west,entry-opening,{footStart:west+outerStepEnd,valley:true});
   outerValley(T,root,p,west,entry-opening);
   outerStepStone(p,west+eastStepJoint,west+outerStepEnd);
