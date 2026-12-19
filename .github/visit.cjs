@@ -66,26 +66,26 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(474.62,692.1);
+    await place(467.43,692.09);
     await page.keyboard.down("Shift");
-    const [,y]=await walk("w",682.54);
+    const [,y]=await walk("d",472.39);
     await page.keyboard.up("Shift");
-    assert(y>=.78&&y<=.82);
-    console.log("PASS Windows Chrome: enter under the tablet and cross both arches northward");
+    assert(y>.79&&y<.81);
+    console.log("PASS Windows Chrome: walk east past the west arched recess to the central opening");
     for(const [name,...coords] of [
-      ["plaque",475.44,4.78,693.66,473.79,4.42,691.47],
-      ["face",473.76,3.2,696.5,473.76,4.6,691.58],
-      ["south",473.76,2.25,706.5,473.76,4,687.195],
       ["front",473.76,3.35,702.11,473.76,3.35,691.58],
+      ["south",473.76,2.25,706.5,473.76,4,687.195],
       ["bay",478.565,2.78,696.1,478.565,2.78,691.58],
-      ["stone",471.03,2.56,694.36,469.08,2.01,691.58]
+      ["stone",471.03,2.56,694.36,469.08,2.01,691.58],
+      ["rim",468.27,2.45,693.18,467.73,2.54,691.61],
+      ["bottom",480.04,1.86,693.33,479.17,1.74,691.56]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: enter under the tablet and cross both arches northward, return to title");
+    console.log("PASS: walk east past the west arched recess to the central opening, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;

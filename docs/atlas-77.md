@@ -2514,3 +2514,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50529340217)通过。启动入园，沿 X481.72 北行至墙前再南返，两次越线脚高均 .80，查 field、foot、west、east、court，返回首页。
 
+### 绮春园 · 正觉寺山门南檐石额按旧照与中券外宽之比收窄
+
+乾隆三十八年建寺后至咸丰十年前。据[园方所记外檐石额](https://www.yuanmingyuanpark.cn/ymyyj/yj005/201012/t20101223_229313.html)定位置。参[1939 年正视照](https://www.sohu.com/a/206479899_660430)，刊图宽约 558 像素，额框与中券外宽粗读约 38 与 69 像素。对照[前版 south、face、plaque](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50508329804)，额宽由 2.42 改为中券外宽 3.34 的 55%，额高 .60、券径及上下留缝不动。仅借晚期相对比例，四体字未核，仍留素心。gateTablet 前旧注所称马车照作废，以此处和上文勘误为准。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50529779941)通过。启动入园，沿 X474.62 从 Z692.10 连穿两券北行，越线 Z682.11、脚高 .80，查同机位 south、face、plaque 和正视 front，返回首页。
+
