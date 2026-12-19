@@ -2646,3 +2646,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50544994591)通过。启动入园，沿 Z704.39 从 X412.39 西行至 409.84，核 bend、joint、end、inner、head。ground 机位低于地面，不作墙脚证据，返回首页。
 
+### 绮春园 · 正觉寺西南折墙三处柱侧短垄按转向裁切至檐口
+
+乾隆三十八年建寺后至咸丰十年前。沿[园方平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)西南折线。对照[前版 inner、head](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50544994591)，起柱旁能见一片没有筒瓦的斜坡。接续整垄间距，沿瓦口向内查上下两层方帽的交点，逐面截短，窄到不足一段的余坡留素。瓦长、分垄、柱帽构造推拟。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50545488618)通过。启动入园，沿 Z707.88 从 X403.22 东行至 406.45，核 inner、head、left 与三处转接。toe 近景局部被角色挡住，返回首页。
+
