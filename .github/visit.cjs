@@ -66,35 +66,29 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(486.96,691.52);
-    await page.evaluate(()=>{
-      window.levels=[];
-      const sample=()=>{
-        const [x,y,z]=window.stateGate();
-        if(window.levels.at(-1)?.[1]!==y)window.levels.push([z,y]);
-        if(z>688.86)requestAnimationFrame(sample);
-      };
-      sample();
-    });
-    const [,y]=await walk("w",688.93);
-    console.log("Crossing levels",JSON.stringify(await page.evaluate(()=>window.levels)));
+    await place(460.91,687.03);
+    await page.keyboard.down("Shift");
+    const [,y]=await walk("s",689.37);
     assert(y>.37&&y<.38);
-    console.log("PASS Windows Chrome: walk up both outer steps of the east corner gate to its sill");
+    await walk("s",691.32);
+    await page.keyboard.up("Shift");
+    console.log("PASS Windows Chrome: walk south over the west threshold from the inside paving to the grass");
     for(const [name,...coords] of [
-      ["steps",462,1.12,692.69,460.65,0.27,690.82],
       ["sill",460.42,1.66,686.02,460.48,0.47,689.24],
       ["landing",487.28,2.71,691.85,486.98,0.37,689.25],
       ["low",488.96,0.51,692.17,488.14,0.2,690.86],
       ["inside",485.19,1.55,685.82,486.96,0.26,687.68],
-      ["walk",460.62,3.9,686.06,460.56,0,685.52],
-      ["line",486.93,3.8,686,486.96,0,684.64]
+      ["axis",486.8,0.75,689.78,486.04,0.52,689.21],
+      ["street",460.56,2.39,692.33,460.56,0.47,689.31],
+      ["eave",461.46,2.9,691.53,461.91,3.47,689.9],
+      ["end",484.09,3.06,689.36,485.36,3.41,689.18]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: walk up both outer steps of the east corner gate to its sill, return to title");
+    console.log("PASS: walk south over the west threshold from the inside paving to the grass, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;
