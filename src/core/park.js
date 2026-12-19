@@ -4692,15 +4692,15 @@ function templeScreenWall(p,start,end,{greyCap=false,meetEast=false,abutWest=fal
     p.box(0x6b433a,x,2.545,s*.271,w,.122,.133);
     if(valley&&s>0)continue;
     p.box(0x42494c,x,2.694,s*.24,w,.125,.54,s*.424);
-    if(tiles){
-      linkRolls(p,tiles,1,s);
-      continue;
-    }
     // 主院东墙伸出的平檐下，灰带沿两坡贴墙，末垄筒瓦退到灰带之外。
     const edge=abutWest ? .136 : 0;
     if(abutWest){
       p.box(0x74746d,start+.052,2.726,s*.247,.125,.175,.568,s*.424);
       p.bar(0x545c5d,.041,[start+.116,2.923,0],[start+.116,2.695,s*.51]);
+    }
+    if(tiles){
+      linkRolls(p,tiles,1,s);
+      continue;
     }
     const n=Math.ceil((w-edge)/.225);
     for(let j=0;j<n;j++){
@@ -6001,13 +6001,17 @@ const diagonalRoofs=templeWings.map(g=>{
 const yardOpening=eastYard.clear+monkEnd.width/2-monkEnd.inset;
 // 南口西半墙南坡另算共谷。三面整坡的边垄退过口边封瓦，东尽头留出灰顶接缝的圆棱。
 const eastCapInset=.346,eastRidgeLap=.243,yardEndSpace=.07;
-const yardSouthRoofs=[
-  [eastYard.west,eastYard.entry-yardOpening,.665,yardEndSpace],
-  [eastYard.entry+yardOpening,eastYard.east-eastCapInset,yardEndSpace,.091]
-].map(([frame,edge,a,b])=>{
+function yardTileLayout(frame,edge,a,b){
   const first=frame+a,stop=edge-b,rolls=Math.ceil((stop-first)/.225);
   return {frame,edge,first,stop,rolls,pitch:(stop-first)/rolls,ridgeEnd:edge};
-});
+}
+const yardEastEdge=eastYard.east-eastCapInset;
+const yardSouthRoofs=[
+  yardTileLayout(eastYard.west,eastYard.entry-yardOpening,.665,yardEndSpace),
+  yardTileLayout(eastYard.entry+yardOpening,yardEastEdge,yardEndSpace,.091)
+];
+// 北墙西端先让开主墙贴坡灰带与圆棱，东端两面都按抹顶接缝留边。
+const yardNorthRoof=yardTileLayout(eastYard.west+.4,yardEastEdge,.175,.091);
 const valleyLength=yardSouthRoofs[0].edge-eastYard.west;
 const yardValley=valleyRows(valleyLength,valleyLength-yardEndSpace);
 const gateValley=valleyRows(diagonalRoofs[1].length-diagonalRoofs[1].post,
@@ -6401,7 +6405,7 @@ function monkFloor(x,z){
 // 两块错台石将压石降至 .48，不沿主墙增设一排等距壁柱。
 function eastYardReturn(p,end,meetEast=false){
   const x=eastYard.west;
-  templeScreenWall(p,x+.4,end,{meetEast,abutWest:true});
+  templeScreenWall(p,x+.4,end,{meetEast,abutWest:true,tiles:meetEast?yardNorthRoof:null});
   let start=x+.46;
   for(const [width,depth,top] of [[.31,.734,.70],[.288,.71,.593]]){
     const mid=start+width/2;

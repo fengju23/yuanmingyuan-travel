@@ -2712,3 +2712,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50551643064)通过。启动入园，沿 Z595.34 从 X525.86 西行至 523.52，核 outer、east、start、end、seam、play，返回首页。
 
+### 绮春园 · 正觉寺东跨院北墙两坡筒瓦与滴水按西侧灰带和东侧灰顶净距重排
+
+乾隆三十八年建寺后至咸丰十年前。按[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)保留北墙东西两处接点。对照[前版 seam、nroof](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50551643064)，末垄瓦当外缘和东侧接缝圆棱横向重叠约 .027 游戏单位。两坡先扣西侧贴坡灰带、东侧收缝棱，再均分筒瓦与垄间滴水。图不详瓦作，垄距、收边及东墙残段的对应关系均存疑。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50552039187)通过。启动入园，沿 Z595.44 从 X522.08 东行至 525.28，核 seam、outer、west、eave、play，返回首页。
+
