@@ -78,7 +78,7 @@ const assert = require("node:assert/strict");
       ["join",512.61,3.99,687.37,512.61,3.41,689.15],
       ["post",432.51,2.24,690.07,435.22,2.61,689.23],
       ["end",514.89,2.06,689.86,512.49,2.65,689.66],
-      ["foot",513.97,1.23,689.59,512.45,0.48,689.75]
+      ["foot",512.67,1.53,692.72,513.58,0.53,690.06]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
