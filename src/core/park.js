@@ -1062,7 +1062,15 @@ const wingSpan=Math.hypot(1,wingSlope),wingCap=.435;
 function wingFootHalf(layer){return layer<2 ? .415 : wingCap}
 // 斜墙与角门短墙在两个墙心的交点转折。两面石棱分别交于角平分线。
 const wingTurn=wingSlope/(wingSpan+1);
-const wingPost={x:1.177,width:.405,depth:1.08};
+const wingPost={x:1.177,width:.405,depth:1.08,timber:.315};
+const wingSeatEnd=templeWing.door+wingPost.x+wingPost.width/2;
+function wingJamb(box,f){
+  const p=wingPost,x=f*p.x;
+  box(0xa59c8e,x,.164,0,p.width,.132,p.depth);
+  box(0xb5ac9c,x+f*.009,.345,0,p.width-.018,.23,p.depth-.052);
+  box(0xc3b9a7,x,.5365,0,p.width,.153,p.depth);
+  box(0x753024,x,1.794,0,p.timber,2.362,.91);
+}
 function wingFoot(T,root){
   const w=templeWing,b=gateBase,pos=[],colors=[];
   const block=new T.BoxGeometry().toNonIndexed(),v=block.attributes.position;
@@ -1107,11 +1115,14 @@ function buildTempleWings(T,scene,unit){
   const {box,bar,pivot,finish,group}=courtBuilder(T,root);
   const lotus=templeLotus(T);
   const a=unit.lods[0].geometry.attributes.position;
-  // 仅收短南墙靠山门一节，连同原墙端的壁柱一起退至角门外侧。
+  // 97/0 南垣两端。原端柱整体平移会与门座相穿，按木柱、石座两条边分别收口。
+  const timberEnd=w.door+wingPost.x+wingPost.timber/2;
   for(let i=0;i<a.count;i++){
     const x=a.getX(i)*unit.ms[0],z=a.getZ(i)*unit.ms[10]+unit.ms[14];
-    if(Math.abs(Math.abs(x)-10.46)<.49&&Math.abs(z-689.295)<.72){
-      a.setX(i,(x+Math.sign(x)*4.03)/unit.ms[0]);
+    if(Math.abs(Math.abs(x)-10.50)<.46&&Math.abs(z-zhengTemple.south-w.wall)<.72){
+      const j=i-(x<0?704:1264);
+      const end=j>=152 ? (Math.abs(x)<10.5?timberEnd:14.80) : j>=8&&j<24?wingSeatEnd:timberEnd;
+      a.setX(i,Math.sign(x)*end/unit.ms[0]);
     }
   }
   a.needsUpdate=true;
@@ -1137,8 +1148,7 @@ function buildTempleWings(T,scene,unit){
     box(red,-s*1.492,1.892,0,.87,2.32,.76);
     pivot(s*w.door,top-.098,w.wall);
     for(const f of [-1,1]){
-      box(stone,f*wingPost.x,.333,0,wingPost.width,.56,wingPost.depth);
-      box(wood,f*1.178,1.688,0,.315,2.59,.91);
+      wingJamb(box,f);
       box(red,f*.976,1.385,-.47,.11,2.56,1.026);
       for(const y of [.36,1.37,2.41])box(wood,f*.899,y,-.47,.05,.069,1.02);
       box(tile,0,3.372,f*.421,3.676,.136,.997,f*.503);
@@ -5064,8 +5074,16 @@ function dressTempleWalls(T,scene,unit){
     }
     if(!pier)continue;
     const cx=(x0+x1)/2,cz=(z0+z1)/2,w=x1-x0,d=z1-z0;
-    box(0x666b69,cx,.286,cz,w+.072,.602,d+.072);
-    box(0x96988d,cx,.646,cz,w+.118,.127,d+.118);
+    if(i===856||i===1416){
+      const side=Math.sign(cx),end=Math.abs(cx)+w/2;
+      for(const [extra,y,h,c] of [[.072,.286,.602,0x666b69],[.118,.646,.127,0x96988d]]){
+        const width=end+extra/2-wingSeatEnd;
+        box(c,side*(wingSeatEnd+width/2),y,cz,width,h,d+extra);
+      }
+    }else{
+      box(0x666b69,cx,.286,cz,w+.072,.602,d+.072);
+      box(0x96988d,cx,.646,cz,w+.118,.127,d+.118);
+    }
   }
   color.needsUpdate=true;
   finish();
