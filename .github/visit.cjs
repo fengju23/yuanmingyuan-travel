@@ -66,14 +66,15 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    for(const [x,z,k,t] of [[481.72,691.83,"w",687.92],[465.8,682.58,"s",686.55]]){
+    for(const [x,z,k,t,back] of [[481.72,691.83,"w",689.29,691.28],[465.8,682.58,"s",685.47,683.19]]){
       await place(x,z);
       await page.keyboard.down("Shift");
       const [,y]=await walk(k,t);
+      const [,again]=await walk(k==="w"?"s":"w",back);
       await page.keyboard.up("Shift");
-      assert(y>=.78&&y<=.82);
+      assert([y,again].every(v=>v>=.78&&v<=.82));
     }
-    console.log("PASS Windows Chrome: walk along both gable eaves from opposite corners");
+    console.log("PASS Windows Chrome: walk both eaves and return before the angled walls");
     for(const [name,...coords] of [
       ["front",473.76,2.69,705.55,473.76,3.88,691.3],
       ["wing",480.52,4.24,690.41,477.41,0.81,687.64],
@@ -90,7 +91,7 @@ const assert = require("node:assert/strict");
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: walk along both gable eaves from opposite corners, return to title");
+    console.log("PASS: walk both eaves and return before the angled walls, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;
