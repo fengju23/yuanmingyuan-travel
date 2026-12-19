@@ -799,8 +799,7 @@ function gateFrame(box){
   }
 }
 // 园方记石额在外檐。正面马车照可辨横额边框，御书四体字形未核。
-function gateTablet(panel,z,bottom,height){
-  const half=1.21;
+function gateTablet(panel,z,bottom,height,half){
   // 石边四角共点，从墙面向外出棱，再斜收至素心。
   function frame(inset,depth){
     const w=half-inset,y=bottom+inset,h=bottom+height-inset,d=z+depth;
@@ -927,11 +926,11 @@ function buildTempleGate(T,scene,units){
   gateEaves(shell,panel,box);
   gateHipBeams(panel);
   gateFrame(box);
-  // 正面照中石额约四比一。保留券径和台明，额上下各留一道墙面。
+  // 1939 年正视照中石额宽约中券外宽的 55%，仅借晚期比例。保留券径和台明。
   const rad=1.39,outer=1.67,tabletH=.60,tabletBottom=4.985-.045-tabletH;
   const spring=tabletBottom-.05-outer;
-  gateTablet(panel,4.12+.265,tabletBottom,tabletH);
-  // 南面马车照中，次间券口约为明间六成宽，底下仍有墙。深度未定，暂留底面。
+  gateTablet(panel,4.12+.265,tabletBottom,tabletH,outer*.55);
+  // 次间券下仍有墙。六成净宽为既有游戏推拟，原引车队照不足以量券，暂留底面。
   function sideArch(x){
     const face=4.385,sill=1.88,spring=2.91,r=.81,R=1.055,field=0xc4b9a4;
     const rim=0xdad1c0,shadow=0x9d9280;

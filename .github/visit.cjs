@@ -66,30 +66,26 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(481.72,691.77);
+    await place(474.62,692.1);
     await page.keyboard.down("Shift");
-    const [,y]=await walk("w",689.31);
-    assert(y>.79&&y<.81);
-    const [,back]=await walk("s",691.4);
-    assert(back>.79&&back<.81);
+    const [,y]=await walk("w",682.54);
     await page.keyboard.up("Shift");
-    console.log("PASS Windows Chrome: walk along the east panel and return on the landing");
+    assert(y>=.78&&y<=.82);
+    console.log("PASS Windows Chrome: enter under the tablet and cross both arches northward");
     for(const [name,...coords] of [
-      ["frame",463.35,2.46,692.77,464.15,1.84,688.64],
-      ["west",458.46,1.89,697.15,464.13,2.29,688.7],
-      ["east",487.89,2.26,695.52,483.56,2.25,688.62],
-      ["field",462.92,1.96,691.71,464.43,1.85,688.39],
-      ["foot",481.78,1.29,689.73,481.94,0.966,688.25],
-      ["court",484.43,2.92,685.6,483.56,2.16,688.52],
-      ["wall",481.54,4.34,691.37,483.57,3.21,688.82],
-      ["eaves",463.68,3.69,690.05,463.78,3.2,688.88]
+      ["plaque",475.44,4.78,693.66,473.79,4.42,691.47],
+      ["face",473.76,3.2,696.5,473.76,4.6,691.58],
+      ["south",473.76,2.25,706.5,473.76,4,687.195],
+      ["front",473.76,3.35,702.11,473.76,3.35,691.58],
+      ["bay",478.565,2.78,696.1,478.565,2.78,691.58],
+      ["stone",471.03,2.56,694.36,469.08,2.01,691.58]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: walk along the east panel and return on the landing, return to title");
+    console.log("PASS: enter under the tablet and cross both arches northward, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;

@@ -2508,3 +2508,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50528795002)通过。启动入园，沿 X460.44 北穿西角门，脚高 0、.375、.065，查 ridge、north、joint，两门各 15 处遮挡判定抽样通过，返回首页。
 
+### 绮春园 · 正觉寺山门八字明壁外框按西南旧照收边避让团花
+
+乾隆三十八年建寺后至咸丰十年前。参[1909 年西南照](https://media.bjnews.com.cn/image/2021/02/24/5028689240079278897.jpg)西壁浅框、[园方转录《成府村志》稿](https://www.yuanmingyuanpark.cn/ymyyj/yj005/201012/t20101223_229313.html)所记壁心团花和[清史研究所所述红色扇面墙](https://iqh.ruc.edu.cn/old/qdhjylyjzx/xszl/jzys/511328ca34b0491cb3b2fabb7ed22db3.htm)。[前版 frame、west](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50528795002)外框为细红线，改四角相接的浅框，两沿斜收，框下留出台上压石，院内红框不动。东侧对称、颜色和断面推拟，花样未据旧照重描。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50529340217)通过。启动入园，沿 X481.72 北行至墙前再南返，两次越线脚高均 .80，查 field、foot、west、east、court，返回首页。
+
