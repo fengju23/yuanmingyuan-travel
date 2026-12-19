@@ -2592,3 +2592,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50540639016)通过。启动入园，沿 Z690.19 从 X516.76 西行至 515.07，东返至 517.16，核 foot、fork、yard、outside、wall，返回首页。
 
+### 绮春园 · 正觉寺东南角外斜墙与跨院南墙瓦坡共谷，短垄对排
+
+乾隆三十八年建寺后至咸丰十年前。依[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)两线相交关系，沿用外斜线试作低墙。对照[前版 tiles](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50540639016)，原两坡互穿、筒瓦越过对坡。现以两墙角平分线拼合坡面和瓦底，内侧七垄相对排列，按距谷线伸缩，不改跨院通口。瓦式与排水细部未见清代详图，属游戏推定。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50541102232)通过。启动入园，沿 X517.08 从院内南出，转西至 X515.39，核 tiles、top、gutter、below，返回首页。
+
