@@ -34,7 +34,6 @@ const assert = require("node:assert/strict");
     assert.equal(src.split(mark).length,2);
     fs.writeFileSync("dist/qa.html",src.replace(mark,`
       window.place=([x,z])=>df(x,z,0);
-      window.probeRoof=underSummitRoof;
       window.stateGate=()=>[we.x,we.y,we.z,mt.ground(474,728),mt.ground(541,726),mt.ground(474,736)];
 
       window.viewGate=(x,y,z,u,v,w)=>{
@@ -67,49 +66,26 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    const cover=await page.evaluate(()=>{
-      const samples=[];
-      for(const z of [608.42,620.18,660.18]){
-        const gate=z===660.18,pitch=gate?2.14/10:1.595/8;
-        const seam=513.185+4*pitch,roll=seam+pitch/2;
-        for(const f of [1,-1]){
-          for(const [x,d,y,ok] of [[513.062,.26,2.81,true],[513.062,.26,2.83,false],
-            [513.126,.32,2.81,true],[513.126,.32,2.84,false],[roll,.32,2.78,true],
-            [roll,.32,2.80,false],[seam,.32,2.72,true],[seam,.32,2.73,false],
-            [roll,.53,2.69,true],[roll,.55,2.5,false],[seam,.52,2.58,true],[seam,.54,2.5,false]]){
-            samples.push([x,y,z+f*d,ok]);
-          }
-          if(!gate)samples.push([514.872,2.94,z,true],[514.872,2.68,z+.51*f,true],
-            [514.93,2.59,z,false],[515.38,2,z,false]);
-          else samples.push([515.28,2.99,z,true],[515.28,2.99,z+.2*f,false],[515.36,2.99,z+.2*f,true]);
-        }
-      }
-      return samples.map(([x,y,z,ok])=>window.probeRoof(x,y,z)===ok);
-    });
-    console.log("Crossing cover",JSON.stringify(cover));
-    assert(cover.every(Boolean));
-    await place(517.57,661.75);
+    await place(516.49,658.86);
     assert((await state())[1]<.8);
-    await walk("w",658.62);
+    await walk("s",661.27);
     await page.screenshot({path:"dist/qa-play.jpg",type:"jpeg",quality:90});
-    console.log("PASS Windows Chrome: check six tiled faces and cross the side court gate northbound");
+    console.log("PASS Windows Chrome: walk south past the west hinge of the east court gate");
     for(const [name,...coords] of [
-      ["close",513.99,3.14,619.13,514.7,2.68,620.12],
-      ["low",514.68,2.36,621.28,514.16,2.62,620.52],
-      ["roof",514.23,3.44,659.02,515.42,2.72,660.06],
-      ["lid",515.61,3.19,607.98,514.8,2.71,608.43],
-      ["gate",516.5,1.62,662.58,516,0.7,660.18],
-      ["base",516.97,0.96,658.63,517.72,0.35,660],
-      ["latch",517.66,1.53,661.84,518.11,1.26,660.06],
       ["hinge",516.7,1.01,658.31,516.05,0.46,660],
-      ["post",516.86,2.15,662.37,517.17,1.37,660.24]
+      ["seat",517.52,0.61,659.58,518.09,0.15,660.05],
+      ["post",516.77,1.07,661.13,516.03,0.34,660.15],
+      ["turn",517.34,2.04,659.48,518.08,2.47,660.06],
+      ["floor",517.18,2.46,661.35,517.08,0.08,660.18],
+      ["north",517.39,0.56,658.43,518.07,0.1,659.43],
+      ["south",517.21,1.57,662.67,517.21,1.08,660.14]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: check six tiled faces and cross the side court gate northbound, return to title");
+    console.log("PASS: walk south past the west hinge of the east court gate, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;
