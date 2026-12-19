@@ -4600,7 +4600,7 @@ function sanWallBase(p,start,end,join,j,bend){
   p.box(0x9e3a2c,(start+end-join*trim*.245)/2,1.53,0,end-start-Math.abs(join)*trim*.245,2.13,.49);
 }
 // 丁字口两脊等高，斜交线在平面上各取 45°。只切开迎向支墙的一坡。
-function sanWallJoint(T,root,p,start,end,join,side,at=sanReturn.offset,bend=false){
+function sanWallJoint(T,root,p,start,end,join,side,at=sanReturn.offset,bend=false,tiles=null){
   const j=join?(join>0?end:start):at,vertices=[];
   sanWallBase(p,start,end,join,j,bend);
   const level=d=>2.872-.434*d;
@@ -4627,6 +4627,14 @@ function sanWallJoint(T,root,p,start,end,join,side,at=sanReturn.offset,bend=fals
       slope(s,start,end,start+(join<0?s*.5:0),end-(join>0?s*.5:0));
       if(join>0)p.bar(0x4d5356,.04,[j,level(0),0],[j-s*.5,level(.5),s*.5]);
     }else slope(s,start,end,start+(join<0?.5:0),end-(join>0?.5:0));
+    if(tiles){
+      for(const {u,from,run,lip,drip} of tiles[s]){
+        p.bar(0x596066,.046,[u,level(from)+.006,s*from],[u,level(run)+.006,s*run]);
+        if(lip)p.bar(0x404849,.056,[u,2.667,s*.484],[u,2.65,s*.525]);
+        if(drip!=null)p.box(0x555d60,drip,2.588,s*.498,.115,.048,.055,s*linkAngle);
+      }
+      continue;
+    }
     const n=Math.ceil((end-start)/.225);
     for(let i=0;i<n;i++){
       const u=start+(i+.5)*(end-start)/n;
@@ -6454,6 +6462,50 @@ function yardSouthFoot(p,side){
   course(.697,monkEnd.width/2,west?3:10,bed,
     i=>i===0?monkEnd.top:west?.592:i===1?.546:.4805,[0xb7ad9b,0xb5ab99]);
 }
+// 东夹道内墙。沟口两侧从同一交点起排短垄，瓦当、滴水按各自挑出量让沟。
+function yardJoint(start,end,join,j,bend,trimLeft=0,trimRight=0){
+  const side=join?0:1,tiles={1:[],[-1]:[]};
+  for(const s of [-1,1]){
+    const rows=tiles[s],cut=(join||s===side)&&!(bend&&s<0);
+    function span(a,b){
+      const n=Math.ceil(Math.abs(b-a)/.225),step=(b-a)/n;
+      for(let i=0;i<n;i++){
+        const u=a+(i+.5)*step,r=Math.abs(u-j),seam=u-step/2;
+        const run=cut?Math.min(.5,r-.089):.5;
+        if(run<=.095)continue;
+        rows.push({u,from:0,run,lip:!cut||r>.60,
+          drip:(cut?Math.abs(seam-j)>.61:i>0)?seam:null});
+      }
+    }
+    const a=start+trimLeft,b=end-trimRight;
+    if(cut){
+      for(const edge of [a,b])if(Math.abs(edge-j)>.84){
+        const f=Math.sign(edge-j);
+        span(j+f*.106,j+f*.766);
+        span(j+f*.766,edge);
+      }
+    }else span(a,b);
+    // 外角两条短垄由斜棱起，不能从正脊穿过邻坡。
+    if(bend&&s<0)for(const d of [.114,.339]){
+      rows.push({u:j+join*d,from:d+.089,run:.5,lip:true,drip:d>.2?j+join*.2265:null});
+    }
+    rows.sort((a,b)=>a.u-b.u);
+  }
+  return {start,end,join,side,j,bend,tiles};
+}
+const yardJoints=(()=>{
+  const [a,b]=monkCourt.walls,mid=(b+annexDoor.z)/2;
+  return [
+    yardJoint(a,a+1.56,-1,a,true),
+    yardJoint(a+1.56,mid,0,b,false),
+    yardJoint(mid,spineEnd,0,annexDoor.z,false,0,yardEndSpace),
+    ...[a,b,annexDoor.z].map(z=>{
+      const gate=z===annexDoor.z;
+      const left=gate?annexDoor.x+1.5:monkCourt.walk+monkCourt.half;
+      return {...yardJoint(left,yardSpine,1,yardSpine,z===a,gate?.255:yardEndSpace),z};
+    })
+  ];
+})();
 function buildEastYard(T,scene,trees,land){
   const root=new T.Group(),p=courtBuilder(T,root);
   root.name='正觉寺 · 东跨院';scene.add(root);
@@ -6472,24 +6524,22 @@ function buildEastYard(T,scene,trees,land){
   templeScreenWall(p,north,south,{greyCap:{T,root}});
   p.pivot(yardSpine,0,0,-Math.PI/2);
   // 夹道内墙沿南北通长。局部正面向西，北院南界与横门墙从西侧接入。
-  const [first,second]=monkCourt.walls,mid=(second+annexDoor.z)/2;
-  sanWallJoint(T,root,p,first,first+1.56,-1,0,first,true);
-  sanWallJoint(T,root,p,first+1.56,mid,0,1,second);
-  sanWallJoint(T,root,p,mid,spineEnd,0,1,annexDoor.z);
+  for(const {start,end,join,side,j,bend,tiles,z} of yardJoints){
+    if(z!=null)p.pivot(0,0,z);
+    sanWallJoint(T,root,p,start,end,join,side,j,bend,tiles);
+  }
+  p.pivot(yardSpine,0,0,-Math.PI/2);
   monkWallEnd(p,spineEnd,-1);
   for(const z of monkCourt.walls){
     const h=monkCourt.half;
     p.pivot(0,0,z);
     eastYardReturn(p,monkCourt.walk-h);
     p.pivot(monkCourt.walk,0,z);
-    if(z===second)sanWallJoint(T,root,p,h,yardSpine-monkCourt.walk,1,0);
-    else sanWallJoint(T,root,p,h,yardSpine-monkCourt.walk,1,0,yardSpine-monkCourt.walk,true);
     for(const s of [-1,1])monkWallEnd(p,s*h,s);
   }
   p.pivot(0,0,annexDoor.z);
   eastYardReturn(p,annexDoor.x-1.5);
   p.pivot(annexDoor.x,0,annexDoor.z);
-  sanWallJoint(T,root,p,1.5,yardSpine-annexDoor.x,1,0);
   templeWallDoor(p,{T,root});
   for(const row of monkRows)buildMonkRoom(T,root,p,row);
   p.finish();

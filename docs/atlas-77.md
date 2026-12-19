@@ -2730,3 +2730,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50552893374)通过。启动入园，沿 Z595.34 自 X516.77 西行至 513.79，核 step、bank、wall、play，plinth 局部被角色遮住，返回首页。
 
+### 绮春园 · 正觉寺东夹道内墙与三道横墙沿沟线对排短垄，檐口接瓦当滴水
+
+乾隆三十八年建寺后至咸丰十年前。按[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)东侧附院和[园方僧房记述](https://www.yuanmingyuanpark.cn/ymyyj/yj005/201012/t20101223_229313.html)试排。对照[前版 corner、joint、end](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50552893374)，夹道西墙和三段接墙共用交点起排两侧短垄，转角外坡另起两列，瓦当及滴水退让沟线和通口封边。内墙做法、垄数与门位推定。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50553276875)通过。启动入园，沿 X525.82 从 Z606.93 南行至 610.35，核 corner、joint、edge、cap、play，南丁字口 ridge 仍受僧房屋面遮挡，返回首页。
+
