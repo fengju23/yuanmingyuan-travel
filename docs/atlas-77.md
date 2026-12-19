@@ -2580,3 +2580,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50537971911)通过。启动入园，沿 Z690.68 从 X489.85 东行越 X493.38，脚高 0。两段各 28 点遮挡判定通过，未逐季录制，查 corner、west、inside、south、edge，返回首页。
 
+### 绮春园 · 正觉寺南垣内坡筒瓦沿两侧平脊分长短收进灰肩
+
+乾隆三十八年建寺后至咸丰十年前。按[园方盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)保留南垣折向两侧的位置。[文物调查](https://wwj.beijing.gov.cn/bjww/resource/cms/article/bjww_362762/10869859/2020092815400122305.pdf#page=77)记西段筒瓦冰盘檐，未详交接。对照[前版 inside、corner、west](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50537971911)，原短垄断在瓦面，现将垄缝对准 97/0 侧墙平脊中线，内坡每角四垄按平脊和两肩高度收住，飘落遮挡同步。灰肩、垄距及东段做法属游戏推拟。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50540167541)通过。启动入园，沿 X436.23 从西南角院内向南走到 Z688.04，核 inside、plan、east、join。初测末幅贴墙截图未过，仅移开 foot 机位同版重跑，返回首页。
+

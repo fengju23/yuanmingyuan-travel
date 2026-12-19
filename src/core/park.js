@@ -3243,7 +3243,7 @@ function underSummitRoof(x,y,z){
   }
   // 东南角压顶越过东跨院分界，先查南垣。靠门一端由更高的角门檐接管。
   const wallZ=z-zhengTemple.south-templeWing.wall;
-  if(y<=3.747&&Math.abs(wallZ)<=frontRoof.reach&&
+  if(y<=3.747&&Math.abs(wallZ)<=frontJoin.length&&
     underFrontEaves(Math.abs(x-zhengTemple.x),y,wallZ))return true;
   if(x>eastYard.west){
     if(y<=courtRoof.high&&underCourtGate(Math.abs(x-annexDoor.x),Math.abs(z-annexDoor.z),y))return true;
@@ -5278,16 +5278,28 @@ function templeLaneHeight(dx,z){
 }
 // 山门两侧看面墙。西段调查记筒瓦冰盘檐，东段参照。仅替换97/0南墙顶，不动角门。
 // 南垣的垄距、转角短垄和坡面取同一组尺寸。仅按瓦身拦截，不扩大到瓦当外端。
+// 97/0 侧墙平脊及下一层的实物半宽和顶高。内坡两旁各两垄收入脊肩。
+const frontJoin={head:.237,foot:.488,high:3.465,low:3.292,length:.925};
+function frontShoulder(u){
+  const j=frontJoin;
+  return j.high-Math.max(0,u-j.head)*(j.high-j.low)/(j.foot-j.head);
+}
 function frontRollReach(face,offset){
-  return face>0||offset>.57 ? frontRoof.reach : offset<.31 ? .24 : .65;
+  const r=frontRoof;
+  if(face>0||offset>frontJoin.foot)return r.reach;
+  // 取筒瓦外缘最不利的交点，连斜截面一起藏进灰肩。
+  const top=r.top+r.radius*Math.hypot(1,r.slope);
+  return (top-frontShoulder(offset+r.radius))/r.slope+.024;
 }
 function underFrontEaves(x,y,z){
   const r=frontRoof,d=Math.abs(z);
-  if(x<r.start||x>r.edge)return false;
+  const offset=Math.abs(x-outerJoint.offset);
+  if(z<0&&d<=frontJoin.length&&offset<=frontJoin.foot&&y<=frontShoulder(offset))return true;
+  if(x<r.start||x>r.edge||d>r.reach)return false;
   if(d<=.1225&&y<=3.563+.0785)return true;
   if(d<=.093&&(y-3.654)**2+d*d<=.093**2)return true;
   if(d<=r.lip&&y<=r.high-r.rise*d/r.run)return true;
-  const center=r.start+(Math.floor((x-r.start)/r.pitch)+.5)*r.pitch;
+  const center=r.start+(Math.min(r.count-1,Math.floor((x-r.start)/r.pitch))+.5)*r.pitch;
   const u=x-center;
   if(Math.abs(u)>r.radius||d>frontRollReach(z,Math.abs(center-outerJoint.offset)))return false;
   const above=Math.max(0,y-r.top+d*r.slope);
@@ -5329,13 +5341,22 @@ function templeFrontEaves(p,a,m,first){
   }
   course(lintel,0x9a9384,3.147,.088,1.428,.0125);
   box(0x736d64,(lintel+inner)/2,3.239,z,Math.abs(inner-lintel),.096,1.046);
-  const r=frontRoof,{run,rise,angle}=r,span=Math.abs(edge-roll),n=r.count;
+  const r=frontRoof,{run,rise,angle}=r,n=r.count;
+  const jnt=frontJoin,dx=jnt.foot-jnt.head,dy=jnt.high-jnt.low;
+  const slope=Math.atan2(dy,dx),thick=dy/Math.cos(slope)+.004;
+  // 两片斜灰肩上缘与平脊齐，下缘落在第二层。上端埋入南墙瓦面。
+  for(const f of [-1,1]){
+    const u=(jnt.head+jnt.foot-thick*Math.sin(slope))/2;
+    const h=(jnt.high+jnt.low-thick*Math.cos(slope))/2;
+    box(0x474f53,corner+f*u,h,z-(jnt.length+.17)/2,
+      Math.hypot(dx,dy),thick,jnt.length-.17,0,0,-f*slope);
+  }
   for(let j=0;j<10;j++)box(slate,mid,3.185+rise*(j+.5)/10,z,w,rise/10+.003,1.39*(1-j/10));
   for(const s of [-1,1]){
     box(slate,mid+side*.00875,r.low+rise/2,z+s*run/2,w+.0175,2*r.half,Math.hypot(run,rise),s*angle);
     bar(slate,.066,[edge,3.56,z],[edge,3.25,z+s*.813]);
     for(let j=0;j<n;j++){
-      const u=roll+side*span*(j+.5)/n,offset=Math.abs(u-corner);
+      const u=roll+side*r.pitch*(j+.5),offset=Math.abs(u-corner);
       const reach=frontRollReach(s,offset);
       bar(j%3?0x565e60:lead,r.radius,[u,r.top,z],[u,r.top-r.slope*reach,z+s*reach]);
       if(reach===r.reach)bar(slate,.079,[u,3.267,z+s*.772],[u,3.245,z+s*.816]);
@@ -5802,9 +5823,10 @@ const wingPier={axis:3.58,half:.44};
 const outerJoint={offset:38.85,shaft:.566,base:.598,lip:.624,cap:.724};
 const frontRoof=(()=>{
   const start=templeWing.door+cornerGateRoof.half,edge=outerJoint.offset+outerJoint.cap-.012;
-  const count=Math.ceil((edge-start)/.229),run=.76,rise=.292,half=.0525,angle=Math.atan2(rise,run);
+  const pitch=(outerJoint.offset-start)/Math.ceil((outerJoint.offset-start)/.229);
+  const count=Math.round((edge-start)/pitch),run=.76,rise=.292,half=.0525,angle=Math.atan2(rise,run);
   const reach=.795,low=3.228,high=low+rise+half/Math.cos(angle);
-  return {start,edge,count,pitch:(edge-start)/count,run,rise,half,angle,low,high,
+  return {start,edge,count,pitch,run,rise,half,angle,low,high,
     lip:run+half*Math.sin(angle),reach,slope:.306/reach,top:3.563,radius:.063};
 })();
 function outerJointPost(p,north=false){
