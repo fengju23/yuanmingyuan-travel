@@ -852,6 +852,25 @@ function gateEndStone(box,s,stair){
     }
   }
 }
+// 阶口中段由 gatePassage 铺到踏石。两侧让出中段与壁柱，向外接台沿。
+function gateLanding(box,s,stair){
+  const p=gatePier,inner=4.12+gateCourses[0][2],edge=5.12654;
+  const corner=p.corner+p.half,tones=[0xc7bfae,0xcac2b1,0xc4bdad];
+  for(const f of [-1,1]){
+    function row(a,b,z,end,i){
+      gateStoneRow(a,b,0,(x,len,odd)=>{
+        box(tones[(i+odd)%3],f*x,.781,s*(z+end)/2,len,.058,end-z-.01);
+      });
+    }
+    // 南北两条横排的首石分别从各自踏面外缘起，不跨进门中石。
+    row(stair.half,corner,inner,edge,0);
+    row(corner,gateBase.paving,inner,edge,1);
+    row(stair.half,gateBase.edge,edge,stair.head,2);
+    // 北阶比明间宽，内排到后墙石脚间尚有一道窄口。
+    box(0xbdb4a4,f*(stair.half+gateSeat.outer)/2,.776,
+      s*(inner+4.12+gateSeat.depth)/2,stair.half-gateSeat.outer,.048,4.12+gateSeat.depth-inner);
+  }
+}
 function buildTempleGate(T,scene,units){
   (units[0].retired??=new Set()).add(30);
   const shell=templeShell(T,scene,units,zhengTemple.south,gateRoof.widthScale,'正觉寺 · 山门台基与歇山');
@@ -864,6 +883,8 @@ function buildTempleGate(T,scene,units){
   gateEndStone(box,-1,kingStair);
   gateEndStone(box,1,gateStair);
   gatePassage(box);
+  gateLanding(box,1,gateStair);
+  gateLanding(box,-1,kingStair);
   for(const f of [-1,1])gateBayFloor(box,f);
   const pos=[],colors=[];
   function panel(a,b,c,d,tint){
