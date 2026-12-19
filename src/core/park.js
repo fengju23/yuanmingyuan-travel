@@ -1105,17 +1105,25 @@ function wingJamb(box,f){
   box(0xc3b9a7,x,.5365,0,p.width,.153,p.depth);
   box(0x753024,x,1.794,0,p.timber,2.362,.91);
 }
-function wingFoot(T,root){
+function wingMasonry(T,root){
   const w=templeWing,b=gateBase,pos=[],colors=[];
   const block=new T.BoxGeometry().toNonIndexed(),v=block.attributes.position;
-  function stone(a,end,bottom,top,half,tint){
+  function course(a,end,bottom,top,half,tint,flank=0){
     const c=new T.Color(tint);
     for(const s of [-1,1])for(let i=0;i<v.count;i++){
       // 只沿 Z 错切，切口与台明侧面平行。反向时同时反转箱体局部 X。
-      const x=s*v.getX(i)>0?end:a,d=v.getZ(i)*2*half;
+      const x=s*v.getX(i)>0?end:a;
+      let d=v.getZ(i)*2*half;
+      // 承托沿脊线分南北两半。短墙转平后脊线仍斜行至角门，分界随之偏移。
+      if(flank&&d*flank<0)d=Math.max(0,Math.min(x,wingWallRoofEnd)-w.outer)*wingSlope;
       const u=x===w.outer?x-d*wingTurn:x;
       const z=x>=w.outer?w.wall+d:w.z+(x-w.inner)*wingSlope+d*wingSpan;
-      pos.push(s*u,v.getY(i)>0?top:bottom,z);
+      let h=top;
+      if(flank){
+        const normal=(z-w.z-(Math.min(u,wingWallRoofEnd)-w.inner)*wingSlope)/wingSpan;
+        h=wingTileTop(normal)-2*wingWallRoof.thick/Math.cos(wingWallRoof.angle);
+      }
+      pos.push(s*u,v.getY(i)>0?h:bottom,z);
       colors.push(c.r,c.g,c.b);
     }
   }
@@ -1123,12 +1131,22 @@ function wingFoot(T,root){
   const tones=[0x888174,0x908779,0xb5ac9c,0xb5ac9c];
   for(const [i,[start,,lo,top]] of gateSkirt.entries()){
     const hi=Math.min(top,.7325),d=wingFootHalf(i),color=tones[i];
-    stone(start,w.outer,lo,hi,d,color);
-    stone(w.outer,jamb,lo,hi,d,color);
+    course(start,w.outer,lo,hi,d,color);
+    course(w.outer,jamb,lo,hi,d,color);
   }
   // 台上另起薄压石，外端跨下铺面落到阶条，止于壁心下框之下。
-  stone(w.inner,b.paving,.79532,.895,wingCap,0xb5ac9c);
-  stone(b.paving,b.edge,.78023,.895,wingCap,0xb5ac9c);
+  course(w.inner,b.paving,.79532,.895,wingCap,0xb5ac9c);
+  course(b.paving,b.edge,.78023,.895,wingCap,0xb5ac9c);
+  // 墙身和檐下承托沿石脚的角平分线转折，分别止于门柱和额枋侧。
+  const post=w.door-wingPost.x-wingPost.timber/2,lintel=w.door-1.559;
+  const base=cornerGateBase+2.843-.169;
+  course(w.inner,w.outer,.732,base,.35,0x9b392a);
+  course(w.outer,post,.732,base,.35,0x9b392a);
+  for(const f of [-1,1]){
+    course(w.inner,w.outer,base,0,.425,0x753024,f);
+    course(w.outer,wingWallRoofEnd,base,0,.425,0x753024,f);
+  }
+  course(wingWallRoofEnd,lintel,base,cornerGateBase+3.1-.09,.425,0x753024);
   const g=new T.BufferGeometry();
   g.setAttribute('position',new T.Float32BufferAttribute(pos,3));
   g.setAttribute('color',new T.Float32BufferAttribute(colors,3));
@@ -1374,25 +1392,21 @@ function buildTempleWings(T,scene,unit){
     }
   }
   a.needsUpdate=true;
-  const red=0x9b392a,wood=0x753024;
+  const wood=0x753024;
   const dx=w.outer-w.inner,dz=w.wall-w.z,len=Math.hypot(dx,dz);
   const frame=wingPanelFrame(T,len);
-  wingFoot(T,root);
+  wingMasonry(T,root);
   for(const s of [-1,1]){
     pivot(s*(w.inner+w.outer)/2,0,(w.z+w.wall)/2,-s*Math.atan2(dz,dx));
     for(const [part,depth] of [[lotus.clone(),.35],[frame.clone(),0]]){
       part.position.set(0,1.848,depth);
       part.applyMatrix4(group.matrix);part.receiveShadow=true;root.add(part);
     }
-    box(red,0,1.867,0,len+.22,2.27,.7);
-    box(wood,0,3.025,0,len+.29,.122,.85);
     // 院内面没有同期近照，沿用原红框。
     for(const y of [.953,2.74])box(0xad5340,0,y,-.36,len-.44,.062,.052);
     for(const k of [-1,1])box(0xad5340,k*(len/2-.22),1.848,-.36,.064,1.845,.052);
     wingTiles(T,root,group,box,bar,s,len);
     const {half,tread}=wingSill;
-    pivot(s*w.door,0,w.wall);
-    box(red,-s*1.492,1.892,0,.87,2.32,.76);
     pivot(s*w.door,cornerGateBase,w.wall);
     for(const f of [-1,1]){
       wingJamb(box,f);
