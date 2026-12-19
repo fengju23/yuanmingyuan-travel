@@ -66,9 +66,11 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(422.18,698.48);
+    await place(422.18,699.62);
+    assert((await state())[1]<.8);
     await walk("d",425.06);
-    console.log("PASS Windows Chrome: follow the outer slope east from the west gate");
+    await page.screenshot({path:"dist/qa-play.jpg",type:"jpeg",quality:90});
+    console.log("PASS Windows Chrome: walk east clear of the diagonal wall at the west gate");
     for(const [name,...coords] of [
       ["ridge",431.84,4.6,689.01,433.4,2.38,690.21],
       ["fork",420.79,3.94,701.41,420.54,2.74,699.64],
@@ -86,7 +88,7 @@ const assert = require("node:assert/strict");
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: follow the outer slope east from the west gate, return to title");
+    console.log("PASS: walk east clear of the diagonal wall at the west gate, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;
