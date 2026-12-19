@@ -2658,3 +2658,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50545968569)通过。启动入园，三段各 20 个高低与檐外采样点均通过。沿 X390.94 从 Z709.43 南行到 711.77，核 play、end、inner 及两折近景，返回首页。
 
+### 绮春园 · 正觉寺西南三折墙错缝压石随柱座转向，下碱贴坡
+
+乾隆三十八年建寺后至咸丰十年前。保留[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)西南长折线在石路以北的位置。对照[前版 edge、stone、last](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50545968569)，分层切首石贴合来向柱座两面，调整压石到柱座顶高，末石正接下根柱，墙脚深入斜坡。分块、厚度与下埋深度推拟，通行边界不变。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50546367473)通过。启动入园，沿 Z710.08 从 X397.41 东行至 400.83，核 long、edge、south、stone、last 及两处转角，返回首页。
+
