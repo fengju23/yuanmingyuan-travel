@@ -2538,3 +2538,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50533663102)通过。启动入园，沿 X481.72 自 Z691.77 北行至 Z689.11，南返越 Z691.41，脚高均 .80，查 wing、wall、joint、inside、return、tip，返回首页。
 
+### 绮春园 · 正觉寺山门八字墙两端顺山面封边并收住斜截筒瓦
+
+乾隆三十八年建寺后至咸丰十年前。[1909 年西南斜照](https://www.sohu.com/a/206479899_660430)只见低墙与角门相接，封边截面和宽度未明。对照[前版 return、tip](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50533663102)，两端沿南北线自脊脚包到瓦口。[初测 joint、return](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50534236207)仍见瓦垄断在坡中，查明前版截长的投影方向反了，按垄心投影 u−k·d 与封边中线重新求交，截面收入边内，瓦当仅留在抵檐的垄端。做法为游戏推拟。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50534627189)通过。启动入园，沿 X465.80 从 Z691.77 北行再返回，越线 Z688.87、691.40，脚高均 .80，同机位复核 joint、return、tip 及两端 cap、gable，返回首页。
+
