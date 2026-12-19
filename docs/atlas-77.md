@@ -2610,3 +2610,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50541961127)通过。启动入园，沿 Z698.19 自 X525.35 东行至 528.77，查 short、low、inner、outer、bend，front 局部受松枝遮挡，返回首页。
 
+### 绮春园 · 正觉寺两横门短墙瓦口与转角柱帽分高遮挡花叶雨雪
+
+乾隆三十八年建寺后至咸丰十年前。位置沿用[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)横段及[前版四段短墙](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50541961127)。按高低柱帽、平脊、两坡、筒瓦、瓦当和瓦间檐口分别拦截飘落物，保留檐外和瓦上空间。门式仍属推拟，花叶雨雪为游戏效果。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50542481976)通过。启动入园，沿 X528.52 北穿东横门，核 short、inner、outer、bend，四段各 19 点遮挡判定通过，返回首页。
+

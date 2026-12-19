@@ -3238,7 +3238,8 @@ function underSummitRoof(x,y,z){
     return underRoomTiles(Math.abs(z-hut.z),y-hut.base,hut.d/2+.31);
   if(z>696&&z<701&&y<3.65){
     for(const g of templeWings){
-      if(underCourtGate(Math.abs(x-g.x),Math.abs(z-g.z),y-g.base))return true;
+      const u=Math.abs(x-g.x),d=Math.abs(z-g.z),h=y-g.base;
+      if(underCourtGate(u,d,h)||underOuterLink(u,d,h))return true;
     }
   }
   // 东南角压顶越过东跨院分界，先查南垣。靠门一端由更高的角门檐接管。
@@ -5936,15 +5937,47 @@ function outerValley(T,root,p,corner,far){
 // 两横门共四段短墙。墙顶承托接门柱，瓦坡碰柱帽下层，平脊收在上层。
 const outerLink={
   post:1.5145,frame:1.57,edge:wingPier.axis-wingPier.lower,stop:wingPier.axis-wingPier.upper,
-  angle:.424,run:.5,rolls:6
+  angle:.424,run:.5,rolls:6,
+  get pitch(){return (this.stop-courtRoof.half)/this.rolls}
 };
+// 瓦垄的圆截面按轴线投影，端面处只取实际覆盖的部分。
+function underOuterRoll(u,d,y,r,a,hi,b,lo){
+  if(Math.abs(u)>r)return false;
+  const slope=(hi-lo)/(b-a),rise=Math.sqrt((r*r-u*u)*(1+slope*slope));
+  const center=hi-(d-a)*slope;
+  if(d<a-slope*rise/(1+slope*slope)||d>b+slope*rise/(1+slope*slope))return false;
+  return y<=Math.min(center+rise,hi+(d-a)/slope);
+}
+function underOuterLink(x,d,y){
+  const t=outerLink;
+  if(x>wingPier.axis+wingPier.upper||x<t.post||d>wingPier.upper||y>3.019)return false;
+  const edge=Math.max(Math.abs(x-wingPier.axis),d);
+  if(edge<=.465&&y<=3.019||edge<=wingPier.upper&&y<=2.942)return true;
+  if(x>t.stop||y>2.939)return false;
+  if(d<=.095)return true;
+  const c=Math.cos(t.angle),s=Math.sin(t.angle);
+  // 斜板上面与檐口端面在最外一段相交。
+  function board(z,h,run,half){
+    const v=d-z;
+    return Math.abs(v)<=run*c+half*s&&y<=h+Math.min((half-v*s)/c,(run-v*c)/s);
+  }
+  if(board(.24,2.694,.27,.0625))return true;
+  const i=Math.floor((x-courtRoof.half)/t.pitch);
+  if(i<0||i>=t.rolls)return false;
+  const u=x-courtRoof.half-(i+.5)*t.pitch;
+  if(underOuterRoll(u,d,y,.046,0,2.878,t.run,2.661)||
+     underOuterRoll(u,d,y,.056,.484,2.667,.525,2.65))return true;
+  const seam=Math.round((x-courtRoof.half)/t.pitch);
+  return seam>0&&seam<t.rolls&&Math.abs(x-courtRoof.half-seam*t.pitch)<=.0575&&
+    board(.498,2.588,.0275,.024);
+}
 function outerGateLink(T,root,p,s){
   const t=outerLink,{box,bar}=p;
   const a=t.post,b=t.edge,x=s*(a+b)/2;
   const slope=Math.tan(t.angle),peak=2.694+.24*slope-.0625/Math.cos(t.angle);
   const matrix=p.group.matrix.clone().multiply(new T.Matrix4().makeTranslation(x,0,0));
   doorGableMesh(T,root,matrix,0x6b433a,(b-a)/2,2.594,peak,slope);
-  const pitch=(t.stop-courtRoof.half)/t.rolls;
+  const pitch=t.pitch;
   for(const f of [-1,1]){
     const timber=wingPier.axis-.412;
     box(0x6b433a,s*(a+timber)/2,2.545,f*.271,timber-a,.122,.133);
