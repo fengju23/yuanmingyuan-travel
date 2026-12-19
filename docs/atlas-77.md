@@ -2706,3 +2706,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50550020639)通过。启动入园，沿 X525.87 自 Z685.67 南行至 688.22，核 end、start、north、ridge、play，灰坡遮挡未另作采样，返回首页。
 
+### 绮春园 · 正觉寺东跨院东墙单层拨檐砖跨两处墙角，端砖齐灰坡
+
+乾隆三十八年建寺后至咸丰十年前。依[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)保留东北、东南转角。参[文物调查残段](https://wwj.beijing.gov.cn/bjww/resource/cms/article/bjww_362762/10869859/2020092815400122305.pdf#page=83)单层拨檐砖，对照[前版 start、end](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50550020639)，改以整砖跨横墙，短砖齐灰坡，灰缝衬底从两头内退。残段所在墙线和年代待核，砖长、排法与转角收头为推拟。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50551643064)通过。启动入园，沿 Z595.34 从 X525.86 西行至 523.52，核 outer、east、start、end、seam、play，返回首页。
+
