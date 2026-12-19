@@ -604,23 +604,43 @@ function gateTileHeight(x,z){
   return tileFaceHeight(gateTiles,x,z,5.864);
 }
 function gateEaves(shell,panel,box){
-  // 从平板上沿接到每段瓦口下方；两向共用角点，让望板随翼角抬起。
   const {w,d}=gateRoof,half=7.887,depth=5.197;
-  gateTiles.clear();
-  gateTileFaces(shell,(a,b,c)=>indexTileFace(gateTiles,a,b,c));
-  const inner=([x,y,z])=>[x*(half-.012)/w,5.742,z*(depth-.012)/d];
-  // 望板在椽尾上方顺坡，内折封住椽尾至平板之间的空隙。
-  const heel=([x,y,z])=>[x,gateTileHeight(Math.abs(x),Math.abs(z))-.082,z];
-  const lip=([x,y,z])=>[x,y-.082,z];
-  function edge(a,b){
-    if(!(Math.abs(a[0])>w-.001&&Math.abs(a[0]-b[0])<.001||
-         Math.abs(a[2])>d-.001&&Math.abs(a[2]-b[2])<.001))return;
-    const p=inner(a),q=inner(b),u=heel(p),v=heel(q);
-    panel(p,q,v,u,0x522a21);
-    panel(u,v,lip(b),lip(a),0x653624);
-    panel(lip(a),lip(b),b,a,0x572c20);
+  const cuts=[[0,half-.012],[0,-half+.012],[2,depth-.012],[2,-depth+.012]];
+  // 先取瓦面在平板边线上的交点。角部依次裁两向，共用同一个折点。
+  function clip(ring,axis,limit){
+    const next=[];
+    let a=ring.at(-1);
+    for(const b of ring){
+      const u=(a[axis]-limit)*Math.sign(limit),v=(b[axis]-limit)*Math.sign(limit);
+      if(u*v<0)next.push(a.map((p,k)=>k===axis?limit:p+(b[k]-p)*u/(u-v)));
+      if(v<=0)next.push(b);
+      a=b;
+    }
+    return next;
   }
-  gateTileFaces(shell,(a,b,c)=>{edge(a,b);edge(b,c);edge(c,a)});
+  // 原瓦垄下缘低于瓦面，翼角的两道弯折不可用一段直板跨过。
+  const lip=([x,y,z])=>[x,y-.108,z],foot=([x,y,z])=>[x,5.742,z];
+  gateTiles.clear();
+  gateTileFaces(shell,(a,b,c)=>{
+    indexTileFace(gateTiles,a,b,c);
+    const face=[a,b,c];
+    if(face.every(([x,,z])=>Math.abs(x)<half-.012&&Math.abs(z)<depth-.012))return;
+    // 望板沿原三角面延伸至折边背后，避免裁分后板面和瓦垄相穿。
+    const board=face.map(lip);
+    panel(...board,null,0x653624);
+    for(let i=0;i<3;i++){
+      const j=(i+1)%3,p=face[i],q=face[j];
+      if(Math.abs(p[0])>w-.001&&Math.abs(p[0]-q[0])<.001||
+         Math.abs(p[2])>d-.001&&Math.abs(p[2]-q[2])<.001)
+        panel(board[i],board[j],q,p,0x572c20);
+    }
+    const ring=cuts.reduce((r,[axis,limit])=>clip(r,axis,limit),board);
+    for(let i=0;i<ring.length;i++){
+      const p=ring[i],q=ring[(i+1)%ring.length];
+      if(cuts.some(([axis,limit])=>p[axis]===limit&&q[axis]===limit))
+        panel(foot(p),foot(q),q,p,0x522a21);
+    }
+  });
   for(const s of [-1,1]){
     box(0x613022,0,5.624,s*depth,2*half+.09,.116,.09);
     box(0x613022,s*half,5.624,0,.09,.116,2*depth);
@@ -783,9 +803,10 @@ function buildTempleGate(T,scene,units){
   for(const f of [-1,1])gateBayFloor(box,f);
   const pos=[],colors=[];
   function panel(a,b,c,d,tint){
-    pos.push(...a,...b,...c,...a,...c,...d);
+    pos.push(...a,...b,...c);
+    if(d)pos.push(...a,...c,...d);
     const col=new T.Color(tint);
-    for(let k=0;k<6;k++)colors.push(col.r,col.g,col.b);
+    for(let k=0;k<(d?6:3);k++)colors.push(col.r,col.g,col.b);
   }
   gateEaves(shell,panel,box);
   gateFrame(box);

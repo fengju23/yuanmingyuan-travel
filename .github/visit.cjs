@@ -66,30 +66,31 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(472.91,682.29);
+    await place(481.72,692.15);
     await page.keyboard.down("Shift");
-    const [,y]=await walk("s",687.52);
+    const [,y]=await walk("w",689.36);
     await page.keyboard.up("Shift");
     assert(y>.79&&y<.81);
-    console.log("PASS Windows Chrome: enter the three-bay gate from the north and look along the eaves");
+    console.log("PASS Windows Chrome: inspect the underside of all four upturned corners and walk beside the east wall");
     for(const [name,...coords] of [
+      ["nw",466.03999999999996,3.66,682.5400000000001,465.37,5.95,681.57],
+      ["sw",466.03999999999996,3.66,691.85,465.37,5.95,692.82],
+      ["ne",481.48,3.66,682.5400000000001,482.15,5.95,681.57],
+      ["se",481.48,3.66,691.85,482.15,5.95,692.82],
       ["south",473.76,2.25,706.5,473.76,4,687.195],
-      ["bracket",478.6,4.2,693.14,477.01,5.44,691.44],
-      ["inside",473.76,1.92,687.195,473.76,3.13,691.315],
       ["wing",485,4.28,695.7,481,5.28,690.42],
-      ["west",462,4.54,683,466.6,5.33,687.1],
-      ["north",469.94,4.42,681.37,471.2,5.31,682.73],
-      ["mitre",481.94,4.21,692.59,480.81,5.49,691.34],
-      ["gables",484.06,3.93,686.43,481.1,5.19,687.19],
-      ["ceiling",474.66,2.06,685.69,478.62,5.37,690.7],
-      ["approach",466.61,1.76,698.55,473.76,4.76,687.19]
+      ["approach",466.61,1.76,698.55,473.76,4.76,687.19],
+      ["low",475.55,2.63,692.03,475.31,5.95,693.14],
+      ["top",485.23,8.23,696.24,481.29,6.02,692.15],
+      ["base",485.38,2.03,695.22,481.03,0.72,691.43],
+      ["west",462.45,1.94,693.94,465.74,0.66,689.08]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: enter the three-bay gate from the north and look along the eaves, return to title");
+    console.log("PASS: inspect the underside of all four upturned corners and walk beside the east wall, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;
