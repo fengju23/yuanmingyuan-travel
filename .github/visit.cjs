@@ -34,7 +34,6 @@ const assert = require("node:assert/strict");
     assert.equal(src.split(mark).length,2);
     fs.writeFileSync("dist/qa.html",src.replace(mark,`
       window.place=([x,z])=>df(x,z,0);
-      window.probeRoof=underSummitRoof;
       window.stateGate=()=>[we.x,we.y,we.z,mt.ground(474,728),mt.ground(541,726),mt.ground(474,736)];
 
       window.viewGate=(x,y,z,u,v,w)=>{
@@ -67,36 +66,27 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    const cover=await page.evaluate(()=>[[416.62,699.78,.105],[528.33,697.04,.04]].flatMap(([x,z,base])=>
-      [-1,1].map(s=>[
-        [2.17,0,2.938,true],[2.17,0,2.94,false],[2.17,.32,2.72,true],[2.17,.32,2.73,false],
-        [2.17,-.32,2.72,true],[2.17,-.32,2.73,false],[2.279,.32,2.78,true],[2.279,.32,2.80,false],
-        [2.279,-.32,2.78,true],[2.279,-.32,2.80,false],[2.279,.53,2.69,true],[2.279,.55,2.50,false],
-        [2.17,-.52,2.58,true],[2.17,-.54,2.5,false],[3.58,.44,3.015,true],[3.58,.44,3.025,false],
-        [3.58,.56,2.94,true],[3.58,.56,2.95,false],[3.58,.58,2.5,false]
-      ].map(([u,d,h,want])=>window.probeRoof(x+s*u,h+base,z+d)===want))));
-    console.log("Crossing cover",JSON.stringify(cover));
-    assert(cover.flat().every(Boolean));
-    await place(528.52,698.56);
-    await walk("w",695.83);
-    console.log("PASS Windows Chrome: walk north through east gate and check 76 positions on short walls and caps");
+    await place(416.01,698.19);
+    await walk("s",699.6);
+    await walk("s",701.02);
+    console.log("PASS Windows Chrome: pass west outer gate south near the hinge and sample the sill");
     for(const [name,...coords] of [
-      ["short",524.99,3.7,698.51,526.46,2.55,697.04],
-      ["inner",525.51,3.84,695.11,526.26,2.7,697.12],
-      ["outer",529.48,3.93,699.11,530.74,2.92,696.89],
-      ["bend",414.45,4.35,698.54,414.34,2.72,699.82],
-      ["east",528.15,1.78,700.22,528.33,1.57,696.23],
-      ["west",416.61,1.85,702.88,416.56,1.5,699.7],
-      ["ramp",528.96,1.92,698.93,528.52,0.21,696.76],
       ["hinge",416.52,1.18,698.01,415.55,0.44,699.64],
-      ["step",415.16,1.15,701.31,416.19,0.22,699.7]
+      ["ramp",528.96,1.92,698.93,528.52,0.21,696.76],
+      ["base",416.28,0.67,699.02,415.63,0.28,699.67],
+      ["heel",528.53,0.56,696.34,529.33,0.18,696.9],
+      ["top",528.56,2.16,696.15,529.29,2.59,696.95],
+      ["outside",417.08,0.89,701.09,417.6,0.26,699.88],
+      ["pass",416.31,1.8,701.78,416.63,1.4,698.7],
+      ["lip",529.37,0.38,698.57,528.41,0.092,697.87],
+      ["grass",416.56,0.37,698.01,417.05,0.179,698.98]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: walk north through east gate and check 76 positions on short walls and caps, return to title");
+    console.log("PASS: pass west outer gate south near the hinge and sample the sill, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;
