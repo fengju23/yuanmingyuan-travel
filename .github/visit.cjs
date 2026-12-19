@@ -34,6 +34,7 @@ const assert = require("node:assert/strict");
     assert.equal(src.split(mark).length,2);
     fs.writeFileSync("dist/qa.html",src.replace(mark,`
       window.place=([x,z])=>df(x,z,0);
+      window.probeRoof=underSummitRoof;
       window.stateGate=()=>[we.x,we.y,we.z,mt.ground(474,728),mt.ground(541,726),mt.ground(474,736)];
 
       window.viewGate=(x,y,z,u,v,w)=>{
@@ -66,30 +67,38 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(487.36,692.13);
-    const [,top]=await walk("w",689.48);
-    assert(Math.abs(top-.375)<.002);
-    const [,yard]=await walk("w",684.64);
-    assert(Math.abs(yard)<.02);
-    console.log("PASS Windows Chrome: north through the east gate beside the south wall and into the court");
+    const cover=await page.evaluate(()=>[-1,1].map(side=>[
+      [20.26,0,3.74,true],[20.26,0,3.75,false],[20.26,.115,3.64,true],[20.26,.115,3.65,false],
+      [20.26,.38,3.43,true],[20.26,.38,3.44,false],[20.26,-.38,3.43,true],[20.26,-.38,3.44,false],
+      [20.26,.778,3.12,true],[20.26,.78,3.12,false],[20.26,-.778,3.12,true],[20.26,-.78,3.12,false],
+      [20.147,.38,3.48,true],[20.147,.38,3.49,false],[20.147,-.38,3.48,true],[20.147,-.38,3.49,false],
+      [20.147,.79,3.30,true],[20.147,.80,3.11,false],[15.152,.38,3.48,true],[14.98,.38,3.55,true],
+      [38.767,.38,3.48,true],[38.767,-.38,3.48,false],[38.767,-.38,3.42,true],
+      [38.994,.38,3.48,true],[38.994,-.38,3.48,false],[39.221,-.38,3.48,true],
+      [39.221,-.72,3.33,false],[39.448,-.72,3.33,true]
+    ].map(([x,d,y,want])=>window.probeRoof(473.76+side*x,y,689.295+d)===want)));
+    console.log("Crossing cover",JSON.stringify(cover));
+    assert(cover.flat().every(Boolean));
+    await place(489.85,690.68);
+    const [,grass]=await walk("d",493.22);
+    assert(Math.abs(grass)<.02);
+    console.log("PASS Windows Chrome: walk east along the south wall and sample both roof profiles at 56 points");
     for(const [name,...coords] of [
-      ["face",489.42,1.74,694.32,488.33,1.47,689.27],
-      ["east",487.24,3.12,685.51,491.31,0.4,689.55],
-      ["joint",487.79,2.73,691.53,488.67,3.23,689.4],
-      ["beam",489.83,2.02,690.89,488.41,3.06,689.37],
-      ["back",459.66,2.53,687.06,458.83,3.18,689.3],
+      ["corner",515.76,4.94,693.4,512.38,2.53,689.15],
       ["ridge",457.7,4.65,687.62,459.09,3.47,689.34],
       ["tile",488.79,4.51,691.2,488.79,3.43,689.48],
-      ["end",453.9,3.89,689.99,459.11,3.24,689.85],
-      ["corner",515.76,4.94,693.4,512.38,2.53,689.15],
-      ["wall",494.1,2.04,692.67,487.54,2.8,689.22]
+      ["wall",494.1,2.04,692.67,487.54,2.8,689.22],
+      ["west",432.25,5.1,692.61,435.83,2.5,689.44],
+      ["inside",437.04,4.38,687.15,434.85,3.17,689.49],
+      ["south",492.14,4.55,691.07,494,3.1,689.1],
+      ["edge",494.6,2.71,688.19,493.5,3.27,689.24]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: north through the east gate beside the south wall and into the court, return to title");
+    console.log("PASS: walk east along the south wall and sample both roof profiles at 56 points, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;

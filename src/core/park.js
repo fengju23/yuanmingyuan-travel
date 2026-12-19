@@ -3241,13 +3241,17 @@ function underSummitRoof(x,y,z){
       if(underCourtGate(Math.abs(x-g.x),Math.abs(z-g.z),y-g.base))return true;
     }
   }
+  // 东南角压顶越过东跨院分界，先查南垣。靠门一端由更高的角门檐接管。
+  const wallZ=z-zhengTemple.south-templeWing.wall;
+  if(y<=3.747&&Math.abs(wallZ)<=frontRoof.reach&&
+    underFrontEaves(Math.abs(x-zhengTemple.x),y,wallZ))return true;
   if(x>eastYard.west){
     if(y<=courtRoof.high&&underCourtGate(Math.abs(x-annexDoor.x),Math.abs(z-annexDoor.z),y))return true;
     return underMonkRoof(x,y,z);
   }
   const dx=Math.abs(x-zhengTemple.x),wing=dx>summitRoof.half+.28;
-  if(y<=4.25&&Math.abs(z-zhengTemple.south-templeWing.wall)<=cornerGateLip&&
-    underCornerGate(Math.abs(dx-templeWing.door),y,Math.abs(z-zhengTemple.south-templeWing.wall)))return true;
+  if(y<=4.25&&Math.abs(wallZ)<=cornerGateLip&&
+    underCornerGate(Math.abs(dx-templeWing.door),y,Math.abs(wallZ)))return true;
   if(dx<=gateRoof.w&&Math.abs(z-zhengTemple.south)<=gateRoof.d)
     return y<=gateTileHeight(dx,Math.abs(z-zhengTemple.south));
   // 封边在山门大檐及角门檐下，两端沿用上方屋面的遮挡。
@@ -5273,6 +5277,22 @@ function templeLaneHeight(dx,z){
   return null;
 }
 // 山门两侧看面墙。西段调查记筒瓦冰盘檐，东段参照。仅替换97/0南墙顶，不动角门。
+// 南垣的垄距、转角短垄和坡面取同一组尺寸。仅按瓦身拦截，不扩大到瓦当外端。
+function frontRollReach(face,offset){
+  return face>0||offset>.57 ? frontRoof.reach : offset<.31 ? .24 : .65;
+}
+function underFrontEaves(x,y,z){
+  const r=frontRoof,d=Math.abs(z);
+  if(x<r.start||x>r.edge)return false;
+  if(d<=.1225&&y<=3.563+.0785)return true;
+  if(d<=.093&&(y-3.654)**2+d*d<=.093**2)return true;
+  if(d<=r.lip&&y<=r.high-r.rise*d/r.run)return true;
+  const center=r.start+(Math.floor((x-r.start)/r.pitch)+.5)*r.pitch;
+  const u=x-center;
+  if(Math.abs(u)>r.radius||d>frontRollReach(z,Math.abs(center-outerJoint.offset)))return false;
+  const above=Math.max(0,y-r.top+d*r.slope);
+  return u*u+above*above/(1+r.slope*r.slope)<=r.radius*r.radius;
+}
 function templeFrontEaves(p,a,m,first){
   const {box,bar}=p;
   const start=a.getX(first)*m[0],end=a.getX(first+1)*m[0];
@@ -5295,7 +5315,7 @@ function templeFrontEaves(p,a,m,first){
   const side=Math.sign(x),corner=templeWings[side<0?0:1].endX-m[12];
   const post=side*(templeWing.door+wingPost.x+wingPost.timber/2);
   const lintel=side*(templeWing.door+cornerFrame.lower);
-  const inner=side*(templeWing.door+cornerFrame.upper),roll=side*(templeWing.door+cornerGateRoof.half);
+  const inner=side*(templeWing.door+cornerFrame.upper),roll=side*frontRoof.start;
   const edge=corner+side*(outerJoint.cap-.012);
   const w=Math.abs(edge-inner),mid=(inner+edge)/2,slate=0x454b50,lead=0x606765;
   function course(start,tint,y,h,d,extra=0){
@@ -5309,16 +5329,16 @@ function templeFrontEaves(p,a,m,first){
   }
   course(lintel,0x9a9384,3.147,.088,1.428,.0125);
   box(0x736d64,(lintel+inner)/2,3.239,z,Math.abs(inner-lintel),.096,1.046);
-  const run=.76,rise=.292,angle=Math.atan2(rise,run),span=Math.abs(edge-roll),n=Math.ceil(span/.229);
+  const r=frontRoof,{run,rise,angle}=r,span=Math.abs(edge-roll),n=r.count;
   for(let j=0;j<10;j++)box(slate,mid,3.185+rise*(j+.5)/10,z,w,rise/10+.003,1.39*(1-j/10));
   for(const s of [-1,1]){
-    box(slate,mid+side*.00875,3.228+rise/2,z+s*run/2,w+.0175,.105,Math.hypot(run,rise),s*angle);
+    box(slate,mid+side*.00875,r.low+rise/2,z+s*run/2,w+.0175,2*r.half,Math.hypot(run,rise),s*angle);
     bar(slate,.066,[edge,3.56,z],[edge,3.25,z+s*.813]);
     for(let j=0;j<n;j++){
       const u=roll+side*span*(j+.5)/n,offset=Math.abs(u-corner);
-      const reach=s>0||offset>.57 ? .795 : offset<.31 ? .24 : .65;
-      bar(j%3?0x565e60:lead,.063,[u,3.563,z],[u,3.563-.306*reach/.795,z+s*reach]);
-      if(reach===.795)bar(slate,.079,[u,3.267,z+s*.772],[u,3.245,z+s*.816]);
+      const reach=frontRollReach(s,offset);
+      bar(j%3?0x565e60:lead,r.radius,[u,r.top,z],[u,r.top-r.slope*reach,z+s*reach]);
+      if(reach===r.reach)bar(slate,.079,[u,3.267,z+s*.772],[u,3.245,z+s*.816]);
     }
   }
   course(inner,slate,3.563,.157,.245,.0425);
@@ -5780,6 +5800,13 @@ const eastReturns=[[531.91,534.32,false],[539.56,542.03,true]],eastLine=697.04,b
 const wingPier={axis:3.58,half:.44};
 // 97/0 四角各有两根 1.10 × .61 的壁柱十字叠放。上下端按原墙的压顶分别处理。
 const outerJoint={offset:38.85,shaft:.566,base:.598,lip:.624,cap:.724};
+const frontRoof=(()=>{
+  const start=templeWing.door+cornerGateRoof.half,edge=outerJoint.offset+outerJoint.cap-.012;
+  const count=Math.ceil((edge-start)/.229),run=.76,rise=.292,half=.0525,angle=Math.atan2(rise,run);
+  const reach=.795,low=3.228,high=low+rise+half/Math.cos(angle);
+  return {start,edge,count,pitch:(edge-start)/count,run,rise,half,angle,low,high,
+    lip:run+half*Math.sin(angle),reach,slope:.306/reach,top:3.563,radius:.063};
+})();
 function outerJointPost(p,north=false){
   const h=outerJoint;
   function band(tone,half,from,to){
