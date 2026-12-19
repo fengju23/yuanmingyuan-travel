@@ -4644,15 +4644,18 @@ function sanWallJoint(T,root,p,start,end,join,side,at=sanReturn.offset,bend=fals
   const roof=new T.Mesh(g,new T.MeshStandardMaterial({color:0x42494c,side:T.DoubleSide}));
   roof.castShadow=roof.receiveShadow=true;root.add(roof);
 }
-function templeScreenWall(p,start,end,{greyCap=false,meetEast=false,abutWest=false,footStart=start,footEnd=end,valley=false,bodyOnly=false,tiles=null}={}){
+function templeScreenWall(p,start,end,{greyCap=false,meetEast=false,abutWest=false,footStart=start,footEnd=end,valley=false,bodyOnly=false,tiles=null,yardSide=0}={}){
   // 跨院东墙通长，南北墙各层到东墙内皮止。其余院墙仍按原端点绘制。
   function course(color,y,height,depth,left=start,right=end){
     const half=depth/2;
     const a=greyCap?left-half:left,b=greyCap?right+half:meetEast?right-half:right;
     p.box(color,(a+b)/2,y,0,b-a,height,depth);
   }
-  course(0x8e8378,.21,.43,.65,footStart,footEnd);
-  course(0xb7ad9b,.437,.087,.697,footStart,footEnd);
+  if(yardSide)yardSouthFoot(p,yardSide);
+  else{
+    course(0x8e8378,.21,.43,.65,footStart,footEnd);
+    course(0xb7ad9b,.437,.087,.697,footStart,footEnd);
+  }
   course(0x9e3a2c,1.53,2.13,.49);
   if(bodyOnly)return;
   // 东墙残段记一层拨檐砖、青灰抹顶。只试用于跨院最外侧，内隔墙仍用瓦。
@@ -5636,12 +5639,12 @@ const yardSpine=524.64,spineEnd=675.84,annexDoor={x:517.08,z:660.18};
 // 北配殿对面两道横隔，靠主院一侧留出游园通道，图中未明示门式。
 const monkCourt={walls:[608.42,620.18],walk:515.92,half:1.07};
 // 北组两道横墙仍留敞口，端柱脚的压石是最窄处。两坡封边随相邻墙瓦落到檐口。
-const monkEnd={inset:.17,width:.44,depth:.82};
+const monkEnd={inset:.17,width:.44,depth:.82,baseWidth:.41,top:.612};
 // edge 为墙端，s 指向墙内。纵墙旋转后沿局部 X 量取，压石比墙端多出 .05。
 function monkWallEnd(p,edge,s){
   const x=edge+s*monkEnd.inset,end=edge-s*.022;
-  p.box(0x746b61,x,.274,0,.41,.548,.78);
-  p.box(0xb6ab99,x,.568,0,monkEnd.width,.088,monkEnd.depth);
+  p.box(0x746b61,x,.274,0,monkEnd.baseWidth,.548,.78);
+  p.box(0xb6ab99,x,monkEnd.top-.044,0,monkEnd.width,.088,monkEnd.depth);
   p.box(0x8b3425,x,1.584,0,.352,1.96,.69);
   p.box(0x6b433a,x,2.515,0,.39,.118,.745);
   // 瓦底至封檐之间用两坡斜板合缝，中央留出压脊的位置。
@@ -6393,6 +6396,27 @@ function eastYardReturn(p,end,meetEast=false){
     start+=width;
   }
 }
+// 南口柱脚与压石各有出头。西短段对接角柱第二级，东长段分级落至东墙下碱。
+function yardSouthFoot(p,side){
+  const edge=eastYard.entry+side*yardOpening;
+  const west=side<0,turn=eastYard.west+outerStepEnd;
+  function course(depth,half,count,lo,top,tones){
+    const a=edge+side*(monkEnd.inset+half),b=west?turn:eastYard.east-depth/2;
+    const step=Math.abs(b-a)/count;
+    // 石缝内退衬底，分块端面只和相邻石相接。
+    const low=top(count-1)-.006;
+    p.box(0x756e66,(a+b)/2,(lo+low)/2,0,Math.abs(b-a),low-lo,depth-.025);
+    for(let i=0;i<count;i++){
+      const l=a+side*(i*step+(i?.004:0)),r=a+side*((i+1)*step-(i<count-1?.004:0));
+      const y=top(i);
+      p.box(tones[i%2],(l+r)/2,(lo+y)/2,0,Math.abs(r-l),y-lo,depth);
+    }
+  }
+  const bed=west?.494:.3935;
+  course(.65,monkEnd.baseWidth/2,west?2:9,-.025,()=>bed,[0x8e8378,0x887e73]);
+  course(.697,monkEnd.width/2,west?3:10,bed,
+    i=>i===0?monkEnd.top:west?.592:i===1?.546:.4805,[0xb7ad9b,0xb5ab99]);
+}
 function buildEastYard(T,scene,trees,land){
   const root=new T.Group(),p=courtBuilder(T,root);
   root.name='正觉寺 · 东跨院';scene.add(root);
@@ -6402,10 +6426,10 @@ function buildEastYard(T,scene,trees,land){
   p.pivot(0,0,south);
   // 南口只为游园通行，两侧墙身各退至压石边，保留原有净宽和斜墙外通路。
   const opening=yardOpening;
-  templeScreenWall(p,west,entry-opening,{footStart:west+outerStepEnd,valley:true,tiles:yardSouthRoofs[0]});
+  templeScreenWall(p,west,entry-opening,{yardSide:-1,valley:true,tiles:yardSouthRoofs[0]});
   outerValley(T,root,p,west,entry-opening);
   outerStepStone(p,west+eastStepJoint,west+outerStepEnd);
-  templeScreenWall(p,entry+opening,east,{meetEast:true,tiles:yardSouthRoofs[1]});
+  templeScreenWall(p,entry+opening,east,{yardSide:1,meetEast:true,tiles:yardSouthRoofs[1]});
   for(const s of [-1,1])monkWallEnd(p,entry+s*opening,s);
   p.pivot(east,0,0,-Math.PI/2);
   templeScreenWall(p,north,south,{greyCap:true});
