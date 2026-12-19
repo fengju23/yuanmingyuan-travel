@@ -2384,3 +2384,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50505650972)通过。启动入园，沿南面 Z692.09 东行至 X480.09，沿 Z692.08 西行至 X467.45，脚高均 .80，查 front、west、rise、curve，返回首页。
 
+### 绮春园 · 正觉寺山门四面望板随歇山瓦口合拢翼角
+
+乾隆三十八年建寺后至咸丰十年前。按[园方所引《成府村志》稿](https://www.yuanmingyuanpark.cn/ymyyj/yj005/201012/t20101223_229313.html)歇山及[1909 年西南旧照](https://media.bjnews.com.cn/image/2021/02/24/5028689240079278897.jpg)的单檐轮廓，对照[前版 eave、south](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50505650972)。沿 0/30 瓦口接回平板，南北各 22 段、东西各 16 段共用角点，收住斜望时透天的空隙。分段为模型网格，望板厚度和材色推拟，部分椽身被遮，续核。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50506852541)通过。启动入园，[首测](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50506321178)东山路线终点越过八字墙，角色停在 Z688.43 超时，仅改路线。复测沿 X481.72 北行、465.80 南行后各自折返，脚高均 .80，查 eave、west、near、south，返回首页。
+
