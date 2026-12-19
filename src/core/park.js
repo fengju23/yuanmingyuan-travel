@@ -1165,6 +1165,25 @@ function cornerGateLanding(box){
     slab(clear,edge,lo,hi,a);
   }
 }
+// 角门瓦面沿用原两坡。山尖取瓦底与承木顶面的交线，不再用四级叠木穿入瓦内。
+const cornerGateRoof={half:1.838,mid:.421,y:3.372,angle:.503,run:.4985,thick:.068};
+function cornerGateSlope(d){
+  const r=cornerGateRoof;
+  return r.y+(r.mid-d)*Math.tan(r.angle);
+}
+function cornerGateGable(T,root,group){
+  const r=cornerGateRoof,top=cornerGateSlope(0)-r.thick/Math.cos(r.angle),base=3.19;
+  const depth=(top-base)/Math.tan(r.angle),x=1.605;
+  const a=[x,base,depth],b=[x,base,-depth],c=[x,top,0];
+  const other=([,y,z])=>[-x,y,z],u=other(a),v=other(b),w=other(c);
+  const g=new T.BufferGeometry();
+  const faces=[a,b,c,u,w,v,a,c,w,a,w,u,b,v,w,b,w,c,a,u,v,a,v,b];
+  g.setAttribute('position',new T.Float32BufferAttribute(faces.flat(),3));
+  g.computeVertexNormals();
+  const cap=new T.Mesh(g,new T.MeshStandardMaterial({color:0x753024}));
+  cap.applyMatrix4(group.matrix);
+  cap.castShadow=cap.receiveShadow=true;root.add(cap);
+}
 function buildTempleWings(T,scene,unit){
   const w=templeWing,root=new T.Group();
   root.name='正觉寺 · 八字墙与左右角门';
@@ -1207,12 +1226,13 @@ function buildTempleWings(T,scene,unit){
     for(const f of [-1,1]){
       wingJamb(box,f);
       cornerGateLeaf(box,bar,f);
-      box(tile,0,3.372,f*.421,3.676,.136,.997,f*.503);
+      const r=cornerGateRoof;
+      box(tile,0,r.y,f*r.mid,2*r.half,2*r.thick,2*r.run,f*r.angle);
       for(let j=-8;j<=8;j++)bar(0x636965,.05,[j*.21,3.681,0],[j*.21,3.201,f*.87]);
     }
     box(wood,0,2.843,0,3.118,.338,1.046);
     box(0x2a554e,0,3.1,0,3.346,.18,1.211);
-    for(let i=0;i<4;i++)box(wood,0,3.232+i*.092,0,3.21,.097,1.35-.316*i);
+    cornerGateGable(T,root,group);
     box(tile,0,3.704,0,3.83,.173,.23);
     pivot(s*w.door,0,w.wall);
     cornerGateLanding(box);
