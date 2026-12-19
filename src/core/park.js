@@ -4644,6 +4644,21 @@ function sanWallJoint(T,root,p,start,end,join,side,at=sanReturn.offset,bend=fals
   const roof=new T.Mesh(g,new T.MeshStandardMaterial({color:0x42494c,side:T.DoubleSide}));
   roof.castShadow=roof.receiveShadow=true;root.add(roof);
 }
+function eastEaveBricks(p,north,south){
+  // 过两处墙角时以一块整砖跨横墙，端砖伸到灰坡尽头，灰缝衬底不露在端面。
+  const lip=eastPlaster.overhang,half=.245;
+  const a=north+lip,b=south-lip,n=Math.ceil((b-a)/.49),step=(b-a)/n;
+  p.box(0x787776,(north+south)/2,2.65,0,south-north+2*lip-.024,.128,.684);
+  function brick(l,r,i){
+    p.box([0x656460,0x6b6b68,0x626464][i%3],(l+r)/2,2.65,0,r-l,.14,.72);
+  }
+  for(const [z,s] of [[north,-1],[south,1]]){
+    brick(z-half+.0045,z+half-.0045,1);
+    brick(z-lip+(s>0?.0045:0),z-half-.0045,0);
+    brick(z+half+.0045,z+lip-(s<0?.0045:0),2);
+  }
+  for(let i=0;i<n;i++)brick(a+i*step+.0045,a+(i+1)*step-.0045,i);
+}
 function templeScreenWall(p,start,end,{greyCap=false,meetEast=false,abutWest=false,footStart=start,footEnd=end,valley=false,bodyOnly=false,tiles=null,yardSide=0}={}){
   // 跨院东墙通长，南北墙各层到东墙内皮止。其余院墙仍按原端点绘制。
   function course(color,y,height,depth,left=start,right=end){
@@ -4661,14 +4676,9 @@ function templeScreenWall(p,start,end,{greyCap=false,meetEast=false,abutWest=fal
   // 东墙残段记一层拨檐砖、青灰抹顶。只试用于跨院最外侧，内隔墙仍用瓦。
   if(greyCap){
     // 单层拨檐砖越过墙角，灰坡盖过两边瓦口。残段未提供转角详图。
+    eastEaveBricks(p,start,end);
     start-=eastPlaster.overhang;end+=eastPlaster.overhang;
     const x=(start+end)/2,w=end-start;
-    const count=Math.ceil(w/.49),step=w/count;
-    p.box(0x787776,x,2.65,0,w,.15,.684);
-    for(let j=0;j<count;j++){
-      const tone=[0x656460,0x6b6b68,0x626464][j%3];
-      p.box(tone,start+step*(j+.5),2.65,0,step-.009,.14,.72);
-    }
     // 两坡共顶线，南北端各用一块三角面贴合坡底，单层拨檐砖上连续抹灰。
     const {T,root}=greyCap,{half,peak,slope}=eastPlaster,base=peak-half*slope;
     const matrix=p.group.matrix.clone().multiply(new T.Matrix4().makeTranslation(x,0,0));
