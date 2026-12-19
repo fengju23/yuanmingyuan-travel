@@ -2556,3 +2556,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50535565847)通过。启动入园，沿 X460.16 南出西角门，脚高 .065、门内 .375，越线 Z691.28 为 .125，松键后 Z691.54 落地为 0。核 below、north、beam、seat、street，返回首页。
 
+### 绮春园 · 正觉寺山门两角门内阶错缝铺石逐排落至院坪
+
+乾隆三十八年建寺后至咸丰十年前。据[园方所记左右角门](https://www.yuanmingyuanpark.cn/ymyyj/yj005/201012/t20101223_229313.html)与[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)保留原门位，外阶仍落草地。对照[前版 walk、lane、path](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50535565847)，97/0 院坪南沿约 Z685.094、面高 .023，原内阶铺面止于 Z685.122。两路按踏石净宽 2.36 重分四排，错缝接至院坪，行走高度随石面递降。内路铺法、级差均为游戏推定，开门通行为游园处理。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50536313270)通过。启动入园，沿 X486.96 从东角门内阶前北行，四次越线脚高 .065、.055、.044、.033，入院坪至 Z684.34 回到 0，查 walk、lane、yard、step，返回首页。
+

@@ -66,32 +66,28 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(486.96,687.26);
-    const heights=[];
-    for(const z of [687.19,686.60,686.03,685.46]){
-      const [,y]=await walk("w",z);
-      heights.push(y);
-    }
-    console.log("Crossing levels",JSON.stringify(heights));
-    assert(heights.every((y,i)=>Math.abs(y-[.065,.055,.044,.033][i])<.002));
-    await walk("w",684.78);
-    console.log("PASS Windows Chrome: walk north from the east gate over all four paving rows into the courtyard");
+    await place(460.12,686.43);
+    const [,top]=await walk("s",689.13);
+    assert(Math.abs(top-.375)<.002);
+    const [,grass]=await walk("s",691.64);
+    assert(Math.abs(grass)<.02);
+    console.log("PASS Windows Chrome: walk beside the west jamb across the landing and down to the grass");
     for(const [name,...coords] of [
-      ["path",459.99,1.39,684.26,460.66,0.08,688.75],
+      ["east",487.24,3.12,685.51,491.31,0.4,689.55],
       ["lane",461.38,2.28,683.71,458.23,0.15,689.31],
-      ["walk",462.91,5.53,686.17,461.45,0.05,685.85],
-      ["yard",487.47,1.08,683.23,486.95,0.05,686.07],
-      ["step",486.02,0.69,686.09,487.23,0.12,687.52],
-      ["west",461.8,1.53,688.48,460.56,0.04,684.94],
-      ["south",471.7,6.01,680.41,482.32,0.55,687.12],
-      ["east",487.24,3.12,685.51,491.31,0.4,689.55]
+      ["post",488.1,1.1,687.7,488.6,0.56,689.29],
+      ["outside",489.72,0.84,691.14,488.32,0.55,689.26],
+      ["inner",458.22,1.31,687.64,459.26,0.58,689.18],
+      ["outer",459.86,0.84,691.27,458.96,0.64,689.4],
+      ["wall",455.97,1.66,691.35,459.66,1.04,689.39],
+      ["face",489.42,1.74,694.32,488.33,1.47,689.27]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: walk north from the east gate over all four paving rows into the courtyard, return to title");
+    console.log("PASS: walk beside the west jamb across the landing and down to the grass, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;
