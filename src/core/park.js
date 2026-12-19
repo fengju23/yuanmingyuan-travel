@@ -3241,6 +3241,7 @@ function underSummitRoof(x,y,z){
       const u=Math.abs(x-g.x),d=Math.abs(z-g.z),h=y-g.base;
       if(underCourtGate(u,d,h)||underOuterLink(u,d,h))return true;
     }
+    if(x>531&&x<543&&underBankRoof(x,Math.abs(z-eastLine),y))return true;
   }
   // 东南角压顶越过东跨院分界，先查南垣。靠门一端由更高的角门檐接管。
   const wallZ=z-zhengTemple.south-templeWing.wall;
@@ -5956,11 +5957,25 @@ function underOuterRoll(u,d,y,r,a,hi,b,lo){
   if(d<a-slope*rise/(1+slope*slope)||d>b+slope*rise/(1+slope*slope))return false;
   return y<=Math.min(center+rise,hi+(d-a)/slope);
 }
+function underWingPier(u,d,y){
+  const edge=Math.max(Math.abs(u),d);
+  return (edge<=.465&&y<=3.019)||(edge<=wingPier.upper&&y<=2.942);
+}
+function underBankRoof(x,d,y){
+  if(d>wingPier.upper||y>3.019)return false;
+  for(let i=0;i<eastReturns.length;i++){
+    const [a,b,startPier]=eastReturns[i],t=bankRoofs[i];
+    // 最西柱落在东横门台上，高 .04，由门旁短墙接管。断墙之间留空。
+    if((startPier&&underWingPier(x-a,d,y))||underWingPier(x-b,d,y))return true;
+    if(x>=t.first&&x<=t.stop)return underLinkTiles(t,x,d,y);
+  }
+  return false;
+}
 function underOuterLink(x,d,y){
-  const t=outerLink;
-  if(x>wingPier.axis+wingPier.upper||x<t.post||d>wingPier.upper||y>3.019)return false;
-  const edge=Math.max(Math.abs(x-wingPier.axis),d);
-  if(edge<=.465&&y<=3.019||edge<=wingPier.upper&&y<=2.942)return true;
+  if(x>wingPier.axis+wingPier.upper||x<outerLink.post||d>wingPier.upper||y>3.019)return false;
+  return underWingPier(x-wingPier.axis,d,y)||underLinkTiles(outerLink,x,d,y);
+}
+function underLinkTiles(t,x,d,y){
   if(x>t.stop||y>2.939)return false;
   if(d<=.095)return true;
   const c=Math.cos(linkAngle),s=Math.sin(linkAngle);
@@ -5970,13 +5985,13 @@ function underOuterLink(x,d,y){
     return Math.abs(v)<=run*c+half*s&&y<=h+Math.min((half-v*s)/c,(run-v*c)/s);
   }
   if(board(.24,2.694,.27,.0625))return true;
-  const i=Math.floor((x-courtRoof.half)/t.pitch);
+  const i=Math.floor((x-t.first)/t.pitch);
   if(i<0||i>=t.rolls)return false;
-  const u=x-courtRoof.half-(i+.5)*t.pitch;
+  const u=x-t.first-(i+.5)*t.pitch;
   if(underOuterRoll(u,d,y,.046,0,2.878,linkRun,2.661)||
      underOuterRoll(u,d,y,.056,.484,2.667,.525,2.65))return true;
-  const seam=Math.round((x-courtRoof.half)/t.pitch);
-  return seam>0&&seam<t.rolls&&Math.abs(x-courtRoof.half-seam*t.pitch)<=.0575&&
+  const seam=Math.round((x-t.first)/t.pitch);
+  return seam>0&&seam<t.rolls&&Math.abs(x-t.first-seam*t.pitch)<=.0575&&
     board(.498,2.588,.0275,.024);
 }
 function outerGateLink(T,root,p,s,t=outerLink){
