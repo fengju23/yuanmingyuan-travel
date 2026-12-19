@@ -66,30 +66,29 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(517.94,690.55);
+    await place(525.87,685.67);
     assert((await state())[1]<.8);
-    await walk("w",688.45);
+    await walk("s",688.11);
     await page.screenshot({path:"dist/qa-play.jpg",type:"jpeg",quality:90});
-    console.log("PASS Windows Chrome: walk north along the east jamb between the stepped stone courses");
+    console.log("PASS Windows Chrome: walk south inside the east wall towards the southeast join");
     for(const [name,...coords] of [
-      ["foot",519.44,0.83,690.46,518.85,0.42,689.3],
-      ["base",516.45,0.78,689.86,515.32,0.38,689.32],
-      ["cross",517.67,0.82,688.57,518.93,0.42,689.3],
-      ["step",515.51,1.34,688.18,514.02,0.38,689.26],
-      ["heel",525.18,1.26,687.78,526.81,0.44,689.3],
-      ["outside",529.3,1.26,690.87,526.79,0.26,689.28],
-      ["long",524.16,1.22,690.62,520.25,0.41,689.37],
-      ["door",517,1.33,687.37,517.06,0.68,689.29],
       ["north",526.11,4.1,598.23,526.98,2.53,594.67],
       ["south",528.32,3.09,686.79,527.01,2.74,689.29],
-      ["ridge",526.04,3.76,664.57,527.09,2.3,662.11]
+      ["ridge",526.04,3.76,664.57,527.09,2.3,662.11],
+      ["end",527.12,3.08,691.26,527,2.69,689.77],
+      ["start",526.63,2.85,592.23,527.05,2.6,593.92],
+      ["outside",528.78,3.96,596.22,527.09,2.71,593.91],
+      ["in",525.44,3.09,687.81,526.94,2.74,689.34],
+      ["along",525.78,1.59,685.83,526.13,1.83,689.36],
+      ["rail",526.72,3.54,644.85,527.15,2.55,644.71],
+      ["nroof",526.2,4.23,596.05,525.49,2.63,594.32]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: walk north along the east jamb between the stepped stone courses, return to title");
+    console.log("PASS: walk south inside the east wall towards the southeast join, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;
