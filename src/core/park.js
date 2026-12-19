@@ -1327,7 +1327,8 @@ function wingTiles(T,root,group,box,bar,s,len){
   for(const f of [-1,1]){
     for(let j=-11;j<=11;j++){
       const u=j*pitch,k=f*wingSlope;
-      const a=(-half+r.edge/2-u)/k,b=(end-r.edge/2-u)/k;
+      // 垄心在坡面距离 d 处的沿墙投影为 u-k*d，取它与两条封边中线的交点。
+      const a=(u+half-r.edge/2)/k,b=(u-end+r.edge/2)/k;
       const start=Math.max(.09,Math.min(a,b)),stop=Math.min(lip,Math.max(a,b));
       if(stop-start>.02)
         bar(0x5f6767,.046,[s*u,wingTileTop(start),f*start],[s*u,wingTileTop(stop),f*stop]);
