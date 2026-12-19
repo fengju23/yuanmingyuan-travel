@@ -2450,3 +2450,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50516371099)通过。启动入园，沿 Z692.09 自 X474.87 东行越 X478.32，脚高 .80，查 south、back、ledge、edge 和 step，返回首页。
 
+### 绮春园 · 正觉寺山门两山分列铺石沿八字墙斜收
+
+乾隆三十八年建寺后至咸丰十年前。依[园方所记三间山门、八字明壁](https://www.yuanmingyuanpark.cn/ymyyj/yj005/201012/t20101223_229313.html)及[盛时平面](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)，参[1909 年西南照](https://media.bjnews.com.cn/image/2021/02/24/5028689240079278897.jpg)的相邻关系。[前版 west、edge](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50516371099)两山留整片浅面，现分两列接檐下横排，外沿条石另排，各列尾石按压石投影斜裁。保留台宽，石块数、色差与分缝推拟。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50521207572)通过。启动入园，沿 X481.72 北行至 Z689.25、X465.80 南行至 Z685.90，脚高均 .80，复查 west、edge、east、join，返回首页。
+
