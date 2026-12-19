@@ -6049,6 +6049,26 @@ function outerGateJamb(p,s){
     block(0x672c21,shoulder,end,y,hi-lo,-.275,split);
   }
 }
+// 两段岸墙坡脚。原垫块在低处露出一道通长台阶，改按柱座侧面和压石外缘分层收头。
+function bankWallFoot(p,a,b,raised){
+  const start=a+bankHalf,end=b-bankHalf,bed=wingPier.stone-.104;
+  const split=(a+b)/2;
+  function piece(color,l,r,lo,hi,depth){
+    p.box(color,(l+r)/2,(lo+hi)/2,0,r-l,hi-lo,depth);
+  }
+  // 墙心连到坡下，接缝内退；下层两块与上层三块错缝。
+  const l=start-.02,r=end+.02;
+  piece(0x716a62,l,r,-.38,bed,.642);
+  piece(0x877f73,l,split-.004,-.38,bed,.666);
+  piece(0x8e8378,split+.004,r,-.38,bed,.666);
+  const third=(end-start)/3;
+  piece(0x898176,start,end,bed,wingPier.stone-.006,.68);
+  for(let i=0;i<3;i++){
+    const top=wingPier.stone+(raised&&i===0?templeWings[1].base:0);
+    piece(i===1?0xb7ad9b:0xb5ab99,start+i*third+(i?.004:0),
+      start+(i+1)*third-(i<2?.004:0),bed,top,.708);
+  }
+}
 function buildTempleOuterGates(T,scene,trees,land){
   // 留出门扇、墙帽和石路；沿用原树的种类、大小和朝向。
   for(const [group,x,z,toX,toZ] of [
@@ -6097,11 +6117,11 @@ function buildTempleOuterGates(T,scene,trees,land){
   p.pivot(0,0,eastLine);
   for(const [i,[a,b,startPier]] of eastReturns.entries()){
     // 门旁第一柱已在横门处画出。两段石脚下接坡地，路口仍以原压石外缘为界。
-    templeScreenWall(p,a+.31,b-.31,{bodyOnly:true});
+    bankWallFoot(p,a,b,!startPier);
+    p.box(0x9e3a2c,(a+b)/2,1.53,0,b-a-.742,2.13,.49);
     outerGateLink(T,root,p,1,bankRoofs[i]);
     if(startPier)wingCorner(p,a,bankHalf);
     wingCorner(p,b,bankHalf);
-    p.box(0x777468,(a+b)/2,-.18,0,b-a-.62,.4,.68);
   }
   p.finish();
 }

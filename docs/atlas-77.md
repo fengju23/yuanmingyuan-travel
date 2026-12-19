@@ -2628,3 +2628,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50543400704)通过。启动入园，沿 X535.29 北行，核 banktop、inner、below、outer。reach 俯视两角有浅蓝遮挡，另查两侧近景，返回首页。
 
+### 绮春园 · 正觉寺东南岸路墙顶随瓦坡与高低柱帽遮挡飘落物，路口留空
+
+乾隆三十八年建寺后至咸丰十年前。沿用[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)横线及[前版](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50543400704)试拟墙段。两坡、短垄和柱帽分别处理花叶雨雪。西端共用横门高柱，断墙留空，遮挡为游戏效果。前版 reach 两角浅蓝遮挡在本次 play、road、north、high 均未复现，原机位原因待核。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50543770871)通过。启动入园，沿 X538.56 南行穿过岸路，核 38 个遮挡采样点和玩家视角，返回首页。
+
