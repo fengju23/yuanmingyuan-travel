@@ -66,26 +66,27 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(436.23,684.84);
-    await walk("s",687.82);
-    console.log("PASS Windows Chrome: walk south inside the west corner beside the roof junction");
+    await place(516.76,690.19);
+    await walk("a",515.36);
+    await walk("d",517.02);
+    console.log("PASS Windows Chrome: walk into the fork west of the east yard entrance and back");
     for(const [name,...coords] of [
-      ["corner",515.76,4.94,693.4,512.38,2.53,689.15],
-      ["west",432.25,5.1,692.61,435.83,2.5,689.44],
-      ["inside",437.04,4.38,687.15,434.85,3.17,689.49],
-      ["plan",434.91,5.67,688.48,434.91,3.22,688.89],
-      ["east",510.85,4.49,687.83,512.56,3.3,688.77],
-      ["join",512.61,3.99,687.37,512.61,3.41,689.15],
-      ["post",432.51,2.24,690.07,435.22,2.61,689.23],
-      ["end",514.89,2.06,689.86,512.49,2.65,689.66],
-      ["foot",512.67,1.53,692.72,513.58,0.53,690.06]
+      ["foot",512.67,1.53,692.72,513.58,0.53,690.06],
+      ["fork",515.34,1.64,690.03,513.61,0.41,689.59],
+      ["yard",514.96,1.41,687.11,513.43,0.47,689.33],
+      ["outside",435.99,1.83,692.23,434.03,0.56,690.04],
+      ["wall",432.16,1.6,688.73,434.04,0.48,689.93],
+      ["street",513.08,4.32,693.15,513.32,2.8,689.74],
+      ["tiles",514.56,4.22,690.07,513.31,2.58,689.54],
+      ["ridge",433.35,4.18,690.23,434.42,2.7,689.83],
+      ["gate",522.34,4.4,697.1,524.9,2.76,696.96]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: walk south inside the west corner beside the roof junction, return to title");
+    console.log("PASS: walk into the fork west of the east yard entrance and back, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;

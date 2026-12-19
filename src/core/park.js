@@ -4635,15 +4635,15 @@ function sanWallJoint(T,root,p,start,end,join,side,at=sanReturn.offset,bend=fals
   const roof=new T.Mesh(g,new T.MeshStandardMaterial({color:0x42494c,side:T.DoubleSide}));
   roof.castShadow=roof.receiveShadow=true;root.add(roof);
 }
-function templeScreenWall(p,start,end,{greyCap=false,meetEast=false,abutWest=false}={}){
+function templeScreenWall(p,start,end,{greyCap=false,meetEast=false,abutWest=false,footStart=start,footEnd=end}={}){
   // 跨院东墙通长，南北墙各层到东墙内皮止。其余院墙仍按原端点绘制。
-  function course(color,y,height,depth){
+  function course(color,y,height,depth,left=start,right=end){
     const half=depth/2;
-    const a=greyCap?start-half:start,b=greyCap?end+half:meetEast?end-half:end;
+    const a=greyCap?left-half:left,b=greyCap?right+half:meetEast?right-half:right;
     p.box(color,(a+b)/2,y,0,b-a,height,depth);
   }
-  course(0x8e8378,.21,.43,.65);
-  course(0xb7ad9b,.437,.087,.697);
+  course(0x8e8378,.21,.43,.65,footStart,footEnd);
+  course(0xb7ad9b,.437,.087,.697,footStart,footEnd);
   course(0x9e3a2c,1.53,2.13,.49);
   // 东墙残段记一层拨檐砖、青灰抹顶。只试用于跨院最外侧，内隔墙仍用瓦。
   if(greyCap){
@@ -5854,6 +5854,47 @@ function outerJointPost(p,north=false){
   band(0x626361,.698,2.975,3.106);
   band(0x938e80,h.cap,3.106,3.19);
 }
+// 南角低墙的压石由 .48 分两级升至角柱。东侧两墙夹角较小，共用角平分线作接缝。
+const outerStepEnd=1.645,eastStepJoint=1.31;
+function outerStepStone(p,a,b){
+  const x=(a+b)/2;
+  p.box(0x80796f,x,.239,0,b-a,.51,.668);
+  p.box(0xb5ad9d,x,.543,0,b-a,.098,.708);
+}
+function outerCornerStones(T,root,g,ux,uz){
+  const v=new T.BoxGeometry().toNonIndexed().attributes.position,pos=[],colors=[];
+  const east=g.side<0,split=uz/(1+ux),step=east?eastStepJoint:1.065;
+  function course(tone,half,post,lo,hi,straight=false){
+    const c=new T.Color(tone);
+    // b 朝夹角内为正。两柱面转折与分角线各占一个切点，避免直切露出三角缺口。
+    const cuts=[-half,post*(uz-ux)];
+    if(east)cuts.push(post*split);
+    cuts.push(half);
+    for(let j=1;j<cuts.length;j++)for(let i=0;i<v.count;i++){
+      const b=v.getZ(i)>0?cuts[j]:cuts[j-1];
+      const atPost=Math.min((post-uz*b)/ux,(post+ux*b)/uz);
+      const start=east?Math.max(atPost,b/split):atPost;
+      const y=v.getY(i)>0?hi:lo;
+      const r=v.getX(i)*g.side>0?step:start;
+      if(straight){
+        // 直墙与斜墙镜像，换向以保持朝外法线。
+        pos.push(g.endX+(v.getX(i)>0?step:start),y,g.endZ+b);
+      }else pos.push(g.endX-g.side*(r*ux+b*uz),y,g.endZ+r*uz-b*ux);
+      colors.push(c.r,c.g,c.b);
+    }
+  }
+  for(const straight of east?[false,true]:[false]){
+    course(0x79746c,.342,outerJoint.base,-.018,.587,straight);
+    course(0xaea799,.363,outerJoint.lip,.587,.711,straight);
+  }
+  const geom=new T.BufferGeometry();
+  geom.setAttribute('position',new T.Float32BufferAttribute(pos,3));
+  geom.setAttribute('color',new T.Float32BufferAttribute(colors,3));
+  geom.computeVertexNormals();
+  const mesh=new T.Mesh(geom,new T.MeshStandardMaterial({vertexColors:true,roughness:.9}));
+  mesh.castShadow=mesh.receiveShadow=true;root.add(mesh);
+  return step;
+}
 function wingCorner(p,x,half=wingPier.half){
   const foot=2*half-.04;
   p.box(0x746e66,x,.012,0,foot,.79,foot);
@@ -5889,7 +5930,8 @@ function buildTempleOuterGates(T,scene,trees,land){
   }
   const root=new T.Group(),p=courtBuilder(T,root);
   root.name='正觉寺 · 门外斜墙';scene.add(root);
-  for(const {x,z,base,side,endX,endZ} of templeWings){
+  for(const g of templeWings){
+    const {x,z,base,side,endX,endZ}=g;
     p.pivot(x,base,z);
     for(const s of [-1,1]){
       const edge=wingPier.axis-.31;
@@ -5902,7 +5944,9 @@ function buildTempleOuterGates(T,scene,trees,land){
     // 瓦出半宽约 .51，斜切至方帽时两边都要入柱。按两轴投影取较短的退距。
     const ux=Math.abs(dx)/len,uz=Math.abs(dz)/len;
     const inset=Math.min((outerJoint.shaft-.51*uz)/ux,(outerJoint.shaft-.51*ux)/uz);
-    templeScreenWall(p,.14,len-inset+.02);
+    const step=outerCornerStones(T,root,g,ux,uz);
+    templeScreenWall(p,.14,len-inset+.02,{footEnd:len-outerStepEnd});
+    outerStepStone(p,len-outerStepEnd,len-step);
     p.pivot(endX,0,endZ);
     outerJointPost(p);
     p.pivot(zhengTemple.x-side*outerJoint.offset,0,zhengTemple.north);
@@ -6025,7 +6069,8 @@ function buildEastYard(T,scene,trees,land){
   p.pivot(0,0,south);
   // 南口只为游园通行，两侧墙身各退至压石边，保留原有净宽和斜墙外通路。
   const opening=eastYard.clear+monkEnd.width/2-monkEnd.inset;
-  templeScreenWall(p,west,entry-opening);
+  templeScreenWall(p,west,entry-opening,{footStart:west+outerStepEnd});
+  outerStepStone(p,west+eastStepJoint,west+outerStepEnd);
   templeScreenWall(p,entry+opening,east,{meetEast:true});
   for(const s of [-1,1])monkWallEnd(p,entry+s*opening,s);
   p.pivot(east,0,0,-Math.PI/2);
