@@ -1190,6 +1190,30 @@ function cornerGateTiles(box,bar,f){
   for(const end of [-1,1])
     box(0x515859,end*(r.half-.04),r.y+.025,f*r.mid,.088,.204,2*r.run+.014,f*r.angle);
 }
+// 西南旧照中角门脊端略高。只取外轮廓，端部不另设兽形。
+const cornerGateCrest=[[0,3.791],[1.43,3.791],[1.58,3.81],[1.69,3.862],[1.755,3.968],[1.833,3.968],[1.86,3.846]];
+function cornerGateRidge(T,root,group,box){
+  const line=cornerGateCrest,edge=line[line.length-1][0],z=.096,foot=3.738;
+  // 脊脚压住两坡高端及筒瓦，脊身沿两端同一折线起落。
+  box(0x444c4e,0,3.675,0,edge*2,.138,.248);
+  const path=line.slice(1).reverse().map(([x,y])=>[-x,y]).concat(line);
+  const pos=[];
+  const face=(a,b,c,d)=>pos.push(...a,...b,...c,...a,...c,...d);
+  for(let i=1;i<path.length;i++){
+    const [x,h]=path[i-1],[u,k]=path[i];
+    face([x,foot,z],[u,foot,z],[u,k,z],[x,h,z]);
+    face([u,foot,-z],[x,foot,-z],[x,h,-z],[u,k,-z]);
+    face([x,h,z],[u,k,z],[u,k,-z],[x,h,-z]);
+  }
+  for(const s of [-1,1]){
+    const x=s*edge,h=line[line.length-1][1];
+    face([x,foot,s*z],[x,foot,-s*z],[x,h,-s*z],[x,h,s*z]);
+  }
+  const g=new T.BufferGeometry();
+  g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.computeVertexNormals();
+  const ridge=new T.Mesh(g,new T.MeshStandardMaterial({color:0x505859}));
+  ridge.applyMatrix4(group.matrix);ridge.castShadow=ridge.receiveShadow=true;root.add(ridge);
+}
 function cornerGateGable(T,root,group){
   const r=cornerGateRoof,top=cornerGateSlope(0)-r.thick/Math.cos(r.angle),base=3.19;
   const depth=(top-base)/Math.tan(r.angle),x=1.605;
@@ -1250,7 +1274,7 @@ function buildTempleWings(T,scene,unit){
     box(wood,0,2.843,0,3.118,.338,1.046);
     box(0x2a554e,0,3.1,0,3.346,.18,1.211);
     cornerGateGable(T,root,group);
-    box(tile,0,3.704,0,3.83,.173,.23);
+    cornerGateRidge(T,root,group,box);
     pivot(s*w.door,0,w.wall);
     cornerGateLanding(box);
     for(const f of [-1,1])cornerGateSteps(box,f);
