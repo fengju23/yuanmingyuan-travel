@@ -963,6 +963,36 @@ function templeLotus(T){
 }
 // 沿97/0原墙第二对壁柱收边。八字墙从山门外侧向南展开，角门正对寺内。
 const templeWing={inner:7.30,outer:11.36,z:.28,wall:2.10,door:13.20};
+// 山门 0/30 台基未随瓦顶收窄。斜墙按各层实际边线截石，左右山同样处理。
+const gateBase={edge:10.19170,body:10.09725,lip:10.15405,paving:9.96514};
+const wingSlope=(templeWing.wall-templeWing.z)/(templeWing.outer-templeWing.inner);
+const wingSpan=Math.hypot(1,wingSlope),wingCap=.435;
+function wingFoot(T,root){
+  const w=templeWing,b=gateBase,pos=[],colors=[];
+  const block=new T.BoxGeometry().toNonIndexed(),v=block.attributes.position;
+  function stone(a,end,bottom,top,half,tint){
+    const c=new T.Color(tint);
+    for(const s of [-1,1])for(let i=0;i<v.count;i++){
+      // 只沿 Z 错切，切口与台明侧面平行。反向时同时反转箱体局部 X。
+      const u=s*v.getX(i)>0?end:a;
+      pos.push(s*u,v.getY(i)>0?top:bottom,w.z+(u-w.inner)*wingSlope+v.getZ(i)*2*half*wingSpan);
+      colors.push(c.r,c.g,c.b);
+    }
+  }
+  stone(b.edge,w.outer,-.006,.15436,.415,0x888174);
+  stone(b.body,w.outer,.15436,.59098,.415,0x908779);
+  stone(b.lip,w.outer,.59098,.67836,wingCap,0xb5ac9c);
+  stone(b.edge,w.outer,.67836,.7325,wingCap,0xb5ac9c);
+  // 台上另起薄压石，外端跨下铺面落到阶条，止于壁心下框之下。
+  stone(w.inner,b.paving,.79532,.895,wingCap,0xb5ac9c);
+  stone(b.paving,b.edge,.78023,.895,wingCap,0xb5ac9c);
+  const g=new T.BufferGeometry();
+  g.setAttribute('position',new T.Float32BufferAttribute(pos,3));
+  g.setAttribute('color',new T.Float32BufferAttribute(colors,3));
+  g.computeVertexNormals();
+  const mesh=new T.Mesh(g,new T.MeshStandardMaterial({vertexColors:true,roughness:.9}));
+  mesh.castShadow=mesh.receiveShadow=true;root.add(mesh);
+}
 // 角门外短阶落在草地，内侧接院中铺石。门扇与门枕随台明抬起。
 const wingSill={top:.375,half:1.12,tread:.39,rise:.125};
 function wingSillHeight(d){
@@ -986,13 +1016,12 @@ function buildTempleWings(T,scene,unit){
   a.needsUpdate=true;
   const red=0x9b392a,wood=0x753024,stone=0xb5ac9c,tile=0x444c4e;
   const dx=w.outer-w.inner,dz=w.wall-w.z,len=Math.hypot(dx,dz);
+  wingFoot(T,root);
   for(const s of [-1,1]){
     pivot(s*(w.inner+w.outer)/2,0,(w.z+w.wall)/2,-s*Math.atan2(dz,dx));
     const relief=lotus.clone();
     relief.position.set(0,1.848,.35);relief.applyMatrix4(group.matrix);
     relief.receiveShadow=true;root.add(relief);
-    box(0x888174,0,.324,0,len+.24,.66,.83);
-    box(stone,0,.676,0,len+.26,.113,.87);
     box(red,0,1.867,0,len+.22,2.27,.7);
     box(wood,0,3.025,0,len+.29,.122,.85);
     for(const f of [-1,1]){
@@ -5671,8 +5700,8 @@ function qichunEntryHeight(x,z,ground,walker){
   }
   if(offset>=templeWing.inner&&offset<14.55&&Math.abs(fromGate-templeWing.wall)<4.19){
     const w=templeWing,dist=Math.abs(offset-w.door),d=fromGate-w.wall;
-    const t=Math.min(1,(offset-w.inner)/(w.outer-w.inner));
-    if(offset<=w.door-1&&Math.abs(fromGate-w.z-t*(w.wall-w.z))<.46)return 3.14;
+    if(offset<=w.outer&&Math.abs(fromGate-w.z-(offset-w.inner)*wingSlope)<wingCap*wingSpan)return 3.14;
+    if(offset>w.outer&&offset<=w.door-1&&Math.abs(d)<.46)return 3.14;
     if(dist<1.39&&Math.abs(d)<=wingSill.half+2*wingSill.tread){
       if(dist>.87&&d>-.995&&d<.61)return 3.04;
       return wingSillHeight(d);
@@ -5688,7 +5717,7 @@ function qichunEntryHeight(x,z,ground,walker){
     const p=gatePier,byPost=Math.abs(offset-p.inner)<p.half||Math.abs(offset-p.corner)<p.half;
     const depth=offset<gateSeat.outer?gateSeat.depth:byPost?p.depth:.34;
     if(offset>gateSeat.clear&&offset<7.32&&Math.abs(Math.abs(fromGate)-4.12)<depth)return 5.16;
-    if(offset<10.19)return .80;
+    if(offset<gateBase.edge)return .80;
   }
   if(rear<rearSill.depth&&offset<rearSill.half){
     if(offset<rearLeaf.clear)return rearSillHeight(z-zhengTemple.north);
