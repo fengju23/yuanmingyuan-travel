@@ -2754,3 +2754,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50554542204)通过。启动入园，沿 X515.38 从 Z618.51 南穿第二通口至 621.49，核 lid、low、close、roof、play，返回首页。
 
+### 绮春园 · 正觉寺东跨院西短墙分垄遮挡花叶雨雪，两处通口与门檐分界
+
+乾隆三十八年建寺后至咸丰十年前。按[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)附院和[前版六坡](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50554542204)，三处西短墙按灰带、圆棱、筒瓦、滴水分高拦截，另取两处通口西封瓦，保留通口和高檐的投影边界。墙顶推拟，飘落属玩法。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50555125363)通过。启动入园，[首测](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50554864488)将横门正脊挑出部分两点误作檐外，仅修正测试点并加测偏离正脊处，同版 94 点通过，沿 X517.57 自 Z661.75 北穿横门至 658.08，核 low、roof、lid、play，返回首页。
+

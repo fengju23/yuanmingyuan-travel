@@ -3239,8 +3239,19 @@ function underSummitRoof(x,y,z){
   }
   if(x>=eastYard.west&&x<=eastYard.east&&y<=2.9425&&
      Math.abs(z-eastYard.south)<=.55&&underYardSouth(x,y,z-eastYard.south))return true;
-  if(x>=yardNorthRoof.frame-.011&&x<=eastYard.east&&y<=2.97&&
-     Math.abs(z-eastYard.north)<=.55&&underYardNorth(x,y,Math.abs(z-eastYard.north)))return true;
+  if(x>=yardNorthRoof.frame-.011&&x<=eastYard.east&&y<=2.97){
+    const d=Math.abs(z-eastYard.north);
+    if(d<=.55&&(underEastSeam(x,d,y)||underYardReturn(yardNorthRoof,x,y,d)))return true;
+    if(x<=yardDoorRoof.edge){
+      for(const at of monkCourt.walls){
+        const cross=Math.abs(z-at);
+        if(cross<=.55&&(underYardEnd(yardOpeningRoof.edge-x+.022,cross,y)||
+           underYardReturn(yardOpeningRoof,x,y,cross)))return true;
+      }
+      const gate=Math.abs(z-annexDoor.z);
+      if(gate<=.55&&underYardReturn(yardDoorRoof,x,y,gate))return true;
+    }
+  }
   if(x>391&&x<414&&z>699&&z<711.5&&y<=3.124&&underWestReturns(x,y,z))return true;
   const hut=westHut;
   if(Math.abs(x-hut.x)<=hut.w/2+.035&&Math.abs(z-hut.z)<=hut.d/2+.4)
@@ -6112,12 +6123,12 @@ function underEastSeam(x,d,y){
     underOuterRoll((.156*a+.238*b)/len,(.156*b-.238*a)/len,y,.047,0,2.889,len,2.806)||
     underOuterRoll(x-yardEastEdge+.043,d,y,.04,.226,2.806,.503,2.666);
 }
-function underYardNorth(x,y,d){
-  const u=x-yardNorthRoof.frame;
+function underYardReturn(t,x,y,d){
+  const u=x-t.frame;
   // 贴坡灰带与圆棱高过正脊，单独取面，避免把檐外和主墙一并遮住。
   if(u<.16&&((Math.abs(u-.052)<=.0625&&underLinkBoard(d,y,.247,2.726,.284,.0875))||
      underOuterRoll(u-.116,d,y,.041,0,2.923,.51,2.695)))return true;
-  return underEastSeam(x,d,y)||(u>=0&&underLinkTiles(yardNorthRoof,x,d,y));
+  return u>=0&&underLinkTiles(t,x,d,y);
 }
 function underLinkBoard(d,y,z,h,run,half,angle=linkAngle){
   const c=Math.cos(angle),s=Math.sin(angle);
