@@ -591,15 +591,27 @@ function gateTileFaces(shell,visit){
   for(const start of [1360,2304])for(let i=start*3;i<(start+604)*3;i+=3)
     visit(at(i),at(i+1),at(i+2));
 }
+const gateTiles=new Map(),gateRoof={w:8.6943,d:6.1993};
+function gateTileHeight(x,z){
+  if(x>gateRoof.w||z>gateRoof.d)return -Infinity;
+  if(x<=5.81&&z<=.176)return z<=.12?9.907+Math.sqrt(.12*.12-z*z):9.873;
+  return tileFaceHeight(gateTiles,x,z,5.864);
+}
 function gateEaves(shell,panel,box){
   // 从平板上沿接到每段瓦口下方；两向共用角点，让望板随翼角抬起。
-  const w=8.6943,d=6.1993,half=7.887,depth=5.197;
+  const {w,d}=gateRoof,half=7.887,depth=5.197;
+  gateTiles.clear();
+  gateTileFaces(shell,(a,b,c)=>indexTileFace(gateTiles,a,b,c));
   const inner=([x,y,z])=>[x*(half-.012)/w,5.742,z*(depth-.012)/d];
+  // 望板在椽尾上方顺坡，内折封住椽尾至平板之间的空隙。
+  const heel=([x,y,z])=>[x,gateTileHeight(Math.abs(x),Math.abs(z))-.082,z];
   const lip=([x,y,z])=>[x,y-.082,z];
   function edge(a,b){
     if(!(Math.abs(a[0])>w-.001&&Math.abs(a[0]-b[0])<.001||
          Math.abs(a[2])>d-.001&&Math.abs(a[2]-b[2])<.001))return;
-    panel(inner(a),inner(b),lip(b),lip(a),0x653624);
+    const p=inner(a),q=inner(b),u=heel(p),v=heel(q);
+    panel(p,q,v,u,0x522a21);
+    panel(u,v,lip(b),lip(a),0x653624);
     panel(lip(a),lip(b),b,a,0x572c20);
   }
   gateTileFaces(shell,(a,b,c)=>{edge(a,b);edge(b,c);edge(c,a)});
@@ -2734,6 +2746,8 @@ function underSummitRoof(x,y,z){
     return underMonkRoof(x,y,z);
   }
   const dx=Math.abs(x-zhengTemple.x),wing=dx>summitRoof.half+.28;
+  if(dx<=gateRoof.w&&Math.abs(z-zhengTemple.south)<=gateRoof.d)
+    return y<=gateTileHeight(dx,Math.abs(z-zhengTemple.south));
   if(y<=10.46&&Math.abs(z-templeTower.z)<=towerLower[0][0]&&
     underTowerRoof(dx-templeTower.offset,y,z-templeTower.z))return true;
   if(y<=4.418&&Math.abs(z-kingHall.z)<1.9&&
@@ -3901,29 +3915,35 @@ function readSouthTiles(a,index,row){
   const t=pairStair;
   function vertex(i){
     const k=index.getX(i);
-    return [a.getX(k)*row.length*t.scale,a.getZ(k)*row.depth*t.scale,t.base+a.getY(k)*row.height*t.scale];
+    return [a.getX(k)*row.length*t.scale,t.base+a.getY(k)*row.height*t.scale,a.getZ(k)*row.depth*t.scale];
   }
   // 7 号原型首档的两段瓦面各含一侧撒头，中间的山花和装饰脊不计。
   for(const start of [2598,3532])for(let i=start*3;i<(start+604)*3;i+=3){
-    const [x,z,y]=vertex(i),[b,d,e]=vertex(i+1),[c,f,g]=vertex(i+2);
-    const u=b-x,v=d-z,w=c-x,h=f-z,det=u*h-w*v;
-    if(Math.abs(det)<1e-8)continue;
-    const face={x,z,y,u,v,w,h,det,dy:e-y,dh:g-y};
-    for(let j=Math.max(0,Math.floor(Math.min(x,b,c)));j<=Math.max(x,b,c);j++){
-      for(let k=Math.max(0,Math.floor(Math.min(z,d,f)));k<=Math.max(z,d,f);k++){
-        const key=j*8+k;
-        if(!southTiles.has(key))southTiles.set(key,[]);
-        southTiles.get(key).push(face);
-      }
+    indexTileFace(southTiles,vertex(i),vertex(i+1),vertex(i+2));
+  }
+}
+// 两座歇山各存瓦面。按对称轴折到第一象限后，每格只查投影相交的三角形。
+function indexTileFace(tiles,[x,y,z],[b,e,d],[c,g,f]){
+  const u=b-x,v=d-z,w=c-x,h=f-z,det=u*h-w*v;
+  if(Math.abs(det)<1e-8)return;
+  const face={x,z,y,u,v,w,h,det,dy:e-y,dh:g-y};
+  for(let j=Math.max(0,Math.floor(Math.min(x,b,c)));j<=Math.max(x,b,c);j++){
+    for(let k=Math.max(0,Math.floor(Math.min(z,d,f)));k<=Math.max(z,d,f);k++){
+      const key=j*8+k;
+      if(!tiles.has(key))tiles.set(key,[]);
+      tiles.get(key).push(face);
     }
   }
 }
 function southTileHeight(x,z){
-  const bucket=southTiles.get(Math.floor(x)*8+Math.floor(z));
   // 各坡接缝在量化后未必共边。瓦口矩形内先取最低檐高，再按面片抬升。
   const row=templePairs[1],t=pairStair;
-  let top=x<=11.48*row.length*t.scale&&z<=(4.52+1.165*.59)*row.depth*t.scale
+  const top=x<=11.48*row.length*t.scale&&z<=(4.52+1.165*.59)*row.depth*t.scale
     ?t.base+5.43*row.height*t.scale:-Infinity;
+  return tileFaceHeight(southTiles,x,z,top);
+}
+function tileFaceHeight(tiles,x,z,top){
+  const bucket=tiles.get(Math.floor(x)*8+Math.floor(z));
   if(bucket)for(const a of bucket){
     const dx=x-a.x,dz=z-a.z,b=(dx*a.h-dz*a.w)/a.det,c=(dz*a.u-dx*a.v)/a.det;
     if(b>=-1e-5&&c>=-1e-5&&b+c<=1.00001)top=Math.max(top,a.y+b*a.dy+c*a.dh);
