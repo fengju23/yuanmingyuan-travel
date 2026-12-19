@@ -567,6 +567,11 @@ function templeShell(T,scene,units,z,width,name,plan=1){
   // 0/30 五间柱头、额枋及金线在收檐后仍伸出三间墙面。仅剔除这个范围
   // 内的整片，保留跨到半宽 7.887、半深 5.197 的平板和外挑椽。
   const gate=z===zhengTemple.south;
+  // 原踏跺两旁能从台脚下望穿。只将山门最下一层的底面落至地表以下。
+  if(gate)for(let i=0;i<8;i++){
+    if(verts.getY(i)*m.elements[5]+m.elements[13]<.06)
+      verts.setY(i,(-.028-m.elements[13])/m.elements[5]);
+  }
   const oldHead=i=>verts.getY(i)*m.elements[5]+m.elements[13]<5.79&&
     Math.abs(verts.getX(i)*m.elements[0])<7.64&&Math.abs(verts.getZ(i)*m.elements[10])<4.8;
   // 两座只取 0/30 五层台基、瓦顶。南北踏石与垂带分别按院路净宽重铺。
@@ -813,6 +818,31 @@ function gateTablet(panel,z,bottom,height){
   }
   panel(...ring,0xb5a994);
 }
+// 0/30 前四层的外缘与高程。顶层铺面和两阶的宽度各自保留。
+const gateBase={edge:10.19170,body:10.09725,lip:10.15405,paving:9.96514};
+const gateSkirt=[
+  [gateBase.edge,5.35339,-.028,.15436,0x847e73,0x898277],
+  [gateBase.body,5.25899,.15436,.59098,0xa49b8d,0xa99f90],
+  [gateBase.lip,5.31554,.59098,.67836,0xb6ac9d,0xbcb2a2],
+  [gateBase.edge,5.35339,.67836,.78023,0xd2c7b4,0xd8cebd]
+];
+function gateEndStone(box,s,stair){
+  // 阶帮自最外层起坡，台身中段却内收。补足其背面到台身之间的空隙。
+  for(const f of [-1,1]){
+    for(const [i,[wide,depth,low,high,dark,light]] of gateSkirt.entries()){
+      const y=(low+high)/2,h=high-low;
+      const start=i===3?stair.outer:stair.outer-.016;
+      if(depth<stair.head)
+        box(dark,f*start/2,y,s*(depth+stair.head)/2,start,h,stair.head-depth);
+      const count=Math.round((wide-start)/1.42),step=(wide-start)/count;
+      const shift=i%2*.5;
+      for(let j=0;j<count+shift;j++){
+        const a=start+Math.max(0,j-shift)*step,b=start+Math.min(count,j+1-shift)*step;
+        box(j%2?dark:light,f*(a+b)/2,y,s*(depth-.004),b-a-.009,h-.002,.032);
+      }
+    }
+  }
+}
 function buildTempleGate(T,scene,units){
   (units[0].retired??=new Set()).add(30);
   const shell=templeShell(T,scene,units,zhengTemple.south,gateRoof.widthScale,'正觉寺 · 山门台基与歇山');
@@ -822,6 +852,8 @@ function buildTempleGate(T,scene,units){
   const red=0x9b392a,edge=0x843122,stone=0xd5ccba,grey=0x827b6f;
   kingSteps(T,root,box,-1);
   kingSteps(T,root,box,1,gateStair);
+  gateEndStone(box,-1,kingStair);
+  gateEndStone(box,1,gateStair);
   gatePassage(box);
   for(const f of [-1,1])gateBayFloor(box,f);
   const pos=[],colors=[];
@@ -963,8 +995,7 @@ function templeLotus(T){
 }
 // 沿97/0原墙第二对壁柱收边。八字墙从山门外侧向南展开，角门正对寺内。
 const templeWing={inner:7.30,outer:11.36,z:.28,wall:2.10,door:13.20};
-// 山门 0/30 台基未随瓦顶收窄。斜墙按各层实际边线截石，左右山同样处理。
-const gateBase={edge:10.19170,body:10.09725,lip:10.15405,paving:9.96514};
+// 斜墙按各层实际边线截石，左右山同样处理。
 const wingSlope=(templeWing.wall-templeWing.z)/(templeWing.outer-templeWing.inner);
 const wingSpan=Math.hypot(1,wingSlope),wingCap=.435;
 // 斜墙与角门短墙在两个墙心的交点转折。两面石棱分别交于角平分线。

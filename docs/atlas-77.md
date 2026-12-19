@@ -2426,3 +2426,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50514357421)通过。启动入园，沿 X481.72 从 Z692.15 北行至 Z689.25，再南返越 Z691.78，脚高均 .80，查 east、west、rear、joint，返回首页。
 
+### 绮春园 · 正觉寺山门八字墙两面石棱斜接角门柱座
+
+乾隆三十八年建寺后至咸丰十年前。据[园方转录《成府村志》稿](https://www.yuanmingyuanpark.cn/ymyyj/yj005/201012/t20101223_229313.html)的明壁及左右角门，参[西南旧照](https://media.bjnews.com.cn/image/2021/02/24/5028689240079278897.jpg)。[前版 joint、east](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50514357421)见外端石脚凸头、竖缝露红。两壁下碱与压石改在转角两面分别交接，再沿短墙平接门柱座，阻挡按同一折线取值。旧照不辨砌法，角度、分层及东侧对称均推拟。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50514829405)通过。启动入园，沿 X486.96 由南穿东角门，Z689.25 脚高 .375，至 Z686.52 脚高 .065，复查 joint、foot、rear 及西门 inner，返回首页。
+
