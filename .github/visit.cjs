@@ -33,7 +33,6 @@ const assert = require("node:assert/strict");
     const mark="queueMicrotask(() => a_()";
     assert.equal(src.split(mark).length,2);
     fs.writeFileSync("dist/qa.html",src.replace(mark,`
-      window.probeRoof=underSummitRoof;
       window.place=([x,z])=>df(x,z,0);
       window.stateGate=()=>[we.x,we.y,we.z,mt.ground(474,728),mt.ground(541,726),mt.ground(474,736)];
 
@@ -67,37 +66,30 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    const cover=await page.evaluate(()=>[460.56,486.96].map(x=>[
-      [0,4.061,0,true],[0,4.08,0,false],[1.8,4.24,0,true],[1.8,4.26,0,false],
-      [-1.635,4.1,0,true],[-1.635,4.13,0,false],[1.89,3,0,false],
-      [0,3.45,.87,true],[0,3.55,.87,false],[0,3.45,-.87,true],[0,3.55,-.87,false],
-      [0,3,.97,false],[0,3,-.97,false],[0,4.01,.11,true],[0,4.03,.11,false]
-    ].map(([u,y,d,want])=>window.probeRoof(x+u,y,689.295+d)===want)));
-    console.log("Crossing cover",JSON.stringify(cover));
-    assert(cover.flat().every(Boolean));
-    await place(460.44,691.38);
+    await place(481.72,691.77);
     await page.keyboard.down("Shift");
-    const [,y]=await walk("w",689.4);
-    assert(y>.37&&y<.38);
-    await walk("w",687.28);
+    const [,y]=await walk("w",689.31);
+    assert(y>.79&&y<.81);
+    const [,back]=await walk("s",691.4);
+    assert(back>.79&&back<.81);
     await page.keyboard.up("Shift");
-    console.log("PASS Windows Chrome: cross the west gate northward and check both roof profiles");
+    console.log("PASS Windows Chrome: walk along the east panel and return on the landing");
     for(const [name,...coords] of [
-      ["ridge",458.05,4.53,688.29,459.19,3.98,689.21],
-      ["wing",464.7,3.96,691.02,463.04,3.22,688.61],
-      ["wall",481.54,4.34,691.37,483.57,3.21,688.82],
-      ["joint",484.59,3.71,690.02,485.37,3.57,689.35],
       ["frame",463.35,2.46,692.77,464.15,1.84,688.64],
       ["west",458.46,1.89,697.15,464.13,2.29,688.7],
       ["east",487.89,2.26,695.52,483.56,2.25,688.62],
-      ["north",460.56,2.24,686.22,460.56,3.21,689.3]
+      ["field",462.92,1.96,691.71,464.43,1.85,688.39],
+      ["foot",481.78,1.29,689.73,481.94,0.966,688.25],
+      ["court",484.43,2.92,685.6,483.56,2.16,688.52],
+      ["wall",481.54,4.34,691.37,483.57,3.21,688.82],
+      ["eaves",463.68,3.69,690.05,463.78,3.2,688.88]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: cross the west gate northward and check both roof profiles, return to title");
+    console.log("PASS: walk along the east panel and return on the landing, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;

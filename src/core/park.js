@@ -1244,6 +1244,28 @@ function cornerGateGable(T,root,group){
   cap.applyMatrix4(group.matrix);
   cap.castShadow=cap.receiveShadow=true;root.add(cap);
 }
+// 西南斜照只辨外侧浅框与暗色壁心，框宽与出墙深度推拟。框脚高于台上压石。
+function wingPanelFrame(T,len){
+  const points=[],half=len/2-.294;
+  function rim(inset,z){
+    const x=half-inset,y=.946-inset;
+    return [[-x,-y,z],[x,-y,z],[x,y,z],[-x,y,z]];
+  }
+  // 四边共用角点，收坡止于红墙，不盖住团花外圈。
+  const rims=[rim(0,.349),rim(.018,.384),rim(.089,.384),rim(.106,.349)];
+  for(let i=1;i<rims.length;i++){
+    const a=rims[i-1],b=rims[i];
+    for(let j=0;j<4;j++){
+      const k=(j+1)%4;
+      points.push(...a[j],...a[k],...b[k],...a[j],...b[k],...b[j]);
+    }
+  }
+  const g=new T.BufferGeometry();
+  g.setAttribute('position',new T.Float32BufferAttribute(points,3));g.computeVertexNormals();
+  const frame=new T.Mesh(g,new T.MeshStandardMaterial({color:0xc6bca8,roughness:.93}));
+  frame.castShadow=frame.receiveShadow=true;
+  return frame;
+}
 function buildTempleWings(T,scene,unit){
   const w=templeWing,root=new T.Group();
   root.name='正觉寺 · 八字墙与左右角门';
@@ -1264,18 +1286,21 @@ function buildTempleWings(T,scene,unit){
   a.needsUpdate=true;
   const red=0x9b392a,wood=0x753024,tile=0x444c4e;
   const dx=w.outer-w.inner,dz=w.wall-w.z,len=Math.hypot(dx,dz);
+  const frame=wingPanelFrame(T,len);
   wingFoot(T,root);
   for(const s of [-1,1]){
     pivot(s*(w.inner+w.outer)/2,0,(w.z+w.wall)/2,-s*Math.atan2(dz,dx));
-    const relief=lotus.clone();
-    relief.position.set(0,1.848,.35);relief.applyMatrix4(group.matrix);
-    relief.receiveShadow=true;root.add(relief);
+    for(const [part,depth] of [[lotus.clone(),.35],[frame.clone(),0]]){
+      part.position.set(0,1.848,depth);
+      part.applyMatrix4(group.matrix);part.receiveShadow=true;root.add(part);
+    }
     box(red,0,1.867,0,len+.22,2.27,.7);
     box(wood,0,3.025,0,len+.29,.122,.85);
+    // 院内面没有同期近照，沿用原红框。
+    for(const y of [.953,2.74])box(0xad5340,0,y,-.36,len-.44,.062,.052);
+    for(const k of [-1,1])box(0xad5340,k*(len/2-.22),1.848,-.36,.064,1.845,.052);
     for(const f of [-1,1]){
       box(tile,0,3.214,f*.307,len+.39,.115,.69,f*.418);
-      for(const y of [.953,2.74])box(0xad5340,0,y,f*.36,len-.44,.062,.052);
-      for(const k of [-1,1])box(0xad5340,k*(len/2-.22),1.848,f*.36,.064,1.845,.052);
       for(let j=-10;j<=10;j++)bar(0x5f6767,.046,[j*.226,3.396,0],[j*.226,3.129,f*.63]);
     }
     box(tile,0,3.412,0,len+.49,.149,.225);
