@@ -2502,3 +2502,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50528330600)通过。启动入园，沿 X486.55 从院内南出东角门，脚高 .065、.375、0，查 ridge、tip、south、outer，返回首页。
 
+### 绮春园 · 正觉寺山门角门两坡瓦面与翘脊遮挡花叶雨雪
+
+乾隆三十八年建寺后至咸丰十年前。据[园方记左右角门](https://www.yuanmingyuanpark.cn/ymyyj/yj005/201012/t20101223_229313.html)及[西南旧照](https://media.bjnews.com.cn/image/2021/02/24/5028689240079278897.jpg)保留原门位、两坡及脊端轮廓。对照[前版 ridge、tip、south](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50528330600)，花叶雨雪按瓦面上缘、脊脚与逐段翘脊取遮挡高度，檐外留空。用整坡近似，不逐片模拟筒瓦和滴水；门常开为游园处理。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50528795002)通过。启动入园，沿 X460.44 北穿西角门，脚高 0、.375、.065，查 ridge、north、joint，两门各 15 处遮挡判定抽样通过，返回首页。
+
