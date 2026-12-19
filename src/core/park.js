@@ -1167,6 +1167,7 @@ function cornerGateLanding(box){
 }
 // 角门瓦面沿用原两坡。山尖取瓦底与承木顶面的交线，不再用四级叠木穿入瓦内。
 const cornerGateRoof={half:1.838,mid:.421,y:3.372,angle:.503,run:.4985,thick:.068};
+const cornerGateBase=wingSill.top-.098;
 function cornerGateSlope(d){
   const r=cornerGateRoof;
   return r.y+(r.mid-d)*Math.tan(r.angle);
@@ -1192,8 +1193,24 @@ function cornerGateTiles(box,bar,f){
 }
 // 西南旧照中角门脊端略高。只取外轮廓，端部不另设兽形。
 const cornerGateCrest=[[0,3.791],[1.43,3.791],[1.58,3.81],[1.69,3.862],[1.755,3.968],[1.833,3.968],[1.86,3.846]];
+const cornerGateEdge=cornerGateCrest[cornerGateCrest.length-1][0];
+// 角门两端起翘的正脊按逐段折线取高，两坡按整片瓦面拦截，瓦当外仍可飘落。
+function underCornerGate(x,y,d){
+  if(x>cornerGateEdge||d>cornerGateLip)return false;
+  y-=cornerGateBase;
+  if(d<=.124&&y<=3.744)return true;
+  if(d<=.096){
+    for(let i=1;i<cornerGateCrest.length;i++){
+      const [b,k]=cornerGateCrest[i];
+      if(x>b)continue;
+      const [a,h]=cornerGateCrest[i-1];
+      return y<=h+(k-h)*(x-a)/(b-a);
+    }
+  }
+  return x<=cornerGateRoof.half&&y<=cornerGateTop(d);
+}
 function cornerGateRidge(T,root,group,box){
-  const line=cornerGateCrest,edge=line[line.length-1][0],z=.096,foot=3.738;
+  const line=cornerGateCrest,edge=cornerGateEdge,z=.096,foot=3.738;
   // 脊脚压住两坡高端及筒瓦，脊身沿两端同一折线起落。
   box(0x444c4e,0,3.675,0,edge*2,.138,.248);
   const path=line.slice(1).reverse().map(([x,y])=>[-x,y]).concat(line);
@@ -1262,10 +1279,10 @@ function buildTempleWings(T,scene,unit){
       for(let j=-10;j<=10;j++)bar(0x5f6767,.046,[j*.226,3.396,0],[j*.226,3.129,f*.63]);
     }
     box(tile,0,3.412,0,len+.49,.149,.225);
-    const {top,half,tread}=wingSill;
+    const {half,tread}=wingSill;
     pivot(s*w.door,0,w.wall);
     box(red,-s*1.492,1.892,0,.87,2.32,.76);
-    pivot(s*w.door,top-.098,w.wall);
+    pivot(s*w.door,cornerGateBase,w.wall);
     for(const f of [-1,1]){
       wingJamb(box,f);
       cornerGateLeaf(box,bar,f);
@@ -3093,6 +3110,8 @@ function underSummitRoof(x,y,z){
     return underMonkRoof(x,y,z);
   }
   const dx=Math.abs(x-zhengTemple.x),wing=dx>summitRoof.half+.28;
+  if(y<=4.25&&Math.abs(z-zhengTemple.south-templeWing.wall)<=cornerGateLip&&
+    underCornerGate(Math.abs(dx-templeWing.door),y,Math.abs(z-zhengTemple.south-templeWing.wall)))return true;
   if(dx<=gateRoof.w&&Math.abs(z-zhengTemple.south)<=gateRoof.d)
     return y<=gateTileHeight(dx,Math.abs(z-zhengTemple.south));
   if(y<=10.46&&Math.abs(z-templeTower.z)<=towerLower[0][0]&&

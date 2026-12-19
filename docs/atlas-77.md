@@ -2494,3 +2494,11 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50527824274)通过。启动入园，沿 X460.17 自院内南出西角门，脚高 .065、.375、0，查 lip、back、ridge、seam，返回首页。
 
+### 绮春园 · 正觉寺山门两角门正脊收回山边与脊端起翘
+
+乾隆三十八年建寺后至咸丰十年前。参[1909 年西南照](https://media.bjnews.com.cn/image/2021/02/24/5028689240079278897.jpg)西角门两端略高的剪影。[前版 ridge](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50527824274)平脊超过两山，改为脊脚压住瓦垄上端，脊身两头收至封边略外，端部按折线升起。东侧对称、脊长和高度推拟，不补兽形。
+
+另核[园方所刊山门旧照及 1939 年正视照](https://www.sohu.com/a/206479899_660430)，后者可见两次间小券、明间券上横额与中阶，仅作晚期对照。不能据此定清代净宽和额文。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50528330600)通过。启动入园，沿 X486.55 从院内南出东角门，脚高 .065、.375、0，查 ridge、tip、south、outer，返回首页。
+
