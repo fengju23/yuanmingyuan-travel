@@ -930,7 +930,7 @@ function buildTempleGate(T,scene,units){
   const rad=1.39,outer=1.67,tabletH=.60,tabletBottom=4.985-.045-tabletH;
   const spring=tabletBottom-.05-outer;
   gateTablet(panel,4.12+.265,tabletBottom,tabletH,outer*.55);
-  // 1939 年正视照中两次间券外宽约为中券的 .85。只借宽比，不按晚期横带改券底。
+  // 1939 年正视照中两次间券外宽约为中券的 .85。南面横带借券底标高，保留下碱。
   function sideArch(x){
     const face=4.385,sill=1.88,crown=3.965,field=0xc4b9a4;
     // 外弧顶、底石与原版同高，弧脚随半径下移。窗心深度和分缝仍为推拟。
@@ -963,7 +963,18 @@ function buildTempleGate(T,scene,units){
       trim(leg(mid),leg(spring-.009),rim);
       trim(leg(spring-.009),leg(spring),grey);
     }
-    box(stone,x,sill-.067,face+.084,2*R+.09,.134,.19);
+    // 浅带从中券外脚接至角柱。贴墙处收进，遇壁柱转出，券下仍出挑最远。
+    const sign=Math.sign(x),center=Math.abs(x),half=R+.045;
+    function course(a,b,projection){
+      box(stone,sign*(a+b)/2,sill-.067,face+projection/2,b-a,.134,projection);
+    }
+    const {inner,corner}=gatePier,post=.105;
+    course(outer,inner-post,.047);
+    course(inner-post,inner+post,.092);
+    course(inner+post,center-half,.047);
+    course(center-half,center+half,.179);
+    course(center+half,corner-post,.047);
+    course(corner-post,corner+post,.092);
   }
   for(const s of [-1,1])sideArch(s*(gatePier.inner+gatePier.corner)/2);
   for(const side of [-1,1]){
