@@ -871,6 +871,36 @@ function gateLanding(box,s,stair){
       s*(inner+4.12+gateSeat.depth)/2,stair.half-gateSeat.outer,.048,4.12+gateSeat.depth-inner);
   }
 }
+// 两山台面从檐下横排起铺。靠明壁的一端顺墙脚斜裁，外条接前后台沿。
+function gateSidePaving(panel){
+  const b=gateBase,w=templeWing,wall=4.12+gateCourses[0][2];
+  const colors=[0xc7bfae,0xcac2b1,0xc4bdad];
+  for(const s of [-1,1])for(const f of [-1,1]){
+    const start=x=>s*(w.z+(x-w.inner)*wingSlope)+wingCap*wingSpan;
+    function run(a,end,limit,n,tone){
+      const l=a+.005,r=end-.005;
+      // 前几排齐缝，末排两端各按墙线取值，避免尖薄碎片。
+      const step=(limit-Math.max(start(l),start(r)))/n;
+      for(let i=0;i<n;i++){
+        const high=limit-step*i-.005;
+        const low=x=>(i===n-1?start(x):limit-step*(i+1))+.005;
+        const points=[[l,high],[r,high],[r,low(r)],[l,low(l)]];
+        if(s*f<0)points.reverse();
+        const top=points.map(([x,z])=>[f*x,.81,s*z]);
+        const foot=points.map(([x,z])=>[f*x,.769,s*z]);
+        panel(...top,colors[(i+tone)%3]);
+        for(let j=0;j<4;j++){
+          const k=(j+1)%4;
+          panel(top[k],top[j],foot[j],foot[k],0xa49b8d);
+        }
+      }
+    }
+    const mid=(gateGable.outer+b.paving)/2;
+    run(gateGable.outer,mid,wall,s>0?4:6,0);
+    run(mid,b.paving,wall,s>0?3:7,1);
+    run(b.paving,b.edge,5.12654,s>0?2:4,2);
+  }
+}
 function buildTempleGate(T,scene,units){
   (units[0].retired??=new Set()).add(30);
   const shell=templeShell(T,scene,units,zhengTemple.south,gateRoof.widthScale,'正觉寺 · 山门台基与歇山');
@@ -893,6 +923,7 @@ function buildTempleGate(T,scene,units){
     const col=new T.Color(tint);
     for(let k=0;k<(d?6:3);k++)colors.push(col.r,col.g,col.b);
   }
+  gateSidePaving(panel);
   gateEaves(shell,panel,box);
   gateHipBeams(panel);
   gateFrame(box);
