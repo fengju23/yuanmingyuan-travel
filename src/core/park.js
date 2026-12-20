@@ -5795,10 +5795,30 @@ const monkRows=[
 ];
 // 后檐沿夹道对齐，前檐逐座错进。各座只挡两坡与脊下，不连盖山缝及横门。
 const monkBack=yardSpine-.32;
+function monkTileGrid(w){
+  const span=w-.04,n=Math.ceil(span/.23);
+  return {span,n,step:span/n};
+}
 const monkRoofs=monkRows.map(([a,b,front])=>({
-  north:a-.035,south:b+.035,x:(front+monkBack)/2,run:(monkBack-front)/2+.31
+  z:(a+b)/2,half:(b-a)/2,x:(front+monkBack)/2,run:(monkBack-front)/2+.31,
+  ...monkTileGrid(b-a)
 }));
-const monkWestEave=Math.min(...monkRoofs.map(r=>r.x-r.run))-.081;
+const monkWestEave=Math.min(...monkRoofs.map(r=>r.x-r.run))-.094;
+// 两山的脊头比坡面多挑 .01，前后瓦口按圆瓦当和滴水分开。两座之间仍可飘落。
+function underMonkTiles(r,u,d,y){
+  const {pitch,eave}=roomRoof,h=eave+r.run*pitch,t=d-r.run;
+  if(t>.094)return false;
+  if(d<=.096)return y<=h+.228;
+  if(u<=r.half+.035&&t<=.0715*pitch/Math.hypot(1,pitch)&&
+     y<=h-d*pitch+.0715*Math.hypot(1,pitch))return true;
+  if(u<=r.half+.04&&Math.abs(t)<=.055&&y<=3.367)return true;
+  const at=u+r.span/2,dx=at-Math.min(r.n,Math.round(at/r.step))*r.step;
+  if(underOuterRoll(dx,d,y,.047,0,h+.09,r.run,eave+.09)||
+     underOuterRoll(dx,t,y,.063,-.013,eave+.077,.081,eave+.059))return true;
+  if(t>=.078&&t<=.089&&Math.abs(dx)<=.039&&
+     y<=eave+.059+Math.sqrt(.039*.039-dx*dx))return true;
+  return u<=r.span/2&&Math.abs(dx)>=.0205&&Math.abs(t-.061)<=.0205&&y<=eave+.043;
+}
 function underRoomTiles(d,y,run){
   if(d>run+.081)return false;
   if(d<=.096)return y<=roomRoof.eave+.228+run*roomRoof.pitch;
@@ -5813,11 +5833,12 @@ function underMonkRoof(x,y,z){
       if(t.z==null?underYardJoint(t,z,y,yardSpine-x):underYardJoint(t,x,y,z-t.z))return true;
     }
   }
-  if(x<monkWestEave||x>monkBack+.4||y>5)return false;
+  if(x<monkWestEave||x>monkBack+.404||y>5)return false;
   for(const roof of monkRoofs){
-    if(z<roof.north)return false;
-    if(z>roof.south)continue;
-    return underRoomTiles(Math.abs(x-roof.x),y,roof.run);
+    const u=z-roof.z;
+    if(u< -roof.half-.045)return false;
+    if(u>roof.half+.045)continue;
+    return underMonkTiles(roof,Math.abs(u),Math.abs(x-roof.x),y);
   }
   return false;
 }
@@ -5981,7 +6002,7 @@ function buildTempleBays(p,w,d,count,door,options){
   for(const s of [-1,1]){
     box(0x454748,0,3.32+rise/2,s*run/2,w+.07,.143,Math.hypot(run,rise),s*Math.atan2(rise,run));
     // 相邻僧房端垄内收，留出两座之间的瓦头净距。
-    const span=options?.monk?w-.04:w,n=Math.ceil(span/.23);
+    const {span,n}=options?.monk?monkTileGrid(w):{span:w,n:Math.ceil(w/.23)};
     for(let i=0;i<=n;i++){
       const x=span*(i/n-.5);
       bar(0x606366,.047,[x,3.41+rise,0],[x,3.41,s*run]);

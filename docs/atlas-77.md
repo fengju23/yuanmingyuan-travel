@@ -2850,3 +2850,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50562570544)通过。启动入园，沿 Z652.42 自 X518.73 登至 520.15，脚高 .60，退至 518.89，核 gap、foot、cap、wide、play，返回首页。
 
+### 绮春园 · 正觉寺东跨院僧房花叶雨雪分辨脊头、筒瓦与瓦沟，留出山缝
+
+乾隆三十八年建寺后至咸丰十年前。依[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)东侧房列与[前版 roof、gable](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50562570544)错进屋顶，改按八座各自进深、筒瓦间距、瓦当圆截面、滴水和脊头计算遮挡，两山间保留空隙。屋面沿用推定形制，花叶雨雪为游戏效果，未改西南小屋。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50563079555)通过。启动入园，八座共 240 点核过遮挡边界，沿 X518.45 从 Z615.11 南行至 617.66，核 roof、joint、tile、east、play，返回首页。
+
