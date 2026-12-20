@@ -2802,3 +2802,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50559027474)通过。启动入园，沿 X516.56 自 Z661.89 北穿至 658.69，核 gate、west、east、eave、play，返回首页。
 
+### 绮春园 · 正觉寺东跨院横门分辨正脊、封山条和瓦当滴水下的飘落遮挡
+
+乾隆三十八年建寺后至咸丰十年前。依[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)东侧横隔及[上一版两山和檐口](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50559027474)。按正脊出头、封山条厚度、瓦垄圆截面和滴水投影分算飘落遮挡，保留挑头外空处。沿用推拟门顶，花叶雨雪为游戏效果。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50559474545)通过。启动入园，沿 X517.42 自 Z658.79 南穿至 661.77，四向 80 点验遮挡边界，核 west、east、eave、play，返回首页。
+

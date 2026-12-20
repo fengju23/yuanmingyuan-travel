@@ -3268,7 +3268,7 @@ function underSummitRoof(x,y,z){
   if(y<=3.747&&Math.abs(wallZ)<=frontJoin.length&&
     underFrontEaves(Math.abs(x-zhengTemple.x),y,wallZ))return true;
   if(x>eastYard.west){
-    if(y<=courtRoof.high&&underCourtGate(Math.abs(x-annexDoor.x),Math.abs(z-annexDoor.z),y))return true;
+    if(y<=courtRoof.high&&underYardGate(Math.abs(x-annexDoor.x),Math.abs(z-annexDoor.z),y))return true;
     return underMonkRoof(x,y,z);
   }
   const dx=Math.abs(x-zhengTemple.x),wing=dx>summitRoof.half+.28;
@@ -4757,6 +4757,25 @@ function underCourtGate(u,d,y){
 }
 // 东跨院横门封山条在瓦面最外 .084 内。两侧留出瓦当半径，十七垄同距。
 const yardGateEdge={width:.084,pitch:.2,angle:.45,mid:.505,run:1.135/2,depth:.105};
+// 仅东跨院横门。瓦当比坡面远，正脊比两山宽，不能把挑头下的空处一同挡住。
+function underYardGate(u,d,y){
+  const e=yardGateEdge,r=courtRoof;
+  if(u>r.half)return d<=.1055&&u<=1.825&&y<=r.high;
+  if(d>r.eave+.06)return false;
+  if(d<=.1055)return y<=r.high;
+  const edge=u>=r.half-e.width,thick=edge?e.depth:.0735;
+  const end=e.mid+e.run*Math.cos(e.angle)+thick*Math.sin(e.angle);
+  if(d<=end&&y<=r.crest-d*r.slope+(thick-.0735)/Math.cos(e.angle))return true;
+  if(edge)return false;
+  const i=Math.min(8,Math.round(u/e.pitch)),dx=u-i*e.pitch;
+  const lip=r.eave,h=r.crest-lip*r.slope;
+  if(underOuterRoll(dx,d,y,.045,.082,r.crest-.082*r.slope,lip,h)||
+     underOuterRoll(dx,d,y,.062,lip-.047,h+.004,lip+.036,h-.02))return true;
+  if(d>=lip+.033&&d<=lip+.043&&Math.abs(dx)<=.041&&
+     y<=h-.02+Math.sqrt(.041*.041-dx*dx))return true;
+  return u<8*e.pitch&&Math.abs(dx)>=e.pitch/2-.071&&
+    Math.abs(d-lip-.009)<=.0285&&y<=h-.082+.0365;
+}
 function yardGateTiles(p,s){
   const e=yardGateEdge,r=courtRoof,top=d=>r.crest-d*r.slope;
   for(const f of [-1,1]){
