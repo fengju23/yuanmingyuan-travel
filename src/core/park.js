@@ -338,6 +338,14 @@ function yingLanding(box){
     row(f,side,2.16,2.51,[3.247,3.73,4.23,4.712],face);
     row(f,side,2.16,2.51,[5.055,5.45,5.574],[0xc1b6a4,0xd1c7b7]);
     const line=f<0 ? 1.58 : 1.66;
+    // 次间门板厚 .096，两旁方础南出 .19、北出 .231。北面首两排让明间开扇。
+    const stop=f<0 ? .232 : .19, start=f<0 ? 1.04 : .86;
+    const mid=f<0 ? .57 : .66, last=f<0 ? .99 : 1.16;
+    const ends=[1.296,2.08,2.864,3.286,4.00,4.73];
+    row(f,side,.052,stop,ends.slice(0,3),[0xb5aa98]);
+    row(f,side,stop,mid,[start,...ends],face);
+    row(f,side,mid,last,[start,1.47,2.08,2.69,3.301,4.00,4.73],face);
+    row(f,side,last,line,[.86,1.19,1.78,2.38,2.97,3.56,4.15,4.73],face);
     row(f,side,line,2.16,[.86,1.47,2.08,2.69,3.301,4.00,4.73],face);
     row(f,side,2.51,2.804,[.86,1.285,2.09,3.06,3.96,4.884,5.45],[0xcac1b0,0xc4baa8]);
     // 阶口对正最上一排踢面，垂带外侧另排，转角用整石。

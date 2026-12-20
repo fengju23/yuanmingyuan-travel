@@ -2994,3 +2994,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50574458419)通过。启动入园，沿 Z622.57 从 X696.54 向西至 692.28，起止脚高 .45。初测 outer 机位误入山墙，移出后同版复测，核 bay、post、outer、play，返回首页。
 
+### 绮春园 · 二宫门次间铺石分接门板与方础，北面两排让出明间开扇
+
+嘉庆十四年添建新宫门后至咸丰十年前。据[园方《迎晖殿》](https://www.yuanmingyuanpark.cn/cgll/zyjd/qcy/201101/t20110105_231486.html)核门殿位置。比[前版 east、rear](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50574458419)，0/29 次间门板前后各留 .004，压石收至四方础。其北明间门扇伸至偏北 .98，头两排退至距轴 1.04。沿用原明间开扇、次间闭扇与碰撞，石面推拟。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50574822373)通过。启动入园，沿 Z626.61 自 X696.54 西行至 692.91，起止脚高 .45，核 east、rear、sill、leaf，返回首页。
+
