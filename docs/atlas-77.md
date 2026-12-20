@@ -2940,3 +2940,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50570068410)通过。启动入园，沿 X704.76 从 Z620.88 过东路南穿至 Z629.81，越线脚高 .047、.066、.08，核 lane、junction、path、curb、play，返回首页。
 
+### 绮春园 · 二宫门两条内路与阶前草花按铺石轮廓收边
+
+嘉庆十四年添建新宫门后至咸丰十年前。据[园方《迎晖殿》](https://www.yuanmingyuanpark.cn/cgll/zyjd/qcy/201101/t20110105_231486.html)门殿及角门关系保留通道。对照[前版 curb、lane、inner](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50570068410)，草尖高过边石。按两路放坡、门枕、壁柱和正门台明边线分别缩小草簇与花枝，保留石外草带及随机顺序。植被为游园表现，未据此推断清代种植。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50570346905)通过。启动入园，沿 X703.72 自 Z630.39 经东角门北行至 Z620.68，核同机位 curb、lane、inner 及 west、play，所见石面未再露草，返回首页。
+
