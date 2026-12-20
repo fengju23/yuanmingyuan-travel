@@ -5892,11 +5892,23 @@ const monkPostBase=[
   [.60,.662,.085,.19,0x867e73],[.662,.792,.079,.177,0xa79e8f],[.792,.825,.083,.185,0xb4aa99]
 ];
 // 窗下沿山墙下碱和压石的标高转入正面，分层止于相邻方础或木柱。
-function monkWindowFoot(p,z,left,right){
-  const center=(left+right)/2;
+function monkBayFoot(p,z,left,right,doorX){
   function band(bottom,top,inset,depth=.096,color=0x6b7170){
-    p.box(color,center,(bottom+top)/2,z+depth/2,
-      right-left-2*inset,top-bottom,depth);
+    const a=left+inset,b=right-inset;
+    function stone(l,r,low,high){
+      p.box(color,(l+r)/2,(low+high)/2,z+depth/2,r-l,high-low,depth);
+    }
+    if(doorX===undefined)return stone(a,b,bottom,top);
+    // 门脚宽座在槛顶收窄，分层咬合。偏门两侧按各自柱心量净距。
+    const h=monkEntry.half,foot=h+monkEntry.lip;
+    if(bottom<.716){
+      stone(a,doorX-foot,bottom,Math.min(top,.716));
+      stone(doorX+foot,b,bottom,Math.min(top,.716));
+    }
+    if(top>.716){
+      stone(a,doorX-h,Math.max(bottom,.716),top);
+      stone(doorX+h,b,Math.max(bottom,.716),top);
+    }
   }
   for(const [bottom,top,inset] of monkPostBase)band(bottom,top,inset);
   band(.825,.928,.065);
@@ -5934,6 +5946,8 @@ function buildTempleBays(p,w,d,count,door,options){
     }else if(!options?.monk)box(0x958d80,x,.71,face+.06,.17,.23,.19);
     if(i===count)break;
     const center=x+bay/2;
+    if(options?.monk)monkBayFoot(p,face,x+monkPostShift(i,count),
+      x+bay+monkPostShift(i+1,count),i===door?center:undefined);
     if(i===door){
       if(options){roomDoor(p,center,face,options.monk);continue}
       box(0x542a20,center,1.73,face+.036,1.34,2.26,.08);
@@ -5943,7 +5957,6 @@ function buildTempleBays(p,w,d,count,door,options){
       }
     }else{
       if(options){
-        if(options.monk)monkWindowFoot(p,face,x+monkPostShift(i,count),x+bay+monkPostShift(i+1,count));
         roomWindow(p,center,face,bay,options.monk?1:undefined);
         continue;
       }
