@@ -2874,3 +2874,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50564352276)通过。启动入园，从 X474.91 Z575.35 向东北斜行至 X481.83 Z569.25，核 pass、back、turn、shore、play，返回首页。
 
+### 绮春园 · 月河北桥头两肩随收分斜裁，五道石缝横接二宫门两角门
+
+嘉庆十四年添建新宫门后至咸丰十年前。据[园方《迎晖殿》](https://www.yuanmingyuanpark.cn/cgll/zyjd/qcy/201101/t20110105_231486.html)所记二宫门两侧设角门，对照[前版 gate、site](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49387875874)及[未开角门时 approach](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49385061889)。北桥头逐排共用两端断面，五道缝对接角门横路，桥端单排承接桥石。保留门位、桥宽与两路标高。铺法、收分及用石为游戏推定，1986 年修复形制不作清代原尺。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50564818847)通过。启动入园，由 X696.54 Z638.93 北下桥，转东至 X704.61 Z630.21，中路脚高 .065，横路 .08，核 gate、approach、above、east、west、play，返回首页。
+

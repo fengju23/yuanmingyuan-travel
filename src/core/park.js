@@ -341,27 +341,53 @@ function apronHalf(z){
   const t=Math.min(1,Math.max(0,(z-moonApron.start)/3.15));
   return 3.29-(3.29-qichunMoon.width)*t*t*(3-2*t);
 }
+// 同排两端各取一次截面，路缘、灰底和侧路共用边界。坐标相对本组原点。
+function moonStones(T,root){
+  const pos=[],colors=[];
+  function stone(color,y0,y1,z0,z1,l0,r0,l1,r1){
+    const c=new T.Color(color);
+    function face(a,b,d,e){
+      pos.push(...a,...b,...d,...a,...d,...e);
+      for(let i=0;i<6;i++)colors.push(c.r,c.g,c.b);
+    }
+    const a=[l0,y1,z0],b=[r0,y1,z0],d=[l1,y1,z1],e=[r1,y1,z1];
+    const A=[l0,y0,z0],B=[r0,y0,z0],D=[l1,y0,z1],E=[r1,y0,z1];
+    face(a,d,e,b);face(a,b,B,A);face(d,D,E,e);
+    face(a,A,D,d);face(b,e,E,B);
+  }
+  function finish(){
+    const g=new T.BufferGeometry();
+    g.setAttribute('position',new T.Float32BufferAttribute(pos,3));
+    g.setAttribute('color',new T.Float32BufferAttribute(colors,3));
+    g.computeVertexNormals();
+    const mesh=new T.Mesh(g,new T.MeshStandardMaterial({vertexColors:true,roughness:.94}));
+    mesh.receiveShadow=true;root.add(mesh);
+  }
+  return {stone,finish};
+}
 function buildMoonApron(T,scene){
   const root=new T.Group(),b=qichunMoon;
   root.name='绮春园 · 月河北桥头';root.position.set(b.x,0,moonApron.start);scene.add(root);
-  const {box,finish}=courtBuilder(T,root);
-  const n=12,d=(moonApron.end-moonApron.start)/n;
+  const {stone,finish}=moonStones(T,root);
+  const end=moonApron.end-moonApron.start;
   const tones=[0xbdb4a6,0xc6bcac,0xc3b9aa,0xb8afa3];
-  for(let j=0;j<n;j++){
-    const z=d*(j+.5),w=apronHalf(z+moonApron.start);
-    const run=(w-.238)/2;
-    box(0x80796f,0,.006,z,w*2,.082,d);
+  // 前五道缝与角门外横路对齐，最后一道横缝单独让给接桥石。
+  const joint=yingCorner.z+3.97-moonApron.start;
+  const lines=Array.from({length:6},(_,j)=>joint*j/5);
+  for(let j=1;j<=8;j++)lines.push(joint+(end-.526-joint)*j/8);
+  lines.push(end);
+  for(let j=0;j<lines.length-1;j++){
+    const u=lines[j],v=lines[j+1],a=apronHalf(moonApron.start+u),b=apronHalf(moonApron.start+v);
+    const last=v===end,rim=last ? .222:.229;
+    stone(0x80796f,-.035,.047,u,v,-a,a,-b,b);
     for(let i=0;i<4;i++){
-      const x=(i-1.5)*run;
-      box(tones[(i*3+j+i*j)%4],x,.054,z,run-.014,.022,d-.013);
+      const p=(a-rim)/2,q=(b-rim)/2;
+      stone(tones[(i*3+j+i*j)%4],.046,.065,u+.006,v-.006,
+        (i-2)*p+.007,(i-1)*p-.007,(i-2)*q+.007,(i-1)*q-.007);
     }
-    for(const s of [-1,1]){
-      const taper=apronHalf(moonApron.start+(j+1)*d)-apronHalf(moonApron.start+j*d);
-      box(0x9e968b,s*(w-.114),.023,z,.229,.11,Math.hypot(d,taper)+.008,0,s*Math.atan2(taper,d));
-    }
-  }
-  for(const s of [-1,1]){
-    box(0xafa597,s*(b.width-.102),.074,moonApron.end-moonApron.start-.263,.31,.17,.526);
+    const top=last ? .159:.078,color=last?0xafa597:0x9e968b,extra=last ? .106:0;
+    stone(color,-.032,top,u+.002,v-.002,a-rim,a+extra,b-rim,b+extra);
+    stone(color,-.032,top,u+.002,v-.002,-a-extra,-a+rim,-b-extra,-b+rim);
   }
   finish();
 }
@@ -477,6 +503,7 @@ function openYingCorners(T,scene,unit){
   const root=new T.Group();
   root.name='绮春园 · 二宫门角门';scene.add(root);
   const {box,bar,ball,pivot,finish}=courtBuilder(T,root);
+  const road=moonStones(T,root);
   const red=0x943b2e,beam=0x673227,stone=0xc5b9a4,tile=0x42454a,cap=0x616568;
   for(const s of [-1,1]){
     pivot(qichunMoon.x+s*gate.offset,0,gate.z);
@@ -510,17 +537,26 @@ function openYingCorners(T,scene,unit){
       }
       for(const f of [-1,1])box(0x918c83,f*1.285,.019,z,.105,.102,innerLength/9-.006);
     }
+    const end=gate.z+3.97;
     for(let j=0;j<5;j++){
-      const z=1.51+(j+.5)*.492;
-      const inner=apronHalf(gate.z+z)-gate.offset;
-      const dx=(1.36-inner)/8;
-      box(0x807b71,s*(inner+1.36)/2,.012,z,dx*8,.092,.492);
-      for(let i=0;i<8;i++){
-        box(field[(i+3*j)%4],s*(inner+dx*(i+.5)),.069,z,dx-.013,.022,.482);
+      const u=moonApron.start+(end-moonApron.start)*j/5;
+      const v=moonApron.start+(end-moonApron.start)*(j+1)/5;
+      const z=j?u:gate.z+1.51;
+      const a=apronHalf(u),b=apronHalf(v),outer=gate.offset+1.36;
+      const x=r=>qichunMoon.x+s*r;
+      function lay(color,low,top,gap,l,r,L,R){
+        const edges=s>0?[x(l),x(r),x(L),x(R)]:[x(r),x(l),x(R),x(L)];
+        road.stone(color,low,top,z+gap,v-gap,...edges);
       }
-      box(0xa09686,s*1.441,.023,z,.162,.117,.488);
+      lay(0x807b71,-.034,.058,0,a,outer,b,outer);
+      for(let i=0;i<8;i++){
+        const p=(outer-a)/8,q=(outer-b)/8;
+        lay(field[(i+3*j)%4],.057,.08,.005,a+i*p+.006,a+(i+1)*p-.006,b+i*q+.006,b+(i+1)*q-.006);
+      }
+      lay(0xa09686,-.035,.082,.002,outer,outer+.162,outer,outer+.162);
     }
   }
+  road.finish();
   finish();
 }
 // 大宫门外，东西相向。以现有门墙和散水为界试排，未占用门内原配殿。
