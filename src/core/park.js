@@ -935,15 +935,37 @@ function buildWaitingHalls(T,scene,units){
   });
   units.push({lods,ctr,ms,num:2,counts:model.counts,tree:false});
 }
+const officeAxes=[1.98,5.47,8.65,9.93];
+const officeDeck=.706;
+// 两道内廊按柱心分段，内排退到隔扇下边，外排止于檐柱础内边。
+function officePorchFloor(path,side,center){
+  const h=waitingHalls,k=h.scale;
+  const axes=[...officeAxes.map(v=>-v).reverse(),...officeAxes];
+  for(const f of [-1,1])for(let i=1;i<axes.length;i++){
+    const a=axes[i-1],span=axes[i]-a,count=Math.round(span/.86);
+    for(const [n,lo,hi] of [[count,3.14,3.52],[count+1,3.52,3.9]]){
+      const step=span/n;
+      for(let j=0;j<n;j++){
+        path.box((i+j+n)%2?0xbdb6a8:0xc6bfb1,side*(h.offset-f*(lo+hi)*k/2),
+          h.base+(officeDeck-.01)*k,center+(a+(j+.5)*step)*k,(hi-lo-.009)*k,.02*k,(step-.012)*k);
+      }
+    }
+  }
+}
 function waitingHallHeight(dx,z){
   const h=waitingHalls;
   const along=Math.abs(z-h.z)/h.scale,front=(h.offset-dx)/h.scale;
   // 7号几何局部坐标。檐下可走，隔扇、山墙及廊柱止步。
   if(along>10.49||front< -4.685||front>6.09)return null;
-  if(along<8.81&&Math.abs(front)<3.05)return 3.2;
-  if(Math.abs(Math.abs(front)-4.16)<.23&&
-    [1.92,5.47,8.65,9.93].some(x=>Math.abs(along-x)<.2))return 3.2;
-  if(front<=4.685)return h.base+.681*h.scale;
+  const d=Math.abs(front);
+  if(along<8.81&&d<3.05)return 3.2;
+  if(Math.abs(d-4.16)<.26&&officeAxes.some(x=>Math.abs(along-x)<.26))return 3.2;
+  if(Math.abs(along-9.93)<.26&&(d<.26||Math.abs(d-2.88)<.26))return 3.2;
+  if(Math.abs(d-2.88)<.236&&officeAxes.slice(0,3).some(x=>Math.abs(along-x)<.236))return 3.2;
+  if(front<=4.685){
+    if(along<=9.93&&d>=3.14&&d<=3.9)return h.base+officeDeck*h.scale;
+    return h.base+(along<=10.25&&d<=4.445 ? .69603 : .68)*h.scale;
+  }
   const t=officeStair;
   if(along>2.28)return null;
   if(along>=t.half)return h.base+(.20146+.54499*Math.min(1,(6.09-front)/1.36))*h.scale;
@@ -7769,6 +7791,7 @@ function buildQichunEntry(T,scene){
     officeFront(path,s,center);
     officeEnds(path,s,center);
     officeRear(path,s,center);
+    officePorchFloor(path,s,center);
     officeCheeks(T,paving,s,center);
     const lane=gate.side+1.8;
     officePaving(path,s,lane,[start,...Array.from({length:6},(_,i)=>6.92-(5-i)*5.665/9)]);

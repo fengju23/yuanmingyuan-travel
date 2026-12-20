@@ -66,29 +66,28 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(674.51,726.5);
+    await place(718.22,727.65);
     await page.keyboard.down("Shift");
-    await walk("s",732.49);
+    await walk("s",736.16);
     await page.keyboard.up("Shift");
     await page.screenshot({path:"dist/qa-play.jpg",type:"jpeg",quality:90});
-    console.log("PASS Windows Chrome: walk south behind the west waiting hall from paving onto grass");
+    console.log("PASS Windows Chrome: walk along the east front gallery between door panels and column bases");
     for(const [name,...coords] of [
-      ["south",718.04,1.33,741.43,720.76,0.27,739.12],
-      ["turn",725.22,1.43,724.04,723.52,0.28,725.4],
-      ["back",725.32,0.82,731.19,723.65,0.21,732.76],
-      ["rear",673.15,1.13,729.4,674.99,0.32,726.08],
-      ["far",672.93,3.9,735.49,675.14,0.47,734.73],
-      ["tail",724.98,0.73,739.96,723.36,0.27,738.61],
-      ["plinth",725.18,0.46,728.16,723.71,0.18,729.6],
       ["edge",723.21,1.72,730.99,723.46,0.47,732.81],
-      ["floor",716.94,1.61,730.59,717.92,0.55,729.47]
+      ["floor",716.94,1.61,730.59,717.92,0.55,729.47],
+      ["inside",680.58,1.43,732.13,680.46,0.54,733.32],
+      ["post",716.79,1.05,734.54,717.82,0.56,733.42],
+      ["back",674.33,1.67,731.72,675.62,0.55,730.49],
+      ["end",681.88,1.51,724.41,680.62,0.52,725.66],
+      ["gate",716.42,1.38,731.81,718.49,0.56,732.11],
+      ["walk",720.25,1.93,723.91,719.08,0.51,725.66]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: walk south behind the west waiting hall from paving onto grass, return to title");
+    console.log("PASS: walk along the east front gallery between door panels and column bases, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;
