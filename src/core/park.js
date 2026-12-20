@@ -5935,6 +5935,39 @@ function monkBayFoot(p,z,left,right,doorX){
   band(.825,.928,.065);
   band(.928,1,.065,.123,0xafa999);
 }
+// 两山各自收边。上沿贴斜瓦下皮，下沿临檐截平，止于檐板背面。
+function monkBarge(T,root,p,w,run){
+  const pos=[],colors=[],pitch=roomRoof.pitch,stop=run-.055;
+  const underside=d=>roomRoof.eave+(run-d)*pitch-.0715*Math.hypot(1,pitch);
+  const bottom=3.29-.077,depth=.122,knee=stop-(depth+bottom-underside(stop))/pitch;
+  const wood=new T.Color(0x573931),trim=new T.Color(0x824834);
+  function quad(a,b,c,d,color){
+    for(const v of [a,b,c,a,c,d]){
+      pos.push(...v);colors.push(color.r,color.g,color.b);
+    }
+  }
+  for(const end of [-1,1])for(const s of [-1,1]){
+    const inner=end*(w/2-.065),outer=end*(w/2+.019);
+    function edge(d,x){
+      const top=underside(d),low=Math.max(top-depth,bottom);
+      return [[x,top,s*d],[x,low+.023,s*d],[x,low,s*d]];
+    }
+    for(const [a,b] of [[0,knee],[knee,stop]]){
+      const l=edge(a,inner),r=edge(b,inner),u=edge(a,outer),v=edge(b,outer);
+      quad(l[0],r[0],v[0],u[0],wood);
+      quad(u[0],v[0],v[1],u[1],wood);
+      quad(u[1],v[1],v[2],u[2],trim);
+      quad(u[2],v[2],r[2],l[2],trim);
+      quad(l[2],r[2],r[0],l[0],wood);
+    }
+  }
+  const g=new T.BufferGeometry();
+  g.setAttribute('position',new T.Float32BufferAttribute(pos,3));
+  g.setAttribute('color',new T.Float32BufferAttribute(colors,3));
+  g.applyMatrix4(p.group.matrix);g.computeVertexNormals();
+  const boards=new T.Mesh(g,new T.MeshStandardMaterial({vertexColors:true,roughness:.85,side:T.DoubleSide}));
+  boards.castShadow=boards.receiveShadow=true;root.add(boards);
+}
 function buildTempleBays(p,w,d,count,door,options){
   const {box,bar}=p;
   const detail=options?.sideRoom;
@@ -5995,7 +6028,8 @@ function buildTempleBays(p,w,d,count,door,options){
   if(options)roomGables(options.T,options.root,p,w,face,run,rise);
   else for(let i=0;i<14;i++)box(red,0,3.32+rise*(i+.5)/14,0,w-.14,rise/14+.005,2*face*(1-i/14));
   // 独立小屋与错进僧房各按自己的进深收山，封檐止于瓦边内。
-  if(options?.monk||options?.hut)for(const end of [-1,1])for(const s of [-1,1]){
+  if(options?.monk)monkBarge(options.T,options.root,p,w,run);
+  else if(options?.hut)for(const end of [-1,1])for(const s of [-1,1]){
     box(0x573931,end*(w/2-.042),roomRoof.eave+rise/2-.119,s*run/2,
       .078,.128,Math.hypot(run,rise),s*Math.atan2(rise,run));
   }
