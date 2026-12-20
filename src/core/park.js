@@ -3516,6 +3516,8 @@ const summitRoof={half:12.97,depth:4.63,y:8.62,rise:3.12};
 const wingRoof={half:5.49,depth:3.8,y:4.56,rise:2.16};
 // 用同一组举折拦住瓦下的四季粒子，保留屋顶上方和檐外的飘落。
 function underSummitRoof(x,y,z){
+  if(y<=4.7755&&Math.abs(z-qichunEntry.z)<1.22&&
+    underEntryTiles(Math.abs(Math.abs(x-qichunEntry.x)-qichunEntry.side),Math.abs(z-qichunEntry.z),y))return true;
   if(x>680&&y<=3.527&&Math.abs(z-yingCorner.z)<1.04&&
     underYingCorner(Math.abs(Math.abs(x-qichunMoon.x)-yingCorner.offset),Math.abs(z-yingCorner.z),y))return true;
   if(z>688&&z<701&&y<=2.939){
@@ -7415,6 +7417,21 @@ const entryRoof={
   get eave(){return this.mid+.645*this.c+.0695*this.s},
   top(d){return 4.236+(this.mid-d)*Math.tan(this.angle)+.0695/this.c}
 };
+function underEntryTiles(u,d,y){
+  if(u<=2.715&&d<=.135)return y<=4.7755;
+  if(u>2.614)return false;
+  const {eave,pitch,c,s}=entryRoof;
+  // 封山条的顶面与瓦坡平行，东、西脊头各多出坡面 .105。
+  if(u>=2.494&&d<=entryRoof.mid+.651*c+.122*s&&y<=entryRoof.top(d)+.0525/c)return true;
+  if(u>2.61||d>eave+.073)return false;
+  if(d<=eave&&y<=entryRoof.top(d))return true;
+  const dx=u-Math.min(12,Math.round(u/pitch))*pitch,lip=entryRoof.top(eave)+.011;
+  if(underOuterRoll(dx,d,y,.055,.098,entryRoof.top(.098)+.011,eave,lip))return true;
+  if(d<eave-.085)return false;
+  if(underOuterRoll(dx,d,y,.069,eave-.05,lip+.015,eave+.043,lip-.026))return true;
+  if(d>=eave+.041&&d<=eave+.053&&dx*dx+Math.max(0,y-lip+.026)**2<=.048**2)return true;
+  return u<=11.5*pitch+.075&&Math.abs(dx)>=pitch/2-.075&&d>=eave-.041&&d<=eave+.035&&y<=lip-.052;
+}
 function entryTiles(p,f){
   const {angle,mid,c,s,eave,pitch}=entryRoof;
   const lip=entryRoof.top(eave)+.011;
