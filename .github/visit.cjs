@@ -66,12 +66,12 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(674.34,720.67);
+    await place(690.02,721.11);
     await page.keyboard.down("Shift");
-    await walk("s",723.56);
+    await walk("a",687.29);
     await page.keyboard.up("Shift");
     await page.screenshot({path:"dist/qa-play.jpg",type:"jpeg",quality:90});
-    console.log("PASS Windows Chrome: walk around the west wall end below the stepped cornice");
+    console.log("PASS Windows Chrome: walk west beside the north eave of the inner wall");
     for(const [name,...coords] of [
       ["join",714.41,3.18,724.35,715.48,3.46,722.37],
       ["wall",718.86,4.69,720.23,716.73,3.26,722.03],
@@ -80,14 +80,15 @@ const assert = require("node:assert/strict");
       ["inner",710.52,3.81,720.7,708.94,3.16,722.02],
       ["mould",681.7,2.55,720.48,680.04,3.16,721.71],
       ["long",675.75,5.16,723.65,679.75,3.22,722.01],
-      ["end",690.53,3.45,723.44,688.23,3.23,722.08]
+      ["eave",716.98,3.74,723.42,717.88,3.18,722.5],
+      ["row",688.74,3.78,721.19,687.71,3.39,721.98]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: walk around the west wall end below the stepped cornice, return to title");
+    console.log("PASS: walk west beside the north eave of the inner wall, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;
