@@ -66,25 +66,25 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(517.64,658.87);
-    await walk("s",661.62);
+    await place(516.56,661.89);
+    await walk("w",658.8);
     await page.screenshot({path:"dist/qa-play.jpg",type:"jpeg",quality:90});
-    console.log("PASS Windows Chrome: walk south past the east transverse gate plinth");
+    console.log("PASS Windows Chrome: walk north below the east courtyard gate and inspect the gable edges");
     for(const [name,...coords] of [
-      ["side",517.94,1.19,662.26,519.22,0.43,660.18],
-      ["base",519.32,0.78,658.72,518.52,0.44,660.18],
-      ["whole",517.12,1.17,663.98,517.08,0.36,660.18],
-      ["inside",517.11,1.39,656.88,517.08,0.43,660.18],
-      ["angle",522.46,1.33,662.25,524.5,0.46,660.18],
-      ["end",525.66,0.83,676.16,524.64,0.45,675],
-      ["gate",517.08,4.42,662.36,517.08,3.1,660.18]
+      ["gate",517.08,4.42,662.36,517.08,3.1,660.18],
+      ["roof",514.23,3.44,659.02,515.42,2.72,660.06],
+      ["west",514.39,3.55,659.43,515.51,3.11,660.17],
+      ["east",519.68,3.44,661.31,518.73,3.08,660.4],
+      ["eave",518.51,2.38,662.02,518.42,2.93,660.74],
+      ["top",517.31,5.88,660.26,517.08,2.85,660.18],
+      ["foot",519.22,1.09,657.48,520.68,0.43,658.7]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: walk south past the east transverse gate plinth, return to title");
+    console.log("PASS: walk north below the east courtyard gate and inspect the gable edges, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;
