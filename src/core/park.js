@@ -7412,6 +7412,26 @@ function entryOuterFoot(p,f,width){
     }
   }
 }
+// 同治门墙记载只作晚期参照。墙线保留，壁柱至枋端的短段用平帽承枋。
+const entryCoping={
+  start:2.21,angle:.48,
+  get lip(){return .24+.295*Math.cos(this.angle)+.0625*Math.sin(this.angle)},
+  top(d){return 3.28+(.24-d)*Math.tan(this.angle)+.0625/Math.cos(this.angle)}
+};
+function entryWallCap(p,gables,axis,f,length){
+  const r=entryCoping,span=length-r.start,center=f*(length+r.start)/2;
+  const a=axis+center-span/2,b=a+span;
+  p.box(0x7e7770,f*(length+1.84)/2,3.088,0,length-1.84,.052,.698);
+  p.box(0xaca294,f*(length+1.84)/2,3.118,0,length-1.84,.023,.778);
+  p.box(0x696766,f*(length+1.84)/2,3.132,0,length-1.84,.024,.807);
+  p.box(0x86503c,f*(1.84+r.start)/2,3.2705,0,r.start-1.84,.253,.864);
+  const peak=r.top(0)-.125/Math.cos(r.angle),base=3.144;
+  const depth=(peak-base)/Math.tan(r.angle);
+  gables.stone(0x827c73,base,base,-depth,0,a,b,a,b,peak);
+  gables.stone(0x827c73,base,peak,0,depth,a,b,a,b,base);
+  for(const t of [-1,1])p.box(0x444949,center,3.28,t*.24,span,.125,.59,t*r.angle);
+  p.box(0x616461,center,3.46,0,span,.124,.145);
+}
 const entryRoof={
   angle:.54,mid:.544,c:Math.cos(.54),s:Math.sin(.54),pitch:.202,
   get eave(){return this.mid+.645*this.c+.0695*this.s},
@@ -7543,9 +7563,7 @@ function buildQichunEntry(T,scene){
         entryOuterFoot(p,f,width);
         p.box(red,mid,1.85,0,width,2.47,.64);
       }else entryInnerWall(p,f);
-      p.box(ochre,mid,3.11,0,width,.13,.76);
-      for(const t of [-1,1])p.box(tile,mid,3.28,t*.24,width,.125,.59,t*.48);
-      p.box(ridge,mid,3.46,0,width,.124,.145);
+      entryWallCap(p,gables,gate.side*s,f,width+1.84);
       entryJamb(p,f,a);
       p.box(0x254f48,0,3.76,f*.452,4.69,.14,.16);
       entryTiles(p,f);

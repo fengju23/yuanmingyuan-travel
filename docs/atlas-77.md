@@ -3048,3 +3048,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50578932112)通过。启动入园，初测瓦当上缘预期漏计斜筒瓦，修正测点预期后同版复测两门四向共 200 次均符合。沿 X713.82 北入东门至 Z719.14，核 lip、tile、play，返回首页。
 
+### 绮春园 · 大宫门四道短墙分层出檐，平帽承门枋，山尖沿灰瓦底收口
+
+嘉庆十四年添建新宫门后至咸丰十年前。据[园方《迎晖殿》](https://www.yuanmingyuanpark.cn/cgll/zyjd/qcy/201101/t20110105_231486.html)核左右门。[北京市文物局所载调查注⑱](https://wwj.beijing.gov.cn/bjww/resource/cms/article/bjww_362762/10869859/2020092815400122305.pdf#page=84)引同治十三年改墙档，以万春园门墙两边为例提到冰盘檐和筒瓦。晚期旁证，未定所指墙段，不据以上推嘉庆墙心颜色。比[前版 join、wall、top](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50578932112)，墙身上逐层挑檐，脊端止于门枋，沿两坡封山，做法推拟。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50579281191)通过。启动入园，沿 X674.34 自 Z720.67 南绕西墙端至 723.84，起止 .05，核 outer、mould、wall、play，返回首页。
+
