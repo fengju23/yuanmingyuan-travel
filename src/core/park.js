@@ -5820,6 +5820,38 @@ function buildMonkRoom(T,root,p,[a,b,front,count,door]){
   buildTempleBays(p,b-a,back-front,count,door,{T,root,monk:true});
   roomWallFoot(p,b-a,back-front);
 }
+// 僧房台身不越过踏石背面。下层通排至两山，上层让山面整石包角，阶后单留一块。
+function monkBase(p,w,d,entry){
+  const half=w/2,front=d/2,skin=.036;
+  p.box(0x615c55,0,.215,0,w-.024,.53,d-.024);
+  for(const upper of [false,true]){
+    const bottom=upper?.205:-.05,top=upper?.48:.198;
+    const y=(bottom+top)/2,h=top-bottom;
+    const edge=upper?half-skin:half,run=upper?front:front-skin;
+    function facing(l,r,n){
+      const step=(r-l)/n;
+      for(let i=0;i<n;i++){
+        const a=l+i*step+(i?.004:0),b=l+(i+1)*step-(i===n-1?0:.004);
+        p.box(i%2?0x867e73:0x81786a,(a+b)/2,y,front-skin/2,b-a,h,skin);
+      }
+    }
+    if(upper){
+      const a=entry-roomStep.half,b=entry+roomStep.half;
+      facing(-edge,a-.004,Math.ceil((edge+a)/1.12));
+      facing(a+.004,b-.004,1);
+      facing(b+.004,edge,Math.ceil((edge-b)/1.12));
+    }else facing(-edge,edge,Math.ceil(w/1.16));
+    const n=Math.ceil(d/1.14),step=d/n;
+    for(const s of [-1,1]){
+      for(let i=0;i<n+(upper?1:0);i++){
+        const start=-front+(i-(upper?.5:0))*step;
+        const a=i?start+.004:-front,b=Math.min(run,start+step-.004);
+        p.box(i%2?0x81786a:0x867e73,s*(half-skin/2),y,(a+b)/2,skin,h,b-a);
+      }
+    }
+    p.box(0x766f65,0,y,-front+skin/2,w-2*skin,h,skin);
+  }
+}
 // 僧房以实际踏石而非房心分前沿。两山各留 .043 出挑，相邻最近两座仍留 .014。
 function monkPlatform(p,w,d,entry){
   const half=w/2+.043,front=d/2+.0385,back=-d/2-.02,band=.22;
@@ -5852,7 +5884,8 @@ function buildTempleBays(p,w,d,count,door,options){
   const bay=w/count,face=d/2-.42,red=0x963428,timber=0x742c21;
   // 独立小屋的台身托到角柱外皮，边石再挑出少许。
   const body=options?.hut?w+2*(hutLip.side-.032):w;
-  box(0x766f65,0,options?.monk?.215:.24,0,body,options?.monk?.53:.58,d);
+  if(options?.monk)monkBase(p,w,d,(door+.5)*bay-w/2);
+  else box(0x766f65,0,.24,0,body,.58,d);
   if(options?.hut)westHutCap(p,w,d);
   else if(options?.monk)monkPlatform(p,w,d,(door+.5)*bay-w/2);
   else box(0xafa38e,0,.54,0,w+.06,.12,d+.04);
