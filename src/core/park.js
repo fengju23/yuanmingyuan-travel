@@ -353,13 +353,13 @@ function apronHalf(z){
 // 同排两端各取一次截面，路缘、灰底和侧路共用边界。坐标相对本组原点。
 function moonStones(T,root){
   const pos=[],colors=[];
-  function stone(color,y0,y1,z0,z1,l0,r0,l1,r1){
+  function stone(color,y0,y1,z0,z1,l0,r0,l1,r1,southTop=y1){
     const c=new T.Color(color);
     function face(a,b,d,e){
       pos.push(...a,...b,...d,...a,...d,...e);
       for(let i=0;i<6;i++)colors.push(c.r,c.g,c.b);
     }
-    const a=[l0,y1,z0],b=[r0,y1,z0],d=[l1,y1,z1],e=[r1,y1,z1];
+    const a=[l0,y1,z0],b=[r0,y1,z0],d=[l1,southTop,z1],e=[r1,southTop,z1];
     const A=[l0,y0,z0],B=[r0,y0,z0],D=[l1,y0,z1],E=[r1,y0,z1];
     face(a,d,e,b);face(a,b,B,A);face(d,D,E,e);
     face(a,A,D,d);face(b,e,E,B);
@@ -586,6 +586,31 @@ function yingCornerPaving(box){
     box(x?0xaea494:0xbfb39f,x,.131,1.3475,x ? .468 : 1.928,.03,.319);
   }
 }
+// 96/0 院坪南沿高 .014。首排石顺坡接平，末排边石接门内两肩。
+const yingLaneStart=621.12,yingLaneStep=(yingCorner.z-1.185-yingLaneStart)/9;
+function yingLaneHeight(z){
+  return .014+.052*Math.min(1,Math.max(0,(z-yingLaneStart)/yingLaneStep));
+}
+function yingLaneHalf(z){
+  return 1.34+.04*Math.max(0,1-(yingCorner.z-1.185-z)/yingLaneStep);
+}
+function paveYingLane(road,x,field){
+  for(let j=0;j<9;j++){
+    const n=yingLaneStart+j*yingLaneStep,s=n+yingLaneStep;
+    const a=yingLaneHalf(n),b=yingLaneHalf(s);
+    const y=yingLaneHeight(n),h=yingLaneHeight(s);
+    road.stone(0x776e66,-.035,y-.016,n,s,x-a,x+a,x-b,x+b,h-.016);
+    const edges=j%2 ? [-1.23,-.82,0,.82,1.23] : [-1.23,-.41,.41,1.23];
+    const N=n+(j ? .006 : 0),S=s-.006;
+    const top=yingLaneHeight(N),end=yingLaneHeight(S);
+    for(let i=1;i<edges.length;i++){
+      const l=x+edges[i-1]+.006,r=x+edges[i]-.006;
+      road.stone(field[(i+2*j)%4],y-.018,top,N,S,l,r,l,r,end);
+    }
+    road.stone(0x918c83,y-.018,top,N,S,x-a,x-1.23,x-b,x-1.23,end);
+    road.stone(0x918c83,y-.018,top,N,S,x+1.23,x+a,x+1.23,x+b,end);
+  }
+}
 function openYingCorners(T,scene,unit){
   const a=unit.lods[0].geometry.attributes.position;
   const scale=unit.ms[0],center=unit.ms[14],gate=yingCorner;
@@ -629,15 +654,7 @@ function openYingCorners(T,scene,unit){
     box(cap,0,3.456,0,4.068,.142,.208);
     // 内接旧坪，外折向桥头。横路以逐行变宽的石条与桥头收分相接。
     const field=[0xa49d8e,0xb4ac9f,0xaca598,0xb6ac9b];
-    const innerLength=gate.z-1.185-621.1;
-    box(0x776e66,0,.006,-1.185-innerLength/2,2.5,.082,innerLength);
-    for(let j=0;j<9;j++){
-      const z=-1.185-(j+.5)*innerLength/9;
-      for(let k=-1;k<=1;k++){
-        box(field[(j*3+k+1)%4],k*.83,.055,z,.816,.022,innerLength/9-.013);
-      }
-      for(const f of [-1,1])box(0x918c83,f*1.285,.019,z,.105,.102,innerLength/9-.006);
-    }
+    paveYingLane(road,qichunMoon.x+s*gate.offset,field);
     const end=gate.z+3.97;
     for(let j=0;j<5;j++){
       const u=moonApron.start+(end-moonApron.start)*j/5;
@@ -7161,10 +7178,10 @@ function qichunEntryHeight(x,z,ground,walker){
   if(gap<1.531&&dzGate> -1.277&&dzGate<1.185){
     if(dzGate<-.24&&gap>=1.01&&gap<1.17)return 2.565;
     if(gap>=yingCorner.clear&&dzGate<.59&&dzGate> -.59)return 2.65;
-    if(dzGate< -1.185)return gap<1.34 ? .066 : null;
+    if(dzGate< -1.185)return gap<yingLaneHalf(z) ? .066 : null;
     if(gap<yingCorner.clear||Math.abs(dzGate)<=.635||gap<1.38)return .134;
   }
-  if(gap<1.34&&z>=621.1&&dzGate<=-1.185)return .066;
+  if(z>=yingLaneStart&&dzGate<=-1.185&&gap<yingLaneHalf(z))return yingLaneHeight(z);
   if(gap<1.45&&dzGate>=1.185&&dzGate<1.51)return .146;
   if(dzGate>=1.51&&dzGate<3.97&&Math.abs(x-b.x)>=apronHalf(z)&&Math.abs(x-b.x)<=yingCorner.offset+1.52)return .08;
   if(z>=moonApron.start&&z<moonApron.end&&Math.abs(x-b.x)<=apronHalf(z))return .065;

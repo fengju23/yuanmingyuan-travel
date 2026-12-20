@@ -2928,3 +2928,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50569338226)通过。启动入园，沿 X704.92 从 Z625.84 南穿东角门至 Z629.69，脚高 .066 至 .08，核 join、base、post、outer、play，返回首页。
 
+### 绮春园 · 二宫门角门壁柱帽沿门柱收边，外墙平脊落到帽上
+
+嘉庆十四年添建新宫门后至咸丰十年前。依[园方《迎晖殿》](https://www.yuanmingyuanpark.cn/cgll/zyjd/qcy/201101/t20110105_231486.html)所记两侧角门。对照[前版 hat、cap](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50569338226)，只将 96/0 四处帽边收至门柱，柱顶补托层，外侧墙脊和灰肩接到门柱，内侧保留独柱。院墙位置不动，出挑和衔接据游戏模型推拟。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50569726256)通过。启动入园，沿 X688.17 自 Z630.20 北穿西角门至 Z624.31，核 hat、cap、joint、inner、top、play，返回首页。
+
