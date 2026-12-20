@@ -66,29 +66,28 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(724.38,723.89);
+    await place(713.41,724.11);
     await page.keyboard.down("Shift");
-    await walk("w",720.8);
+    await walk("w",720.12);
     await page.keyboard.up("Shift");
     await page.screenshot({path:"dist/qa-play.jpg",type:"jpeg",quality:90});
-    console.log("PASS Windows Chrome: walk north around the east wall end inside the courtyard edge");
+    console.log("PASS Windows Chrome: enter the eastern gate under the new sloping gable and rafters");
     for(const [name,...coords] of [
-      ["end",721.97,1.46,720.14,723.93,0.63,722.08],
-      ["front",716.05,1.53,724.24,718.47,0.62,722.12],
-      ["east",725.99,3.33,723.35,723.56,1.41,722.13],
-      ["west",671.38,2.46,722.53,675.14,0.55,722.23],
-      ["joint",717.21,1.04,720.62,715.63,0.42,721.66],
-      ["outer",676.56,1.5,723.92,674.96,0.55,722.34],
       ["lip",685.11,4.36,724.57,685.86,4,723.05],
       ["slope",710.42,5.14,723.53,713.61,4.18,722.78],
-      ["beam",686.92,2.6,724.37,685.69,3.91,722.92]
+      ["beam",686.92,2.6,724.37,685.69,3.91,722.92],
+      ["edge",717.64,4.15,721.29,715.89,4.23,722.14],
+      ["end",681.69,3.85,721.85,683.29,4.19,722.08],
+      ["under",712,2.43,720.1,713.12,3.99,721.09],
+      ["back",684.17,5.15,719.64,685.82,4.31,721.77],
+      ["tile",714.23,4.39,723.74,715.82,4.11,723.05]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: walk north around the east wall end inside the courtyard edge, return to title");
+    console.log("PASS: enter the eastern gate under the new sloping gable and rafters, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;

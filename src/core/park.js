@@ -7410,6 +7410,28 @@ function entryOuterFoot(p,f,width){
     }
   }
 }
+const entryRoof={
+  angle:.54,mid:.544,c:Math.cos(.54),s:Math.sin(.54),
+  top(d){return 4.236+(this.mid-d)*Math.tan(this.angle)+.0695/this.c}
+};
+function entryGable(p,gables,x){
+  const {angle,c,s}=entryRoof,base=4.044;
+  const peak=entryRoof.top(0)-.139/c,depth=(peak-base)/Math.tan(angle);
+  const l=x-2.175,r=x+2.175;
+  gables.stone(0x8c3829,base,base,-depth,0,l,r,l,r,peak);
+  gables.stone(0x8c3829,base,peak,0,depth,l,r,l,r,base);
+  for(const f of [-1,1]){
+    const h=d=>peak-d*Math.tan(angle);
+    p.box(0x6c3023,0,h(.998)-.086,f*.998,5.145,.116,.093);
+    for(let j=-10;j<=10;j++){
+      const x=j*.238;
+      p.box(0x8e4530,x,h(.847)-.039/c,f*.847,.093,.079,.368/c,f*angle);
+    }
+    for(const side of [-1,1]){
+      p.box(0x753426,side*2.55,4.236-.105*c,f*(.544-.105*s),.103,.075,1.28,f*angle);
+    }
+  }
+}
 function buildQichunEntry(T,scene){
   const root=new T.Group(),gate=qichunEntry;
   root.name='绮春园 · 新宫门前影壁';
@@ -7476,6 +7498,7 @@ function buildQichunEntry(T,scene){
   const portals=new T.Group();
   portals.name='绮春园 · 左右门';root.add(portals);
   const p=courtBuilder(T,portals);
+  const gables=moonStones(T,portals);
   for(const s of [-1,1]){
     p.pivot(gate.side*s,0,0);
     const a=gate.clear;
@@ -7499,11 +7522,12 @@ function buildQichunEntry(T,scene){
     }
     p.box(red,0,3.548,0,4.42,.302,.92);
     p.box(0x295750,0,3.939,0,4.56,.21,1.12);
-    for(let j=0;j<6;j++)p.box(ochre,0,4.067+.09*j,0,4.35,.091,1.65-.26*j);
+    entryGable(p,gables,gate.side*s);
     p.box(ridge,0,4.678,0,5.43,.195,.27);
     entryDoorStones(p);
   }
   p.finish();
+  gables.finish();
   // 94/0 的旧院坪止于门前 7.04。接至影壁两端，通往两侧门下的踏石。
   const paving=new T.Group();root.add(paving);
   paving.name='绮春园 · 门前横路';
