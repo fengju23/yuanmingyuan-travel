@@ -66,29 +66,27 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(517.94,617.115);
-    const landing=await walk("d",519.225);
-    assert(Math.abs(landing[1]-.60)<.01);
+    await place(519.318,618.94);
+    const crossing=await walk("w",615.63);
+    assert(Math.abs(crossing[1]-.60)<.01);
     await page.screenshot({path:"dist/qa-play.jpg",type:"jpeg",quality:90});
-    await walk("a",518.27);
-    console.log("PASS Windows Chrome: ascend the second northern room and return past the split plinth");
+    console.log("PASS Windows Chrome: walk north past both window bases and the door of the second northern room");
     for(const [name,...coords] of [
-      ["joint",520.22,0.52,658.37,520.96,0.24,658.67],
-      ["heel",521.11,0.67,672.63,521.51,0.26,671.79],
-      ["wing",519.78,1.47,669.33,520.78,0.51,670.25],
-      ["face",518.14,0.69,618.49,519.31,0.29,618.3],
-      ["low",518.79,0.51,613.88,519.7,0.68,614.49],
-      ["pair",518.43,1.63,614.18,520.08,0.55,614.46],
-      ["next",518.44,1.14,634.54,520.25,0.39,634.07],
       ["row",517.47,2.36,666.19,521.18,0.89,670.77],
-      ["window",518.16,1.45,618.56,519.72,1.2,618.86]
+      ["window",518.16,1.45,618.56,519.72,1.2,618.86],
+      ["low",518.79,0.51,613.88,519.7,0.68,614.49],
+      ["end",519.01,1.17,618.95,519.72,0.86,619.68],
+      ["post",518.91,1.04,618.58,519.64,0.73,617.99],
+      ["side",518.18,1.56,616.68,519.72,1.05,615.33],
+      ["small",519.85,1.58,657.53,521.74,1.14,656.98],
+      ["wide",518.71,1.61,635.11,520.34,1.33,635.45]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: ascend the second northern room and return past the split plinth, return to title");
+    console.log("PASS: walk north past both window bases and the door of the second northern room, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;

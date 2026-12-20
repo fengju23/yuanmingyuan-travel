@@ -2826,3 +2826,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50560749143)通过。启动入园，沿 Z611.625 自 X518.91 东登至 520.33 脚高 .60，退至 519.07，核 stairs、front、joint、heel、play，返回首页。
 
+### 绮春园 · 正觉寺东跨院八座僧房台身分层错缝，前沿石随偏阶转至两山
+
+乾隆三十八年建寺后至咸丰十年前。据[园方记载](https://www.yuanmingyuanpark.cn/ymyyj/yj005/201012/t20101223_229313.html)和[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)东侧房列，参[前版 heel、wing](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50560749143)。台身从整块改为两层排石，下层通排，上层由两山包角、阶后单留一块，偏门随阶帮定缝。石作分层、尺寸均推拟，台面和行走高度不变。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50561257246)通过。启动入园，沿 Z617.115 从 X517.94 东登至 519.36 脚高 .60，退至 518.10，核 heel、face、pair、next、play，返回首页。
+
