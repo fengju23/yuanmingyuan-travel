@@ -498,16 +498,22 @@ function buildMoonBridge(T,scene){
 }
 // 96/0 的两段南墙各退到第二根壁柱，保留门侧原柱和原院坪。
 const yingCorner={offset:7.77,z:627.58,clear:1.11};
-function yingDoorFoot(box,f){
+function yingDoorFoot(box,f,outer){
   // 北面给内开门扇留槽，南面门枕接通道石。两层柱座均落在垫石上。
   function block(tint,l,r,b,t,n,s){
     box(tint,f*(l+r)/2,(b+t)/2,(n+s)/2,r-l,t-b,s-n);
   }
-  block(0x948a7c,1.11,1.531,-.04,.134,-.635,.635);
-  block(0xafa193,1.174,1.484,.134,.414,-.59,-.222);
-  block(0xafa193,1.11,1.484,.134,.414,-.222,.59);
-  block(0xc3b7a4,1.174,1.507,.414,.489,-.613,-.222);
-  block(0xc3b7a4,1.11,1.507,.414,.489,-.222,.613);
+  // 96/0 两侧壁柱不等距。墙脚包至柱外皮，门枕三层止在石脚内边。
+  const edge=outer ? 1.502 : 1.467;
+  block(0x948a7c,1.11,edge,-.04,.134,-.635,.635);
+  block(0xafa193,1.174,edge,.134,.414,-.59,-.222);
+  block(0xafa193,1.11,edge,.134,.414,-.222,.59);
+  block(0xc3b7a4,1.174,edge,.414,.489,-.613,-.222);
+  block(0xc3b7a4,1.11,edge,.414,.489,-.222,.613);
+  const far=outer ? 1.95 : 1.911;
+  block(0x787974,edge,far+.04,-.036,.101,-.459,.459);
+  block(0x696c6d,edge,far+.018,.101,.423,-.424,.424);
+  block(0xaba797,edge,far+.032,.423,.512,-.447,.447);
   block(0x943b2e,1.17,1.466,.489,2.52,-.4025,-.222);
   block(0x943b2e,1.13,1.466,.489,2.52,-.222,.4025);
   block(0x673227,1.11,1.13,.489,2.52,-.222,.341);
@@ -593,7 +599,7 @@ function openYingCorners(T,scene,unit){
     pivot(qichunMoon.x+s*gate.offset,0,gate.z);
     yingCornerPaving(box);
     for(const f of [-1,1]){
-      yingDoorFoot(box,f);
+      yingDoorFoot(box,f,s===f);
       box(red,f*1.11,1.36,-.759,.103,2.411,1.036);
       bar(beam,.048,[f*1.11,.134,-.299],[f*1.11,2.535,-.299]);
       for(let j=0;j<4;j++){
