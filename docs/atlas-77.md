@@ -2880,3 +2880,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50564818847)通过。启动入园，由 X696.54 Z638.93 北下桥，转东至 X704.61 Z630.21，中路脚高 .065，横路 .08，核 gate、approach、above、east、west、play，返回首页。
 
+### 绮春园 · 月河南桥头三列石转四列错缝，弯道两缘逐排接到宫门院
+
+嘉庆十四年添建新宫门后至咸丰十年前。依[故宫所刊宫门区资料](https://www.dpm.org.cn/Uploads/pdf/1574/T00096_00.pdf)所述过桥次序，对照[前版 south、bend](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50564818847)及[旧路 north、middle](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49389520883)。南桥头首排对应桥面三列，边石由桥缘收回，南路四列交替错半块，按每排两端的中线裁到宫门院。路缘脚高分段。两轴差 2.82 为游戏现状，曲线、桥位与铺法推定。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50565226348)通过。启动入园，沿 X698.19 自 Z651.51 南行至 Z662.85，脚高 .235 降至 .065，核 joint、bank、south、bend、play。另取院内 cross 机位两角见浅蓝，成因待核，返回首页。
+
