@@ -2862,3 +2862,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50563485519)通过。启动入园，沿 Z675.41 从 X520.49 东行至 523.26，核 corner、tip、south、end、joint、play，返回首页。
 
+### 绮春园 · 正觉寺北山两翼错脊收至池岸，西坡回折、东坡分肩
+
+乾隆三十八年建寺后至咸丰十年前。据[园方所记三面环山、北山后有池](https://www.yuanmingyuanpark.cn/ymyyj/yj005/201012/t20101223_229313.html)及[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)，对照[前版 west、bank、river、pass](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49421250265)。西脊朝池侧回折，东脊向寺侧分肩，原地表近零处渐收，细分坡面并同步行走地形。支脊、高程均按游戏地势推拟。北山已平，水坝池范围有变，不填水，不定桥址。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50563952794)通过。启动入园，沿 X473.76 自 Z580.12 北登到 569.32，脚高约 2.15，南返至 578.93，核 west、bank、east、pool、play，返回首页。
+

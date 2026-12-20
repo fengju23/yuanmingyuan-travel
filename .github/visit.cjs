@@ -66,31 +66,32 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(473.76,580.12);
+    await place(474.91,575.35);
     await page.keyboard.down("Shift");
-    await walk("w",569.8);
+    await page.keyboard.down("d");
+    const turn=await walk("w",569.6);
+    await page.keyboard.up("d");
     await page.keyboard.up("Shift");
+    assert(turn[0]>479.3);
     await page.screenshot({path:"dist/qa-play.jpg",type:"jpeg",quality:90});
-    await page.keyboard.down("Shift");
-    await walk("s",578.5);
-    await page.keyboard.up("Shift");
-    console.log("PASS Windows Chrome: climb the west shoulder of the northern hill and turn back");
+    console.log("PASS Windows Chrome: walk northeast on the curved pass above the pond");
     for(const [name,...coords] of [
-      ["bank",481,4,539,479,1,573],
-      ["west",445,9,567,473,1.5,568],
       ["pass",474,2,578,483,1,558],
       ["river",473.76,14,588,473.76,0,552],
       ["gate",473.76,2.1,589,473.76,1,575],
-      ["pool",483,115,569,483,0,545],
-      ["east",514,7,551,489,1.8,572],
-      ["slope",480,3.75,572,466,2.1,573]
+      ["turn",473.82,8.21,577.14,479.2,0.01,570.65],
+      ["back",483.14,2.07,566.34,476.57,0.52,574.34],
+      ["shore",483.98,7.84,556,482,0.04,567],
+      ["pine",484.01,2.5,569.56,492,2.2,569],
+      ["hill",479,5.88,554,498,2,566],
+      ["foot",479.1,1.63,569.1,484,0.15,562]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: climb the west shoulder of the northern hill and turn back, return to title");
+    console.log("PASS: walk northeast on the curved pass above the pond, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;

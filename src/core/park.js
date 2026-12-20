@@ -64,11 +64,13 @@ function templePassX(z){
   const t=Math.max(0,Math.min(1,(581-z)/20));
   return zhengTemple.x+(484-zhengTemple.x)*t*t*(3-2*t);
 }
-// 北门石边给草叶留空。仅接到原有山口，不向北池延长。
+// 山口的游园土路沿坡间低处东折，北端收在岸前，不能用这条线推定桥位。
 function onTemplePass(x,z){
-  if(z<574||z>rearPath.start+.32||Math.abs(x-zhengTemple.x)>5.5)return false;
+  if(z<565||z>rearPath.start+.32||x<471||x>486)return false;
   if(z>=zhengTemple.north-rearSill.depth-.32)return Math.abs(x-zhengTemple.x)<rearSill.half+.32;
-  return Math.abs(x-templePassX(z))<1.38+.11*Math.sin(2*z);
+  const t=Math.max(0,Math.min(1,(z-561)/20)),slope=3.072*t*(1-t);
+  const width=.97+.41*t*t*(3-2*t)+.11*Math.sin(2*z);
+  return Math.abs(x-templePassX(z))<width*Math.hypot(1,slope)*Math.min(1,(z-565)/3);
 }
 function raiseTempleHill(x,z,y){
   const b=templeHill;
@@ -7747,14 +7749,19 @@ function re(j,W,me,le,xe){let Me=(me-6)*i/24,Se=Math.sin(Me),G=o(-.17,.15,Se),oe
     diffuseColor.rgb=mix(diffuseColor.rgb,mineral*(.56+.44*smoothstep(.01,.13,seam)),slope*band);
   }
   // 北门外土色顺 templePassX 收进现有山口，坡、水岸不变。
-  if(groundP.y>573.&&groundP.y<584.2&&groundP.x>470.&&groundP.x<481.){
+  if(groundP.y>564.&&groundP.y<584.2&&groundP.x>471.&&groundP.x<486.){
     float z=groundP.y;
-    float mid=mix(484.,473.76,smoothstep(561.,581.,z));
+    float t=clamp((z-561.)/20.,0.,1.);
+    float blend=smoothstep(561.,581.,z);
+    float mid=mix(484.,473.76,blend);
+    float across=(groundP.x-mid)/length(vec2(1.,3.072*t*(1.-t)));
     vec3 dust=texture2D(terrainFibres,groundP*.46).rgb;
-    float edge=abs(groundP.x-mid)+.43*(dust.r-.5)-.11*sin(2.*z);
-    float worn=smoothstep(573.,579.,z)*(1.-smoothstep(583.97,584.19,z));
+    float edge=abs(across)+.43*(dust.r-.5)-.11*sin(2.*z);
+    float width=.97+.41*blend;
+    float worn=smoothstep(564.,570.,z)*(1.-smoothstep(583.97,584.19,z));
     vec3 earth=mix(vec3(.35,.284,.169),vec3(.54,.449,.287),dust.g);
-    diffuseColor.rgb=mix(diffuseColor.rgb,earth,worn*(1.-smoothstep(.79,1.79,edge)));
+    float grass=smoothstep(width-.59,width+.41,edge);
+    diffuseColor.rgb=mix(diffuseColor.rgb,earth,worn*(1.-grass));
   }
   // 正觉寺西墙外的空带。两条原斜路转入山脚，南接横路，均为游园接线。
   if(groundP.x>425.&&groundP.x<434.5&&groundP.y>605.&&groundP.y<672.){
