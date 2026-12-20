@@ -7327,7 +7327,7 @@ function qichunEntryHeight(x,z,ground,walker){
   }
   if(dx>8.3&&dx<24.5&&Math.abs(dz)<.47&&Math.abs(dx-gate.side)>=gate.clear)return 3.42;
   if(dz>-.74&&dz<.34&&Math.abs(Math.abs(dx-gate.side)-1.53)<.21)return 3.86;
-  if(Math.abs(dx-gate.side)<=gate.clear&&Math.abs(dz)<=1.255)return .082;
+  if(Math.abs(dz)<=1.255&&Math.abs(dx-gate.side)<=entryStoneHalf(dz))return .082;
   if(z>=moonSouth.end&&dz< -1.255){
     if(z<entryWalk.turn&&dx<=gate.side+entryWalk.half)return .061;
     if(Math.abs(dx-gate.side)<=entryWalk.half)return .061;
@@ -7339,6 +7339,23 @@ function qichunEntryHeight(x,z,ground,walker){
   if(dz>12.08&&dz<=17.32&&Math.abs(dx-gate.side)<=1.8)return .061;
   if(dz>1.255&&dz<6.92&&Math.abs(dx-gate.side)<=1.8)return .061;
   return null;
+}
+function entryStoneHalf(dz){
+  return dz<-.72 ? entryWalk.half : dz>.72 ? 1.8 : qichunEntry.clear;
+}
+// 门座进深 1.44。内外肩石分别与夹道、影壁来路同宽。
+function entryDoorStones(p){
+  const cuts=[-1.255,-.72,-.24,.24,.72,1.255];
+  for(let j=0;j<5;j++){
+    const n=cuts[j],s=cuts[j+1],z=(n+s)/2,w=entryStoneHalf(z);
+    const edges=j%2 ? [-w,-1.1,-.55,0,.55,1.1,w] : [-w,-1.1,-.825,-.275,.275,.825,1.1,w];
+    p.box(0x817b74,0,.044,z,2*w,.044,s-n);
+    for(let k=1;k<edges.length;k++){
+      const a=edges[k-1],b=edges[k];
+      const color=k===1||k===edges.length-1 ? 0xaaa191 : (j+k)%2 ? 0xbfb5a3 : 0xc9c0b0;
+      p.box(color,(a+b)/2,.074,z,b-a-.012,.016,s-n-.011);
+    }
+  }
 }
 // 左右门共四座壁柱。门板贴北，南面抱框向洞口回折，门脚石承轴。
 function entryJamb(p,f,clear){
@@ -7446,7 +7463,7 @@ function buildQichunEntry(T,scene){
     p.box(0x295750,0,3.939,0,4.56,.21,1.12);
     for(let j=0;j<6;j++)p.box(ochre,0,4.067+.09*j,0,4.35,.091,1.65-.26*j);
     p.box(ridge,0,4.678,0,5.43,.195,.27);
-    p.box(stone,0,.051,0,2*a,.062,2.51);
+    entryDoorStones(p);
   }
   p.finish();
   // 94/0 的旧院坪止于门前 7.04。接至影壁两端，通往两侧门下的踏石。
