@@ -7231,36 +7231,49 @@ function buildQichunEntry(T,scene){
   // 院内夹道在北墙外横向收合，中央留口接月河南路。
   const half=entryWalk.half,outer=gate.side+half;
   const top=moonSouth.end-gate.z,turn=entryWalk.turn-gate.z;
-  const run=-1.255-turn,middle=(turn+top)/2;
-  flagstones(0,middle,2*outer,turn-top,44,6);
-  // 0/27 北踏跺和 7/107 南踏跺之间，横向留出转入夹道的两处路口。
   const {cross,depth,hall,steps}=entryWalk;
-  const north=cross-depth,south=cross+depth,axis=moonSouth.half;
-  const branch=gate.side-half-axis;
-  flagstones(0,(steps+hall)/2-gate.z,2*axis,steps-hall,6,13);
-  for(const s of [-1,1]){
-    flagstones(s*(axis+branch/2),cross-gate.z,branch,2*depth,14,5);
-    for(const [a,b] of [[hall,north],[south,steps]]){
-      path.box(0x968f84,s*(axis-.078),.058,(a+b)/2-gate.z,.156,.02,b-a);
-    }
-    for(const f of [-1,1]){
-      path.box(0x968f84,s*(axis+branch/2),.058,cross-gate.z+f*(depth-.078),branch,.02,.156);
-    }
-    const x=s*gate.side;
-    flagstones(x,turn+run/2,2*half,run,4,35);
-    for(const f of [-1,1]){
-      const spans=s===f?[[turn,turn+run]]:[[turn,north-gate.z],[south-gate.z,turn+run]];
-      for(const [a,b] of spans){
-        const n=Math.ceil((b-a)/1.8),step=(b-a)/n;
-        for(let j=0;j<n;j++){
-          path.box(0x968f84,x+f*(half-.078),.058,a+(j+.5)*step,.156,.02,step-.018);
-        }
+  const north=cross-depth-gate.z,south=cross+depth-gate.z;
+  const axis=moonSouth.half,inside=gate.side-half,edge=.156;
+  // 以桥南口、两夹道和殿阶为分界，横缝穿过路口。边石只占路面外缘。
+  function paveEntryPanel(l,r,a,b,cols,rows,left=false,right=false){
+    const w=r-l,dx=(w-(Number(left)+Number(right))*edge)/cols,dz=(b-a)/rows;
+    path.box(grey,(l+r)/2,.01,(a+b)/2,w,.078,b-a);
+    for(let j=0;j<rows;j++){
+      const z=a+(j+.5)*dz;
+      for(let i=0;i<cols;i++){
+        const x=l+(left?edge:0)+(i+.5)*dx;
+        const tint=[0xb8b1a2,0xbcb6a8,0xb0ac9f,0xb4afa4][(j*3+i*5)%4];
+        path.box(tint,x,.052,z,dx-.014,.018,dz-.014);
       }
+      if(left)path.box(0x968f84,l+edge/2,.058,z,edge-.006,.02,dz-.011);
+      if(right)path.box(0x968f84,r-edge/2,.058,z,edge-.006,.02,dz-.011);
     }
-    const len=outer-moonSouth.half;
-    path.box(0x968f84,s*(outer-len/2),.058,top+.078,len,.02,.156);
-    path.box(0x968f84,s*(outer-.078),.058,middle+.078,.156,.02,turn-top-.156);
-    path.box(0x968f84,s*(gate.side-half)/2,.058,turn-.078,gate.side-half,.02,.156);
+  }
+  function border(l,r,z,n){
+    const dx=(r-l)/n;
+    path.box(grey,(l+r)/2,.01,z,r-l,.078,edge);
+    for(let j=0;j<n;j++)path.box(0x968f84,l+(j+.5)*dx,.058,z,dx-.012,.02,edge-.006);
+  }
+  // 北横路中四列延续甬道，两端四列向南接夹道。
+  paveEntryPanel(-axis,axis,top,turn-edge,4,6);
+  border(-axis,axis,turn-edge/2,4);
+  paveEntryPanel(-axis,axis,hall-gate.z,north+edge,6,3,true,true);
+  paveEntryPanel(-axis,axis,north+edge,south-edge,6,5);
+  paveEntryPanel(-axis,axis,south-edge,steps-gate.z,6,5,true,true);
+  for(const side of [-1,1]){
+    const [l,r]=side<0?[-outer,-inside]:[inside,outer];
+    const [a,b]=side<0?[-inside,-axis]:[axis,inside];
+    border(a,b,top+edge/2,10);
+    border(a,b,turn-edge/2,10);
+    border(l,r,top+edge/2,4);
+    paveEntryPanel(a,b,top+edge,turn-edge,12,6);
+    paveEntryPanel(l,r,top+edge,turn-edge,4,6,side<0,side>0);
+    paveEntryPanel(l,r,turn-edge,north+edge,4,18,true,true);
+    paveEntryPanel(l,r,north+edge,south-edge,4,5,side<0,side>0);
+    paveEntryPanel(l,r,south-edge,-1.255,4,12,true,true);
+    border(a,b,north+edge/2,10);
+    border(a,b,south-edge/2,10);
+    paveEntryPanel(a,b,north+edge,south-edge,14,5);
   }
   path.finish();
 }
