@@ -2868,3 +2868,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50563952794)通过。启动入园，沿 X473.76 自 Z580.12 北登到 569.32，脚高约 2.15，南返至 578.93，核 west、bank、east、pool、play，返回首页。
 
+### 绮春园 · 正觉寺北门外山口土路沿两肩低处东折，草缘随弯收在池前
+
+乾隆三十八年建寺后至咸丰十年前。据[园方北山与后池](https://www.yuanmingyuanpark.cn/ymyyj/yj005/201012/t20101223_229313.html)及[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)，对照[前版 pass、gate、river](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50563952794)，沿新山肩低处把土色接过转弯，按曲线法向定宽，草缘在北端渐收。土路是游园引导，止于池前，不定旧路和桥位。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50564352276)通过。启动入园，从 X474.91 Z575.35 向东北斜行至 X481.83 Z569.25，核 pass、back、turn、shore、play，返回首页。
+
