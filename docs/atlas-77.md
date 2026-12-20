@@ -3102,3 +3102,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50582251028)通过。启动入园，沿 X681.79 从 Z734.33 南行至 738.61，脚高 0.061，核 wall、cheek、end、play，corner 部分被角色挡住，返回首页。
 
+### 绮春园 · 大宫门东西朝房两山台石错半块接前角，后角整石折入背面
+
+嘉庆十四年添建新宫门后至咸丰十年前。续按[《皇家御苑》所记门外东西各五间](https://szzy.7lue.cn/read/2c11c79ad281e8a627163939dc91e489/Text-chapter14.xhtml)试排，对比[前版 north、south、west、corner](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50582251028)。山面台石从前角折入处起排，六整块与两端半块的七块排交替，后角整石回折。四层深浅随 7 号原型，石数、位置均推定。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50582593016)通过。启动入园，沿 Z724.25 从 X717.86 东行至 723.75，起止脚高 0.05，核 west、north、south、play，补看西朝房 corner，turn 右侧有角色，返回首页。
+
