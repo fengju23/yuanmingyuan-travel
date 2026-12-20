@@ -66,37 +66,29 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(696.86,629.55);
-    await page.evaluate(()=>{
-      window.treads=[];
-      function tick(){
-        const [x,y,z]=window.stateGate();
-        if(!window.treads.length||window.treads.at(-1)[0]!==y)window.treads.push([y,+z.toFixed(3)]);
-        window.tickId=requestAnimationFrame(tick);
-      }
-      tick();
-    });
-    await walk("w",621.19);
-    console.log("Crossing stairs",JSON.stringify(await page.evaluate(()=>{cancelAnimationFrame(window.tickId);return window.treads})));
+    await place(696.15,620.98);
+    await page.keyboard.down("Shift");
+    await walk("s",629.48);
+    await page.keyboard.up("Shift");
     await page.screenshot({path:"dist/qa-play.jpg",type:"jpeg",quality:90});
-    console.log("PASS Windows Chrome: walk north up the five treads and through the second palace gate to the court");
+    console.log("PASS Windows Chrome: cross south from the courtyard over both flights of the second gate");
     for(const [name,...coords] of [
-      ["north",698.88,0.41,620.93,699.6,0.145,621.81],
       ["inside",692.45,0.46,620.08,693.42,0.23,621.88],
       ["south",700.9,0.54,630.1,699.84,0.24,628.73],
-      ["rise",698.04,0.56,620.51,697.42,0.25,621.74],
-      ["front",695.7,1.8,630.38,696.66,0.24,628.62],
       ["low",692.46,0.43,629.5,693.35,0.14,628.59],
       ["east",700.88,0.45,621.18,699.77,0.17,621.94],
       ["landing",700.63,1.1,620.79,699.97,0.41,622.58],
-      ["floor",696.4,2.1,622.14,696.51,0.42,623.74]
+      ["floor",696.4,2.1,622.14,696.51,0.42,623.74],
+      ["southlip",699.92,0.33,629.9,699.72,0.23,629.03],
+      ["pass",696.76,1.9,628.56,696.54,0.44,626.73],
+      ["innerdoor",697.94,1,623.11,697.29,0.49,623.98]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: walk north up the five treads and through the second palace gate to the court, return to title");
+    console.log("PASS: cross south from the courtyard over both flights of the second gate, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;
