@@ -817,6 +817,18 @@ function officeTreads(path,side,center){
     }
   }
 }
+// 随东西两座的朝向转到原型坐标。垂带斜头底口在 6.000，较顶口退 .09。
+function officeCheeks(T,root,side,center){
+  const h=waitingHalls,g=new T.Group();
+  g.position.set(side*h.offset,h.base,center);
+  g.rotation.y=-side*Math.PI/2;
+  g.scale.setScalar(h.scale);
+  root.add(g);
+  const stones=moonStones(T,g);
+  // 台身中层比顶沿缩入 .1。帮石从中层起，末段降到铺地以下。
+  yingCheeks(stones,officeStair.half+.01,2.252,4.58,5.995,.548,-.019);
+  stones.finish();
+}
 function buildWaitingHalls(T,scene,units){
   // 借用五间配殿的三档几何，单列实例，保持原有房屋编号、矩阵和交互。
   const model=units[7],h=waitingHalls,ms=new Float32Array(32),ctr=[];
@@ -7668,6 +7680,7 @@ function buildQichunEntry(T,scene){
     const stair=2.28*waitingHalls.scale,landing=waitingHalls.offset-6.09*waitingHalls.scale;
     const center=waitingHalls.z-gate.z;
     officeTreads(path,s,center);
+    officeCheeks(T,paving,s,center);
     for(const [a,b,edge] of [[start,6.92,gate.side+1.8],[6.92,center-stair,16.2],
       [center+stair,12.08,16.2],[12.08,end,gate.side+1.8]]){
       const width=officePorch-edge;
