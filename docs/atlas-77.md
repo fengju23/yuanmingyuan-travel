@@ -3036,3 +3036,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50577593373)通过。启动入园，沿 X713.41 自 Z724.11 北穿东门至 719.85，核 lip、slope、edge、end、under，未再见原赭条露出坡面，返回首页。
 
+### 绮春园 · 大宫门左右门四坡筒瓦顺封山收边，二十五垄接瓦当滴水
+
+嘉庆十四年添建新宫门后至咸丰十年前。据[园方《迎晖殿》](https://www.yuanmingyuanpark.cn/cgll/zyjd/qcy/201101/t20110105_231486.html)定位两门，比[前版 lip、tile、back](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50577593373)。保留每坡二十五垄，将间距从 .211 收至 .202，让出两侧封山条。筒瓦按坡面法向厚度折算垂直高度，脊下收头，檐口接圆瓦当和沟间滴水。瓦式、垄数、尺寸均属游戏推拟，飘落遮挡另核。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50577857019)通过。启动入园，沿 X684.52 从 Z719.88 南出西门至 724.68，核 ridge、lip、edge、under、tile、play，返回首页。
+
