@@ -66,12 +66,12 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(713.41,724.11);
+    await place(684.52,719.88);
     await page.keyboard.down("Shift");
-    await walk("w",720.12);
+    await walk("s",724.38);
     await page.keyboard.up("Shift");
     await page.screenshot({path:"dist/qa-play.jpg",type:"jpeg",quality:90});
-    console.log("PASS Windows Chrome: enter the eastern gate under the new sloping gable and rafters");
+    console.log("PASS Windows Chrome: exit through the west side gate under both tiled eaves");
     for(const [name,...coords] of [
       ["lip",685.11,4.36,724.57,685.86,4,723.05],
       ["slope",710.42,5.14,723.53,713.61,4.18,722.78],
@@ -80,14 +80,15 @@ const assert = require("node:assert/strict");
       ["end",681.69,3.85,721.85,683.29,4.19,722.08],
       ["under",712,2.43,720.1,713.12,3.99,721.09],
       ["back",684.17,5.15,719.64,685.82,4.31,721.77],
-      ["tile",714.23,4.39,723.74,715.82,4.11,723.05]
+      ["tile",714.23,4.39,723.74,715.82,4.11,723.05],
+      ["ridge",687.15,5.29,722.42,686.43,4.49,721.73]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: enter the eastern gate under the new sloping gable and rafters, return to title");
+    console.log("PASS: exit through the west side gate under both tiled eaves, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;

@@ -7411,9 +7411,26 @@ function entryOuterFoot(p,f,width){
   }
 }
 const entryRoof={
-  angle:.54,mid:.544,c:Math.cos(.54),s:Math.sin(.54),
+  angle:.54,mid:.544,c:Math.cos(.54),s:Math.sin(.54),pitch:.202,
+  get eave(){return this.mid+.645*this.c+.0695*this.s},
   top(d){return 4.236+(this.mid-d)*Math.tan(this.angle)+.0695/this.c}
 };
+function entryTiles(p,f){
+  const {angle,mid,c,s,eave,pitch}=entryRoof;
+  const lip=entryRoof.top(eave)+.011;
+  p.box(0x444949,0,4.236,f*mid,5.22,.139,1.29,f*angle);
+  for(const side of [-1,1]){
+    p.box(0x555d60,side*2.554,4.236+.062*c,f*(mid+.062*s),.12,.12,1.302,f*angle);
+  }
+  // 每坡仍为二十五垄。脊下埋头，边垄退到封山以内，滴水居瓦沟中。
+  for(let j=-12;j<=12;j++){
+    const x=j*pitch;
+    p.bar(0x616461,.055,[x,entryRoof.top(.098)+.011,f*.098],[x,lip,f*eave]);
+    p.bar(0x525a5b,.069,[x,lip+.015,f*(eave-.05)],[x,lip-.026,f*(eave+.043)]);
+    p.bar(0x333c40,.048,[x,lip-.026,f*(eave+.041)],[x,lip-.026,f*(eave+.053)]);
+    if(j<12)p.box(0x555b5f,x+pitch/2,lip-.097,f*(eave-.003),.15,.09,.076);
+  }
+}
 function entryGable(p,gables,x){
   const {angle,c,s}=entryRoof,base=4.044;
   const peak=entryRoof.top(0)-.139/c,depth=(peak-base)/Math.tan(angle);
@@ -7514,11 +7531,7 @@ function buildQichunEntry(T,scene){
       p.box(ridge,mid,3.46,0,width,.124,.145);
       entryJamb(p,f,a);
       p.box(0x254f48,0,3.76,f*.452,4.69,.14,.16);
-      p.box(tile,0,4.236,f*.544,5.22,.139,1.29,f*.54);
-      for(let j=-12;j<=12;j++){
-        const x=.211*j;
-        p.bar(ridge,.055,[x,4.652,0],[x,4.003,1.133*f]);
-      }
+      entryTiles(p,f);
     }
     p.box(red,0,3.548,0,4.42,.302,.92);
     p.box(0x295750,0,3.939,0,4.56,.21,1.12);
