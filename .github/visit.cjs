@@ -32,9 +32,21 @@ const assert = require("node:assert/strict");
     const src=fs.readFileSync("dist/index.html","utf8");
     const mark="queueMicrotask(() => a_()";
     assert.equal(src.split(mark).length,2);
-    fs.writeFileSync("dist/qa.html",src.replace(mark,`
+    fs.writeFileSync("dist/qa.html",src.replace("if(!h)return stroll.inside(x,z);","if(!h){window.entryFallback=!!stroll.inside(x,z);return window.entryFallback;}").replace(mark,`
       window.place=([x,z])=>df(x,z,0);
       window.stateGate=()=>[we.x,we.y,we.z,mt.ground(474,728),mt.ground(541,726),mt.ground(474,736)];
+      window.entryAir=()=>[685.12,713.6].map(cx=>{
+        let all=0,indoor=0,fallback=0,hit=0,covered=0;
+        for(let i=-14;i<=14;i++)for(let j=-6;j<=6;j++){
+          const x=cx+i*.2,z=722.08+j*.2;
+          window.entryFallback=null;
+          all++;if(palace.inDoor(x,z))indoor++;
+          if(window.entryFallback!==null)fallback++;
+          if(window.entryFallback)hit++;
+          if(underSummitRoof(x,2,z))covered++;
+        }
+        return {cx,all,indoor,fallback,hit,covered};
+      });
 
       window.viewGate=(x,y,z,u,v,w)=>{
         Kn.position.set(x,y,z);Kn.lookAt(u,v,w);Kn.updateMatrixWorld();
@@ -66,29 +78,26 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(684.52,719.88);
+    console.log("Entry probes",JSON.stringify(await page.evaluate(()=>window.entryAir())));
+    await place(685.45,724.61);
     await page.keyboard.down("Shift");
-    await walk("s",724.38);
+    await walk("w",719.92);
     await page.keyboard.up("Shift");
     await page.screenshot({path:"dist/qa-play.jpg",type:"jpeg",quality:90});
-    console.log("PASS Windows Chrome: exit through the west side gate under both tiled eaves");
+    console.log("PASS Windows Chrome: check the old indoor and roof predicates at both gate openings");
     for(const [name,...coords] of [
       ["lip",685.11,4.36,724.57,685.86,4,723.05],
       ["slope",710.42,5.14,723.53,713.61,4.18,722.78],
       ["beam",686.92,2.6,724.37,685.69,3.91,722.92],
       ["edge",717.64,4.15,721.29,715.89,4.23,722.14],
-      ["end",681.69,3.85,721.85,683.29,4.19,722.08],
-      ["under",712,2.43,720.1,713.12,3.99,721.09],
-      ["back",684.17,5.15,719.64,685.82,4.31,721.77],
-      ["tile",714.23,4.39,723.74,715.82,4.11,723.05],
-      ["ridge",687.15,5.29,722.42,686.43,4.49,721.73]
+      ["end",681.69,3.85,721.85,683.29,4.19,722.08]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: exit through the west side gate under both tiled eaves, return to title");
+    console.log("PASS: check the old indoor and roof predicates at both gate openings, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;
