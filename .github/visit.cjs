@@ -34,6 +34,7 @@ const assert = require("node:assert/strict");
     assert.equal(src.split(mark).length,2);
     fs.writeFileSync("dist/qa.html",src.replace(mark,`
       window.place=([x,z])=>df(x,z,0);
+      window.probeRoof=underSummitRoof;
       window.stateGate=()=>[we.x,we.y,we.z,mt.ground(474,728),mt.ground(541,726),mt.ground(474,736)];
 
       window.viewGate=(x,y,z,u,v,w)=>{
@@ -66,25 +67,37 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(516.56,661.89);
-    await walk("w",658.8);
+    const cover=await page.evaluate(()=>{
+      const bad=[],points=[[1.81,.04,3.53,true],[1.81,.12,3,false],[1.76,.5,3,false],
+        [1.71,.5,3.245,true],[1.71,.5,3.26,false],[1.71,1.058,2.93,true],[1.71,1.067,2.83,false],
+        [1.6,.50,3.26,true],[1.6,.50,3.28,false],[.7,.50,3.21,true],[.7,.50,3.23,false],
+        [1.6,1.057,2.995,true],[1.6,1.057,3.03,false],[1.6,1.079,2.3,false],
+        [.7,1.052,2.91,true],[.7,1.052,2.94,false],[.7,1.06,2.7,false],
+        [.4,.09,3.534,true],[.4,.09,3.54,false],[.2,1.06,2.97,true]];
+      for(const s of [-1,1])for(const f of [-1,1])for(const [u,d,y,yes] of points)
+        if(window.probeRoof(517.08+s*u,y,660.18+f*d)!==yes)bad.push([s*u,f*d,y,yes]);
+      return [points.length*4,bad];
+    });
+    console.log("Crossing cover",JSON.stringify(cover));
+    assert.deepEqual(cover,[80,[]]);
+    await place(517.42,658.79);
+    await walk("s",661.51);
     await page.screenshot({path:"dist/qa-play.jpg",type:"jpeg",quality:90});
-    console.log("PASS Windows Chrome: walk north below the east courtyard gate and inspect the gable edges");
+    console.log("PASS Windows Chrome: check courtyard gate cover and walk south beneath it");
     for(const [name,...coords] of [
-      ["gate",517.08,4.42,662.36,517.08,3.1,660.18],
-      ["roof",514.23,3.44,659.02,515.42,2.72,660.06],
       ["west",514.39,3.55,659.43,515.51,3.11,660.17],
       ["east",519.68,3.44,661.31,518.73,3.08,660.4],
       ["eave",518.51,2.38,662.02,518.42,2.93,660.74],
-      ["top",517.31,5.88,660.26,517.08,2.85,660.18],
-      ["foot",519.22,1.09,657.48,520.68,0.43,658.7]
+      ["stairs",519.17,0.85,658.81,521.38,0.36,658.81],
+      ["rear",519.5,1.7,673.17,521.64,0.48,671.45],
+      ["flat",518.99,1.33,612.28,520.33,0.33,611.59]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: walk north below the east courtyard gate and inspect the gable edges, return to title");
+    console.log("PASS: check courtyard gate cover and walk south beneath it, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;

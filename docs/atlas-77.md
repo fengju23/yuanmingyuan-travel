@@ -2796,3 +2796,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50558586635)通过。启动入园，沿 X517.64 自 Z658.87 南穿至 661.85，核 side、base、inside、angle、end、play，返回首页。
 
+### 绮春园 · 正觉寺东跨院横门两山收边接挑檐，十七垄筒瓦随坡退让封山条
+
+乾隆三十八年建寺后至咸丰十年前。依[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)东附院横隔，参[原 gate](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50558586635)和[旧 roof](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50555125363)。横门两坡两端分出封山条，下接木边。十七垄由脊下按坡面降至瓦口，垄距 .20，末垄瓦当外缘距封山条约 .009。横门形制、瓦数、用材推拟，未改三圣殿和外横门。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50559027474)通过。启动入园，沿 X516.56 自 Z661.89 北穿至 658.69，核 gate、west、east、eave、play，返回首页。
+
