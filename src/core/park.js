@@ -4983,6 +4983,7 @@ function roomStones(p,w,d,entry=0,lip=.03){
       p.box(0xbbb3a3,entry+s*(t.half-t.strip/2),y/2,z,t.strip,y,t.tread);
     }
   }
+  if(lip===null)return; // 僧房的阶条石随整座台明分块。
   for(const s of [-1,1]){
     const end=w/2+lip,edge=t.half+s*entry;
     p.box(0xbdb4a5,s*(end+edge)/2,.54,d/2+.025,end-edge-.008,.119,.027);
@@ -5797,13 +5798,27 @@ function buildMonkRoom(T,root,p,[a,b,front,count,door]){
   p.pivot((front+back)/2,0,(a+b)/2,-Math.PI/2);
   buildTempleBays(p,b-a,back-front,count,door,{T,root,monk:true});
   roomWallFoot(p,b-a,back-front);
-  // 两端阶条石沿山面分块转到背墙前，紧邻的短座也保留独立台明。
-  const depth=back-front,n=Math.ceil(depth/1.24);
+}
+// 僧房以实际踏石而非房心分前沿。两山各留 .043 出挑，相邻最近两座仍留 .014。
+function monkPlatform(p,w,d,entry){
+  const half=w/2+.043,front=d/2+.0385,back=-d/2-.02,band=.22;
+  const shoulder=front-band,side=half-band;
+  function slab(color,l,r,a,b){
+    p.box(color,(l+r)/2,.54,(a+b)/2,r-l,.12,b-a);
+  }
+  p.box(0x81786a,0,.536,(front+back)/2,2*half-.018,.112,front-back-.018);
+  slab(0xafa38e,-side+.004,side-.004,back,shoulder-.004);
+  slab(0xcabfac,entry-roomStep.half,entry+roomStep.half,shoulder+.004,front);
   for(const s of [-1,1]){
+    const edge=roomStep.half+s*entry,n=Math.ceil((half-edge)/1.12),step=(half-edge)/n;
     for(let i=0;i<n;i++){
-      const z=depth*((i+.5)/n-.5);
-      p.box(i%2?0xb2aa9b:0xbdb4a5,s*((b-a)/2+.035),.54,z,.016,.118,depth/n-.009);
+      const a=edge+i*step+(i?.004:.008),b=edge+(i+1)*step-(i===n-1?0:.004);
+      slab(i%2?0xb2aa9b:0xbdb4a5,s===1?a:-b,s===1?b:-a,shoulder+.004,front);
     }
+    const count=Math.ceil((shoulder-back)/1.24),run=(shoulder-back)/count;
+    for(let i=0;i<count;i++)
+      slab(i%2?0xb2aa9b:0xbdb4a5,s===1?side+.004:-half,s===1?half:-side-.004,
+        back+i*run+(i?.004:0),back+(i+1)*run-.004);
   }
 }
 function buildTempleBays(p,w,d,count,door,options){
@@ -5812,12 +5827,13 @@ function buildTempleBays(p,w,d,count,door,options){
   const bay=w/count,face=d/2-.42,red=0x963428,timber=0x742c21;
   // 独立小屋的台身托到角柱外皮，边石再挑出少许。
   const body=options?.hut?w+2*(hutLip.side-.032):w;
-  box(0x766f65,0,.24,0,body,.58,d);
+  box(0x766f65,0,options?.monk?.215:.24,0,body,options?.monk?.53:.58,d);
   if(options?.hut)westHutCap(p,w,d);
+  else if(options?.monk)monkPlatform(p,w,d,(door+.5)*bay-w/2);
   else box(0xafa38e,0,.54,0,w+.06,.12,d+.04);
   if(door>=0){
     const entry=(door+.5)*bay-w/2;
-    if(options)roomStones(p,w,d,entry,options.hut?hutLip.side:.03);
+    if(options)roomStones(p,w,d,entry,options.monk?null:options.hut?hutLip.side:.03);
     else for(let i=0;i<2;i++)box(0xb6ac99,entry,.1+.1*i,d/2+.51-i*.34,1.49,.2+.2*i,.35);
   }
   box(red,0,1.96,0,w-.13,2.72,2*face);
