@@ -4755,6 +4755,26 @@ function underCourtGate(u,d,y){
   if(d<=.1055&&u<=1.825)return y<=r.high;
   return u<=r.half&&d<=r.eave&&y<=r.crest-d*r.slope;
 }
+// 东跨院横门封山条在瓦面最外 .084 内。两侧留出瓦当半径，十七垄同距。
+const yardGateEdge={width:.084,pitch:.2,angle:.45,mid:.505,run:1.135/2,depth:.105};
+function yardGateTiles(p,s){
+  const e=yardGateEdge,r=courtRoof,top=d=>r.crest-d*r.slope;
+  for(const f of [-1,1]){
+    const x=f*(r.half-e.width/2);
+    p.box(0x51595b,x,3.133,s*e.mid,e.width,2*e.depth,2*e.run,s*e.angle);
+    // 山面挑檐下沿，木边抵封山条下皮。
+    p.box(0x70392b,x,3.133-.128*Math.cos(e.angle),s*(e.mid-.128*Math.sin(e.angle)),
+      e.width-.009,.047,2*e.run-.02,s*e.angle);
+  }
+  const d=r.eave,y=top(d);
+  for(let i=-8;i<=8;i++){
+    const x=i*e.pitch;
+    p.bar(0x62676a,.045,[x,top(.082),s*.082],[x,y,s*d]);
+    p.bar(0x535b60,.062,[x,y+.004,s*(d-.047)],[x,y-.02,s*(d+.036)]);
+    p.bar(0x373f44,.041,[x,y-.02,s*(d+.033)],[x,y-.02,s*(d+.043)]);
+    if(i<8)p.box(0x50585e,x+e.pitch/2,y-.082,s*(d+.009),.142,.073,.057);
+  }
+}
 function templeWallDoor(p,{T,root,fitted=false,annex=false}){
   const {box,bar}=p,red=0x953328,stone=0xc5bca9;
   returnDoorFloor(p,fitted,annex);
@@ -4764,7 +4784,8 @@ function templeWallDoor(p,{T,root,fitted=false,annex=false}){
     if(fitted)fittedGateJamb(p,s);
     else box(0x672c21,s*1.095,1.49,0,.138,2.79,.55);
     returnDoorLeaf(p,s);
-    box(0x454c50,0,3.133,s*.505,2*courtRoof.half,.147,1.135,.45*s);
+    box(0x454c50,0,3.133,s*.505,2*courtRoof.half-(annex?2*yardGateEdge.width:0),.147,1.135,.45*s);
+    if(annex){yardGateTiles(p,s);continue;}
     for(let i=-8;i<=8;i++){
       const u=i*.205,d=courtRoof.eave;
       bar(0x62676a,.045,[u,3.448,0],[u,2.967,s*d]);
