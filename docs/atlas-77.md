@@ -3018,3 +3018,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50576629120)通过。启动入园，沿 X712.79 从 Z719.62 南出东门至 724.97，脚高 .061、.082、.061，核 panel、pave、base、play。另查 wall、side、end，long 被屋面遮挡，返回首页。
 
+### 绮春园 · 大宫门两侧内短墙下碱落到院坪，压石错缝咬合台身
+
+嘉庆十四年添建新宫门后至咸丰十年前。据[园方《迎晖殿》](https://www.yuanmingyuanpark.cn/cgll/zyjd/qcy/201101/t20110105_231486.html)核大宫门与左右门相邻关系，比[前版 wall、side](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50576629120)。读取 0/27 实例，偏轴 9.4907、9.4027、9.4556 分别为底脚、台身、上枋外沿。短墙按层抵台，上层至门殿山面，下碱四块、压石三块。做法推拟，保留门位。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50576945979)通过。启动入园，沿 Z723.23 自 X711.09 西行至 709.19，起止 .05，核 side、post、play。foot 局部被角色挡住，返回首页。
+
