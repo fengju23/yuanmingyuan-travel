@@ -66,26 +66,36 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(696.91,628.09);
+    for(const z of [628.03,622.57]){
+      const p=[];
+      for(const x of [692.35,693.51,694.58,695.45,696.54,697.6,698.64,699.72,700.68,701.65]){
+        await page.evaluate(c=>window.place(c),[x,z]);
+        p.push(+(await state())[1].toFixed(3));
+      }
+      console.log("Crossing ledge",z,p.join(","));
+    }
+    await place(696.54,628.03);
     await page.keyboard.down("Shift");
-    await walk("w",622.66);
+    await walk("d",700.15);
     await page.keyboard.up("Shift");
     await page.screenshot({path:"dist/qa-play.jpg",type:"jpeg",quality:90});
-    console.log("PASS Windows Chrome: cross the paved center bay north between the open doors");
+    console.log("PASS Windows Chrome: check both original porch edges and walk east along the south landing");
     for(const [name,...coords] of [
-      ["floor",696.4,2.1,622.14,696.51,0.42,623.74],
-      ["pass",696.76,1.9,628.56,696.54,0.44,626.73],
-      ["innerdoor",697.94,1,623.11,697.29,0.49,623.98],
-      ["north",696.52,1.32,623.61,696.54,0.45,625.45],
       ["post",698.8,1.03,628.03,697.66,0.48,627.68],
-      ["step",696.8,1.32,629.36,696.56,0.44,628.14]
+      ["step",696.8,1.32,629.36,696.56,0.44,628.14],
+      ["landing",700.63,1.1,620.79,699.97,0.41,622.58],
+      ["side",700.5,1.62,628.91,700,0.43,627.57],
+      ["west",691.71,1.46,621.54,692.31,0.412,622.83],
+      ["edge",702.39,0.83,628.76,701.57,0.42,628.06],
+      ["north",696.33,1.81,621.96,694.31,0.43,622.72],
+      ["roof",696.54,4.75,633.85,696.54,2.5,625.3]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: cross the paved center bay north between the open doors, return to title");
+    console.log("PASS: check both original porch edges and walk east along the south landing, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;

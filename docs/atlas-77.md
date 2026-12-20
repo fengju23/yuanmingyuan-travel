@@ -2976,3 +2976,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50572236483)通过。启动入园，沿 X696.15 自 Z620.98 登北阶、南穿明间下南阶至 Z630.14，起止 .068、.065，核 inside、south、low、east、play，未逐级踩全，返回首页。
 
+### 绮春园 · 二宫门明间通道错缝铺石，北侧边石收让内开门扇
+
+嘉庆十四年添建新宫门后至咸丰十年前。依据[园方《迎晖殿》](https://www.yuanmingyuanpark.cn/cgll/zyjd/qcy/201101/t20110105_231486.html)所记门殿及前后次序，对照[前版 floor、pass、innerdoor](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50572236483)。0/29 明间通道由素面改作横石两边各六排，边石在北侧内开门扇下收至半宽 .802，其余 .86，避开柱础，面高 .45。分格、开门状态及开放游线属游戏推拟。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50572613414)通过。启动入园，沿 X696.91 自 Z628.09 北穿两扇门间，越至 Z622.46 仍为 .45，松键至北阶 .443，核 floor、pass、innerdoor、post、play，返回首页。
+
