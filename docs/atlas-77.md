@@ -2964,3 +2964,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50571518983)通过。启动入园，沿 X698.66 自 Z599.94 登东垂带，脚高由 .08 经 .27、.35、.43、.51、.59 至约 .65，南返至 Z600.12、脚高 .08，核 base、east、west、play，返回首页。
 
+### 绮春园 · 二宫门南北十级踏面错缝，行走高度贴合各级石面
+
+嘉庆十四年添建新宫门后至咸丰十年前。按[园方《迎晖殿》](https://www.yuanmingyuanpark.cn/cgll/zyjd/qcy/201101/t20110105_231486.html)的二宫门位置沿用 0/29。对照[前版 north、rise、south](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50571518983)，两面各五级，踏面和踢面分排错缝，原半宽 3.132 扣去垂带所压部分，净半宽约 3.122。每级另取脚高；级数和铺法按原模型试拟。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50571869463)通过。启动入园，沿 X696.86 自 Z629.55 由桥头登南阶，穿明间下北阶至 Z620.95，脚高 .065、门内 .45、院路 .068，步幅大于踏面进深，两面均未逐级踩全。核 front、rise、floor、play，返回首页。
+
