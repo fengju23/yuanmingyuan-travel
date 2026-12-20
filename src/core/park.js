@@ -380,6 +380,8 @@ function yingGateTreads(box,road){
 }
 function yingGateStepHeight(dx,z){
   const t=yingGateStair,d=Math.abs(z-t.z);
+  // 原 .2 格高图把东山墙扩到 X701.70。仅在实测墙脚、角柱础以外取台面高。
+  if(d<=2.928&&dx<=5.574&&dx>(d>=2.165&&d<=2.507 ? 5.055 : 4.982))return .45;
   if(d<t.toe-5*t.run||d>3.8532||dx>3.287)return null;
   if(dx>=t.half)return .1428+.3282*Math.min(1,(3.8532-d)/.9044);
   if(d>t.toe)return null;
