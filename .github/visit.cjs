@@ -34,6 +34,7 @@ const assert = require("node:assert/strict");
     assert.equal(src.split(mark).length,2);
     fs.writeFileSync("dist/qa.html",src.replace(mark,`
       window.place=([x,z])=>df(x,z,0);
+      window.cornerAir=(x,y,z)=>[palace.inDoor(x,z),underSummitRoof(x,y,z)];
       window.stateGate=()=>[we.x,we.y,we.z,mt.ground(474,728),mt.ground(541,726),mt.ground(474,736)];
 
       window.viewGate=(x,y,z,u,v,w)=>{
@@ -66,29 +67,39 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(688.37,625.46);
+    const prior=await page.evaluate(()=>{
+      const n=[0,0,0];
+      for(const center of [688.77,704.31])for(const dx of [-2.03,-1.92,-1.5,-1.11,-.6,0,.6,1.11,1.5,1.92,2.03])
+        for(const dz of [-1,-.94,-.52,0,.52,.94,1]){
+          const [inside,roof]=window.cornerAir(center+dx,2.6,627.58+dz);
+          n[0]++;if(inside)n[1]++;if(roof)n[2]++;
+        }
+      return n;
+    });
+    console.log("Crossing checks total, palace, roof",JSON.stringify(prior));
+    await place(688.77,629.98);
     await page.keyboard.down("Shift");
-    await walk("s",630.12);
+    await walk("w",625.55);
     await page.keyboard.up("Shift");
     await page.screenshot({path:"dist/qa-play.jpg",type:"jpeg",quality:90});
-    console.log("PASS Windows Chrome: walk south through the west corner gate under the rebuilt eaves");
+    console.log("PASS Windows Chrome: sample original indoor and roof tests and walk north through the west gate");
     for(const [name,...coords] of [
       ["ridge",706.76,4.3,629.22,705,3.09,627.53],
-      ["roof",709,6.5,631,702,3.1,625],
       ["end",707.8,3.3,627.66,705,3.04,627.67],
-      ["left",704.31,2.1,632.5,704.31,1.9,627],
-      ["rear",688.77,2.4,622.5,688.77,1.5,628],
       ["lip",688.46,3.12,629.84,688.47,2.91,628.52],
       ["beam",704.42,2.12,625.85,705.49,2.85,626.82],
       ["edge",686,3.36,626,687.12,3.15,627.41],
-      ["walk",688.77,2.31,631.43,688.77,0,627.43]
+      ["pier",706.58,0.6,628.9,705.89,0.35,627.82],
+      ["floor",704.31,2.2,629.2,704.31,0,627.53],
+      ["joint",686.28,2.49,629,687.2,2.23,627.69],
+      ["above",689,6,629,689,0,627.58]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: walk south through the west corner gate under the rebuilt eaves, return to title");
+    console.log("PASS: sample original indoor and roof tests and walk north through the west gate, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;

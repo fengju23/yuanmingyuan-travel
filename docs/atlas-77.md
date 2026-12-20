@@ -2904,3 +2904,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50566829411)通过。启动入园，沿 X536.85 北穿东南岸路至 Z694.20，三处原机位 reach、mid、cross 均未再见浅蓝遮角，核 sky、river、gate、play，云天及水面倒影可见，返回首页。
 
+### 绮春园 · 二宫门两角门十九垄沿瓦面接瓦当滴水，两山封边落到檐板
+
+嘉庆十四年添建新宫门后至咸丰十年前。依[园方《迎晖殿》](https://www.yuanmingyuanpark.cn/cgll/zyjd/qcy/201101/t20110105_231486.html)所载二宫门及两侧角门，对照[前版 ridge、roof、end](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50566829411)。两门各坡十九垄从正脊下沿排到出檐处，端部接瓦当与滴水，封山条及木边沿两坡包到檐板。既有两坡、垄数及檐口均为游戏推定，未据两座门殿顶式推断角门原制。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50567248088)通过。启动入园，沿 X688.37 从 Z625.46 南穿西角门至 Z630.81，脚高 .066 至 .08，核 ridge、roof、end、lip、beam、edge、play，返回首页。
+
