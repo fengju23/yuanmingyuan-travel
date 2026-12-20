@@ -77,11 +77,17 @@ function raiseTempleHill(x,z,y){
     const r=((x-cx)/w)**2+((z-cz+slant*(x-cx))/d)**2;
     return rise*Math.max(0,1-r)**2;
   }
-  const west=knoll(467,573,11,8,3.28,.29)+knoll(472,567,7,5,1.71,.4);
-  const east=knoll(493,569,18,10,3.65,-.09)+knoll(505,565,12,8,1.94,.16);
-  const t=Math.min(1,Math.max(0,(Math.abs(x-templePassX(z))-2.1)/6));
-  const edge=Math.min(1,(z-b.north)/3,(b.south-z)/3,y/.13);
-  return y+edge*edge*(3-2*edge)*t*t*(3-2*t)*(west+east);
+  // 北门外两肩相错，西脊向池角回折，东脊分出朝寺内的缓坡。标高和支脊均推拟。
+  const west=knoll(466.1,573.6,10.6,6.8,2.62,.37)+knoll(471.6,568.7,7.8,5.8,2.17,.23)
+    +knoll(464.4,570.8,4.8,5.1,.91,-.43)+knoll(469.7,576.4,5.8,4.5,.94,-.31);
+  const east=knoll(493.6,569.8,15.6,9.6,3.08,-.19)+knoll(505.2,565.6,11.4,7.6,2.27,.26)
+    +knoll(490.8,565.1,6.6,5.4,1.41,-.49)+knoll(499.3,573.7,8.7,6.2,1.35,.39);
+  const fade=v=>{const t=Math.min(1,Math.max(0,v));return t*t*(3-2*t)};
+  const shoulder=fade((Math.abs(x-templePassX(z))-2.1)/6);
+  const edge=fade(Math.min((z-b.north)/3,(b.south-z)/3,(x-b.west)/3,(b.east-x)/3));
+  // 原地表切到水边时逐渐收坡，不跨过零高线抬起浅滩。
+  const ripple=.069*Math.sin(x*.74+z*.58)+.044*Math.sin(z*1.08-x*.37);
+  return y+edge*fade(y/.24)*shoulder*(west+east)*(1+ripple);
 }
 function plantTempleHill(d,land){
   const b=templeHill;
@@ -225,7 +231,7 @@ function refineQichunSlope(T,mesh,bounds,cut){
   }
   function facet(a,b,c,depth=0){
     const ab=length(a,b),bc=length(b,c),ca=length(c,a);
-    if(depth>=18||Math.max(ab,bc,ca)<(bounds===eastRidge?.42:1.44)){faces.push(a,b,c);return}
+    if(depth>=18||Math.max(ab,bc,ca)<(bounds===eastRidge||bounds===templeHill?.42:1.44)){faces.push(a,b,c);return}
     if(bc>ab&&bc>=ca)[a,b,c]=[b,c,a];
     else if(ca>ab&&ca>bc)[a,b,c]=[c,a,b];
     const key=Math.min(a,b)+':'+Math.max(a,b);

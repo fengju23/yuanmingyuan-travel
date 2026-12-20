@@ -2856,3 +2856,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50563079555)通过。启动入园，八座共 240 点核过遮挡边界，沿 X518.45 从 Z615.11 南行至 617.66，核 roof、joint、tile、east、play，返回首页。
 
+### 绮春园 · 正觉寺东跨院八座僧房两山封檐顺瓦底折接，板尾截平抵檐板
+
+乾隆三十八年建寺后至咸丰十年前。据[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)东院房列、[盛时图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=7)及[原 corner、joint、north](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50563079555)。两山封檐板改随瓦下皮交于脊下，板尾在檐板背面截平，下沿分色。错进处仍可见邻座山墙，不封两座间空隙。木边尺度与配色推拟，西南小屋未改。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50563485519)通过。启动入园，沿 Z675.41 从 X520.49 东行至 523.26，核 corner、tip、south、end、joint、play，返回首页。
+
