@@ -2982,3 +2982,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50572613414)通过。启动入园，沿 X696.91 自 Z628.09 北穿两扇门间，越至 Z622.46 仍为 .45，松键至北阶 .443，核 floor、pass、innerdoor、post、play，返回首页。
 
+### 绮春园 · 二宫门南北台沿分排接明间与两阶，垂带外转角用整石
+
+嘉庆十四年添建新宫门后至咸丰十年前。按[园方《迎晖殿》](https://www.yuanmingyuanpark.cn/cgll/zyjd/qcy/201101/t20110105_231486.html)与图录 72、76 核门殿次序，图中不能量出台沿。原 0/29 两檐在[改前 post、landing、west](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50573209073)为素面，南北沿各十点测得脚高 .45。沿用此高，依柱础外边和上级踏石分排，避开明间，垂带两外角另收石。分块、尺寸均推拟。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50573674721)通过。启动入园，同版沿 Z628.03 自 X696.54 东行至 700.80，起止脚高 .45，核 post、landing、edge、west、play，返回首页。
+
