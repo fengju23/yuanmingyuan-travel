@@ -300,7 +300,28 @@ function buildMoonSouth(T,scene){
 // 96/0 中路原宽3.50，北接7/114南阶，南接0/29北阶。
 // 7/114 原南阶四级，按实例取踏步与两侧垂带。只补这一座的面石。
 const yingStair={toe:599.487,run:.2998,half:1.951,outer:2.27,first:.186,rise:.13955};
-const yingWalk={start:yingStair.toe,end:621.467,rows:32};
+// 0/29 门殿两面为五级窄踏步，以南北檐中线镜排。
+const yingGateStair={z:625.30,toe:3.84,half:3.1215,run:.1809,rise:.07958,first:.125};
+const yingWalk={start:yingStair.toe,end:yingGateStair.z-yingGateStair.toe,rows:32};
+function yingGateTreads(box){
+  const t=yingGateStair;
+  for(const side of [-1,1])for(let i=0;i<5;i++){
+    const z=t.z+side*(t.toe-i*t.run),h=t.first+i*t.rise;
+    const edges=i%2 ? [-t.half,-1.92,-.66,.66,1.92,t.half] : [-t.half,-2.46,-1.23,0,1.23,2.46,t.half];
+    for(let k=1;k<edges.length;k++){
+      const l=edges[k-1],r=edges[k],x=(l+r)/2,w=r-l-.009;
+      box(k%2?0xcac0af:0xd1c7b6,x,h-.015,z-side*t.run/2,w,.03,t.run);
+      box(0xb1a796,x,h-.055,z-side*.008,w,.05,.014);
+    }
+  }
+}
+function yingGateStepHeight(dx,z){
+  const t=yingGateStair,d=Math.abs(z-t.z);
+  if(d<t.toe-5*t.run||d>3.8532||dx>3.287)return null;
+  if(dx>=t.half)return .1428+.3282*Math.min(1,(3.8532-d)/.9044);
+  if(d>t.toe)return null;
+  return t.first+t.rise*Math.min(4,Math.floor((t.toe-d)/t.run));
+}
 // 自台身向外排阶帮，顶面随原垂带底线下降，末块退在斜头内。
 function yingCheeks(road,inner,outer,wall,toe,high,low){
   const height=z=>low+(high-low)*(toe-z)/(toe-wall)+.006;
@@ -316,6 +337,7 @@ function yingCheeks(road,inner,outer,wall,toe,high,low){
 }
 function yingHallSteps(T,root,road){
   const {box,finish}=courtBuilder(T,root),t=yingStair;
+  yingGateTreads(box);
   yingCheeks(road,1.969,t.outer-.026,598.182,599.43,.486,.0205);
   for(let i=0;i<4;i++){
     const z=t.toe-t.run*i,h=t.first+t.rise*i;
@@ -343,9 +365,10 @@ function yingFlare(d){
 function yingWalkHalf(z){
   return 1.75+.52*yingFlare(z-yingWalk.start)+1.54*yingFlare(yingWalk.end-z);
 }
-// 北端避开压住原踏面各 .02 的垂带，南端净半宽 3.132。中段边石宽 .18。
+// 两端分别避开压住原踏面的垂带。中段边石宽 .18。
 function yingWalkPaving(z){
-  return yingWalkHalf(z)-.18-(2.09-yingStair.half)*yingFlare(z-yingWalk.start)+.022*yingFlare(yingWalk.end-z);
+  return yingWalkHalf(z)-.18-(2.09-yingStair.half)*yingFlare(z-yingWalk.start)
+    +(yingGateStair.half-3.11)*yingFlare(yingWalk.end-z);
 }
 function buildYingWalk(T,scene){
   const root=new T.Group(),walk=yingWalk;
@@ -7198,6 +7221,8 @@ function qichunEntryHeight(x,z,ground,walker){
   const b=qichunMoon;
   const hallStep=yingStairHeight(Math.abs(x-b.x),z);
   if(hallStep!==null)return hallStep;
+  const gateStep=yingGateStepHeight(Math.abs(x-b.x),z);
+  if(gateStep!==null)return gateStep;
   if(z>=yingWalk.start&&z<yingWalk.end){
     const d=Math.abs(x-b.x),step=(yingWalk.end-yingWalk.start)/yingWalk.rows;
     const n=yingWalk.start+Math.floor((z-yingWalk.start)/step)*step;

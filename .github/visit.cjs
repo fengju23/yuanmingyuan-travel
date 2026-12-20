@@ -66,7 +66,7 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(698.66,599.94);
+    await place(696.86,629.55);
     await page.evaluate(()=>{
       window.treads=[];
       function tick(){
@@ -76,28 +76,27 @@ const assert = require("node:assert/strict");
       }
       tick();
     });
-    await walk("w",598.55);
-    await walk("s",599.84);
+    await walk("w",621.19);
     console.log("Crossing stairs",JSON.stringify(await page.evaluate(()=>{cancelAnimationFrame(window.tickId);return window.treads})));
     await page.screenshot({path:"dist/qa-play.jpg",type:"jpeg",quality:90});
-    console.log("PASS Windows Chrome: follow the sloping east cheek of the Yinghui stair up and down");
+    console.log("PASS Windows Chrome: walk north up the five treads and through the second palace gate to the court");
     for(const [name,...coords] of [
-      ["base",699.81,1.1,599.5,698.94,0.32,598.07],
-      ["left",692.13,0.79,599.41,693.14,0.34,598.21],
-      ["east",699.96,0.31,599.74,698.79,0.22,598.83],
-      ["heel",698.02,0.24,600.48,698.59,0.12,599.45],
-      ["west",692.93,0.41,599.73,694.32,0.25,598.74],
       ["north",698.88,0.41,620.93,699.6,0.145,621.81],
       ["inside",692.45,0.46,620.08,693.42,0.23,621.88],
       ["south",700.9,0.54,630.1,699.84,0.24,628.73],
-      ["rise",698.04,0.56,620.51,697.42,0.25,621.74]
+      ["rise",698.04,0.56,620.51,697.42,0.25,621.74],
+      ["front",695.7,1.8,630.38,696.66,0.24,628.62],
+      ["low",692.46,0.43,629.5,693.35,0.14,628.59],
+      ["east",700.88,0.45,621.18,699.77,0.17,621.94],
+      ["landing",700.63,1.1,620.79,699.97,0.41,622.58],
+      ["floor",696.4,2.1,622.14,696.51,0.42,623.74]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: follow the sloping east cheek of the Yinghui stair up and down, return to title");
+    console.log("PASS: walk north up the five treads and through the second palace gate to the court, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;
