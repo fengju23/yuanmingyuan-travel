@@ -875,6 +875,21 @@ function officeEnds(path,side,center){
     }
   }
 }
+function officeRear(path,side,center){
+  const h=waitingHalls,k=h.scale;
+  // 后檐方础中心距轴 1.98、5.47、8.65、9.93。压石避开柱心，尽端接山面整石。
+  const bays=[0,1.98,3.725,5.47,7.06,8.65];
+  for(const [i,[low,high,front,end,,color]] of officeCourses.entries()){
+    const half=end-.314;
+    const joints=i%2?bays.slice(1).map((b,j)=>(b+bays[j])/2).concat(9.29):bays.slice(1);
+    const lines=[-half,...joints.map(x=>-x).reverse(),...(i%2?[]:[0]),...joints,half];
+    const x=side*(h.offset+(front-.008)*k);
+    for(let j=1;j<lines.length;j++){
+      const a=lines[j-1],b=lines[j];
+      path.box(color,x,h.base+(low+high)*k/2,center+(a+b)*k/2,.068*k,(high-low)*k,(b-a-.012)*k);
+    }
+  }
+}
 function officeTreads(path,side,center){
   const h=waitingHalls,t=officeStair,k=h.scale;
   for(let i=0;i<4;i++){
@@ -7753,6 +7768,7 @@ function buildQichunEntry(T,scene){
     officeTreads(path,s,center);
     officeFront(path,s,center);
     officeEnds(path,s,center);
+    officeRear(path,s,center);
     officeCheeks(T,paving,s,center);
     const lane=gate.side+1.8;
     officePaving(path,s,lane,[start,...Array.from({length:6},(_,i)=>6.92-(5-i)*5.665/9)]);
