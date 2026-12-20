@@ -3072,3 +3072,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50580322111)通过。启动入园，沿 X685.85 自 Z724.88 北穿西门至 Z718.99，核 head、inside、rear、play，返回首页。
 
+### 绮春园 · 大宫门东西朝房四级踏石错缝，脚高按挑口和垂带分取
+
+嘉庆十四年添建新宫门后至咸丰十年前。沿用[《皇家御苑》所记门外东西各五间](https://szzy.7lue.cn/read/2c11c79ad281e8a627163939dc91e489/Text-chapter14.xhtml)，比[前版 front、stairs、steps](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50580322111)。量取 7 号原型挑口局部前缘 6.061、垂带内沿 1.96，四级踏石交替三、四块，缝转至踢面。脚高从挑口起算，垂带另取斜面。位置、级数和分石均推定，阶帮下仍见草地。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50580855327)通过。启动入园，沿 Z732.10 由 X715.87 东登至 717.77，再退回 715.91，脚高 0.061 → 0.507 → 0.061，查 stairs、toe、edge、play，返回首页。
+

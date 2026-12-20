@@ -802,6 +802,21 @@ function openYingCorners(T,scene,unit){
 const waitingHalls={offset:21.25,z:732.10,scale:.68,base:.044};
 const officePorch=waitingHalls.offset-4.685*waitingHalls.scale;
 const officeHalf=10.49*waitingHalls.scale;
+// 7 号原型局部坐标，取挑口前缘，净踏面止于两道垂带内沿。
+const officeStair={toe:6.061,run:.34,half:1.96,rise:.17,cap:.008};
+function officeTreads(path,side,center){
+  const h=waitingHalls,t=officeStair,k=h.scale;
+  for(let i=0;i<4;i++){
+    const edge=h.offset-(t.toe-i*t.run)*k,top=h.base+((i+1)*t.rise+t.cap)*k;
+    const depth=i===3?officePorch-edge:t.run*k;
+    const joints=i%2?[-t.half,-1.09,0,1.09,t.half]:[-t.half,-.58,.58,t.half];
+    for(let j=1;j<joints.length;j++){
+      const z=center+(joints[j-1]+joints[j])*k/2,w=(joints[j]-joints[j-1])*k-.009;
+      path.box(j%2?0xc9bfaf:0xd1c7b6,side*(edge+depth/2),top-.017,z,depth,.034,w);
+      path.box(0xb1a797,side*(edge+.006),top-.071,z,.012,.074,w);
+    }
+  }
+}
 function buildWaitingHalls(T,scene,units){
   // 借用五间配殿的三档几何，单列实例，保持原有房屋编号、矩阵和交互。
   const model=units[7],h=waitingHalls,ms=new Float32Array(32),ctr=[];
@@ -831,9 +846,12 @@ function waitingHallHeight(dx,z){
   if(Math.abs(Math.abs(front)-4.16)<.23&&
     [1.92,5.47,8.65,9.93].some(x=>Math.abs(along-x)<.2))return 3.2;
   if(front<=4.685)return h.base+.681*h.scale;
+  const t=officeStair;
   if(along>2.28)return null;
-  const step=Math.max(1,4-Math.floor((front-4.685)/.341));
-  return h.base+step*.17*h.scale;
+  if(along>=t.half)return h.base+(.20146+.54499*Math.min(1,(6.09-front)/1.36))*h.scale;
+  if(front>t.toe)return null;
+  const step=Math.min(4,1+Math.floor((t.toe-front)/t.run));
+  return h.base+(step*t.rise+t.cap)*h.scale;
 }
 // 乾隆三十八年后正觉寺。97/0 院墙前七段为贯通的北墙身、下碱与瓦顶。
 const zhengTemple={x:473.76,north:585.345,rearClear:1.32,south:687.195};
@@ -7649,6 +7667,7 @@ function buildQichunEntry(T,scene){
     const start=waitingHalls.z-gate.z-officeHalf,end=start+2*officeHalf;
     const stair=2.28*waitingHalls.scale,landing=waitingHalls.offset-6.09*waitingHalls.scale;
     const center=waitingHalls.z-gate.z;
+    officeTreads(path,s,center);
     for(const [a,b,edge] of [[start,6.92,gate.side+1.8],[6.92,center-stair,16.2],
       [center+stair,12.08,16.2],[12.08,end,gate.side+1.8]]){
       const width=officePorch-edge;
