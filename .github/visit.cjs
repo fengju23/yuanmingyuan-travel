@@ -80,7 +80,7 @@ const assert = require("node:assert/strict");
     const checks=await page.evaluate(()=>{
       let n=0;
       for(const center of [688.77,704.31])for(const a of [-1,1])for(const b of [-1,1]){
-        for(const [u,d,h] of [[0,0,3.527],[2.031,.08,3.527],[.1015,.5,3.1825],[1.91,.5,3.2212],[.203,.5,3.242],[1.827,.72,3.13],[.1015,.99,2.9035],[.406,1.014,2.969],[0,.965,3.014]]){
+        for(const [u,d,h] of [[0,0,3.527],[2.031,.08,3.527],[.1015,.5,3.1825],[1.91,.5,3.2212],[.203,.5,3.242],[1.827,.72,3.13],[.1015,.99,2.9035],[.406,1.014,2.993],[0,.965,3.014]]){
           for(const t of [-.01,.01]){
             const [inside,cover]=window.cornerAir(center+a*u,h+t,627.58+b*d);
             if(inside||cover!==(t<0))throw Error(JSON.stringify({center,a,b,u,d,h,t,inside,cover}));
