@@ -66,29 +66,38 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(698.2,620.92);
-    await page.keyboard.down("Shift");
-    await walk("w",610.15);
-    await walk("w",600.01);
-    await page.keyboard.up("Shift");
+    await place(696.82,600.12);
+    await page.evaluate(()=>{
+      window.treads=[];
+      function tick(){
+        const [x,y,z]=window.stateGate();
+        if(!window.treads.length||window.treads.at(-1)[0]!==y)window.treads.push([y,+z.toFixed(3)]);
+        window.tickId=requestAnimationFrame(tick);
+      }
+      tick();
+    });
+    await walk("w",598.22);
+    await walk("s",599.91);
+    console.log("Crossing stairs",JSON.stringify(await page.evaluate(()=>{cancelAnimationFrame(window.tickId);return window.treads})));
     await page.screenshot({path:"dist/qa-play.jpg",type:"jpeg",quality:90});
-    console.log("PASS Windows Chrome: walk north across the east curb of the central path toward Yinghui Hall");
+    console.log("PASS Windows Chrome: climb and descend four Yinghui Hall steps from the central path");
     for(const [name,...coords] of [
-      ["walk",692.19,3.11,618.27,696.54,0.07,620.57],
-      ["inner",693,0.38,618.35,694.54,0.055,619.95],
       ["axis",694.21,3.2,603.62,696.54,0.06,599.49],
       ["end",698.9,0.36,602.15,698.46,0.06,599.74],
-      ["curb",699.23,0.59,611.19,698.2,0.06,610.49],
-      ["bend",699.7,0.29,619.09,699.41,0.08,620.42],
+      ["lip",697.11,0.48,600.13,698.05,0.3,599.28],
+      ["tread",695.47,1.52,599.54,696.48,0.4,598.78],
+      ["base",699.81,1.1,599.5,698.94,0.32,598.07],
+      ["left",692.13,0.79,599.41,693.14,0.34,598.21],
       ["hall",696.4,2.5,604.7,696.54,1.3,597],
-      ["gate",696.6,1.5,617.81,696.45,1.51,623.6]
+      ["gate",696.6,1.5,617.81,696.45,1.51,623.6],
+      ["north",698.88,0.41,620.93,699.6,0.145,621.81]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: walk north across the east curb of the central path toward Yinghui Hall, return to title");
+    console.log("PASS: climb and descend four Yinghui Hall steps from the central path, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;

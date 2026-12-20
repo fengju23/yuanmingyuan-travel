@@ -2946,3 +2946,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50570346905)通过。启动入园，沿 X703.72 自 Z630.39 经东角门北行至 Z620.68，核同机位 curb、lane、inner 及 west、play，所见石面未再露草，返回首页。
 
+### 绮春园 · 二宫门至迎晖殿中路五列石随两端阶宽收放，缘石斜接
+
+嘉庆十四年添建新宫门后至咸丰十年前。按[园方《迎晖殿》](https://www.yuanmingyuanpark.cn/cgll/zyjd/qcy/201101/t20110105_231486.html)所记二宫门内为正殿，沿用 96/0 轴线和 7/114 暂定殿位。比[前版 walk、inner](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50570346905)与[axis、end](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50570068410)，五列石和缘石同排斜裁，分别接两阶净半宽 1.971、3.132。路宽和分块据模型推拟。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50570665820)通过。启动入园，沿 X698.20 从 Z620.92 北行，中路面 .068、东缘 .08，越至 Z599.49 脚高 .20，松键后至 Z599.22 为 .65，原阶脚高待对照；核 walk、axis、bend、play，返回首页。
+
