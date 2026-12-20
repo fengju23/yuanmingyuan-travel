@@ -7374,6 +7374,25 @@ function entryJamb(p,f,clear){
   for(let j=0;j<4;j++)p.box(0xb36146,f*1.34,.52+j*.859,-.34,.028,.096,1.244);
   p.bar(0x693426,.049,[f*1.409,.18,.244],[f*1.409,3.40,.244]);
 }
+// 0/27 两山的下枋、台身、上枋和台面各有出入，短墙脚从侧门柱边分层收至台身。
+function entryInnerWall(p,f){
+  function course(c,lo,hi,depth,edge,blocks=1){
+    const start=1.84,span=qichunEntry.side-edge-start;
+    const w=span/blocks;
+    for(let i=0;i<blocks;i++){
+      const center=start+(i+.5)*w;
+      p.box(c,f*center,(lo+hi)/2,0,w-(blocks>1 ? .009 : 0),hi-lo,depth);
+    }
+  }
+  course(0x827e77,.023,.13886,.93,9.4907);
+  course(0xaaa196,.13886,.527,.83,9.4027,4);
+  course(0xc2b7a5,.527,.615,.93,9.4556,3);
+  p.box(0xc2b7a5,f*(qichunEntry.side-9.42915),.53622,0,.0529,.01844,.93);
+  course(0x923e31,.615,.62682,.64,9.4556);
+  course(0x923e31,.62682,.72168,.64,9.4907);
+  course(0x923e31,.72168,.73573,.64,9.2797);
+  course(0x923e31,.73573,3.085,.64,8.3);
+}
 function buildQichunEntry(T,scene){
   const root=new T.Group(),gate=qichunEntry;
   root.name='绮春园 · 新宫门前影壁';
@@ -7446,8 +7465,10 @@ function buildQichunEntry(T,scene){
     for(const f of [-1,1]){
       const width=(s===f?24.5-gate.side:gate.side-8.3)-1.84;
       const mid=f*(1.84+width*.5);
-      p.box(stone,mid,.34,0,width,.55,.93);
-      p.box(red,mid,1.85,0,width,2.47,.64);
+      if(s===f){
+        p.box(stone,mid,.34,0,width,.55,.93);
+        p.box(red,mid,1.85,0,width,2.47,.64);
+      }else entryInnerWall(p,f);
       p.box(ochre,mid,3.11,0,width,.13,.76);
       for(const t of [-1,1])p.box(tile,mid,3.28,t*.24,width,.125,.59,t*.48);
       p.box(ridge,mid,3.46,0,width,.124,.145);
