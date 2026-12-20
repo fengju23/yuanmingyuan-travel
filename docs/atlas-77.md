@@ -3054,3 +3054,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50579281191)通过。启动入园，沿 X674.34 自 Z720.67 南绕西墙端至 723.84，起止 .05，核 outer、mould、wall、play，返回首页。
 
+### 绮春园 · 大宫门四段墙顶按门枋与墙端净距排筒瓦，八坡接瓦当滴水
+
+嘉庆十四年添建新宫门后至咸丰十年前。依[园方《迎晖殿》](https://www.yuanmingyuanpark.cn/cgll/zyjd/qcy/201101/t20110105_231486.html)所记两门关系，筒瓦仅参照[北京市文物局所载调查注⑱](https://wwj.beijing.gov.cn/bjww/resource/cms/article/bjww_362762/10869859/2020092815400122305.pdf#page=84)的同治材料。比[前版 outer、wall、mould](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50579281191)。每坡从枋端外 .104 排至墙端内 .131，内墙 22 垄、外墙 47 垄，垄间接滴水，墙端另封。排数和间距推拟。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50579571823)通过。启动入园，沿 Z721.11 从 X690.02 西行至 686.85，由台沿 .75 降至院坪 .05，核 inner、outer、row、eave、play，返回首页。
+

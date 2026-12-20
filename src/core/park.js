@@ -7418,6 +7418,27 @@ const entryCoping={
   get lip(){return .24+.295*Math.cos(this.angle)+.0625*Math.sin(this.angle)},
   top(d){return 3.28+(.24-d)*Math.tan(this.angle)+.0625/Math.cos(this.angle)}
 };
+function entryWallRows(length){
+  const r=entryCoping,span=length-r.start;
+  const count=Math.round((span-.235)/.169);
+  return {start:r.start+.104,pitch:(span-.235)/count,count};
+}
+function entryWallTiles(p,f,length){
+  const r=entryCoping,{start,pitch,count}=entryWallRows(length);
+  const lip=r.lip,y=r.top(lip)+.007;
+  for(const t of [-1,1]){
+    for(let j=0;j<=count;j++){
+      const x=f*(start+j*pitch);
+      p.bar(0x626868,.039,[x,r.top(.059)+.007,t*.059],[x,y,t*lip]);
+      p.bar(0x4c5659,.053,[x,y+.009,t*(lip-.032)],[x,y-.018,t*(lip+.029)]);
+      p.bar(0x343b41,.034,[x,y-.018,t*(lip+.027)],[x,y-.018,t*(lip+.038)]);
+      if(j<count)p.box(0x535c60,x+f*pitch/2,y-.072,t*(lip-.003),pitch-.045,.064,.053);
+    }
+    const a=.049;
+    p.box(0x575e61,f*(length-.047),3.28+a*Math.cos(r.angle),
+      t*(.24+a*Math.sin(r.angle)),.094,.091,.593,t*r.angle);
+  }
+}
 function entryWallCap(p,gables,axis,f,length){
   const r=entryCoping,span=length-r.start,center=f*(length+r.start)/2;
   const a=axis+center-span/2,b=a+span;
@@ -7431,6 +7452,7 @@ function entryWallCap(p,gables,axis,f,length){
   gables.stone(0x827c73,base,peak,0,depth,a,b,a,b,base);
   for(const t of [-1,1])p.box(0x444949,center,3.28,t*.24,span,.125,.59,t*r.angle);
   p.box(0x616461,center,3.46,0,span,.124,.145);
+  entryWallTiles(p,f,length);
 }
 const entryRoof={
   angle:.54,mid:.544,c:Math.cos(.54),s:Math.sin(.54),pitch:.202,
