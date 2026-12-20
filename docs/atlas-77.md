@@ -2916,3 +2916,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50568506133)通过。启动入园，复查同组 154 点，室内仍为零，屋面命中 122 点。另查两门共 192 点，[初测](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50568299467)把瓦当内圈当作外沿，重算外圈高 2.993 后同版复测。沿 X703.86 从 Z625.89 南穿东角门到 Z630.69，核 ridge、lip、edge、play，返回首页。
 
+### 绮春园 · 二宫门角门五排石随门枕错缝，南踏石两端齐肩
+
+嘉庆十四年添建新宫门后至咸丰十年前。依[园方《迎晖殿》](https://www.yuanmingyuanpark.cn/cgll/zyjd/qcy/201101/t20110105_231486.html)所记二宫门角门，对照[前版 south、inside](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50568506133)。原通道为整板，现按柱座南北沿分五排，内三排错缝，外两排接通道两肩。南踏石分中石和两端，脚高随石面。位置沿用，铺法及开放通行为游戏推定。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50568821405)通过。启动入园，沿 X689.27 从 Z629.50 北穿西角门至 Z625.65，踏石 .146，门内 .134，内路 .066，核 floor、seat、step、play，返回首页。
+
