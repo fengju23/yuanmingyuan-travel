@@ -3000,3 +3000,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50574822373)通过。启动入园，沿 Z626.61 自 X696.54 西行至 692.91，起止脚高 .45，核 east、rear、sill、leaf，返回首页。
 
+### 绮春园 · 二宫门两山台沿内石让柱，外缘错半块接四角
+
+嘉庆十四年添建新宫门后至咸丰十年前。按[园方《迎晖殿》](https://www.yuanmingyuanpark.cn/cgll/zyjd/qcy/201101/t20110105_231486.html)核门殿，参照[前版 wall、edge、joint](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50574822373)。0/29 山墙脚偏轴 4.982、角柱础外沿 5.055，台沿到 5.574，96/0 墙端在 5.859 以外。留原间隔。里排分八块，缘石跨中线，均按游戏尺寸推拟。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50575612760)通过。启动入园，[初测](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50575117719)原高度格将东墙扩至 X701.70，X701.82 南行被挡。改为按石沿和柱础外缘取高，同线复测 Z623.61 至 627.67，起止 .45，核 wall、west、heel、play。西侧仅看图，返回首页。
+

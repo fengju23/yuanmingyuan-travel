@@ -7340,6 +7340,23 @@ function qichunEntryHeight(x,z,ground,walker){
   if(dz>1.255&&dz<6.92&&Math.abs(dx-gate.side)<=1.8)return .061;
   return null;
 }
+// 左右门共四座壁柱。门板贴北，南面抱框向洞口回折，门脚石承轴。
+function entryJamb(p,f,clear){
+  function layer(color,a,b,low,high,n,s){
+    p.box(color,f*(a+b)/2,(low+high)/2,(n+s)/2,b-a,high-low,s-n);
+  }
+  layer(0x827e77,1.48,1.84,.023,.18,-.72,.72);
+  layer(0xaaa196,1.51,1.84,.18,.527,-.64,.64);
+  layer(0xc2b7a5,1.48,1.84,.527,.615,-.68,.68);
+  layer(0xb36146,1.49,1.84,.615,3.402,-.445,.445);
+  layer(0x998e80,clear,1.48,.026,.18,-.44,.72);
+  layer(0xb6aca0,clear,1.51,.18,.527,.34,.64);
+  layer(0xc2b7a5,clear,1.48,.527,.615,.34,.68);
+  layer(0x8d3a28,clear,1.49,.615,3.402,.34,.48);
+  p.box(0x822e22,f*1.408,1.796,-.339,.116,3.20,1.291);
+  for(let j=0;j<4;j++)p.box(0xb36146,f*1.34,.52+j*.859,-.34,.028,.096,1.244);
+  p.bar(0x693426,.049,[f*1.409,.18,.244],[f*1.409,3.40,.244]);
+}
 function buildQichunEntry(T,scene){
   const root=new T.Group(),gate=qichunEntry;
   root.name='绮春园 · 新宫门前影壁';
@@ -7410,17 +7427,14 @@ function buildQichunEntry(T,scene){
     p.pivot(gate.side*s,0,0);
     const a=gate.clear;
     for(const f of [-1,1]){
-      const width=(s===f?24.5-gate.side:gate.side-8.3)-a;
-      const mid=f*(a+width*.5);
+      const width=(s===f?24.5-gate.side:gate.side-8.3)-1.84;
+      const mid=f*(1.84+width*.5);
       p.box(stone,mid,.34,0,width,.55,.93);
       p.box(red,mid,1.85,0,width,2.47,.64);
       p.box(ochre,mid,3.11,0,width,.13,.76);
       for(const t of [-1,1])p.box(tile,mid,3.28,t*.24,width,.125,.59,t*.48);
       p.box(ridge,mid,3.46,0,width,.124,.145);
-      p.box(stone,f*1.53,.41,0,.42,.51,1.44);
-      p.box(ochre,f*1.53,2.06,0,.36,2.94,.89);
-      p.box(0x822e22,f*1.408,1.801,-.339,.116,3.21,1.291);
-      for(let j=0;j<4;j++)p.box(ochre,f*1.332,.52+j*.859,-.34,.05,.096,1.274);
+      entryJamb(p,f,a);
       p.box(0x254f48,0,3.76,f*.452,4.69,.14,.16);
       p.box(tile,0,4.236,f*.544,5.22,.139,1.29,f*.54);
       for(let j=-12;j<=12;j++){
