@@ -513,11 +513,29 @@ function yingDoorFoot(box,f){
   block(0x673227,1.11,1.13,.489,2.52,-.222,.341);
   block(0x75412e,1.11,1.176,.489,2.52,.341,.424);
 }
-// 二宫门两侧沿用原角门的两坡试排。按瓦底、瓦面分别取高，檐端避开两山。
-function yingCornerTiles(box,bar,f){
+// 二宫门角门的瓦面与飘落遮挡共用坡顶、出檐和垄距。
+const yingRoof=(()=>{
   const pitch=.203,angle=.471,mid=.467,c=Math.cos(angle),s=Math.sin(angle);
   const eave=mid+.5325*c+.068*s;
   const top=z=>3.123+(mid-z)*Math.tan(angle)+.068/c;
+  return {pitch,angle,mid,c,s,eave,top,edgeEnd:mid+.5385*c+.1025*s};
+})();
+function underYingCorner(u,d,y){
+  const {pitch,eave,top,c,edgeEnd}=yingRoof;
+  if(d<=.104&&u<=2.034)return y<=3.527;
+  if(u>1.9615||d>eave+.061)return false;
+  if(u>=1.8585&&d<=edgeEnd&&y<=top(d)+.0345/c)return true;
+  if(d<=eave&&u<=1.9505&&y<=top(d))return true;
+  const dx=u-Math.min(9,Math.round(u/pitch))*pitch,lip=top(eave)+.009;
+  if(underOuterRoll(dx,d,y,.045,.082,top(.082)+.009,eave,lip))return true;
+  if(d<eave-.073)return false;
+  if(underOuterRoll(dx,d,y,.061,eave-.043,lip+.012,eave+.036,lip-.022))return true;
+  // 瓦当端面与两垄之间的滴水分别判断，封山条外不延续半垄。
+  if(d>=eave+.033&&d<=eave+.044&&dx*dx+Math.max(0,y-lip+.022)**2<=.04**2)return true;
+  return u<=8.5*pitch+.0695&&Math.abs(dx)>=pitch/2-.0695&&d>=eave-.036&&d<=eave+.028&&y<=lip-.0475;
+}
+function yingCornerTiles(box,bar,f){
+  const {pitch,angle,mid,c,s,eave,top}=yingRoof;
   box(0x42454a,0,3.123,f*mid,3.901,.136,1.065,f*angle);
   for(const k of [-1,1]){
     const x=k*1.91;
@@ -3322,6 +3340,8 @@ const summitRoof={half:12.97,depth:4.63,y:8.62,rise:3.12};
 const wingRoof={half:5.49,depth:3.8,y:4.56,rise:2.16};
 // 用同一组举折拦住瓦下的四季粒子，保留屋顶上方和檐外的飘落。
 function underSummitRoof(x,y,z){
+  if(x>680&&y<=3.527&&Math.abs(z-yingCorner.z)<1.04&&
+    underYingCorner(Math.abs(Math.abs(x-qichunMoon.x)-yingCorner.offset),Math.abs(z-yingCorner.z),y))return true;
   if(z>688&&z<701&&y<=2.939){
     if(x>419&&x<436&&underDiagonalRoof(diagonalRoofs[0],x,y,z))return true;
     if(x>512&&x<526&&underDiagonalRoof(diagonalRoofs[1],x,y,z))return true;
