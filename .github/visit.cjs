@@ -66,27 +66,27 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(682.71,729.99);
-    await walk("s",734.01);
+    await place(716.02,735.32);
+    await walk("w",728.83);
     await page.screenshot({path:"dist/qa-play.jpg",type:"jpeg",quality:90});
-    console.log("PASS Windows Chrome: cross the west waiting hall apron from north to south");
+    console.log("PASS Windows Chrome: walk north past the two apron joints at the east waiting hall");
     for(const [name,...coords] of [
-      ["toe",682.97,0.31,730.23,682.03,0.15,730.71],
-      ["edge",682.25,0.33,734.92,681.53,0.26,733.63],
-      ["path",714.21,5.8,731.1,716.33,0.03,732.1],
-      ["bottom",715.82,0.3,732.52,716.6,0.11,732],
       ["joint",714.39,4.56,734.83,716.12,0.03,733.46],
       ["join",714.42,4.53,728.12,716.33,0.03,729.82],
       ["north",682.92,5.26,728.42,682.36,0.06,727.1],
       ["south",681.32,5.82,736.72,682.87,0.08,737.61],
-      ["base",715.38,0.47,735.42,717.34,0.18,736.7]
+      ["base",715.38,0.47,735.42,717.34,0.18,736.7],
+      ["apron",683.51,5.12,729.58,682.27,0.07,729.95],
+      ["corner",682.42,1.13,740.21,681.13,0.3,738.46],
+      ["end",716.51,0.54,724.22,718.03,0.18,725.3],
+      ["wall",682.78,0.66,726.76,681.21,0.25,727.32]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: cross the west waiting hall apron from north to south, return to title");
+    console.log("PASS: walk north past the two apron joints at the east waiting hall, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;
