@@ -3066,3 +3066,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50579927728)通过。启动入园，八坡上下、墙端和门檐交界共 160 次判定符合预期。沿 Z723.31 自 X717.44 东行至 722.79，起止 .05，核 long、eave、row、play，返回首页。
 
+### 绮春园 · 大宫门左右门柱头分层承枋，四扇上轴留空接入枋底
+
+嘉庆十四年添建新宫门后至咸丰十年前。按[园方《迎晖殿》](https://www.yuanmingyuanpark.cn/cgll/zyjd/qcy/201101/t20110105_231486.html)核两侧门，比[前版 support、lintel、rear](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50579927728)。柱头分层托住门枋，枋上承木接两侧青枋。门板顶降到 3.336，轴头与框背留缝，洞口未改。木作尺寸皆推拟。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50580322111)通过。启动入园，沿 X685.85 自 Z724.88 北穿西门至 Z718.99，核 head、inside、rear、play，返回首页。
+
