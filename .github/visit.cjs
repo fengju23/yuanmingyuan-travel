@@ -66,30 +66,29 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(696.54,638.93);
+    await place(698.19,651.51);
     await page.keyboard.down("Shift");
-    await walk("w",630.62);
-    await walk("d",703.94);
+    await walk("s",662.19);
     await page.keyboard.up("Shift");
     await page.screenshot({path:"dist/qa-play.jpg",type:"jpeg",quality:90});
-    console.log("PASS Windows Chrome: walk north off Moon Bridge and turn east onto the side paving");
+    console.log("PASS Windows Chrome: leave Moon Bridge on the east side and walk south over the staggered paving");
     for(const [name,...coords] of [
-      ["gate",696.54,4.5,640,696.54,2,625],
-      ["approach",696.54,2.2,637.5,696.54,0.95,627],
-      ["above",696.54,16,634,696.54,0,632],
-      ["back",696.54,4.9,628.9,696.54,0,640],
-      ["west",691,1.2,633,693.48,0,630],
-      ["east",698,1.4,631.81,700,0.05,630],
-      ["abut",701,1.5,638,698.93,0.18,637.5],
       ["south",696.54,10,650,696.54,0,658],
-      ["bend",698,7,674,698,0,669]
+      ["bend",698,7,674,698,0,669],
+      ["north",696.54,3,651,699,1,688],
+      ["middle",700,2,673,696,0.1,660],
+      ["joint",700.3,1,655,699,0.14,652.9],
+      ["bank",691.4,1.7,656,693.95,0.06,652.8],
+      ["axis",699.36,14,689,699.36,0,699],
+      ["cross",706,3,707,699,0,711],
+      ["turn",715,3.1,699,712,0.07,696]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: walk north off Moon Bridge and turn east onto the side paving, return to title");
+    console.log("PASS: leave Moon Bridge on the east side and walk south over the staggered paving, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;

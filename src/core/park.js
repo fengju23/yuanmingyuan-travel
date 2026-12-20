@@ -26,6 +26,7 @@ function trimForecourt(x,z,y){
 const qichunMoon={x:696.54,z:645.2,span:7.5,width:2.56,west:670,east:734,north:629,south:695};
 // 既有两院轴线相差2.82。两头各留直段，在中间缓收，保留7/107原位置。
 const moonSouth={start:qichunMoon.z+qichunMoon.span,end:692.16,half:2.53};
+const southRows=54,southStep=(moonSouth.end-moonSouth.start)/southRows;
 // 94/0 院坪。暂保留挡在中路的 7/107，依两侧净空布置绕行路。
 const entryWalk={half:1.6,turn:696.48,cross:710.60,depth:1.8,hall:707.19,steps:715.54};
 function moonRoadX(z){
@@ -268,23 +269,31 @@ function qichunMoonTrees(d,land){
     tree[2]=y;return true;
   });
 }
+// 桥面三列转为甬路四列，边石沿两院之间的缓弯同缝收分。
+function moonSouthHalf(z){
+  const t=Math.min(1,Math.max(0,(z-moonSouth.start)/(2*southStep)));
+  return moonSouth.half+(qichunMoon.width+.1235-moonSouth.half)*(1-t);
+}
 function buildMoonSouth(T,scene){
   const root=new T.Group(),road=moonSouth;
   root.name='绮春园 · 月河南岸中路';scene.add(root);
-  const {box,pivot,finish}=courtBuilder(T,root);
-  const rows=54,step=(road.end-road.start)/rows,pitch=(road.half*2-.42)/4;
+  const {stone,finish}=moonStones(T,root);
+  const rows=southRows,step=southStep;
   const shades=[0xbab2a1,0xbdb5a6,0xb5ad9f,0xb9b09e,0xb3ad9f];
   for(let j=0;j<rows;j++){
-    const z=road.start+(j+.5)*step;
-    const dx=moonRoadX(z+step/2)-moonRoadX(z-step/2);
-    const run=Math.hypot(dx,step);
-    pivot(moonRoadX(z),0,z,Math.atan2(dx,step));
-    box(0x8c857a,0,-.01,0,road.half*2,.106,run+.06);
-    for(let i=0;i<4;i++){
-      const len=run-.009+(i-1.5)*pitch*(moonRoadX(z+step)-2*moonRoadX(z)+moonRoadX(z-step))*(-1/step);
-      box(shades[(j*2+i*3+j*i)%5],(i-1.5)*pitch,.054,0,pitch-.011,.022,len);
+    const u=road.start+j*step,v=u+step;
+    const x=moonRoadX(u),X=moonRoadX(v),a=moonSouthHalf(u),b=moonSouthHalf(v);
+    const p=a-(j===0 ? .247:.21),q=b-.21;
+    stone(0x8c857a,-.063,.043,u,v,x-a,x+a,X-b,X+b);
+    const joints=j===0?[-1,-1/3,1/3,1]:j%2?[-1,-.75,-.25,.25,.75,1]:[-1,-.5,0,.5,1];
+    for(let i=1;i<joints.length;i++){
+      const l=joints[i-1],r=joints[i];
+      stone(shades[(j*2+i*3+j*i)%5],.042,.065,u+.005,v-.005,
+        x+p*l+.006,x+p*r-.006,X+q*l+.006,X+q*r-.006);
     }
-    for(const f of [-1,1])box(0xa1998b,f*(road.half-.104),.013,0,.21,.12,run+.043);
+    const top=j===0 ? .159:.073;
+    stone(0xa1998b,-.047,top,u+.003,v-.003,x-a,x-p,X-b,X-q);
+    stone(0xa1998b,-.047,top,u+.003,v-.003,x+p,x+a,X+q,X+b);
   }
   finish();
 }
@@ -7046,7 +7055,14 @@ function qichunEntryHeight(x,z,ground,walker){
   }
   const b=qichunMoon;
   if(z>=yingWalk.start&&z<yingWalk.end&&Math.abs(x-b.x)<=yingWalkHalf(z))return .068;
-  if(z>=moonSouth.start&&z<=moonSouth.end&&Math.abs(x-moonRoadX(z))<moonSouth.half)return .065;
+  if(z>moonSouth.start&&z<=moonSouth.end){
+    const offset=Math.abs(x-moonRoadX(z)),half=moonSouthHalf(z);
+    if(offset<half){
+      const t=(z-moonSouth.start)/southStep;
+      if(offset<=half-.21-.037*Math.max(0,1-t))return .065;
+      return t<1 ? .159 : .073;
+    }
+  }
   const gap=Math.abs(Math.abs(x-b.x)-yingCorner.offset),dzGate=z-yingCorner.z;
   if(gap<1.53&&Math.abs(dzGate)<1.19){
     if(gap>=yingCorner.clear&&dzGate<.55&&dzGate> -1.03)return 2.65;
