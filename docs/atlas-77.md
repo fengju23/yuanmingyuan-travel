@@ -3096,3 +3096,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50581846387)通过。启动入园，沿 X716.02 从 Z735.32 北行过东朝房阶前两处交口至 728.66，起止脚高 0.061，查 joint、apron、north、corner、play，返回首页。
 
+### 绮春园 · 大宫门两朝房前台身四层错缝，首石让阶帮，末石折向两山
+
+嘉庆十四年添建新宫门后至咸丰十年前。承[《皇家御苑》所记门外东西各五间](https://szzy.7lue.cn/read/2c11c79ad281e8a627163939dc91e489/Text-chapter14.xhtml)的试排，比[前版 base、wall、end](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50581846387)。沿两阶向南北分层错缝，依原型中层缩入 0.10，上层分两次出挑。末石向山面回折，阶旁留出斜帮。四层轮廓取自游戏模型，非遗址测量。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50582251028)通过。启动入园，沿 X681.79 从 Z734.33 南行至 738.61，脚高 0.061，核 wall、cheek、end、play，corner 部分被角色挡住，返回首页。
+
