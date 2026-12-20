@@ -5821,6 +5821,10 @@ function monkPlatform(p,w,d,entry){
         back+i*run+(i?.004:0),back+(i+1)*run-.004);
   }
 }
+// 僧房端柱的方础比台明出挑宽 .042。柱心各退 .046，外边留 .004，窗槛位置不动。
+function monkPostShift(i,count){
+  return i===0?.046:i===count?-.046:0;
+}
 function buildTempleBays(p,w,d,count,door,options){
   const {box,bar}=p;
   const detail=options?.sideRoom;
@@ -5839,11 +5843,17 @@ function buildTempleBays(p,w,d,count,door,options){
   box(red,0,1.96,0,w-.13,2.72,2*face);
   for(let i=0;i<=count;i++){
     const x=i*bay-w/2;
-    box(timber,x,1.95,face+.06,.13,2.72,.16);
+    if(options?.monk){
+      const axis=x+monkPostShift(i,count);
+      box(timber,axis,(3.31+.825)/2,face+.06,.13,3.31-.825,.16);
+      box(0x867e73,axis,.631,face+.06,.17,.062,.19);
+      box(0xa79e8f,axis,.727,face+.06,.158,.13,.177);
+      box(0xb4aa99,axis,.8085,face+.06,.166,.033,.185);
+    }else box(timber,x,1.95,face+.06,.13,2.72,.16);
     if(options?.hut){
       for(const [color,top,bottom,width,depth] of hutFoot)
         box(color,x,(top+bottom)/2,face+.06,width,top-bottom,depth);
-    }else box(0x958d80,x,.71,face+.06,.17,.23,.19);
+    }else if(!options?.monk)box(0x958d80,x,.71,face+.06,.17,.23,.19);
     if(i===count)break;
     const center=x+bay/2;
     if(i===door){
@@ -6498,17 +6508,20 @@ function westHutHeight(x,z){
 }
 function monkFloor(x,z){
   for(const [a,b,front,count,door] of monkRows){
-    if(z<a||z>b||x>yardSpine)continue;
+    if(z<a-.043||z>b+.043||x>yardSpine)continue;
     const dist=front-x;
     const bay=(b-a)/count,center=a+(door+.5)*bay,u=Math.abs(z-center);
-    const post=Math.abs(z-a-bay*Math.round((z-a)/bay));
+    const i=Math.round((z-a)/bay),grid=Math.abs(z-a-bay*i);
+    const post=Math.abs(z-a-bay*i-monkPostShift(i,count));
+    if((z<a||z>b)&&dist<=-.42)return .60;
     if(dist<=-.42)return 3.32;
     if(post<=.065&&dist<=roomFrame.post-.42)return 3.31;
-    if(post<=.085&&dist<=roomFrame.base-.42)return .825;
+    if(post<=.083&&dist<=.1525-.42)return .825;
+    if(post<=.085&&dist<=roomFrame.base-.42)return .662;
     if(u<=monkEntry.half+.019){
       const lip=u>=monkEntry.half-roomFrame.jamb-.019?monkEntry.foot:monkEntry.sill;
       if(dist<=lip-.42)return 3.32;
-    }else if(u>bay/2&&post>=roomSill.margin&&dist<=roomSill.depth-.42)return 3.32;
+    }else if(u>bay/2&&grid>=roomSill.margin&&dist<=roomSill.depth-.42)return 3.32;
     if(dist<=0)return .6;
     const t=roomStep;
     if(dist<t.count*t.tread&&u<=t.half)
