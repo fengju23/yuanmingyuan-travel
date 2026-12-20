@@ -513,6 +513,26 @@ function yingDoorFoot(box,f){
   block(0x673227,1.11,1.13,.489,2.52,-.222,.341);
   block(0x75412e,1.11,1.176,.489,2.52,.341,.424);
 }
+// 二宫门两侧沿用原角门的两坡试排。按瓦底、瓦面分别取高，檐端避开两山。
+function yingCornerTiles(box,bar,f){
+  const pitch=.203,angle=.471,mid=.467,c=Math.cos(angle),s=Math.sin(angle);
+  const eave=mid+.5325*c+.068*s;
+  const top=z=>3.123+(mid-z)*Math.tan(angle)+.068/c;
+  box(0x42454a,0,3.123,f*mid,3.901,.136,1.065,f*angle);
+  for(const k of [-1,1]){
+    const x=k*1.91;
+    box(0x51595b,x,3.123+.051*c,f*(mid+.051*s),.103,.103,1.077,f*angle);
+    box(0x723729,x,3.123-.099*c,f*(mid-.099*s),.086,.066,1.06,f*angle);
+  }
+  box(0x673227,0,top(eave)-.156,f*(eave-.1),3.746,.084,.087);
+  for(let j=-9;j<=9;j++){
+    const x=j*pitch,y=top(eave)+.009;
+    bar(0x616568,.045,[x,top(.082)+.009,f*.082],[x,y,f*eave]);
+    bar(0x555c60,.061,[x,y+.012,f*(eave-.043)],[x,y-.022,f*(eave+.036)]);
+    bar(0x343d42,.04,[x,y-.022,f*(eave+.033)],[x,y-.022,f*(eave+.044)]);
+    if(j<9)box(0x555b5f,x+pitch/2,y-.085,f*(eave-.004),.139,.075,.064);
+  }
+}
 function openYingCorners(T,scene,unit){
   const a=unit.lods[0].geometry.attributes.position;
   const scale=unit.ms[0],center=unit.ms[14],gate=yingCorner;
@@ -528,7 +548,7 @@ function openYingCorners(T,scene,unit){
   root.name='绮春园 · 二宫门角门';scene.add(root);
   const {box,bar,ball,pivot,finish}=courtBuilder(T,root);
   const road=moonStones(T,root);
-  const red=0x943b2e,beam=0x673227,stone=0xc5b9a4,tile=0x42454a,cap=0x616568;
+  const red=0x943b2e,beam=0x673227,stone=0xc5b9a4,cap=0x616568;
   for(const s of [-1,1]){
     pivot(qichunMoon.x+s*gate.offset,0,gate.z);
     box(stone,0,.066,0,2.22,.136,2.37);
@@ -545,8 +565,7 @@ function openYingCorners(T,scene,unit){
         for(const k of [-1,1])ball(0xb59152,f*1.016,.324+j*.681,-.759+k*.325,.028,.042,.042);
       }
       box(0x245446,0,2.817,f*.436,3.41,.137,.174);
-      box(tile,0,3.123,f*.467,3.901,.136,1.065,f*.471);
-      for(let j=-9;j<=9;j++)bar(cap,.045,[j*.203,3.425,0],[j*.203,2.958,f*.959]);
+      yingCornerTiles(box,bar,f);
     }
     box(red,0,2.625,0,3.372,.211,.871);
     box(0x27544d,0,2.94,0,3.563,.154,1.117);
