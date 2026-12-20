@@ -2898,3 +2898,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50566335625)通过。启动入园，沿 X704.88 从 Z630.28 北穿东角门，越线 Z623.56 脚高 .066，核 left、rear、seat、shaft、play。另测宫门院 cross，单独隐藏天幕时两角恢复，隐藏水面时仍浅蓝，返回首页。
 
+### 绮春园 · 正觉寺东南岸路、东墙与新宫门院近景消除天幕遮角
+
+正觉寺取乾隆三十八年建寺后、新宫门取嘉庆十四年添建后，均止咸丰十年前。参照[正觉寺盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)与[园方《迎晖殿》](https://www.yuanmingyuanpark.cn/cgll/zyjd/qcy/201101/t20110105_231486.html)，保留墙、路、水岸。对照[东南岸路 reach](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50544195636)、[东墙 mid](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50558271463)及[宫门院 cross、nosky、nowater](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50566335625)，仅隐藏天幕可去掉宫门院浅蓝遮角。主游园天幕改在远平面按相机视锥还原世界方向，沿用云色、时令与绘制顺序。仅为显示修正，不据此推断清代天候。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50566829411)通过。启动入园，沿 X536.85 北穿东南岸路至 Z694.20，三处原机位 reach、mid、cross 均未再见浅蓝遮角，核 sky、river、gate、play，云天及水面倒影可见，返回首页。
+
