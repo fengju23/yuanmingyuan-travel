@@ -35,6 +35,22 @@ const assert = require("node:assert/strict");
     fs.writeFileSync("dist/qa.html",src.replace(mark,`
       window.place=([x,z])=>df(x,z,0);
       window.stateGate=()=>[we.x,we.y,we.z,mt.ground(474,728),mt.ground(541,726),mt.ground(474,736)];
+      window.entryAir=()=>{
+        const bad=[];let total=0;
+        const e=.24+.295*Math.cos(.48)+.0625*Math.sin(.48),top=d=>3.28+(.24-d)*Math.tan(.48)+.0625/Math.cos(.48),lip=top(e)+.007;
+        for(const c of [685.12,713.6])for(const ext of [-1,1])for(const f of [-1,1]){
+          const s=(c>700?1:-1)*ext,len=ext>0?10.26:5.94,n=ext>0?46:21,p=(len-2.445)/n,a=2.314+6*p;
+          const probe=(u,d,y,want)=>{total++;const got=!!underSummitRoof(c+u*s,y,722.08+d*f);
+            if(got!==want)bad.push([c,u,d,y,want,got]);};
+          for(const [u,d,h] of [[a,.04,3.522],[len-.05,.35,top(.35)+.0361],
+           [a,.29,top(.29)+.051],[a+p/2,.29,top(.29)],[len-.131,.29,top(.29)+.051],
+           [a+p/2,e+.02,lip-.04],[a,e+.035,lip-.018-.006*.027/.061+.053*Math.hypot(1,.027/.061)],[2.51,0,4.7755]]){
+            probe(u,d,h-.008,true);probe(u,d,h+.008,false);
+          }
+          for(const [u,d] of [[len+.02,0],[len-.05,e+.036],[a,e+.054],[a+p/2,e+.028]])probe(u,d,2,false);
+        }
+        return {total,bad};
+      };
 
       window.viewGate=(x,y,z,u,v,w)=>{
         Kn.position.set(x,y,z);Kn.lookAt(u,v,w);Kn.updateMatrixWorld();
@@ -66,29 +82,30 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(690.02,721.11);
+    const checks=await page.evaluate(()=>window.entryAir());
+    console.log("Entry probes walls",JSON.stringify(checks));
+    assert(checks.total>0&&checks.bad.length===0);
+    await place(717.44,723.31);
     await page.keyboard.down("Shift");
-    await walk("a",687.29);
+    await walk("d",722.33);
     await page.keyboard.up("Shift");
     await page.screenshot({path:"dist/qa-play.jpg",type:"jpeg",quality:90});
-    console.log("PASS Windows Chrome: walk west beside the north eave of the inner wall");
+    console.log("PASS Windows Chrome: walk east along the outer wall and check cover under all eight slopes");
     for(const [name,...coords] of [
-      ["join",714.41,3.18,724.35,715.48,3.46,722.37],
-      ["wall",718.86,4.69,720.23,716.73,3.26,722.03],
-      ["top",689.16,4.76,723.78,687.36,3.45,722.11],
-      ["outer",725.08,3.53,723.22,723.74,3.18,722.18],
-      ["inner",710.52,3.81,720.7,708.94,3.16,722.02],
-      ["mould",681.7,2.55,720.48,680.04,3.16,721.71],
       ["long",675.75,5.16,723.65,679.75,3.22,722.01],
       ["eave",716.98,3.74,723.42,717.88,3.18,722.5],
-      ["row",688.74,3.78,721.19,687.71,3.39,721.98]
+      ["row",688.74,3.78,721.19,687.71,3.39,721.98],
+      ["support",713,2.83,723.68,715.06,3.25,722.41],
+      ["lintel",685.13,2.39,722.56,686.4,3.36,722.1],
+      ["rear",685.95,2.65,720.07,683.66,3.45,721.87],
+      ["inside",712.73,2.75,721.24,714.94,3.43,722.06]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: walk west beside the north eave of the inner wall, return to title");
+    console.log("PASS: walk east along the outer wall and check cover under all eight slopes, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;

@@ -3516,8 +3516,10 @@ const summitRoof={half:12.97,depth:4.63,y:8.62,rise:3.12};
 const wingRoof={half:5.49,depth:3.8,y:4.56,rise:2.16};
 // 用同一组举折拦住瓦下的四季粒子，保留屋顶上方和檐外的飘落。
 function underSummitRoof(x,y,z){
-  if(y<=4.7755&&Math.abs(z-qichunEntry.z)<1.22&&
-    underEntryTiles(Math.abs(Math.abs(x-qichunEntry.x)-qichunEntry.side),Math.abs(z-qichunEntry.z),y))return true;
+  if(y<=4.7755&&Math.abs(z-qichunEntry.z)<1.22){
+    const u=Math.abs(x-qichunEntry.x)-qichunEntry.side,d=Math.abs(z-qichunEntry.z);
+    if(underEntryTiles(Math.abs(u),d,y)||underEntryWall(u,d,y))return true;
+  }
   if(x>680&&y<=3.527&&Math.abs(z-yingCorner.z)<1.04&&
     underYingCorner(Math.abs(Math.abs(x-qichunMoon.x)-yingCorner.offset),Math.abs(z-yingCorner.z),y))return true;
   if(z>688&&z<701&&y<=2.939){
@@ -7422,6 +7424,26 @@ function entryWallRows(length){
   const r=entryCoping,span=length-r.start;
   const count=Math.round((span-.235)/.169);
   return {start:r.start+.104,pitch:(span-.235)/count,count};
+}
+function underEntryWall(offset,d,y){
+  const r=entryCoping,u=Math.abs(offset);
+  if(y>3.522||u<r.start||d>.61)return false;
+  const length=offset>0 ? 24.5-qichunEntry.side : qichunEntry.side-8.3;
+  if(u>length)return false;
+  if(d<=.0725)return true;
+  const lip=r.lip,h=r.top(d);
+  if(u>=length-.094&&d<=.24+.2965*Math.cos(r.angle)+.0945*Math.sin(r.angle)&&
+     y<=h+.032/Math.cos(r.angle))return true;
+  if(d<=lip&&y<=h)return true;
+  if(d>lip+.051)return false;
+  const {start,pitch,count}=entryWallRows(length);
+  const dx=u-start-pitch*Math.max(0,Math.min(count,Math.round((u-start)/pitch)));
+  const end=r.top(lip)+.007;
+  if(underOuterRoll(dx,d,y,.039,.059,r.top(.059)+.007,lip,end))return true;
+  if(d<lip-.062)return false;
+  if(underOuterRoll(dx,d,y,.053,lip-.032,end+.009,lip+.029,end-.018))return true;
+  if(d>=lip+.027&&d<=lip+.038&&dx*dx+Math.max(0,y-end+.018)**2<=.034**2)return true;
+  return u>start&&u<start+count*pitch&&Math.abs(dx)>=.0225&&d>=lip-.0295&&d<=lip+.0235&&y<=end-.04;
 }
 function entryWallTiles(p,f,length){
   const r=entryCoping,{start,pitch,count}=entryWallRows(length);
