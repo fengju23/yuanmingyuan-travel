@@ -2910,3 +2910,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50567248088)通过。启动入园，沿 X688.37 从 Z625.46 南穿西角门至 Z630.81，脚高 .066 至 .08，核 ridge、roof、end、lip、beam、edge、play，返回首页。
 
+### 绮春园 · 二宫门两角门花叶雨雪按正脊、封山与瓦当滴水分高遮挡
+
+嘉庆十四年添建新宫门后至咸丰十年前。据[园方《迎晖殿》](https://www.yuanmingyuanpark.cn/cgll/zyjd/qcy/201101/t20110105_231486.html)所记二宫门角门，对照[前版瓦口](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50567248088)。[原场景抽查](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50567952932)两门周围 154 点，室内与屋面均未命中。沿现有推定的两坡计算正脊、筒瓦、封山条、瓦当和滴水遮挡，保留檐外空隙。花叶雨雪为游戏效果，非清代构造证据。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50568506133)通过。启动入园，复查同组 154 点，室内仍为零，屋面命中 122 点。另查两门共 192 点，[初测](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50568299467)把瓦当内圈当作外沿，重算外圈高 2.993 后同版复测。沿 X703.86 从 Z625.89 南穿东角门到 Z630.69，核 ridge、lip、edge、play，返回首页。
+
