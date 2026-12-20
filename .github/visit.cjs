@@ -66,27 +66,29 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(704.92,625.84);
-    await walk("s",629.49);
+    await place(688.17,630.2);
+    await page.keyboard.down("Shift");
+    await walk("w",624.7);
+    await page.keyboard.up("Shift");
     await page.screenshot({path:"dist/qa-play.jpg",type:"jpeg",quality:90});
-    console.log("PASS Windows Chrome: walk south past the east gate pier and wall footing");
+    console.log("PASS Windows Chrome: pass the west door under the lintel and follow the lane north");
     for(const [name,...coords] of [
-      ["join",706.4,1,628.4,705.94,0.28,627.62],
-      ["west",686.3,1.9,625.6,687.19,1.2,627.74],
-      ["base",702.36,0.9,629.03,702.73,0.32,627.7],
-      ["outer",686.2,0.73,626.16,687.2,0.27,627.58],
-      ["post",690.25,0.95,629.17,690.46,0.36,627.58],
       ["hat",706.6,2.7,628.48,705.83,2.21,627.58],
       ["cap",690,2.32,626.47,690.4,2.23,627.58],
-      ["north",687.34,2,623.9,688.56,0.7,626.58],
-      ["road",689.3,5.4,618.72,688,0,621.35]
+      ["joint",687.83,2.03,628.91,687.06,2.275,627.76],
+      ["inner",702,2.54,627,702.73,2.14,627.58],
+      ["top",686.34,2.59,626.76,687.16,2.38,627.47],
+      ["whole",687.2,2.3,631.83,688.77,1.55,627.58],
+      ["lane",706.9,3.7,625.31,704.31,0.08,623.49],
+      ["junction",687.35,1.05,620.29,688.32,0.067,621.45],
+      ["path",704.3,0.3,622,704.31,0,621.05]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: walk south past the east gate pier and wall footing, return to title");
+    console.log("PASS: pass the west door under the lintel and follow the lane north, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;

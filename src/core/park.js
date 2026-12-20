@@ -498,13 +498,14 @@ function buildMoonBridge(T,scene){
 }
 // 96/0 的两段南墙各退到第二根壁柱，保留门侧原柱和原院坪。
 const yingCorner={offset:7.77,z:627.58,clear:1.11};
+const yingPierEdge=outer=>outer ? 1.502 : 1.467;
 function yingDoorFoot(box,f,outer){
   // 北面给内开门扇留槽，南面门枕接通道石。两层柱座均落在垫石上。
   function block(tint,l,r,b,t,n,s){
     box(tint,f*(l+r)/2,(b+t)/2,(n+s)/2,r-l,t-b,s-n);
   }
   // 96/0 两侧壁柱不等距。墙脚包至柱外皮，门枕三层止在石脚内边。
-  const edge=outer ? 1.502 : 1.467;
+  const edge=yingPierEdge(outer);
   block(0x948a7c,1.11,edge,-.04,.134,-.635,.635);
   block(0xafa193,1.174,edge,.134,.414,-.59,-.222);
   block(0xafa193,1.11,edge,.134,.414,-.222,.59);
@@ -514,8 +515,14 @@ function yingDoorFoot(box,f,outer){
   block(0x787974,edge,far+.04,-.036,.101,-.459,.459);
   block(0x696c6d,edge,far+.018,.101,.423,-.424,.424);
   block(0xaba797,edge,far+.032,.423,.512,-.447,.447);
-  block(0x943b2e,1.17,1.466,.489,2.52,-.4025,-.222);
-  block(0x943b2e,1.13,1.466,.489,2.52,-.222,.4025);
+  // 柱身仍在压石以内，壁柱顶加一层收分承帽。外侧墙脊收头落在帽上。
+  block(0x943b2e,1.17,edge,.489,2.52,-.4025,-.222);
+  block(0x943b2e,1.13,edge,.489,2.52,-.222,.4025);
+  block(0x898881,edge,far+.045,2.116,2.155,-.45,.45);
+  if(outer){
+    block(0x777875,edge,1.66,2.299,2.38,-.354,.354);
+    block(0x525959,edge,1.66,2.38,2.508,-.171,.171);
+  }
   block(0x673227,1.11,1.13,.489,2.52,-.222,.341);
   block(0x75412e,1.11,1.176,.489,2.52,.341,.424);
 }
@@ -582,13 +589,20 @@ function yingCornerPaving(box){
 function openYingCorners(T,scene,unit){
   const a=unit.lods[0].geometry.attributes.position;
   const scale=unit.ms[0],center=unit.ms[14],gate=yingCorner;
-  const cuts=[];
+  const cuts=[],caps=[];
   for(let i=0;i<a.count;i++){
     const dx=a.getX(i)*scale,dz=a.getZ(i)*unit.ms[10]+center-gate.z;
     if(Math.abs(Math.abs(dx)-6.05)<.012&&Math.abs(dz)<.49)cuts.push(i);
+    // 只裁南墙四根壁柱的临门帽边，不缩窄柱身或其余墙帽。
+    if(Math.abs(Math.abs(dz)-.5013)<.003){
+      const x=Math.abs(dx);
+      if(Math.abs(x-6.407)<.003)caps.push([i,gate.offset-yingPierEdge(false)]);
+      if(Math.abs(x-9.173)<.003)caps.push([i,gate.offset+yingPierEdge(true)]);
+    }
   }
   if(!cuts.length)return;
   for(const i of cuts)a.setX(i,Math.sign(a.getX(i))*9.43/scale);
+  for(const [i,x] of caps)a.setX(i,Math.sign(a.getX(i))*x/scale);
   a.needsUpdate=true;
   const root=new T.Group();
   root.name='绮春园 · 二宫门角门';scene.add(root);

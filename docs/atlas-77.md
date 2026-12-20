@@ -2922,3 +2922,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50568821405)通过。启动入园，沿 X689.27 从 Z629.50 北穿西角门至 Z625.65，踏石 .146，门内 .134，内路 .066，核 floor、seat、step、play，返回首页。
 
+### 绮春园 · 二宫门两角门四处壁柱下碱接院墙，门枕按内外柱距收边
+
+嘉庆十四年添建新宫门后至咸丰十年前。依[园方《迎晖殿》](https://www.yuanmingyuanpark.cn/cgll/zyjd/qcy/201101/t20110105_231486.html)的角门关系，见[前版 join、west](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50568821405)白柱直落草地。用原院墙 96/0 四根壁柱的内边定门枕止线，两侧分别距门心 1.467、1.502。补足垫脚、灰色下碱和压石，转至南北两面。柱距为模型量值，石作推拟。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50569338226)通过。启动入园，沿 X704.92 从 Z625.84 南穿东角门至 Z629.69，脚高 .066 至 .08，核 join、base、post、outer、play，返回首页。
+
