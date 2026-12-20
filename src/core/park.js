@@ -7576,12 +7576,13 @@ function H(ge){let[K,Y,ve,Z,ue,b,te]=O[ge],Q=i(ue),fe=i(b),J=i(te),N=x(K),I=ge==
   }
   vec2 projectionOfClouds(vec3 ray){
     return ray.xz*vec2(.135,.16)/(max(ray.y,0.)+.095)+vec2(-.00145,.00041)*uTime+cameraPosition.xz*.00028;
-  }`,x=new sn({uniforms:f,side:Wt,depthWrite:!1,vertexShader:`
+  }`,x=new sn({uniforms:f,side:Mr.DoubleSide,depthWrite:!1,vertexShader:`
     varying vec3 vDirection;
     void main(){
-      vDirection=position;
-      vec4 p=projectionMatrix*vec4(mat3(viewMatrix)*position,1.);
-      gl_Position=p.xyww;
+      // 天幕只占远平面。用视锥反推世界方向，避免立方体面跨过相机后裁出近景色块。
+      vec2 ray=(position.xy+projectionMatrix[2].xy)/vec2(projectionMatrix[0].x,projectionMatrix[1].y);
+      vDirection=vec3(ray,-1.)*mat3(viewMatrix);
+      gl_Position=vec4(position.xy,1.,1.);
     }`,fragmentShader:m+`
 
     varying vec3 vDirection;
@@ -7686,7 +7687,7 @@ function H(ge){let[K,Y,ve,Z,ue,b,te]=O[ge],Q=i(ue),fe=i(b),J=i(te),N=x(K),I=ge==
       }
       gl_FragColor=vec4(sky,1.);
       #include <colorspace_fragment>
-    }`}),g=new st(new Mi(2,2,2),x);g.name="云山 · 天幕",g.frustumCulled=!1,g.renderOrder=950,s.add(g);let p=new qi({color:2126966,fog:!0,blending:Mr.CustomBlending,blendSrc:Mr.SrcAlphaFactor,blendDst:Mr.OneMinusSrcAlphaFactor,blendSrcAlpha:Mr.OneFactor,blendDstAlpha:Mr.OneMinusSrcAlphaFactor});p.onBeforeCompile=j=>{Object.assign(j.uniforms,f,lake.optics,stillWater.optics),j.vertexShader=`varying vec3 vLake;
+    }`}),g=new st(new Mr.PlaneGeometry(2,2),x);g.name="云山 · 天幕",g.frustumCulled=!1,g.renderOrder=950,s.add(g);let p=new qi({color:2126966,fog:!0,blending:Mr.CustomBlending,blendSrc:Mr.SrcAlphaFactor,blendDst:Mr.OneMinusSrcAlphaFactor,blendSrcAlpha:Mr.OneFactor,blendDstAlpha:Mr.OneMinusSrcAlphaFactor});p.onBeforeCompile=j=>{Object.assign(j.uniforms,f,lake.optics,stillWater.optics),j.vertexShader=`varying vec3 vLake;
 `+j.vertexShader.replace("#include <begin_vertex>",`
        #include <begin_vertex>
        vLake=(modelMatrix*vec4(position,1.)).xyz;
