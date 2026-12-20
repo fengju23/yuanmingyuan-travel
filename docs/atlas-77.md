@@ -3024,3 +3024,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50576945979)通过。启动入园，沿 Z723.23 自 X711.09 西行至 709.19，起止 .05，核 side、post、play。foot 局部被角色挡住，返回首页。
 
+### 绮春园 · 大宫门左右门外墙下碱落地，九块石上错半块压石收至墙端
+
+嘉庆十四年添建新宫门后至咸丰十年前。据[园方《迎晖殿》](https://www.yuanmingyuanpark.cn/cgll/zyjd/qcy/201101/t20110105_231486.html)核左右门，参照[前版 east、west、end、front](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50576945979)。94/0 侧缘偏轴 25.52，横墙止于 24.50。墙脚从 .065 下接到 .023，按柱座分层，压石跨下碱缝，末块留半宽。未获墙端转折图，保留两侧空隙，不作历史门道。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50577290796)通过。启动入园，沿 X724.38 由 Z723.89 北行绕东墙端至 720.18，起止 .05，核 east、joint、play。西侧仅核 west、outer，返回首页。
+

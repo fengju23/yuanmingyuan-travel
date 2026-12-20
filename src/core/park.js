@@ -7393,6 +7393,23 @@ function entryInnerWall(p,f){
   course(0x923e31,.72168,.73573,.64,9.2797);
   course(0x923e31,.73573,3.085,.64,8.3);
 }
+// 94/0 两端留原空地。柱座外按九块排下碱，压石错半块，两层各自包住墙端。
+function entryOuterFoot(p,f,width){
+  function stone(c,a,b,y,h,d){
+    p.box(c,f*(1.84+(a+b)/2),y,0,b-a,h,d);
+  }
+  stone(0x827e77,0,width,.1015,.157,.93);
+  const step=width/9;
+  for(const cap of [false,true]){
+    const y=cap ? .571 : .3535,h=cap ? .088 : .347,d=cap ? .93 : .83;
+    stone(0x81796e,.01,width-.01,y, h-.012,d-.018);
+    for(let i=0;i<(cap ? 10 : 9);i++){
+      const a=(cap ? i-.5 : i)*step,b=a+step;
+      const c=cap ? 0xc2b7a5 : i%2 ? 0xaaa196 : 0xa79d91;
+      stone(c,Math.max(0,a+.005),Math.min(width,b-.005),y,h,d);
+    }
+  }
+}
 function buildQichunEntry(T,scene){
   const root=new T.Group(),gate=qichunEntry;
   root.name='绮春园 · 新宫门前影壁';
@@ -7466,7 +7483,7 @@ function buildQichunEntry(T,scene){
       const width=(s===f?24.5-gate.side:gate.side-8.3)-1.84;
       const mid=f*(1.84+width*.5);
       if(s===f){
-        p.box(stone,mid,.34,0,width,.55,.93);
+        entryOuterFoot(p,f,width);
         p.box(red,mid,1.85,0,width,2.47,.64);
       }else entryInnerWall(p,f);
       p.box(ochre,mid,3.11,0,width,.13,.76);
