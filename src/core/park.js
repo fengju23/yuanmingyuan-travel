@@ -7235,7 +7235,7 @@ function buildQichunEntry(T,scene){
   const north=cross-depth-gate.z,south=cross+depth-gate.z;
   const axis=moonSouth.half,inside=gate.side-half,edge=.156;
   // 以桥南口、两夹道和殿阶为分界，横缝穿过路口。边石只占路面外缘。
-  function panel(l,r,a,b,cols,rows,left=false,right=false){
+  function paveEntryPanel(l,r,a,b,cols,rows,left=false,right=false){
     const w=r-l,dx=(w-(Number(left)+Number(right))*edge)/cols,dz=(b-a)/rows;
     path.box(grey,(l+r)/2,.01,(a+b)/2,w,.078,b-a);
     for(let j=0;j<rows;j++){
@@ -7255,25 +7255,25 @@ function buildQichunEntry(T,scene){
     for(let j=0;j<n;j++)path.box(0x968f84,l+(j+.5)*dx,.058,z,dx-.012,.02,edge-.006);
   }
   // 北横路中四列延续甬道，两端四列向南接夹道。
-  panel(-axis,axis,top,turn-edge,4,6);
+  paveEntryPanel(-axis,axis,top,turn-edge,4,6);
   border(-axis,axis,turn-edge/2,4);
-  panel(-axis,axis,hall-gate.z,north+edge,6,3,true,true);
-  panel(-axis,axis,north+edge,south-edge,6,5);
-  panel(-axis,axis,south-edge,steps-gate.z,6,5,true,true);
+  paveEntryPanel(-axis,axis,hall-gate.z,north+edge,6,3,true,true);
+  paveEntryPanel(-axis,axis,north+edge,south-edge,6,5);
+  paveEntryPanel(-axis,axis,south-edge,steps-gate.z,6,5,true,true);
   for(const side of [-1,1]){
     const [l,r]=side<0?[-outer,-inside]:[inside,outer];
     const [a,b]=side<0?[-inside,-axis]:[axis,inside];
     border(a,b,top+edge/2,10);
     border(a,b,turn-edge/2,10);
     border(l,r,top+edge/2,4);
-    panel(a,b,top+edge,turn-edge,12,6);
-    panel(l,r,top+edge,turn-edge,4,6,side<0,side>0);
-    panel(l,r,turn-edge,north+edge,4,18,true,true);
-    panel(l,r,north+edge,south-edge,4,5,side<0,side>0);
-    panel(l,r,south-edge,-1.255,4,12,true,true);
+    paveEntryPanel(a,b,top+edge,turn-edge,12,6);
+    paveEntryPanel(l,r,top+edge,turn-edge,4,6,side<0,side>0);
+    paveEntryPanel(l,r,turn-edge,north+edge,4,18,true,true);
+    paveEntryPanel(l,r,north+edge,south-edge,4,5,side<0,side>0);
+    paveEntryPanel(l,r,south-edge,-1.255,4,12,true,true);
     border(a,b,north+edge/2,10);
     border(a,b,south-edge/2,10);
-    panel(a,b,north+edge,south-edge,14,5);
+    paveEntryPanel(a,b,north+edge,south-edge,14,5);
   }
   path.finish();
 }
