@@ -4947,15 +4947,24 @@ function roomWindow(p,x,z,bay,bottom=.601){
 function roomDoor(p,x,z,plain=false){
   const h=plain?monkEntry.half:roomStep.half,r=roomFrame,w=h-r.jamb;
   const red=0x8e3224,wood=0x6b2a20,metal=0x503c2a;
-  p.box(0x48261e,x,1.76,z+.021,h*2,2.32,.046);
+  if(plain)p.box(0x48261e,x,(.716+2.7775)/2,z+.021,2*w,2.7775-.716,.042);
+  else p.box(0x48261e,x,1.76,z+.021,h*2,2.32,.046);
   const depth=plain?monkEntry.sill:.16;
-  p.box(wood,x,.658,z+depth/2,2*w,.116,depth);
+  p.box(wood,x,.658,z+depth/2,2*(w-(plain?monkEntry.lip:0)),.116,depth);
   p.box(wood,x,2.85,z+r.lip/2,2*h+.09,.145,r.lip);
   for(const s of [-1,1]){
     const u=x+s*(h-r.jamb/2);
-    p.box(wood,u,1.754,z+r.lip/2,r.jamb,2.06,r.lip);
-    const foot=plain?monkEntry.foot:.168;
-    p.box(0xb0a492,u,.674,z+foot/2,r.jamb+.038,.148,foot);
+    if(plain){
+      // 宽脚齐木槛顶，压石退至抱框宽，给板门下角让出内侧挑口。
+      const width=r.jamb+2*monkEntry.lip;
+      p.box(0x837b70,u,.631,z+monkEntry.foot/2,width,.062,monkEntry.foot);
+      p.box(0xb0a492,u,.689,z+monkEntry.foot/2,width,.054,monkEntry.foot);
+      p.box(0xbcb2a1,u,.732,z+.073,r.jamb,.032,.146);
+      p.box(wood,u,(.748+2.7775)/2,z+r.lip/2,r.jamb,2.7775-.748,r.lip);
+    }else{
+      p.box(wood,u,1.754,z+r.lip/2,r.jamb,2.06,r.lip);
+      p.box(0xb0a492,u,.674,z+.084,r.jamb+.038,.148,.168);
+    }
     for(let j=0;j<3;j++)
       p.box(j===1?0x943427:red,x+s*(j+.5)*w/3,1.745,z+.064,w/3-.005,2.049,.044);
     const bolt=x+s*.112;
@@ -5813,7 +5822,7 @@ function underMonkRoof(x,y,z){
   return false;
 }
 // 僧房保留较窄的板门，石脚收在相邻檐柱以内。两间房的进门位置取门所在间。
-const monkEntry={half:.67,sill:.16,foot:.168};
+const monkEntry={half:.67,sill:.16,foot:.168,lip:.019};
 function buildMonkRoom(T,root,p,[a,b,front,count,door]){
   const back=monkBack;
   p.pivot((front+back)/2,0,(a+b)/2,-Math.PI/2);
@@ -6591,8 +6600,8 @@ function monkFloor(x,z){
     if(post<=.065&&dist<=roomFrame.post-.42)return 3.31;
     if(post<=.083&&dist<=.1525-.42)return .825;
     if(post<=.085&&dist<=roomFrame.base-.42)return .662;
-    if(u<=monkEntry.half+.019){
-      const lip=u>=monkEntry.half-roomFrame.jamb-.019?monkEntry.foot:monkEntry.sill;
+    if(u<=monkEntry.half+monkEntry.lip){
+      const lip=u>=monkEntry.half-roomFrame.jamb-monkEntry.lip?monkEntry.foot:monkEntry.sill;
       if(dist<=lip-.42)return 3.32;
     }else if(u>bay/2&&grid>=roomSill.margin&&dist<=roomSill.depth-.42)return 3.32;
     if(dist<=0)return .6;
