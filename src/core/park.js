@@ -834,6 +834,29 @@ function officeLanding(path,side,center,outer){
     }
   }
 }
+// 台帮按 7 号原型各层外皮放线。首石让阶帮，端石包住山面转角。
+const officeCourses=[
+  [-.08,.095,4.685,10.49,2.28,0x918a7e],
+  [.095,.503,4.585,10.39,2.252,0xafa797],
+  [.503,.585,4.645,10.45,2.28,0xbeb4a3],
+  [.585,.68,4.685,10.49,2.28,0xd1c7b6]
+];
+function officeFront(path,side,center){
+  const h=waitingHalls,k=h.scale;
+  for(const [i,[low,high,front,end,start,color]] of officeCourses.entries()){
+    const seams=[start];
+    for(let x=start+(i%2?.8:1.6);x<end-.72;x+=1.6)seams.push(x);
+    seams.push(end+.026);
+    for(let j=1;j<seams.length;j++){
+      const a=seams[j-1],b=seams[j],depth=j===seams.length-1?.34:.068;
+      const x=h.offset-(front+.026-depth/2)*k;
+      for(const f of [-1,1]){
+        path.box(color,side*x,h.base+(low+high)*k/2,center+f*(a+b)*k/2,
+          depth*k,(high-low)*k,(b-a-.012)*k);
+      }
+    }
+  }
+}
 function officeTreads(path,side,center){
   const h=waitingHalls,t=officeStair,k=h.scale;
   for(let i=0;i<4;i++){
@@ -7710,6 +7733,7 @@ function buildQichunEntry(T,scene){
     const stair=2.28*waitingHalls.scale;
     const center=waitingHalls.z-gate.z;
     officeTreads(path,s,center);
+    officeFront(path,s,center);
     officeCheeks(T,paving,s,center);
     const lane=gate.side+1.8;
     officePaving(path,s,lane,[start,...Array.from({length:6},(_,i)=>6.92-(5-i)*5.665/9)]);
