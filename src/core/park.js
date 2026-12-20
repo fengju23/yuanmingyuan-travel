@@ -804,6 +804,23 @@ const officePorch=waitingHalls.offset-4.685*waitingHalls.scale;
 const officeHalf=10.49*waitingHalls.scale;
 // 7 号原型局部坐标，取挑口前缘，净踏面止于两道垂带内沿。
 const officeStair={toe:6.061,run:.34,half:1.96,rise:.17,cap:.008};
+function officeLanding(path,side,center,outer){
+  const h=waitingHalls,half=officeStair.half*h.scale;
+  // 踏石与垂带前口不齐。中石压入首级踢面，边石另伸到垂带斜头下。
+  const toe=h.offset-officeStair.toe*h.scale;
+  const road=16.2,mid=road+(toe-road)*.49,end=toe+.028;
+  path.box(0x777167,side*(road+officePorch)/2,.012,center,officePorch-road,.074,outer*2);
+  for(const f of [-1,1]){
+    const edge=h.offset-5.93*h.scale;
+    path.box(0x9b9385,side*(road+edge)/2,.052,center+f*(outer+half)/2,edge-road-.009,.018,outer-half-.008);
+  }
+  for(const [a,b,seams] of [[road,mid,[-half,-.41,.41,half]],[mid,end,[-half,-.84,0,.84,half]]]){
+    for(let j=1;j<seams.length;j++){
+      const z=center+(seams[j]+seams[j-1])/2;
+      path.box(j%2?0xbab2a3:0xc0b8a9,side*(a+b)/2,.052,z,b-a-.011,.018,seams[j]-seams[j-1]-.01);
+    }
+  }
+}
 function officeTreads(path,side,center){
   const h=waitingHalls,t=officeStair,k=h.scale;
   for(let i=0;i<4;i++){
@@ -7677,7 +7694,7 @@ function buildQichunEntry(T,scene){
   for(const s of [-1,1]){
     // 从朝房台明向内铺到门道，踏跺处收窄。中间留整块上阶石。
     const start=waitingHalls.z-gate.z-officeHalf,end=start+2*officeHalf;
-    const stair=2.28*waitingHalls.scale,landing=waitingHalls.offset-6.09*waitingHalls.scale;
+    const stair=2.28*waitingHalls.scale;
     const center=waitingHalls.z-gate.z;
     officeTreads(path,s,center);
     officeCheeks(T,paving,s,center);
@@ -7687,10 +7704,7 @@ function buildQichunEntry(T,scene){
       flagstones(s*(edge+width/2),(a+b)/2,width,b-a,3,Math.ceil((b-a)/.68));
       path.box(0x91897b,s*(officePorch-.079),.059,(a+b)/2,.158,.022,b-a-.012);
     }
-    path.box(0xbeb6a6,s*(landing+16.2)/2,.038,center,landing-16.2,.046,stair*2);
-    for(const f of [-1,1]){
-      path.box(0x928a7b,s*(landing+16.2)/2,.061,center+f*(stair-.088),landing-16.2,.018,.176);
-    }
+    officeLanding(path,s,center,stair);
     flagstones(s*gate.side,14.70,3.6,5.24,4,8);
     for(const f of [-1,1])for(let j=0;j<4;j++){
       path.box(0x968f84,s*gate.side+f*1.72,.058,12.08+1.31*(j+.5),.16,.02,1.294);

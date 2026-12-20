@@ -3084,3 +3084,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50581181324)通过。启动入园，沿 Z733.59 从 X682.83 登西朝房南垂带，越线脚高 0.542，上台 0.507，退至 X682.79 脚高 0.061，查 toe、rise、edge、play，返回首页。
 
+### 绮春园 · 大宫门两朝房阶下中石错缝抵踢面，边石伸入垂带斜头
+
+嘉庆十四年添建新宫门后至咸丰十年前。对照[《皇家御苑》所记门外东西各五间](https://szzy.7lue.cn/read/2c11c79ad281e8a627163939dc91e489/Text-chapter14.xhtml)与[前版 toe、bottom、edge](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50581181324)，将阶下整板改为两排错缝，分接首级与两侧垂带，补足斜头下灰底；同机位未再见草缝。[图72](https://www.nlc.cn/nmcb/gcjpdz/ysl/wc/201405/W020140528594735831317.jpg)及[图76](https://commons.wikimedia.org/wiki/File:Yuanmingyuan_plan.jpg)均难辨门前石作，铺装推定。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50581541097)通过。启动入园，沿 X682.71 从 Z729.99 南行过西朝房阶前至 734.27，起止脚高 0.061，核 toe、bottom、edge、path、play，返回首页。
+
