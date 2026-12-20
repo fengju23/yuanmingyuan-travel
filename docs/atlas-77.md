@@ -3060,3 +3060,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50579571823)通过。启动入园，沿 Z721.11 从 X690.02 西行至 686.85，由台沿 .75 降至院坪 .05，核 inner、outer、row、eave、play，返回首页。
 
+### 绮春园 · 大宫门短墙花叶雨雪按八坡分垄遮挡，檐下让高门，墙端留空
+
+嘉庆十四年添建新宫门后至咸丰十年前。承[园方《迎晖殿》](https://www.yuanmingyuanpark.cn/cgll/zyjd/qcy/201101/t20110105_231486.html)和前条分期。按[前版 eave、row、outer](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50579571823)与游戏坡角，内外墙各取实际垄距，区分正脊、坡面、封边、筒瓦及滴水，门罩高于短墙处取上层。仅影响游戏飘落物。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50579927728)通过。启动入园，八坡上下、墙端和门檐交界共 160 次判定符合预期。沿 Z723.31 自 X717.44 东行至 722.79，起止 .05，核 long、eave、row、play，返回首页。
+
