@@ -804,6 +804,19 @@ const officePorch=waitingHalls.offset-4.685*waitingHalls.scale;
 const officeHalf=10.49*waitingHalls.scale;
 // 7 号原型局部坐标，取挑口前缘，净踏面止于两道垂带内沿。
 const officeStair={toe:6.061,run:.34,half:1.96,rise:.17,cap:.008};
+// 夹道北九排、南八排。靠阶两肩改接横路，北端首块合并余量，避免留窄片。
+function officePaving(path,s,edge,lines){
+  const end=officePorch-.158,start=lines[0],stop=lines[lines.length-1];
+  path.box(0x716b60,s*(edge+officePorch)/2,.01,(start+stop)/2,officePorch-edge,.078,stop-start);
+  for(let i=1;i<lines.length;i++){
+    const z=(lines[i]+lines[i-1])/2,d=lines[i]-lines[i-1]-.014;
+    const cuts=i%2?[edge,end-.61,end]:[edge,edge+.53,end-.52,end];
+    for(let j=1;j<cuts.length;j++){
+      path.box((i+j)%2?0xb9b2a5:0xb2ab9d,s*(cuts[j-1]+cuts[j])/2,.052,z,cuts[j]-cuts[j-1]-.013,.018,d);
+    }
+    path.box(0x91897b,s*(end+.079),.055,z,.158,.024,d+.006);
+  }
+}
 function officeLanding(path,side,center,outer){
   const h=waitingHalls,half=officeStair.half*h.scale;
   // 踏石与垂带前口不齐。中石压入首级踢面，边石另伸到垂带斜头下。
@@ -7698,12 +7711,11 @@ function buildQichunEntry(T,scene){
     const center=waitingHalls.z-gate.z;
     officeTreads(path,s,center);
     officeCheeks(T,paving,s,center);
-    for(const [a,b,edge] of [[start,6.92,gate.side+1.8],[6.92,center-stair,16.2],
-      [center+stair,12.08,16.2],[12.08,end,gate.side+1.8]]){
-      const width=officePorch-edge;
-      flagstones(s*(edge+width/2),(a+b)/2,width,b-a,3,Math.ceil((b-a)/.68));
-      path.box(0x91897b,s*(officePorch-.079),.059,(a+b)/2,.158,.022,b-a-.012);
-    }
+    const lane=gate.side+1.8;
+    officePaving(path,s,lane,[start,...Array.from({length:6},(_,i)=>6.92-(5-i)*5.665/9)]);
+    officePaving(path,s,16.2,[6.92,6.92+4/6,center-stair]);
+    officePaving(path,s,16.2,[center+stair,12.08]);
+    officePaving(path,s,lane,[...Array.from({length:8},(_,i)=>12.08+i*5.24/8),end]);
     officeLanding(path,s,center,stair);
     flagstones(s*gate.side,14.70,3.6,5.24,4,8);
     for(const f of [-1,1])for(let j=0;j<4;j++){

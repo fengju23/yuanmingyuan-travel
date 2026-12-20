@@ -3090,3 +3090,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50581541097)通过。启动入园，沿 X682.71 从 Z729.99 南行过西朝房阶前至 734.27，起止脚高 0.061，核 toe、bottom、edge、path、play，返回首页。
 
+### 绮春园 · 大宫门朝房台前散水分排接夹道，南北两肩沿横路收边
+
+嘉庆十四年添建新宫门后至咸丰十年前。依[《皇家御苑》所记门外东西各五间](https://szzy.7lue.cn/read/2c11c79ad281e8a627163939dc91e489/Text-chapter14.xhtml)核朝房朝向，参看[前版 join、joint、path](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50581541097)。台前散水按夹道排距接缝，阶旁收至横路，缘石单列。北头合并余量，南端按台角截短。图录 72、76 未见石缝，铺装与朝向均推拟。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50581846387)通过。启动入园，沿 X716.02 从 Z735.32 北行过东朝房阶前两处交口至 728.66，起止脚高 0.061，查 joint、apron、north、corner、play，返回首页。
+
