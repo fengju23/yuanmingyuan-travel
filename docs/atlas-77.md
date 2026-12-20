@@ -2970,3 +2970,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50571869463)通过。启动入园，沿 X696.86 自 Z629.55 由桥头登南阶，穿明间下北阶至 Z620.95，脚高 .065、门内 .45、院路 .068，步幅大于踏面进深，两面均未逐级踩全。核 front、rise、floor、play，返回首页。
 
+### 绮春园 · 二宫门四道阶帮退入斜头，分层接台身
+
+嘉庆十四年添建新宫门后至咸丰十年前。据[园方《迎晖殿》](https://www.yuanmingyuanpark.cn/cgll/zyjd/qcy/201101/t20110105_231486.html)门殿位置，参照[前版 inside、south、low](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50571869463)及 0/29 两面垂带底口，四道阶帮按各自来向斜裁，台身端接脚石与上层，末石止于斜头下。原阶、院坪及桥头位置不动，形制推定。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50572236483)通过。启动入园，沿 X696.15 自 Z620.98 登北阶、南穿明间下南阶至 Z630.14，起止 .068、.065，核 inside、south、low、east、play，未逐级踩全，返回首页。
+

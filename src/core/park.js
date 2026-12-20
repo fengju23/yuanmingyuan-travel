@@ -303,6 +303,24 @@ const yingStair={toe:599.487,run:.2998,half:1.951,outer:2.27,first:.186,rise:.13
 // 0/29 门殿两面为五级窄踏步，以南北檐中线镜排。
 const yingGateStair={z:625.30,toe:3.84,half:3.1215,run:.1809,rise:.07958,first:.125};
 const yingWalk={start:yingStair.toe,end:yingGateStair.z-yingGateStair.toe,rows:32};
+// 0/29 明间朝北开扇，扇下内沿距轴约 .815，柱础内沿约 .874。
+function yingGateFloor(box){
+  const z=yingGateStair.z;
+  for(const f of [-1,1]){
+    const cuts=f<0?[.16,.57,.99,1.58,2.16,2.51,2.928]:[.16,.66,1.16,1.66,2.16,2.51,2.928];
+    for(let i=1;i<cuts.length;i++){
+      const n=cuts[i-1],s=cuts[i],mid=z+f*(n+s)/2;
+      const w=f<0&&n<.99 ? .802 : .86;
+      const edges=i%2 ? [-w,-.59,0,.59,w] : [-w,-.59,-.295,.295,.59,w];
+      for(let j=1;j<edges.length;j++){
+        const a=edges[j-1],b=edges[j];
+        const color=j===1||j===edges.length-1 ? 0xb5aa98 : (i+j)%2 ? 0xc7bcac : 0xcfc5b4;
+        box(color,(a+b)/2,.44,mid,b-a-.009,.02,s-n-.01);
+      }
+    }
+  }
+  box(0xbcb2a1,0,.44,z,1.604,.02,.312);
+}
 function yingGateTreads(box,road){
   const t=yingGateStair;
   // 两道垂带脚在外沿以内，阶帮退到斜头底口，顶端分接台身和压石。
@@ -346,6 +364,7 @@ function yingCheeks(road,inner,outer,wall,toe,high,low){
 }
 function yingHallSteps(T,root,road){
   const {box,finish}=courtBuilder(T,root),t=yingStair;
+  yingGateFloor(box);
   yingGateTreads(box,road);
   yingCheeks(road,1.969,t.outer-.026,598.182,599.43,.486,.0205);
   for(let i=0;i<4;i++){
