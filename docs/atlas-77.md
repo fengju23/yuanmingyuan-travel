@@ -2892,3 +2892,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50565953382)通过。启动入园，从 X701.14 Z710.60 东行，转北至 X713.67 Z705.80，脚高 .061，核 ground、turn、west、play。cross 原位仍见两角浅蓝，low、high、inner 与玩家视角未见，原因待查，返回首页。
 
+### 绮春园 · 二宫门两角门柱座分层落地，抱框背面让出四扇门轴
+
+嘉庆十四年添建新宫门后至咸丰十年前。据[园方《迎晖殿》](https://www.yuanmingyuanpark.cn/cgll/zyjd/qcy/201101/t20110105_231486.html)所记二宫门两侧角门，对照[前版 left、rear](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/49387875874)。柱座向下接垫石，北面柱脚与抱框分层退让，四扇内开板门后移并随门轴调整可走范围。门位沿用，转轴、柱石、敞开方向为游戏推定。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50566335625)通过。启动入园，沿 X704.88 从 Z630.28 北穿东角门，越线 Z623.56 脚高 .066，核 left、rear、seat、shaft、play。另测宫门院 cross，单独隐藏天幕时两角恢复，隐藏水面时仍浅蓝，返回首页。
+

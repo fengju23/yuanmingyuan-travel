@@ -498,6 +498,21 @@ function buildMoonBridge(T,scene){
 }
 // 96/0 的两段南墙各退到第二根壁柱，保留门侧原柱和原院坪。
 const yingCorner={offset:7.77,z:627.58,clear:1.11};
+function yingDoorFoot(box,f){
+  // 北面给内开门扇留槽，南面门枕接通道石。两层柱座均落在垫石上。
+  function block(tint,l,r,b,t,n,s){
+    box(tint,f*(l+r)/2,(b+t)/2,(n+s)/2,r-l,t-b,s-n);
+  }
+  block(0x948a7c,1.11,1.531,-.04,.134,-.635,.635);
+  block(0xafa193,1.174,1.484,.134,.414,-.59,-.222);
+  block(0xafa193,1.11,1.484,.134,.414,-.222,.59);
+  block(0xc3b7a4,1.174,1.507,.414,.489,-.613,-.222);
+  block(0xc3b7a4,1.11,1.507,.414,.489,-.222,.613);
+  block(0x943b2e,1.17,1.466,.489,2.52,-.4025,-.222);
+  block(0x943b2e,1.13,1.466,.489,2.52,-.222,.4025);
+  block(0x673227,1.11,1.13,.489,2.52,-.222,.341);
+  block(0x75412e,1.11,1.176,.489,2.52,.341,.424);
+}
 function openYingCorners(T,scene,unit){
   const a=unit.lods[0].geometry.attributes.position;
   const scale=unit.ms[0],center=unit.ms[14],gate=yingCorner;
@@ -516,16 +531,18 @@ function openYingCorners(T,scene,unit){
   const red=0x943b2e,beam=0x673227,stone=0xc5b9a4,tile=0x42454a,cap=0x616568;
   for(const s of [-1,1]){
     pivot(qichunMoon.x+s*gate.offset,0,gate.z);
-    box(stone,0,.066,0,2.76,.136,2.37);
+    box(stone,0,.066,0,2.22,.136,2.37);
+    for(const f of [-1,1])for(const d of [-1,1]){
+      box(stone,f*1.245,.066,d*.91,.27,.136,.55);
+    }
     box(0xafa799,0,.107,1.34,2.9,.078,.34);
     for(const f of [-1,1]){
-      box(0xafa193,f*1.298,.268,0,.371,.442,1.18);
-      box(red,f*1.298,1.523,0,.336,2.11,.805);
-      box(beam,f*1.166,1.501,0,.107,2.36,.682);
-      box(red,f*1.183,1.36,-.508,.103,2.411,1.036);
+      yingDoorFoot(box,f);
+      box(red,f*1.11,1.36,-.759,.103,2.411,1.036);
+      bar(beam,.048,[f*1.11,.134,-.299],[f*1.11,2.535,-.299]);
       for(let j=0;j<4;j++){
-        box(beam,f*1.12,.324+j*.681,-.508,.045,.068,1.002);
-        for(const k of [-1,1])ball(0xb59152,f*1.092,.324+j*.681,-.508+k*.325,.028,.042,.042);
+        box(beam,f*1.043,.324+j*.681,-.759,.045,.068,1.002);
+        for(const k of [-1,1])ball(0xb59152,f*1.016,.324+j*.681,-.759+k*.325,.028,.042,.042);
       }
       box(0x245446,0,2.817,f*.436,3.41,.137,.174);
       box(tile,0,3.123,f*.467,3.901,.136,1.065,f*.471);
@@ -7064,8 +7081,10 @@ function qichunEntryHeight(x,z,ground,walker){
     }
   }
   const gap=Math.abs(Math.abs(x-b.x)-yingCorner.offset),dzGate=z-yingCorner.z;
-  if(gap<1.53&&Math.abs(dzGate)<1.19){
-    if(gap>=yingCorner.clear&&dzGate<.55&&dzGate> -1.03)return 2.65;
+  if(gap<1.53&&dzGate> -1.277&&dzGate<1.19){
+    if(dzGate<-.24&&gap>=1.01&&gap<1.17)return 2.565;
+    if(gap>=yingCorner.clear&&dzGate<.59&&dzGate> -.59)return 2.65;
+    if(dzGate< -1.185)return gap<1.34 ? .066 : null;
     if(gap<yingCorner.clear)return .134;
   }
   if(gap<1.34&&z>=621.1&&dzGate<=-1.185)return .066;
