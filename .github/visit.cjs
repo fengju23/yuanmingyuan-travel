@@ -80,7 +80,7 @@ const assert = require("node:assert/strict");
       ["base",714.28,0.88,723.29,715.12,0.42,722.49],
       ["north",713.97,1.24,719.68,715.02,0.45,721.85],
       ["pave",713.47,2.07,723.51,713.66,0.066,722.06],
-      ["outside",722.43,2.5,727.6,723.91,1.57,722.07]
+      ["outside",717.56,5.83,725.61,722.16,1.87,722.08]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
