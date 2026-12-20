@@ -3030,3 +3030,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50577290796)通过。启动入园，沿 X724.38 由 Z723.89 北行绕东墙端至 720.18，起止 .05，核 east、joint、play。西侧仅核 west、outer，返回首页。
 
+### 绮春园 · 大宫门左右门两山沿瓦底封尖，南北檐补短椽与檐板
+
+嘉庆十四年添建新宫门后至咸丰十年前。据[园方《迎晖殿》](https://www.yuanmingyuanpark.cn/cgll/zyjd/qcy/201101/t20110105_231486.html)定位左右门。[前版 lip、slope、beam](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50577290796)可见赭色台阶穿出瓦面。按游戏原 .54 弧度坡角和瓦厚 .139 算山尖高，旧六层方条改为两坡连面，檐下接短椽、檐板和两侧封板。颜色、椽数与屋面构造暂拟。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50577593373)通过。启动入园，沿 X713.41 自 Z724.11 北穿东门至 719.85，核 lip、slope、edge、end、under，未再见原赭条露出坡面，返回首页。
+
