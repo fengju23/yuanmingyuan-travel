@@ -66,20 +66,12 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    for(const z of [628.03,622.57]){
-      const p=[];
-      for(const x of [692.35,693.51,694.58,695.45,696.54,697.6,698.64,699.72,700.68,701.65]){
-        await page.evaluate(c=>window.place(c),[x,z]);
-        p.push(+(await state())[1].toFixed(3));
-      }
-      console.log("Crossing ledge",z,p.join(","));
-    }
     await place(696.54,628.03);
     await page.keyboard.down("Shift");
     await walk("d",700.15);
     await page.keyboard.up("Shift");
     await page.screenshot({path:"dist/qa-play.jpg",type:"jpeg",quality:90});
-    console.log("PASS Windows Chrome: check both original porch edges and walk east along the south landing");
+    console.log("PASS Windows Chrome: walk east along the new south landing to the corner");
     for(const [name,...coords] of [
       ["post",698.8,1.03,628.03,697.66,0.48,627.68],
       ["step",696.8,1.32,629.36,696.56,0.44,628.14],
@@ -88,14 +80,15 @@ const assert = require("node:assert/strict");
       ["west",691.71,1.46,621.54,692.31,0.412,622.83],
       ["edge",702.39,0.83,628.76,701.57,0.42,628.06],
       ["north",696.33,1.81,621.96,694.31,0.43,622.72],
-      ["roof",696.54,4.75,633.85,696.54,2.5,625.3]
+      ["bay",694.31,1.99,626.27,694.72,0.43,627.63],
+      ["far",692.68,1.41,624.13,692.26,0.44,622.93]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: check both original porch edges and walk east along the south landing, return to title");
+    console.log("PASS: walk east along the new south landing to the corner, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;

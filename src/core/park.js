@@ -321,6 +321,22 @@ function yingGateFloor(box){
   }
   box(0xbcb2a1,0,.44,z,1.604,.02,.312);
 }
+// 0/29 檐柱外沿距中线 2.507，南北台沿至 2.928。明间已有通道石。
+function yingLanding(box){
+  const t=yingGateStair;
+  function row(f,side,n,s,edges,tint){
+    for(let i=1;i<edges.length;i++){
+      const a=edges[i-1],b=edges[i];
+      box(tint[(i-1)%tint.length],side*(a+b)/2,.44,t.z+f*(n+s)/2,b-a-.009,.02,s-n-.008);
+    }
+  }
+  for(const f of [-1,1])for(const side of [-1,1]){
+    row(f,side,2.51,2.804,[.86,1.285,2.09,3.06,3.96,4.884,5.45],[0xcac1b0,0xc4baa8]);
+    // 阶口对正最上一排踢面，垂带外侧另排，转角用整石。
+    row(f,side,2.804,2.928,[.86,1.23,2.46,t.half,3.287,4.09,4.884,5.574],[0xd1c7b7,0xcfc3af]);
+    row(f,side,2.51,2.804,[5.45,5.574],[0xd1c7b7]);
+  }
+}
 function yingGateTreads(box,road){
   const t=yingGateStair;
   // 两道垂带脚在外沿以内，阶帮退到斜头底口，顶端分接台身和压石。
@@ -365,6 +381,7 @@ function yingCheeks(road,inner,outer,wall,toe,high,low){
 function yingHallSteps(T,root,road){
   const {box,finish}=courtBuilder(T,root),t=yingStair;
   yingGateFloor(box);
+  yingLanding(box);
   yingGateTreads(box,road);
   yingCheeks(road,1.969,t.outer-.026,598.182,599.43,.486,.0205);
   for(let i=0;i<4;i++){
