@@ -298,47 +298,40 @@ function buildMoonSouth(T,scene){
   finish();
 }
 // 96/0 中路原宽3.50，北接7/114南阶，南接0/29北阶。
-const yingWalk={start:599.50,end:621.46};
+const yingWalk={start:599.471,end:621.467,rows:32};
+function yingFlare(d){
+  const t=Math.max(0,Math.min(1,1-d/3.45));
+  return t*t*(3-2*t);
+}
 function yingWalkHalf(z){
-  const flare=d=>{const t=Math.max(0,1-d/3.45);return t*t*(3-2*t)};
-  return 1.75+.52*flare(z-yingWalk.start)+1.54*flare(yingWalk.end-z);
+  return 1.75+.52*yingFlare(z-yingWalk.start)+1.54*yingFlare(yingWalk.end-z);
+}
+// 两端分别接原阶净半宽 1.971 和 3.132。中段边石宽 .18。
+function yingWalkPaving(z){
+  return yingWalkHalf(z)-.18-.119*yingFlare(z-yingWalk.start)+.022*yingFlare(yingWalk.end-z);
 }
 function buildYingWalk(T,scene){
   const root=new T.Group(),walk=yingWalk;
   root.name='绮春园 · 二宫门内至迎晖殿';
   root.position.x=qichunMoon.x;scene.add(root);
-  const {box,finish}=courtBuilder(T,root);
-  const rows=32,step=(walk.end-walk.start)/rows;
+  const {stone,finish}=moonStones(T,root);
+  const step=(walk.end-walk.start)/walk.rows;
   const palette=[0xbab3a4,0xb4ac9b,0xc1b9a9,0xb9b0a1,0xb6ae9e];
-  // 两肩按同一断面铺梯形板，斜边在相邻石缝处连续。
-  const positions=[],colors=[];
-  function strip(color,side,y,z0,z1,left0,right0,left1,right1){
-    const a=[side*left0,y,z0],b=[side*right0,y,z0];
-    const c=[side*left1,y,z1],d=[side*right1,y,z1];
-    positions.push(...a,...c,...b,...b,...c,...d);
-    const tint=new T.Color(color);
-    for(let i=0;i<6;i++)colors.push(tint.r,tint.g,tint.b);
-  }
-  for(let j=0;j<rows;j++){
-    const z0=walk.start+step*j,z1=z0+step,z=(z0+z1)/2;
-    const a=yingWalkHalf(z0),b=yingWalkHalf(z1);
-    box(palette[(3*j+1)%5],0,.057,z,1.164,.022,step-.014);
-    for(const side of [-1,1]){
-      strip(0x8f877a,side,.049,z0,z1,0,a,0,b);
-      const w0=(a-.77)/2,w1=(b-.77)/2;
-      for(let i=0;i<2;i++){
-        strip(palette[(2*j+i+3+side)%5],side,.068,z0+.007,z1-.007,
-          .596+i*w0,.584+(i+1)*w0,.596+i*w1,.584+(i+1)*w1);
-      }
-      box(0x9c9588,side*((a+b)/2-.09),.04,z,.18,.08,Math.hypot(step,b-a)+.016,0,side*Math.atan2(b-a,step));
+  for(let j=0;j<walk.rows;j++){
+    const n=walk.start+j*step,s=n+step;
+    const a=yingWalkHalf(n),b=yingWalkHalf(s);
+    const l=yingWalkPaving(n),r=yingWalkPaving(s);
+    stone(0x8f877a,-.018,.049,n,s,-a,a,-b,b);
+    // 各排石面与两侧缘石共用横缝，弯处两头按斜线内收，不把整根方石转出路外。
+    const t=.006/step,u=l+(r-l)*t,v=r-(r-l)*t;
+    for(let i=-5;i<5;i+=2){
+      stone(palette[(3*j+(i+5)/2)%5],.049,.068,n+.006,s-.006,
+        u*i/5+.006,u*(i+2)/5-.006,v*i/5+.006,v*(i+2)/5-.006);
     }
+    const A=a+(b-a)*t,B=b-(b-a)*t;
+    stone(0x9c9588,.049,.08,n+.006,s-.006,-A,-u,-B,-v);
+    stone(0x9c9588,.049,.08,n+.006,s-.006,u,A,v,B);
   }
-  const geo=new T.BufferGeometry();
-  geo.setAttribute('position',new T.Float32BufferAttribute(positions,3));
-  geo.setAttribute('color',new T.Float32BufferAttribute(colors,3));
-  geo.computeVertexNormals();
-  const slabs=new T.Mesh(geo,new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,roughness:.91}));
-  slabs.receiveShadow=true;root.add(slabs);
   finish();
 }
 function moonBridgeLevel(z){
@@ -7165,7 +7158,12 @@ function qichunEntryHeight(x,z,ground,walker){
     return rearSill.top;
   }
   const b=qichunMoon;
-  if(z>=yingWalk.start&&z<yingWalk.end&&Math.abs(x-b.x)<=yingWalkHalf(z))return .068;
+  if(z>=yingWalk.start&&z<yingWalk.end){
+    const d=Math.abs(x-b.x),step=(yingWalk.end-yingWalk.start)/yingWalk.rows;
+    const n=yingWalk.start+Math.floor((z-yingWalk.start)/step)*step;
+    const at=f=>f(n)+(f(n+step)-f(n))*(z-n)/step;
+    if(d<=at(yingWalkHalf))return d<=at(yingWalkPaving) ? .068 : .08;
+  }
   if(z>moonSouth.start&&z<=moonSouth.end){
     const offset=Math.abs(x-moonRoadX(z)),half=moonSouthHalf(z);
     if(offset<half){
