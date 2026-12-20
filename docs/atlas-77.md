@@ -2778,3 +2778,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50557201624)通过。启动入园，沿 X517.62 从 Z661.58 北穿至 658.60，Z660.43 脚高 .11，核 seat、side、floor、play，返回首页。
 
+### 绮春园 · 正觉寺东夹道南端与两处通口东柱分层退石，末块压石升接柱座
+
+乾隆三十八年建寺后至咸丰十年前。按[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)东附院横隔与夹道，参[前版 end、back、head](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50557201624)。两处通口东柱和夹道南柱原有墙石穿入柱座。下碱、压石分别收至柱心内侧 .205、.22，端块升至 .546 接柱座。分缝、高差及开口均推拟，保留通行与三圣殿墙线。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50557679003)通过。启动入园，沿 X525.77 从 Z674.48 南行至 677.25，核 end、east、one、two、play，返回首页。
+

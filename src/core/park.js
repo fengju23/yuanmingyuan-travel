@@ -4694,7 +4694,8 @@ function templeScreenWall(p,start,end,{greyCap=false,meetEast=false,abutWest=fal
     const a=greyCap?left-half:left,b=greyCap?right+half:meetEast?right-half:right;
     p.box(color,(a+b)/2,y,0,b-a,height,depth);
   }
-  if(yardSide)yardSouthFoot(p,yardSide);
+  if(greyCap)yardEastFoot(p,footStart,footEnd);
+  else if(yardSide)yardSouthFoot(p,yardSide);
   else if(abutWest)yardReturnFoot(p,footStart,footEnd,meetEast);
   else{
     course(0x8e8378,.21,.43,.65,footStart,footEnd);
@@ -6482,6 +6483,24 @@ function yardStoneCourse(p,a,b,count,depth,lo,top,tones){
     const y=top(i);
     p.box(tones[i%2],(l+r)/2,(lo+y)/2,0,Math.abs(r-l),y-lo,depth);
   }
+}
+// 东墙下碱以两端整角石跨过横墙。压石的首末缝各内退半块，长段保持同一缝距。
+function yardEastFoot(p,north,south){
+  const count=Math.ceil((south-north)/1.18),step=(south-north)/count;
+  const bed=.3935,base=.325,cap=.3485;
+  function layer(half,lo,hi,offset,tones){
+    const a=north-half,b=south+half;
+    p.box(0x756e66,(a+b)/2,(lo+hi)/2,0,b-a-.024,hi-lo-.012,2*half-.025);
+    let left=a;
+    for(let i=1;i<=count-offset*2;i++){
+      const last=i===count-offset*2;
+      const right=last?b:north+(i+offset)*step-.004;
+      p.box(tones[i%2],(left+right)/2,(lo+hi)/2,0,right-left,hi-lo,2*half);
+      left=right+.008;
+    }
+  }
+  layer(base,-.025,bed,0,[0x8e8378,0x887e73]);
+  layer(cap,bed,.4805,.5,[0xb7ad9b,0xb5ab99]);
 }
 function yardReturnFoot(p,start,end,north){
   // 通口短墙在两级错台与方柱之间仅余约 .8，整块下碱托两块压石。
