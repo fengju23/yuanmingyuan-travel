@@ -2988,3 +2988,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50573674721)通过。启动入园，同版沿 Z628.03 自 X696.54 东行至 700.80，起止脚高 .45，核 post、landing、edge、west、play，返回首页。
 
+### 绮春园 · 二宫门两檐十二方础间按柱距排石，内排错缝接明间
+
+嘉庆十四年添建新宫门后至咸丰十年前。按[园方《迎晖殿》](https://www.yuanmingyuanpark.cn/cgll/zyjd/qcy/201101/t20110105_231486.html)所记门殿，参照[前版 bay、far、post](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50573674721)和 0/29 两檐柱心，偏轴约 1.085、3.075、4.884。各间排石止于原方础外侧，内排错缝接通道。分格、石材推拟。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50574458419)通过。启动入园，沿 Z622.57 从 X696.54 向西至 692.28，起止脚高 .45。初测 outer 机位误入山墙，移出后同版复测，核 bay、post、outer、play，返回首页。
+
