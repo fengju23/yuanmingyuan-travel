@@ -2886,3 +2886,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50565226348)通过。启动入园，沿 X698.19 自 Z651.51 南行至 Z662.85，脚高 .235 降至 .065，核 joint、bank、south、bend、play。另取院内 cross 机位两角见浅蓝，成因待核，返回首页。
 
+### 绮春园 · 新宫门院内横路按四处交口重排石缝，边石退到两夹道口
+
+嘉庆十四年添建新宫门后至咸丰十年前。据[园方《迎晖殿》](https://www.yuanmingyuanpark.cn/cgll/zyjd/qcy/201101/t20110105_231486.html)所记大宫门与左右门，对照[前版 cross、turn、axis](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50565226348)，按两夹道边线分排，四个交口留整行，原通长边石改为分段收口。保留 7/107 和两侧房屋。绕行与石缝为游戏推拟。[首测](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50565626932)铺石函数与影壁同名致启动失败，改名后重测。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50565953382)通过。启动入园，从 X701.14 Z710.60 东行，转北至 X713.67 Z705.80，脚高 .061，核 ground、turn、west、play。cross 原位仍见两角浅蓝，low、high、inner 与玩家视角未见，原因待查，返回首页。
+

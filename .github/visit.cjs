@@ -36,9 +36,14 @@ const assert = require("node:assert/strict");
       window.place=([x,z])=>df(x,z,0);
       window.stateGate=()=>[we.x,we.y,we.z,mt.ground(474,728),mt.ground(541,726),mt.ground(474,736)];
 
-      window.viewGate=(x,y,z,u,v,w)=>{
+      window.viewGate=(x,y,z,u,v,w,omit)=>{
         Kn.position.set(x,y,z);Kn.lookAt(u,v,w);Kn.updateMatrixWorld();
-        mt.update(Kn,Kt,0,Fn);stillWater.frame(rainLevel.value);di.render(an,Kn);
+        mt.update(Kn,Kt,0,Fn);stillWater.frame(rainLevel.value);
+        const part=omit&&an.getObjectByName(omit);
+        const visible=part?.visible;
+        if(part)part.visible=false;
+        di.render(an,Kn);
+        if(part)part.visible=visible;
         return di.domElement.toDataURL('image/jpeg',.94);
       };
     `+mark));
@@ -66,30 +71,30 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(701.14,710.6);
+    await place(704.88,630.28);
     await page.keyboard.down("Shift");
-    await walk("d",713.06);
-    await walk("w",706.35);
+    await walk("w",624.04);
     await page.keyboard.up("Shift");
     await page.screenshot({path:"dist/qa-play.jpg",type:"jpeg",quality:90});
-    console.log("PASS Windows Chrome: walk east from the central court and turn north beside the rear hall");
+    console.log("PASS Windows Chrome: walk north past the east corner gate pivot into Yinghui court");
     for(const [name,...coords] of [
-      ["axis",699.36,14,689,699.36,0,699],
+      ["left",704.31,2.1,632.5,704.31,1.9,627],
+      ["rear",688.77,2.4,622.5,688.77,1.5,628],
+      ["seat",704.71,0.68,629.11,705.54,0.32,627.78],
+      ["shaft",688.39,0.84,625.59,687.68,0.55,627.14],
+      ["ridge",706.76,4.3,629.22,705,3.09,627.53],
+      ["roof",709,6.5,631,702,3.1,625],
+      ["timber",687.8,1.8,626,688.6,2.9,627.52],
       ["cross",706,3,707,699,0,711],
-      ["turn",715,3.1,699,712,0.07,696],
-      ["low",706,1.55,707,699,0,711],
-      ["high",706,4.6,707,699,0,711],
-      ["inner",705,3,708.6,699,0,711],
-      ["ground",712,1,711,714,0.06,709],
-      ["west",685,4,696,689,0,693],
-      ["back",698.4,2,694,699,0.07,690]
+      ["nosky",706,3,707,699,0,711,"云山 · 天幕"],
+      ["nowater",706,3,707,699,0,711,"福海 · 涟漪"]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: walk east from the central court and turn north beside the rear hall, return to title");
+    console.log("PASS: walk north past the east corner gate pivot into Yinghui court, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;
