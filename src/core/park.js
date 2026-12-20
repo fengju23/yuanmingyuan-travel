@@ -298,7 +298,30 @@ function buildMoonSouth(T,scene){
   finish();
 }
 // 96/0 中路原宽3.50，北接7/114南阶，南接0/29北阶。
-const yingWalk={start:599.471,end:621.467,rows:32};
+// 7/114 原南阶四级，按实例取踏步与两侧垂带。只补这一座的面石。
+const yingStair={toe:599.487,run:.2998,half:1.951,outer:2.27,first:.186,rise:.13955};
+const yingWalk={start:yingStair.toe,end:621.467,rows:32};
+function yingHallSteps(T,root){
+  const {box,finish}=courtBuilder(T,root),t=yingStair;
+  for(let i=0;i<4;i++){
+    const z=t.toe-t.run*i,h=t.first+t.rise*i;
+    const m=i%2 ? 1.13 : .68;
+    const edges=[-t.half,-m,m,t.half];
+    for(let k=1;k<edges.length;k++){
+      const a=edges[k-1],b=edges[k],x=(a+b)/2,w=b-a-.01;
+      box(k===2?0xd1c6b4:0xc3b9a7,x,h-.021,z-t.run/2,w,.042,t.run);
+      box(0xafa694,x,h-.09,z-.012,w,.096,.022);
+    }
+  }
+  finish();
+}
+function yingStairHeight(dx,z){
+  const t=yingStair;
+  if(dx>t.outer||z<t.toe-4*t.run||z>599.509)return null;
+  if(dx>=t.half)return .2034+.4473*Math.min(1,(599.509-z)/1.199);
+  if(z>t.toe)return null;
+  return t.first+t.rise*Math.min(3,Math.floor((t.toe-z)/t.run));
+}
 function yingFlare(d){
   const t=Math.max(0,Math.min(1,1-d/3.45));
   return t*t*(3-2*t);
@@ -306,14 +329,15 @@ function yingFlare(d){
 function yingWalkHalf(z){
   return 1.75+.52*yingFlare(z-yingWalk.start)+1.54*yingFlare(yingWalk.end-z);
 }
-// 两端分别接原阶净半宽 1.971 和 3.132。中段边石宽 .18。
+// 北端避开压住原踏面各 .02 的垂带，南端净半宽 3.132。中段边石宽 .18。
 function yingWalkPaving(z){
-  return yingWalkHalf(z)-.18-.119*yingFlare(z-yingWalk.start)+.022*yingFlare(yingWalk.end-z);
+  return yingWalkHalf(z)-.18-(2.09-yingStair.half)*yingFlare(z-yingWalk.start)+.022*yingFlare(yingWalk.end-z);
 }
 function buildYingWalk(T,scene){
   const root=new T.Group(),walk=yingWalk;
   root.name='绮春园 · 二宫门内至迎晖殿';
   root.position.x=qichunMoon.x;scene.add(root);
+  yingHallSteps(T,root);
   const {stone,finish}=moonStones(T,root);
   const step=(walk.end-walk.start)/walk.rows;
   const palette=[0xbab3a4,0xb4ac9b,0xc1b9a9,0xb9b0a1,0xb6ae9e];
@@ -7158,6 +7182,8 @@ function qichunEntryHeight(x,z,ground,walker){
     return rearSill.top;
   }
   const b=qichunMoon;
+  const hallStep=yingStairHeight(Math.abs(x-b.x),z);
+  if(hallStep!==null)return hallStep;
   if(z>=yingWalk.start&&z<yingWalk.end){
     const d=Math.abs(x-b.x),step=(yingWalk.end-yingWalk.start)/yingWalk.rows;
     const n=yingWalk.start+Math.floor((z-yingWalk.start)/step)*step;
