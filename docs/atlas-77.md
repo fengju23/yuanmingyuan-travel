@@ -3012,3 +3012,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50576294853)通过。启动入园，沿 X686.02 自 Z725.34 北穿西门至 718.90，核 seat、hinge、base、north。初测 outside 取景检查失败，抬高并西移后同版复测，返回首页。
 
+### 绮春园 · 大宫门左右门门石错缝分五排，内外肩石分别接夹道与影壁来路
+
+嘉庆十四年添建新宫门后至咸丰十年前。据[园方《迎晖殿》](https://www.yuanmingyuanpark.cn/cgll/zyjd/qcy/201101/t20110105_231486.html)核左右门，参照[前版 pave、seat、north](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50576294853)。实读 94/0 顶高 .0308，南端 Z729.12，仅见院坪。门内夹道宽 3.2，南来路宽 3.6，五排门石中间三排依 2.70 洞口收边。分缝、尺度与走线均推拟，墙位不变。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50576629120)通过。启动入园，沿 X712.79 从 Z719.62 南出东门至 724.97，脚高 .061、.082、.061，核 panel、pave、base、play。另查 wall、side、end，long 被屋面遮挡，返回首页。
+
