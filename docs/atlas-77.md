@@ -2934,3 +2934,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50569726256)通过。启动入园，沿 X688.17 自 Z630.20 北穿西角门至 Z624.31，核 hat、cap、joint、inner、top、play，返回首页。
 
+### 绮春园 · 二宫门两角门内路九排错缝，北端沿院坪放坡
+
+嘉庆十四年添建新宫门后至咸丰十年前。按[园方《迎晖殿》](https://www.yuanmingyuanpark.cn/cgll/zyjd/qcy/201101/t20110105_231486.html)二宫门两侧入园的关系，沿用原角门通道。比[前版 junction、path](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50569726256)，九排石交替三列、四列，门前接宽肩，北端按原院坪 96/0 南沿 Z621.12、高 .014 放坡至 .066。铺装、开放路线推拟，边草待核。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50570068410)通过。启动入园，沿 X704.76 从 Z620.88 过东路南穿至 Z629.81，越线脚高 .047、.066、.08，核 lane、junction、path、curb、play，返回首页。
+

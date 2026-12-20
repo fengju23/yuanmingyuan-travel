@@ -162,10 +162,32 @@ function createMeadow(T){
     }
   },true);
   const dummy=new T.Object3D();
+  // 迎晖殿院南沿。两角门的草带夹在内路与门殿台明之间，不整片清空。
+  function yingStoneDistance(x,z){
+    const dx=Math.abs(x-qichunMoon.x),gap=Math.abs(dx-yingCorner.offset);
+    const d=z-yingCorner.z;
+    const rect=(side,n,s)=>Math.hypot(Math.max(0,side),Math.max(0,n-z,z-s));
+    const lane=yingLaneHalf(Math.min(z,yingCorner.z-1.185));
+    return Math.min(
+      Math.max(0,z-yingLaneStart),
+      rect(dx-5.574,621.46,629.14),
+      rect(gap-lane,yingLaneStart,yingCorner.z-1.185),
+      rect(gap-1.38,yingCorner.z-1.185,yingCorner.z+1.185),
+      Math.hypot(Math.max(0,gap-yingPierEdge(dx>yingCorner.offset)),Math.max(0,Math.abs(d)-.635)),
+      Math.hypot(Math.max(0,gap-1.99),Math.max(0,Math.abs(d)-.459)),
+      rect(gap-1.45,yingCorner.z+1.185,yingCorner.z+1.51),
+      rect(dx-yingCorner.offset-1.522,yingCorner.z+1.51,yingCorner.z+3.97)
+    );
+  }
   function add(mesh,x,y,z,size,vertical=1){if(Math.abs(x-165)<2.4&&Math.abs(z+101)<5.72)return;
     if(mesh.count>=mesh.instanceMatrix.count)return;
     dummy.position.set(x,Math.abs(x-62.57)<5.92&&Math.abs(z+86.16)<5.34?-14:y,z);
     dummy.rotation.y=rand()*TAU;
+    if((mesh===grass||mesh===bloom)&&z>620&&z<632.6&&Math.abs(x-qichunMoon.x)<10.5){
+      // 保持每格随机顺序，按旋转后的最长叶尖、花枝及风摆分别限幅。
+      size=Math.min(size,(yingStoneDistance(x,z)-.025)/(mesh===grass ? .60 : .36));
+      if(size<.22)return;
+    }
     // 东跨院横门北长南短。按铺石和门枕柱座的并集收草，保留原格子的随机序列。
     if(Math.abs(x-annexDoor.x)<2.6&&Math.abs(z-annexDoor.z)<2.2){
       const u=Math.abs(x-annexDoor.x),d=z-annexDoor.z;
