@@ -165,8 +165,18 @@ function createMeadow(T){
   function add(mesh,x,y,z,size,vertical=1){if(Math.abs(x-165)<2.4&&Math.abs(z+101)<5.72)return;
     if(mesh.count>=mesh.instanceMatrix.count)return;
     dummy.position.set(x,Math.abs(x-62.57)<5.92&&Math.abs(z+86.16)<5.34?-14:y,z);
+    dummy.rotation.y=rand()*TAU;
+    // 东跨院横门北长南短。按铺石和门枕柱座的并集收草，保留原格子的随机序列。
+    if(Math.abs(x-annexDoor.x)<2.6&&Math.abs(z-annexDoor.z)<2.2){
+      const u=Math.abs(x-annexDoor.x),d=z-annexDoor.z;
+      const path=Math.hypot(Math.max(0,u-courtSill.half),Math.max(0,-courtSill.outer-d,d-courtSill.inner));
+      const seat=Math.hypot(Math.max(0,u-1.52),Math.max(0,Math.abs(d)-.498));
+      // 细草最远叶尖 .33 × 1.57，加偏斜与风摆取 .60。临石逐渐缩小。
+      size=Math.min(size,(Math.min(path,seat)-.025)/.60);
+      if(size<.22)return;
+    }
     dummy.scale.set(size,size*vertical,size);
-    dummy.rotation.y=rand()*TAU;dummy.updateMatrix();mesh.setMatrixAt(mesh.count++,dummy.matrix);
+    dummy.updateMatrix();mesh.setMatrixAt(mesh.count++,dummy.matrix);
   }
   const cells=[];
   const delta=compact?.79:.67,reach=Math.ceil((range+1)/delta);

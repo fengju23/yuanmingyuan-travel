@@ -72,15 +72,15 @@ const assert = require("node:assert/strict");
     assert(Math.abs(sill[1]-.11)<.01);
     await walk("w",658.77);
     await page.screenshot({path:"dist/qa-play.jpg",type:"jpeg",quality:90});
-    console.log("PASS Windows Chrome: step north across the transverse sill and both staggered landings");
+    console.log("PASS Windows Chrome: cross the east yard stone paving and inspect meadow edges");
     for(const [name,...coords] of [
       ["seat",517.52,0.61,659.58,518.09,0.15,660.05],
-      ["post",516.77,1.07,661.13,516.03,0.34,660.15],
+      ["side",518.61,0.44,658.55,518.04,0.12,659.84],
       ["floor",517.18,2.46,661.35,517.08,0.08,660.18],
       ["north",517.39,0.56,658.43,518.07,0.1,659.43],
       ["inner",517.03,2.2,659.37,517.08,0.1,660.13],
-      ["outside",517.05,0.51,661.97,517.04,0.1,660.65],
-      ["yard",515.88,5.53,665.23,519.32,1.16,658.87],
+      ["end",523.67,0.7,676.76,524.64,0.32,675.52],
+      ["head",518,0.78,609.88,518.6,0.33,608.42],
       ["back",525.56,1.72,676.98,524.25,0.59,675.22]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
@@ -88,7 +88,7 @@ const assert = require("node:assert/strict");
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: step north across the transverse sill and both staggered landings, return to title");
+    console.log("PASS: cross the east yard stone paving and inspect meadow edges, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;
