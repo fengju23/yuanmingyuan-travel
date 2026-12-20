@@ -937,12 +937,23 @@ function buildWaitingHalls(T,scene,units){
 }
 const officeAxes=[1.98,5.47,8.65,9.93];
 const officeDeck=.706;
+const officeBaseHalf=.26;
+// 只填相邻方础之间的净档，侧廊尽端两柱间各留整石。
+function officeBetweenPosts(path,side,center,f,a,b){
+  const h=waitingHalls,k=h.scale,lo=a+officeBaseHalf,span=b-officeBaseHalf-lo;
+  const n=Math.max(1,Math.round(span/1.12)),run=span/n;
+  for(let j=0;j<n;j++){
+    path.box(j%2?0xc3baab:0xb8b0a1,side*(h.offset-f*4.16*k),
+      h.base+(officeDeck-.01)*k,center+(lo+(j+.5)*run)*k,(2*officeBaseHalf-.009)*k,.02*k,(run-.012)*k);
+  }
+}
 // 两道内廊按柱心分段，内排退到隔扇下边，外排止于檐柱础内边。
 function officePorchFloor(path,side,center){
   const h=waitingHalls,k=h.scale;
   const axes=[...officeAxes.map(v=>-v).reverse(),...officeAxes];
   for(const f of [-1,1])for(let i=1;i<axes.length;i++){
     const a=axes[i-1],span=axes[i]-a,count=Math.round(span/.86);
+    officeBetweenPosts(path,side,center,f,a,axes[i]);
     for(const [n,lo,hi] of [[count,3.14,3.52],[count+1,3.52,3.9]]){
       const step=span/n;
       for(let j=0;j<n;j++){
@@ -959,11 +970,12 @@ function waitingHallHeight(dx,z){
   if(along>10.49||front< -4.685||front>6.09)return null;
   const d=Math.abs(front);
   if(along<8.81&&d<3.05)return 3.2;
-  if(Math.abs(d-4.16)<.26&&officeAxes.some(x=>Math.abs(along-x)<.26))return 3.2;
+  if(Math.abs(d-4.16)<officeBaseHalf&&officeAxes.some(x=>Math.abs(along-x)<officeBaseHalf))return 3.2;
   if(Math.abs(along-9.93)<.26&&(d<.26||Math.abs(d-2.88)<.26))return 3.2;
   if(Math.abs(d-2.88)<.236&&officeAxes.slice(0,3).some(x=>Math.abs(along-x)<.236))return 3.2;
   if(front<=4.685){
-    if(along<=9.93&&d>=3.14&&d<=3.9)return h.base+officeDeck*h.scale;
+    if(d>=3.14&&along<=9.93&&(d<=3.9||along<=9.93-officeBaseHalf&&d<=4.16+officeBaseHalf))
+      return h.base+officeDeck*h.scale;
     return h.base+(along<=10.25&&d<=4.445 ? .69603 : .68)*h.scale;
   }
   const t=officeStair;

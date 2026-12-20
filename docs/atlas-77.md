@@ -3114,3 +3114,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50582916361)通过。启动入园，沿 X674.51 自 Z726.50 南行至 732.94，脚高从院坪 0.05 降至草地 0，核 turn、back、plinth、tail、play，返回首页。
 
+### 绮春园 · 大宫门朝房前后廊双排铺石，按原柱础和隔扇净距校正行走
+
+嘉庆十四年添建新宫门后至咸丰十年前。参照[园方《迎晖殿》](https://www.yuanmingyuanpark.cn/cgll/zyjd/qcy/201101/t20110105_231486.html)、[《皇家御苑》所记门外东西各五间](https://szzy.7lue.cn/read/2c11c79ad281e8a627163939dc91e489/Text-chapter14.xhtml)，对比[前版 edge、floor](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50582916361)。两座前后廊内侧铺双排石，首柱判定从 1.92 移到 1.98，补山面边柱和内柱，分取廊面与边石高度。朝房位置、廊式和尺寸推定，央广旧链接此次返回 404。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50584031396)通过。启动入园，沿 X718.22 自 Z727.65 南行穿东朝房前廊至 736.81，起止脚高 0.524，核 post、floor、inside、play，返回首页。
+
