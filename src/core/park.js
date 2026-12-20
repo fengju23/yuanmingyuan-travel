@@ -336,7 +336,12 @@ function yingLanding(box){
     row(f,side,2.16,2.51,[.86,.914],face);
     row(f,side,2.16,2.51,[1.257,1.83,2.33,2.903],face);
     row(f,side,2.16,2.51,[3.247,3.73,4.23,4.712],face);
-    row(f,side,2.16,2.51,[5.055,5.45,5.574],[0xc1b6a4,0xd1c7b7]);
+    row(f,side,2.16,2.51,[5.055,5.45],[0xc1b6a4]);
+    // 山墙灰脚至台沿只余 .592。里排避让檐柱，外排通到南北角石。
+    for(let j=0;j<4;j++)row(f,side,j*.54,(j+1)*.54,[4.982,5.45],[face[j%2]]);
+    const edge=[.4,1.2,2,2.804];
+    for(let j=1;j<edge.length;j++)row(f,side,edge[j-1],edge[j],[5.45,5.574],[0xd1c7b7]);
+    if(f>0)row(f,side,-.4,.4,[5.45,5.574],[0xcfc3af]);
     const line=f<0 ? 1.58 : 1.66;
     // 次间门板厚 .096，两旁方础南出 .19、北出 .231。北面首两排让明间开扇。
     const stop=f<0 ? .232 : .19, start=f<0 ? 1.04 : .86;
@@ -350,7 +355,6 @@ function yingLanding(box){
     row(f,side,2.51,2.804,[.86,1.285,2.09,3.06,3.96,4.884,5.45],[0xcac1b0,0xc4baa8]);
     // 阶口对正最上一排踢面，垂带外侧另排，转角用整石。
     row(f,side,2.804,2.928,[.86,1.23,2.46,t.half,3.287,4.09,4.884,5.574],[0xd1c7b7,0xcfc3af]);
-    row(f,side,2.51,2.804,[5.45,5.574],[0xd1c7b7]);
   }
 }
 function yingGateTreads(box,road){
