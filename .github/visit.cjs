@@ -66,27 +66,27 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(520.20,671.195);
-    const landing=await walk("d",521.485);
+    await place(518.91,611.625);
+    const landing=await walk("d",520.195);
     assert(Math.abs(landing[1]-.60)<.01);
     await page.screenshot({path:"dist/qa-play.jpg",type:"jpeg",quality:90});
-    await walk("a",520.53);
-    console.log("PASS Windows Chrome: walk up to the southern two bay room and back from the plinth");
+    await walk("a",519.24);
+    console.log("PASS Windows Chrome: ascend and descend the north monks quarters steps");
     for(const [name,...coords] of [
-      ["corner",520.12,1.13,659.28,521.55,0.59,659.62],
-      ["pair",518.43,1.63,614.18,520.08,0.55,614.46],
-      ["gap",519.18,1.1,633.86,520.35,0.58,634.07],
-      ["post",519.51,0.94,633.63,520.34,0.68,634.05],
-      ["low",518.79,0.51,613.88,519.7,0.68,614.49],
-      ["jamb",520.59,1.22,670.68,521.88,0.88,670.27],
-      ["front",519.26,0.66,611.16,520.19,0.25,611.63]
+      ["stairs",519.17,0.85,658.81,521.38,0.36,658.81],
+      ["rear",519.5,1.7,673.17,521.64,0.48,671.45],
+      ["flat",518.99,1.33,612.28,520.33,0.33,611.59],
+      ["front",519.26,0.66,611.16,520.19,0.25,611.63],
+      ["joint",520.22,0.52,658.37,520.96,0.24,658.67],
+      ["heel",521.11,0.67,672.63,521.51,0.26,671.79],
+      ["wing",519.78,1.47,669.33,520.78,0.51,670.25]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: walk up to the southern two bay room and back from the plinth, return to title");
+    console.log("PASS: ascend and descend the north monks quarters steps, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;
