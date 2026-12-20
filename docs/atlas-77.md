@@ -2784,3 +2784,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50557679003)通过。启动入园，沿 X525.77 从 Z674.48 南行至 677.25，核 end、east、one、two、play，返回首页。
 
+### 绮春园 · 正觉寺东跨院东墙下碱整石转角，压石沿夹道错半块接南北墙
+
+乾隆三十八年建寺后至咸丰十年前。按[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)东界，对比[旧版 outside、long](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50549660880)，东墙下碱以整角石跨过两道横墙，压石首末缝内移半块，中段等距。残墙年代、墙线和石块尺寸未定。未改灰顶和夹道。[首测](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50558005795)沿 X525.87 从 Z597.68 北行至 595.13，核 out、inside、bank。mid 在 (525.37,.82,645.53) 画面两侧浅蓝，同版再现，成因未定。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50558271463)通过。启动入园，同版沿 X525.78 自 Z644.23 南行至 647.00，high、low、other、path 和正常视角 play 未见该现象，返回首页。
+
