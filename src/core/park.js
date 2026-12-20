@@ -4594,16 +4594,16 @@ function sanWallBase(p,start,end,join,j,bend,endPost){
   const trim=bend&&join>0?-1:1;
   function course(y,height,width,colors,pitch,center,cap=false){
     // 东跨院通口东柱在起点，夹道南柱在终点。下碱靠柱脚，压石另退到柱帽下的压石内皮。
-    const stop=endPost?monkEnd.inset+(cap?monkEnd.width:monkEnd.baseWidth)/2:0;
-    const a=start+(endPost===1?stop:join<0?width/2:0);
-    const b=end-(endPost===-1?stop:join>0?trim*width/2:0);
+    const stop=endPost?(cap?endPost.cap:endPost.base):0;
+    const a=start+(endPost?.left?stop:join<0?width/2:0);
+    const b=end-(endPost&&!endPost.left?stop:join>0?trim*width/2:0);
     p.box(0x756f66,(a+b)/2,y,0,b-a,height-.012,width-.02);
     function segment(left,right){
       if(right<=left)return;
       const count=Math.ceil((right-left)/pitch),step=(right-left)/count;
       for(let i=0;i<count;i++){
-        const first=endPost===1&&left===a&&i===0,last=endPost===-1&&right===b&&i===count-1;
-        const rise=cap&&(first||last)?.546-(y+height/2):0;
+        const first=endPost?.left&&left===a&&i===0,last=endPost&&!endPost.left&&right===b&&i===count-1;
+        const rise=cap&&(first||last)?endPost.top-(y+height/2):0;
         const l=left+i*step+(first?0:.004),r=left+(i+1)*step-(last?0:.004);
         p.box(colors[i%colors.length],(l+r)/2,y+rise/2,0,r-l,height+rise,width);
       }
@@ -4618,7 +4618,7 @@ function sanWallBase(p,start,end,join,j,bend,endPost){
   p.box(0x9e3a2c,(start+end-join*trim*.245)/2,1.53,0,end-start-Math.abs(join)*trim*.245,2.13,.49);
 }
 // 丁字口两脊等高，斜交线在平面上各取 45°。只切开迎向支墙的一坡。
-function sanWallJoint(T,root,p,start,end,join,side,at=sanReturn.offset,bend=false,tiles=null,endPost=0){
+function sanWallJoint(T,root,p,start,end,join,side,at=sanReturn.offset,bend=false,tiles=null,endPost=null){
   const j=join?(join>0?end:start):at,vertices=[];
   sanWallBase(p,start,end,join,j,bend,endPost);
   const level=d=>2.872-.434*d;
@@ -6621,7 +6621,15 @@ function buildEastYard(T,scene,trees,land){
   // 夹道内墙沿南北通长。局部正面向西，北院南界与横门墙从西侧接入。
   for(const {start,end,join,side,j,bend,tiles,z} of yardJoints){
     if(z!=null)p.pivot(0,0,z);
-    const endPost=end===spineEnd?-1:z!=null&&z!==annexDoor.z?1:0;
+    // 横门东侧以石座外皮为起点，端石与西短墙同高。东头仍逐层抵夹道内墙。
+    let endPost=null;
+    if(z===annexDoor.z){
+      const inset=annexDoor.x+1.29+.46/2-start;
+      endPost={left:true,base:inset,cap:inset,top:.534};
+    }else if(z!=null||end===spineEnd){
+      endPost={left:z!=null,base:monkEnd.inset+monkEnd.baseWidth/2,
+        cap:monkEnd.inset+monkEnd.width/2,top:.546};
+    }
     sanWallJoint(T,root,p,start,end,join,side,j,bend,tiles,endPost);
   }
   p.pivot(yardSpine,0,0,-Math.PI/2);

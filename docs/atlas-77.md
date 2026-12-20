@@ -2790,3 +2790,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50558271463)通过。启动入园，同版沿 X525.78 自 Z644.23 南行至 647.00，high、low、other、path 和正常视角 play 未见该现象，返回首页。
 
+### 绮春园 · 正觉寺东跨院横门东墙石脚止于门座，首块压石与西侧齐高
+
+乾隆三十八年建寺后至咸丰十年前。按[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)东附院横隔，对比[原 side、base](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50558271463)。东支墙原从偏轴 1.50 起排，门座至 1.52。下碱和压石改抵座外缘，首块升至 .534 与西侧对应，向夹道回落。石座尺寸、排法和横门仍为试拟。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50558586635)通过。启动入园，沿 X517.64 自 Z658.87 南穿至 661.85，核 side、base、inside、angle、end、play，返回首页。
+
