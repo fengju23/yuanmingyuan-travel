@@ -2958,3 +2958,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50571137562)通过。启动入园，X696.82 从 Z600.12 登至 Z598.00 后退回，四级实测 .186、.326、.465、.605，台上 .60，反向逐级至 .068，核 lip、tread、axis、play，返回首页。
 
+### 绮春园 · 迎晖殿南阶两侧阶帮随垂带落坡，末石收在斜头内
+
+嘉庆十四年添建新宫门后至咸丰十年前。据[园方《迎晖殿》](https://www.yuanmingyuanpark.cn/cgll/zyjd/qcy/201101/t20110105_231486.html)所记殿门次序，对照[前版 base、left](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50571137562)及 7/114 垂带底线，阶帮两侧各分三石，自台身下碱落坡至斜头内，保留原垂带、阶宽和门前柱础。石材和接缝推拟。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50571518983)通过。启动入园，沿 X698.66 自 Z599.94 登东垂带，脚高由 .08 经 .27、.35、.43、.51、.59 至约 .65，南返至 Z600.12、脚高 .08，核 base、east、west、play，返回首页。
+
