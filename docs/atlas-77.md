@@ -2772,3 +2772,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50556147010)通过。启动入园，沿 X517.62 自 Z661.58 北穿至 658.60，越线 Z660.43 脚高 .11，核 floor、inner、outside、play，north 部分被角色遮住，返回首页。
 
+### 绮春园 · 正觉寺东跨院横门铺石、门枕与柱座旁草花按叶尖伸展收边
+
+乾隆三十八年建寺后至咸丰十年前。依[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)东附院横隔和[园方僧房记载](https://www.yuanmingyuanpark.cn/ymyyj/yj005/201012/t20101223_229313.html)保留布局。对比[前版 seat、floor](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50556147010)，两版固定位置的绿色随草簇收边消失。按南北铺石、柱座与门枕并集留出叶尖和风摆，外围仍长草。门位、铺地和植被分布均推拟，不改通行。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50557201624)通过。启动入园，沿 X517.62 从 Z661.58 北穿至 658.60，Z660.43 脚高 .11，核 seat、side、floor、play，返回首页。
+
