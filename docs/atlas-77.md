@@ -2838,3 +2838,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50561586531)通过。启动入园，沿 X519.318 从 Z618.94 北行经两窗及门口至 615.52，起止脚高 .60，核 window、end、post、small、wide、play，返回首页。
 
+### 绮春园 · 正觉寺东跨院八座僧房木槛止于门脚石，抱框下压石退让板门
+
+乾隆三十八年建寺后至咸丰十年前。依[园方记录](https://www.yuanmingyuanpark.cn/ymyyj/yj005/201012/t20101223_229313.html)和[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)东院僧房，参[前版 post、small](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50561586531)。八处木槛两端各收 .019 至门脚石内皮，宽脚齐槛顶，压石收至抱框宽，板门下角让开。偏门位置、门式与石作推定，闭门及通行边界不变。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50561909803)通过。启动入园，沿 Z671.195 从 X520.20 东登至 521.62，脚高 .60，西退至 520.36，核 threshold、foot、cap、gap、play，offset 下部有角色遮挡，返回首页。
+
