@@ -2952,3 +2952,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50570665820)通过。启动入园，沿 X698.20 从 Z620.92 北行，中路面 .068、东缘 .08，越至 Z599.49 脚高 .20，松键后至 Z599.22 为 .65，原阶脚高待对照；核 walk、axis、bend、play，返回首页。
 
+### 绮春园 · 迎晖殿南阶四级踏石分缝接中路，脚高依踏面和垂带取值
+
+嘉庆十四年添建新宫门后至咸丰十年前。据[园方《迎晖殿》](https://www.yuanmingyuanpark.cn/cgll/zyjd/qcy/201101/t20110105_231486.html)的正殿方位，暂用 7/114。[前版 axis、end 和脚高](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50570665820)在 Z599.22 已升到 .65。原踏面半宽 1.971，两侧垂带各压入约 .02，净半宽按 1.951 收边。四级分作中石与侧石，踏面和踢面错缝相接，按各级及斜带另取脚高。阶数、材质与尺寸随游戏模型推拟。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50571137562)通过。启动入园，X696.82 从 Z600.12 登至 Z598.00 后退回，四级实测 .186、.326、.465、.605，台上 .60，反向逐级至 .068，核 lip、tread、axis、play，返回首页。
+

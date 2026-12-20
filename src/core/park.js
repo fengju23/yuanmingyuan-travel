@@ -301,8 +301,22 @@ function buildMoonSouth(T,scene){
 // 7/114 原南阶四级，按实例取踏步与两侧垂带。只补这一座的面石。
 const yingStair={toe:599.487,run:.2998,half:1.951,outer:2.27,first:.186,rise:.13955};
 const yingWalk={start:yingStair.toe,end:621.467,rows:32};
-function yingHallSteps(T,root){
+// 自台身向外排阶帮，顶面随原垂带底线下降，末块退在斜头内。
+function yingCheeks(road,inner,outer,wall,toe,high,low){
+  const height=z=>low+(high-low)*(toe-z)/(toe-wall)+.006;
+  for(const f of [-1,1]){
+    const l=f>0?inner:-outer,r=f>0?outer:-inner;
+    const count=Math.ceil(Math.abs(toe-wall)/.46);
+    for(let i=0;i<count;i++){
+      const a=wall+(toe-wall)*i/count,b=wall+(toe-wall)*(i+1)/count;
+      const n=Math.min(a,b)+.003,s=Math.max(a,b)-.003;
+      road.stone(i%2?0xada392:0xb6ad9e,-.021,height(n),n,s,l,r,l,r,height(s));
+    }
+  }
+}
+function yingHallSteps(T,root,road){
   const {box,finish}=courtBuilder(T,root),t=yingStair;
+  yingCheeks(road,1.969,t.outer-.026,598.182,599.43,.486,.0205);
   for(let i=0;i<4;i++){
     const z=t.toe-t.run*i,h=t.first+t.rise*i;
     const m=i%2 ? 1.13 : .68;
@@ -337,8 +351,8 @@ function buildYingWalk(T,scene){
   const root=new T.Group(),walk=yingWalk;
   root.name='绮春园 · 二宫门内至迎晖殿';
   root.position.x=qichunMoon.x;scene.add(root);
-  yingHallSteps(T,root);
-  const {stone,finish}=moonStones(T,root);
+  const road=moonStones(T,root),{stone,finish}=road;
+  yingHallSteps(T,root,road);
   const step=(walk.end-walk.start)/walk.rows;
   const palette=[0xbab3a4,0xb4ac9b,0xc1b9a9,0xb9b0a1,0xb6ae9e];
   for(let j=0;j<walk.rows;j++){

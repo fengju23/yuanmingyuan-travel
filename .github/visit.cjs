@@ -66,7 +66,7 @@ const assert = require("node:assert/strict");
       assert(p.every(Number.isFinite));
       return p;
     };
-    await place(696.82,600.12);
+    await place(698.66,599.94);
     await page.evaluate(()=>{
       window.treads=[];
       function tick(){
@@ -76,28 +76,28 @@ const assert = require("node:assert/strict");
       }
       tick();
     });
-    await walk("w",598.22);
-    await walk("s",599.91);
+    await walk("w",598.55);
+    await walk("s",599.84);
     console.log("Crossing stairs",JSON.stringify(await page.evaluate(()=>{cancelAnimationFrame(window.tickId);return window.treads})));
     await page.screenshot({path:"dist/qa-play.jpg",type:"jpeg",quality:90});
-    console.log("PASS Windows Chrome: climb and descend four Yinghui Hall steps from the central path");
+    console.log("PASS Windows Chrome: follow the sloping east cheek of the Yinghui stair up and down");
     for(const [name,...coords] of [
-      ["axis",694.21,3.2,603.62,696.54,0.06,599.49],
-      ["end",698.9,0.36,602.15,698.46,0.06,599.74],
-      ["lip",697.11,0.48,600.13,698.05,0.3,599.28],
-      ["tread",695.47,1.52,599.54,696.48,0.4,598.78],
       ["base",699.81,1.1,599.5,698.94,0.32,598.07],
       ["left",692.13,0.79,599.41,693.14,0.34,598.21],
-      ["hall",696.4,2.5,604.7,696.54,1.3,597],
-      ["gate",696.6,1.5,617.81,696.45,1.51,623.6],
-      ["north",698.88,0.41,620.93,699.6,0.145,621.81]
+      ["east",699.96,0.31,599.74,698.79,0.22,598.83],
+      ["heel",698.02,0.24,600.48,698.59,0.12,599.45],
+      ["west",692.93,0.41,599.73,694.32,0.25,598.74],
+      ["north",698.88,0.41,620.93,699.6,0.145,621.81],
+      ["inside",692.45,0.46,620.08,693.42,0.23,621.88],
+      ["south",700.9,0.54,630.1,699.84,0.24,628.73],
+      ["rise",698.04,0.56,620.51,697.42,0.25,621.74]
     ]){
       const img=await page.evaluate(c=>window.viewGate(...c),coords);
       assert(img.length>15000);
       fs.writeFileSync("dist/qa-"+name+".jpg",Buffer.from(img.split(",")[1],"base64"));
     }
     await home();assert.deepEqual(errors,[]);
-    console.log("PASS: climb and descend four Yinghui Hall steps from the central path, return to title");
+    console.log("PASS: follow the sloping east cheek of the Yinghui stair up and down, return to title");
   } catch(err) {
     await page.screenshot({path:"dist/qa-failure.jpg",timeout:8000}).catch(()=>{});
     throw err;
