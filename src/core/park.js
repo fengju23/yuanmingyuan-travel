@@ -857,6 +857,24 @@ function officeFront(path,side,center){
     }
   }
 }
+// 两山接前角整石的折入面，后角整石改沿山面安放，四层留同样的接缝。
+function officeEnds(path,side,center){
+  const h=waitingHalls,k=h.scale;
+  for(const [i,[low,high,front,end,,color]] of officeCourses.entries()){
+    const start=.314-front,stop=front+.026;
+    const count=i%2?7:6,run=(stop-start)/(count-(i%2));
+    let a=start;
+    for(let j=1;j<=count;j++){
+      const b=j===count?stop:start+run*(j-(i%2)*.5);
+      const x=side*(h.offset+(a+b)*k/2),depth=j===count?.34:.068;
+      for(const f of [-1,1]){
+        path.box(color,x,h.base+(low+high)*k/2,center+f*(end+.026-depth/2)*k,
+          (b-a-.012)*k,(high-low)*k,depth*k);
+      }
+      a=b;
+    }
+  }
+}
 function officeTreads(path,side,center){
   const h=waitingHalls,t=officeStair,k=h.scale;
   for(let i=0;i<4;i++){
@@ -7734,6 +7752,7 @@ function buildQichunEntry(T,scene){
     const center=waitingHalls.z-gate.z;
     officeTreads(path,s,center);
     officeFront(path,s,center);
+    officeEnds(path,s,center);
     officeCheeks(T,paving,s,center);
     const lane=gate.side+1.8;
     officePaving(path,s,lane,[start,...Array.from({length:6},(_,i)=>6.92-(5-i)*5.665/9)]);
