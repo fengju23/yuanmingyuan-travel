@@ -2832,3 +2832,9 @@ Windows Chrome 核对同机位画面。Windows 内置浏览器使用本地构建
 
 [Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50561257246)通过。启动入园，沿 Z617.115 从 X517.94 东登至 519.36 脚高 .60，退至 518.10，核 heel、face、pair、next、play，返回首页。
 
+### 绮春园 · 正觉寺东跨院僧房窗下灰脚齐两山，压石逐间接柱
+
+乾隆三十八年建寺后至咸丰十年前。据[园方记载](https://www.yuanmingyuanpark.cn/ymyyj/yj005/201012/t20101223_229313.html)和[盛时平面图](https://www.yuanmingyuanpark.cn/xs/yjbg/202007/P020200729554794277656.pdf#page=6)保留八座房列。[前版 window、low、row](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50561257246)窗下朱墙直落台明。沿两山灰脚标高试接十四间窗下，灰脚逐层抵方础，压石止于柱侧，外挑 .123 小于窗台 .18。墙脚材料与做法推定，门洞与净路不改。
+
+[Windows Chrome 验收](https://github.com/fengju23/yuanmingyuan-travel/actions/runs/50561586531)通过。启动入园，沿 X519.318 从 Z618.94 北行经两窗及门口至 615.52，起止脚高 .60，核 window、end、post、small、wide、play，返回首页。
+

@@ -4922,10 +4922,10 @@ const roomStep={half:.745,tread:.34,rise:.2,count:2,strip:.117};
 const roomFrame={jamb:.106,lip:.124,post:.14,base:.155};
 // 次间槛窗试分两扇。下槛比窗框稍出，仍给台明前缘留出通行宽度。
 const roomSill={margin:.112,depth:.18};
-function roomWindow(p,x,z,bay){
+function roomWindow(p,x,z,bay,bottom=.601){
   const w=bay-2*roomSill.margin,leaf=(w-.15)/2;
   const wood=0x6b2a20,red=0x883324;
-  p.box(0x842f23,x,.976,z+.026,w-.054,.75,.057);
+  p.box(0x842f23,x,(bottom+1.351)/2,z+.026,w-.054,1.351-bottom,.057);
   p.box(0x724337,x,1.36,z+.052,w-.032,.058,.108);
   p.box(0x97725c,x,1.426,z+roomSill.depth/2,w,.078,roomSill.depth);
   p.box(wood,x,2.83,z+.067,w,.088,.134);
@@ -5878,6 +5878,21 @@ function monkPlatform(p,w,d,entry){
 function monkPostShift(i,count){
   return i===0?.046:i===count?-.046:0;
 }
+// 方础各层的下沿、上沿、半宽、进深和石色。窗墙和方础共用同一组接缝。
+const monkPostBase=[
+  [.60,.662,.085,.19,0x867e73],[.662,.792,.079,.177,0xa79e8f],[.792,.825,.083,.185,0xb4aa99]
+];
+// 窗下沿山墙下碱和压石的标高转入正面，分层止于相邻方础或木柱。
+function monkWindowFoot(p,z,left,right){
+  const center=(left+right)/2;
+  function band(bottom,top,inset,depth=.096,color=0x6b7170){
+    p.box(color,center,(bottom+top)/2,z+depth/2,
+      right-left-2*inset,top-bottom,depth);
+  }
+  for(const [bottom,top,inset] of monkPostBase)band(bottom,top,inset);
+  band(.825,.928,.065);
+  band(.928,1,.065,.123,0xafa999);
+}
 function buildTempleBays(p,w,d,count,door,options){
   const {box,bar}=p;
   const detail=options?.sideRoom;
@@ -5901,9 +5916,8 @@ function buildTempleBays(p,w,d,count,door,options){
     if(options?.monk){
       const axis=x+monkPostShift(i,count);
       box(timber,axis,(3.31+.825)/2,face+.06,.13,3.31-.825,.16);
-      box(0x867e73,axis,.631,face+.06,.17,.062,.19);
-      box(0xa79e8f,axis,.727,face+.06,.158,.13,.177);
-      box(0xb4aa99,axis,.8085,face+.06,.166,.033,.185);
+      for(const [bottom,top,half,depth,color] of monkPostBase)
+        box(color,axis,(bottom+top)/2,face+.06,2*half,top-bottom,depth);
     }else box(timber,x,1.95,face+.06,.13,2.72,.16);
     if(options?.hut){
       for(const [color,top,bottom,width,depth] of hutFoot)
@@ -5919,7 +5933,11 @@ function buildTempleBays(p,w,d,count,door,options){
         box(0x40362a,center+s*.087,1.53,face+.13,.074,.12,.052);
       }
     }else{
-      if(options){roomWindow(p,center,face,bay);continue}
+      if(options){
+        if(options.monk)monkWindowFoot(p,face,x+monkPostShift(i,count),x+bay+monkPostShift(i+1,count));
+        roomWindow(p,center,face,bay,options.monk?1:undefined);
+        continue;
+      }
       box(timber,center,2.15,face+.06,bay-.29,1.42,.11);
       box(0xddd1af,center,2.15,face+.122,bay-.42,1.25,.025);
       for(let j=-2;j<=2;j++)box(red,center+j*(bay-.41)/6,2.15,face+.146,.04,1.28,.038);
