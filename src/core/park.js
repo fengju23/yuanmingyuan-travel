@@ -4970,7 +4970,29 @@ function roomDoor(p,x,z,plain=false){
     p.add('ring',metal,bolt,1.575,z+.139,.056,.063,.062);
   }
 }
-// 东跨院两间房的门不在屋心，踏石和台明边石都随门所在间平移。
+// 僧房踏面和踢面用同一条石，留窄挑口。两间房的踏道跟着偏门走。
+function monkSteps(p,d,entry){
+  const t=roomStep,clear=t.half-t.strip;
+  function block(color,x,width,low,high,back,front){
+    p.box(color,entry+x,(low+high)/2,d/2+(back+front)/2,width,high-low,front-back);
+  }
+  for(let i=0;i<t.count;i++){
+    const top=t.rise*(i+1),bed=top-.058,front=(t.count-i)*t.tread;
+    const back=i===0?t.tread-.014:0,mid=i?.257:.352;
+    // 深色衬石止于面石内，低阶伸入上阶挑口下。阶帮按同一踏步线分两段。
+    block(0x756e63,0,clear*2,-.035,top-.009,back,front-.026);
+    for(const [x,width,face] of [[0,2*mid,0xcabfac],[-(mid+clear)/2,clear-mid,0xb7ae9e],
+        [(mid+clear)/2,clear-mid,0xb7ae9e]]){
+      block(0x9f9586,x,width-.007,-.035,bed,front-.026,front-.014);
+      block(face,x,width-.007,bed,top,back,front);
+    }
+    for(const s of [-1,1]){
+      const x=s*(clear+t.strip/2);
+      block(0x998e7f,x,t.strip,-.035,bed,back,front-.014);
+      block(0xbbb3a3,x,t.strip,bed,top,back,front);
+    }
+  }
+}
 function roomStones(p,w,d,entry=0,lip=.03){
   const t=roomStep,clear=t.half-t.strip;
   for(let i=0;i<t.count;i++){
@@ -4983,7 +5005,6 @@ function roomStones(p,w,d,entry=0,lip=.03){
       p.box(0xbbb3a3,entry+s*(t.half-t.strip/2),y/2,z,t.strip,y,t.tread);
     }
   }
-  if(lip===null)return; // 僧房的阶条石随整座台明分块。
   for(const s of [-1,1]){
     const end=w/2+lip,edge=t.half+s*entry;
     p.box(0xbdb4a5,s*(end+edge)/2,.54,d/2+.025,end-edge-.008,.119,.027);
@@ -5837,7 +5858,8 @@ function buildTempleBays(p,w,d,count,door,options){
   else box(0xafa38e,0,.54,0,w+.06,.12,d+.04);
   if(door>=0){
     const entry=(door+.5)*bay-w/2;
-    if(options)roomStones(p,w,d,entry,options.monk?null:options.hut?hutLip.side:.03);
+    if(options?.monk)monkSteps(p,d,entry);
+    else if(options)roomStones(p,w,d,entry,options.hut?hutLip.side:.03);
     else for(let i=0;i<2;i++)box(0xb6ac99,entry,.1+.1*i,d/2+.51-i*.34,1.49,.2+.2*i,.35);
   }
   box(red,0,1.96,0,w-.13,2.72,2*face);
