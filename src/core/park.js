@@ -551,6 +551,28 @@ function yingCornerTiles(box,bar,f){
     if(j<9)box(0x555b5f,x+pitch/2,y-.085,f*(eave-.004),.139,.075,.064);
   }
 }
+// 角门通道按门枕南北边界分排，外踏石不伸入门内。
+function yingCornerPaving(box){
+  const field=[0xc5b9a4,0xbcb09f,0xc0b5a2,0xc8bca9],a=yingCorner.clear;
+  function row(n,s,j,edges){
+    const half=edges.at(-1),z=(n+s)/2;
+    box(0x8e8476,0,.038,z,2*half,.152,s-n);
+    for(let i=1;i<edges.length;i++){
+      const l=edges[i-1],r=edges[i];
+      box(field[(i+2*j)%4],(l+r)/2,.123,z,r-l-.012,.022,s-n-.012);
+    }
+  }
+  const full=[-a,-.37,.37,a],stagger=[-a,-.74,0,.74,a];
+  row(-1.185,-.635,0,[-1.38,-.83,0,.83,1.38]);
+  row(-.635,-.222,1,full);
+  row(-.222,.222,2,stagger);
+  row(.222,.635,3,full);
+  row(.635,1.185,4,[-1.38,-.83,0,.83,1.38]);
+  box(0x928a7b,0,.045,1.3475,2.9,.146,.325);
+  for(const x of [-1.21,0,1.21]){
+    box(x?0xaea494:0xbfb39f,x,.131,1.3475,x ? .468 : 1.928,.03,.319);
+  }
+}
 function openYingCorners(T,scene,unit){
   const a=unit.lods[0].geometry.attributes.position;
   const scale=unit.ms[0],center=unit.ms[14],gate=yingCorner;
@@ -566,14 +588,10 @@ function openYingCorners(T,scene,unit){
   root.name='绮春园 · 二宫门角门';scene.add(root);
   const {box,bar,ball,pivot,finish}=courtBuilder(T,root);
   const road=moonStones(T,root);
-  const red=0x943b2e,beam=0x673227,stone=0xc5b9a4,cap=0x616568;
+  const red=0x943b2e,beam=0x673227,cap=0x616568;
   for(const s of [-1,1]){
     pivot(qichunMoon.x+s*gate.offset,0,gate.z);
-    box(stone,0,.066,0,2.22,.136,2.37);
-    for(const f of [-1,1])for(const d of [-1,1]){
-      box(stone,f*1.245,.066,d*.91,.27,.136,.55);
-    }
-    box(0xafa799,0,.107,1.34,2.9,.078,.34);
+    yingCornerPaving(box);
     for(const f of [-1,1]){
       yingDoorFoot(box,f);
       box(red,f*1.11,1.36,-.759,.103,2.411,1.036);
@@ -7120,11 +7138,11 @@ function qichunEntryHeight(x,z,ground,walker){
     }
   }
   const gap=Math.abs(Math.abs(x-b.x)-yingCorner.offset),dzGate=z-yingCorner.z;
-  if(gap<1.53&&dzGate> -1.277&&dzGate<1.19){
+  if(gap<1.531&&dzGate> -1.277&&dzGate<1.185){
     if(dzGate<-.24&&gap>=1.01&&gap<1.17)return 2.565;
     if(gap>=yingCorner.clear&&dzGate<.59&&dzGate> -.59)return 2.65;
     if(dzGate< -1.185)return gap<1.34 ? .066 : null;
-    if(gap<yingCorner.clear)return .134;
+    if(gap<yingCorner.clear||Math.abs(dzGate)<=.635||gap<1.38)return .134;
   }
   if(gap<1.34&&z>=621.1&&dzGate<=-1.185)return .066;
   if(gap<1.45&&dzGate>=1.185&&dzGate<1.51)return .146;
